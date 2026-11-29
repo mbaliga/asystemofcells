@@ -1,0 +1,26 @@
+---
+// One page per Alloy tool: /alloy/slicer/, /alloy/forge/, /alloy/draft/. Each is a
+// roster cell (alloy-slicer, alloy-forge, alloy-draft) whose `path` says where it
+// lives, with its copy in src/content/products/<slug>.md, rendered by the same
+// ProductLayout as every other product page. ../[slug].astro skips cells that
+// name a path.
+import { getEntry } from 'astro:content'
+import ProductLayout from '../../layouts/ProductLayout.astro'
+import { getRoster } from '@asoc/roster'
+
+export function getStaticPaths() {
+  return getRoster()
+    .filter((cell) => cell.parent === 'alloy' && /^\/alloy\/[a-z0-9-]+\/$/.test(cell.path || ''))
+    .map((cell) => ({ params: { tool: cell.path.split('/')[2] }, props: { cell } }))
+}
+
+const { cell } = Astro.props
+const entry = await getEntry('products', cell.slug)
+const rendered = entry && entry.body.trim() ? await entry.render() : null
+const Content = rendered ? rendered.Content : null
+---
+{Content ? (
+  <ProductLayout cell={cell} product={entry.data}><Content /></ProductLayout>
+) : (
+  <ProductLayout cell={cell} product={entry ? entry.data : null} />
+)}

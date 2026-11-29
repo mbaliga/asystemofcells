@@ -43,7 +43,7 @@
 // Swipe/wheel step it by hand; touching it pauses the auto-advance.
 //
 // No texture/grain anywhere any more: flat colour, soft light, crisp edges.
-import { getVisibleRoster, displayName, TISSUES } from '@asoc/roster'
+import { getVisibleRoster, displayName, cellHref, TISSUES } from '@asoc/roster'
 import { SECTIONS, getSectionItems, tileOf } from '@asoc/roster/sections'
 import { getCabinetItems, kickerOf, STATUS_LABEL } from '../lib/cabinet.js'
 
@@ -63,7 +63,7 @@ const appTiles = getVisibleRoster().map((cell) => ({
   status: statusLabel[cell.status] || cell.status,
   oneLiner: cell.oneLiner,
   color: cell.accent,
-  href: cell.isHub ? cell.hubUrl : `/${cell.slug}`,
+  href: cellHref(cell),
   external: !!cell.isHub,
   image: null,
   placeholder: false,

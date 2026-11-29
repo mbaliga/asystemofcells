@@ -1,6 +1,6 @@
 ---
 import DevLayout from '../../layouts/DevLayout.astro'
-import { getRoster, displayName, TISSUES, STATUS_MEANING } from '@asoc/roster'
+import { getRoster, displayName, cellHref, TISSUES, STATUS_MEANING } from '@asoc/roster'
 
 export function getStaticPaths() {
   return getRoster().map((cell) => ({ params: { slug: cell.slug }, props: { cell } }))
@@ -78,8 +78,8 @@ const tissue = TISSUES.find((t) => t.slug === cell.tissue)
       <div class="record__row">
         <span class="record__key">product page</span>
         <span class="record__val">
-          <a href={`https://www.asystemofcells.com/${cell.slug}`} style="color:var(--sect-roster);text-decoration:none">
-            asystemofcells.com/{cell.slug}
+          <a href={`https://www.asystemofcells.com${cellHref(cell)}`} style="color:var(--sect-roster);text-decoration:none">
+            asystemofcells.com{cellHref(cell)}
           </a>
         </span>
       </div>

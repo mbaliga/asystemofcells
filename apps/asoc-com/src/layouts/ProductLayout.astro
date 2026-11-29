@@ -22,7 +22,8 @@ import { getHero, getScreens } from '@asoc/roster/screens'
 
 // The app's logo, when assets/logos/<slug>.png exists (brand/logos/index.json lists which do).
 const logos = import.meta.glob('../assets/logos/*.png', { eager: true, import: 'default' })
-const logo = logos[`../assets/logos/${Astro.props.cell.slug}.png`]
+// A cell with a `parent` and no logo of its own shows the parent's (Alloy Forge shows the Alloy mark).
+const logo = logos[`../assets/logos/${Astro.props.cell.slug}.png`] || logos[`../assets/logos/${Astro.props.cell.parent}.png`]
 
 const { cell, product, title: pageTitle, description } = Astro.props
 const displayName = nameOf(cell)
@@ -146,8 +147,8 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: displayName,
-  applicationCategory: 'MobileApplication',
-  operatingSystem: 'Android',
+  applicationCategory: cell.platform === 'web' ? 'DesignApplication' : 'MobileApplication',
+  operatingSystem: cell.platform === 'web' ? 'Any (runs in a web browser)' : 'Android',
   description: copy.headline || cell.oneLiner,
 }
 // Only when the app is really on Google Play (02 section 7). No price is

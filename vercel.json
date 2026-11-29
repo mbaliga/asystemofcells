@@ -36,6 +36,36 @@
       "permanent": true
     },
     {
+      "source": "/alloy-slicer",
+      "destination": "/alloy/slicer/",
+      "permanent": true
+    },
+    {
+      "source": "/alloy-slicer/",
+      "destination": "/alloy/slicer/",
+      "permanent": true
+    },
+    {
+      "source": "/alloy-forge",
+      "destination": "/alloy/forge/",
+      "permanent": true
+    },
+    {
+      "source": "/alloy-forge/",
+      "destination": "/alloy/forge/",
+      "permanent": true
+    },
+    {
+      "source": "/alloy-draft",
+      "destination": "/alloy/draft/",
+      "permanent": true
+    },
+    {
+      "source": "/alloy-draft/",
+      "destination": "/alloy/draft/",
+      "permanent": true
+    },
+    {
       "source": "/sphere",
       "destination": "/liftoff",
       "permanent": true

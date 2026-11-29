@@ -465,6 +465,174 @@
       "device": null
     },
     {
+      "id": "alloyforge.wizard.desktop.light",
+      "imagery": "alloyforge",
+      "role": "hero",
+      "lane": "web",
+      "label": "The Forge editor with the default enclosure project (light)",
+      "src": "apps/asoc-com/src/assets/screens/alloyforge/wizard.desktop.light.png",
+      "w": 1440,
+      "h": 900,
+      "scheme": "light",
+      "viewport": "desktop",
+      "mask": null,
+      "sample_data": true,
+      "source": {
+        "repo": "mbaliga/alloy",
+        "ref": "f0035ec5211bccfbab1f86cad0b4a387fb1a9953",
+        "path": "forge/ (npm run build; built-in demo content only: the default enclosure project, or New from template > PCB enclosure)",
+        "tool": "Playwright, Google Chrome with software WebGL"
+      },
+      "device": null
+    },
+    {
+      "id": "alloyforge.wizard.desktop.dark",
+      "imagery": "alloyforge",
+      "role": "gallery",
+      "lane": "web",
+      "label": "The Forge editor with the default enclosure project (dark)",
+      "src": "apps/asoc-com/src/assets/screens/alloyforge/wizard.desktop.dark.png",
+      "w": 1440,
+      "h": 900,
+      "scheme": "dark",
+      "viewport": "desktop",
+      "mask": null,
+      "sample_data": true,
+      "source": {
+        "repo": "mbaliga/alloy",
+        "ref": "f0035ec5211bccfbab1f86cad0b4a387fb1a9953",
+        "path": "forge/ (npm run build; built-in demo content only: the default enclosure project, or New from template > PCB enclosure)",
+        "tool": "Playwright, Google Chrome with software WebGL"
+      },
+      "device": null
+    },
+    {
+      "id": "alloyforge.enclosure.desktop.light",
+      "imagery": "alloyforge",
+      "role": "gallery",
+      "lane": "web",
+      "label": "The PCB enclosure template with its checks (light)",
+      "src": "apps/asoc-com/src/assets/screens/alloyforge/enclosure.desktop.light.png",
+      "w": 1440,
+      "h": 900,
+      "scheme": "light",
+      "viewport": "desktop",
+      "mask": null,
+      "sample_data": true,
+      "source": {
+        "repo": "mbaliga/alloy",
+        "ref": "f0035ec5211bccfbab1f86cad0b4a387fb1a9953",
+        "path": "forge/ (npm run build; built-in demo content only: the default enclosure project, or New from template > PCB enclosure)",
+        "tool": "Playwright, Google Chrome with software WebGL"
+      },
+      "device": null
+    },
+    {
+      "id": "alloyforge.enclosure.desktop.dark",
+      "imagery": "alloyforge",
+      "role": "feature",
+      "lane": "web",
+      "label": "The PCB enclosure template with its checks (dark)",
+      "src": "apps/asoc-com/src/assets/screens/alloyforge/enclosure.desktop.dark.png",
+      "w": 1440,
+      "h": 900,
+      "scheme": "dark",
+      "viewport": "desktop",
+      "mask": null,
+      "sample_data": true,
+      "source": {
+        "repo": "mbaliga/alloy",
+        "ref": "f0035ec5211bccfbab1f86cad0b4a387fb1a9953",
+        "path": "forge/ (npm run build; built-in demo content only: the default enclosure project, or New from template > PCB enclosure)",
+        "tool": "Playwright, Google Chrome with software WebGL"
+      },
+      "device": null
+    },
+    {
+      "id": "alloyforge.analyze.desktop.light",
+      "imagery": "alloyforge",
+      "role": "gallery",
+      "lane": "web",
+      "label": "The Analyze pane after a Thermal 3D run (light)",
+      "src": "apps/asoc-com/src/assets/screens/alloyforge/analyze.desktop.light.png",
+      "w": 1440,
+      "h": 900,
+      "scheme": "light",
+      "viewport": "desktop",
+      "mask": null,
+      "sample_data": true,
+      "source": {
+        "repo": "mbaliga/alloy",
+        "ref": "f0035ec5211bccfbab1f86cad0b4a387fb1a9953",
+        "path": "forge/ (npm run build; built-in demo content only: the default enclosure project, or New from template > PCB enclosure)",
+        "tool": "Playwright, Google Chrome with software WebGL"
+      },
+      "device": null
+    },
+    {
+      "id": "alloyforge.analyze.desktop.dark",
+      "imagery": "alloyforge",
+      "role": "feature",
+      "lane": "web",
+      "label": "The Analyze pane after a Thermal 3D run (dark)",
+      "src": "apps/asoc-com/src/assets/screens/alloyforge/analyze.desktop.dark.png",
+      "w": 1440,
+      "h": 900,
+      "scheme": "dark",
+      "viewport": "desktop",
+      "mask": null,
+      "sample_data": true,
+      "source": {
+        "repo": "mbaliga/alloy",
+        "ref": "f0035ec5211bccfbab1f86cad0b4a387fb1a9953",
+        "path": "forge/ (npm run build; built-in demo content only: the default enclosure project, or New from template > PCB enclosure)",
+        "tool": "Playwright, Google Chrome with software WebGL"
+      },
+      "device": null
+    },
+    {
+      "id": "alloyforge.enclosure.phone.light",
+      "imagery": "alloyforge",
+      "role": "gallery",
+      "lane": "web",
+      "label": "Forge at 390 px wide, PCB enclosure template (light)",
+      "src": "apps/asoc-com/src/assets/screens/alloyforge/enclosure.phone.light.png",
+      "w": 780,
+      "h": 1688,
+      "scheme": "light",
+      "viewport": "phone",
+      "mask": null,
+      "sample_data": true,
+      "source": {
+        "repo": "mbaliga/alloy",
+        "ref": "f0035ec5211bccfbab1f86cad0b4a387fb1a9953",
+        "path": "forge/ (npm run build; built-in demo content only: the default enclosure project, or New from template > PCB enclosure)",
+        "tool": "Playwright, Google Chrome with software WebGL"
+      },
+      "device": null
+    },
+    {
+      "id": "alloyforge.enclosure.phone.dark",
+      "imagery": "alloyforge",
+      "role": "feature",
+      "lane": "web",
+      "label": "Forge at 390 px wide, PCB enclosure template (dark)",
+      "src": "apps/asoc-com/src/assets/screens/alloyforge/enclosure.phone.dark.png",
+      "w": 780,
+      "h": 1688,
+      "scheme": "dark",
+      "viewport": "phone",
+      "mask": null,
+      "sample_data": true,
+      "source": {
+        "repo": "mbaliga/alloy",
+        "ref": "f0035ec5211bccfbab1f86cad0b4a387fb1a9953",
+        "path": "forge/ (npm run build; built-in demo content only: the default enclosure project, or New from template > PCB enclosure)",
+        "tool": "Playwright, Google Chrome with software WebGL"
+      },
+      "device": null
+    },
+    {
       "id": "hafx.workbench.web",
       "imagery": "hafx",
       "role": "hero",

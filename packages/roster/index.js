@@ -28,6 +28,14 @@ export function displayName(cell) {
   return cell.name || cell.slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
 }
 
+// Where a cell's page lives on asystemofcells.com. A cell has a page at /<slug>
+// unless it names its own `path` (the Alloy family: /alloy/slicer/ and so on).
+// A hub cell has no page here; it points at its own site.
+export function cellHref(cell) {
+  if (cell.isHub) return cell.hubUrl
+  return cell.path || `/${cell.slug}`
+}
+
 const STORES = [
   { store: 'play', label: 'Google Play' },
   { store: 'fdroid', label: 'F-Droid / IzzyOnDroid' },

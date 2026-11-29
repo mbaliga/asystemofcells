@@ -44,6 +44,8 @@
           "properties": { "label": { "type": "string" }, "href": { "$ref": "#/$defs/url" } }
         },
         "imagery": { "type": "string" },
+        "path": { "type": "string", "pattern": "^/[a-z0-9/-]*/$" },
+        "platform": { "enum": ["web"] },
         "hidden": { "type": "boolean" },
         "model": { "enum": ["freemium"] },
         "kind": { "enum": ["app", "design-system", "typeface", "plugins", "watchface"] },
