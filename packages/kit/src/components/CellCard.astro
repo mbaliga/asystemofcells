@@ -2,12 +2,12 @@
 // component: CellCard
 // One roster entry, rendered as a card. Hub products (own authoritative site)
 // render lean and deep-link out rather than pretending to be a full sell page.
-import { ctaLabel } from '@asoc/roster'
+import { ctaLabel, cellHref } from '@asoc/roster'
 
 const { cell } = Astro.props
 const isHub = !!cell.isHub
 const cta = isHub ? `Visit ${cell.hubUrl.replace('https://', '')}` : ctaLabel(cell.status)
-const href = isHub ? cell.hubUrl : `/${cell.slug}`
+const href = cellHref(cell)
 ---
 <article class="cell-card" style={`--cell-accent:${cell.accent}`} data-status={cell.status}>
   <div class="cell-card__hint" aria-hidden="true"></div>

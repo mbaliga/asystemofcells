@@ -20,6 +20,14 @@ const tools = [
     tag: 'Marks',
     accent: '#08fed5',
   },
+  {
+    href: '/alloy/forge/',
+    name: 'Alloy Forge',
+    blurb: 'Parametric 3D CAD for electronics enclosures and small products, in the browser, with no install and no account. It lives at forge.asystemofcells.com; this links to its page, which says what is built and what is not.',
+    tag: 'CAD',
+    accent: '#6F7D86',
+    open: 'About Forge',
+  },
 ]
 ---
 <SimplePageLayout
@@ -40,13 +48,15 @@ const tools = [
             <span class="tool-tag">{t.tag}</span>
           </span>
           <span class="tool-blurb">{t.blurb}</span>
-          <span class="tool-open">Open tool &rarr;</span>
+          <span class="tool-open">{t.open || 'Open tool'} &rarr;</span>
         </span>
       </a>
     ))}
   </div>
 
-  <p class="tool-note">These are the same generators wired into the site itself: the home backdrop, the cell marks, and the product accents all come out of them.</p>
+  <p class="tool-note">The first two are the same generators wired into the site itself: the home backdrop, the cell marks, and the product accents all come out of them.</p>
+
+  <p class="tool-note">Alloy Forge is a larger tool of the same kind. It runs in your browser at its own address, which carries no analytics either. The page about it here is counted like any app page.</p>
 </SimplePageLayout>
 
 <style is:global>

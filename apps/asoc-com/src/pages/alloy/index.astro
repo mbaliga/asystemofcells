@@ -1,0 +1,19 @@
+---
+// The Alloy family landing page: /alloy/. The three tools each have a roster cell
+// and a page (/alloy/slicer/, /alloy/forge/, /alloy/draft/, see [tool].astro). This
+// is the family's own cell, "alloy", rendered with the same product template.
+// Built here and not by ../[slug].astro because the cell names its own `path`.
+import { getEntry } from 'astro:content'
+import ProductLayout from '../../layouts/ProductLayout.astro'
+import { getCell } from '@asoc/roster'
+
+const cell = getCell('alloy')
+const entry = await getEntry('products', cell.slug)
+const rendered = entry && entry.body.trim() ? await entry.render() : null
+const Content = rendered ? rendered.Content : null
+---
+{Content ? (
+  <ProductLayout cell={cell} product={entry.data}><Content /></ProductLayout>
+) : (
+  <ProductLayout cell={cell} product={entry ? entry.data : null} />
+)}
