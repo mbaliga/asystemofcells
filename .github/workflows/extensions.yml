@@ -1,0 +1,22 @@
+# Every pull request that touches extensions/ must leave dist/, index.json and
+# store.json exactly as the build would write them, so a stale index or a .cpx
+# that does not match its source cannot be merged.
+name: extensions
+on:
+  pull_request:
+    paths: ['extensions/**']
+  push:
+    branches: [main]
+    paths: ['extensions/**']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate, rebuild and compare (clackpad)
+        run: node extensions/tools/build.mjs clackpad --check
