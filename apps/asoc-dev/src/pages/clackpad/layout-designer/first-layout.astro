@@ -1,0 +1,22 @@
+---
+import DocLayout from '../../../layouts/DocLayout.astro'
+---
+<DocLayout
+  title="Your first layout: asystemofcells.dev"
+  description="Open the Clackpad layout designer, edit a layer of keys, preview it live and export the file."
+  canonical="https://asystemofcells.dev/clackpad/layout-designer/first-layout/"
+  crumbs={[{ href: '/clackpad/', label: 'clackpad' }, { href: '/clackpad/layout-designer/', label: 'layout designer' }]}
+>
+  <h1>Your first layout.</h1>
+  <p>This takes about five minutes and needs no account. The designer never uploads anything.</p>
+  <h2>1. Open it</h2>
+  <p>Go to the <a href="https://www.asystemofcells.com/clackpad/layout-designer/">layout designer</a> and open the <strong>Layers</strong> tab. The live preview on the left runs Clackpad's own keyboard engine. It is Clackpad's older web engine, so the installed app can look slightly different; the preview is for checking behaviour and layout, not pixels.</p>
+  <h2>2. Start from the board you have</h2>
+  <p>The first layer is <em>home</em>. Leaving it as the live board means "whatever my current layout is", so nothing changes for you until you add something. If you give the home layer explicit rows instead, it must contain every letter A to Z exactly once, so that swipe typing, autocorrect and the dictionary keep working.</p>
+  <h2>3. Add a layer and fill it</h2>
+  <p>Add a layer (up to 8), give it an id such as <code>fn</code>, and type into the grid. A cell can be a single character (<code>1</code>, <code>!</code>, <code>é</code>), a key word (<code>space</code>, <code>bksp</code>, <code>enter</code>), <code>trans</code> to show whatever home has there, or empty. Rows can be ragged; the grid is divided evenly over the area the three letter rows use.</p>
+  <h2>4. Give yourself a way in and out</h2>
+  <p>Put a layer key on home, for example <code>mo:fn</code> (hold). If you use <code>tg:</code> or <code>to:</code> to enter a layer, that layer must contain a way back. The designer reports it as <code>no_exit</code> otherwise. See <a href="/clackpad/layout-designer/layers/">Layers</a>.</p>
+  <h2>5. Export</h2>
+  <p>Export gives you a <code>.cpkeymap.json</code> file. <a href="/clackpad/layout-designer/on-your-phone/">Getting it on your phone</a> covers the rest.</p>
+</DocLayout>

@@ -1,0 +1,43 @@
+---
+import DocLayout from '../../layouts/DocLayout.astro'
+---
+<DocLayout
+  title="Extension designer: asystemofcells.dev"
+  description="Build a Clackpad extension in the browser: scaffold, edit the manifest with forms, validate against the app's own rules, export a .cpx and publish it to the extension store."
+  canonical="https://asystemofcells.dev/clackpad/extensions/"
+  crumbs={[{ href: '/clackpad/', label: 'clackpad' }]}
+>
+  <h1>Extension designer.</h1>
+  <p>An extension adds Tools Panel tabs, actions, theme packs, settings pages and fret styling to Clackpad. It is a zip (<code>.cpx</code>) of declarative JSON and optional assets. The host renders and runs everything; the extension only chooses which host features to use. No code runs inside the keyboard.</p>
+  <p><a href="https://www.asystemofcells.com/clackpad/extension-studio/"><strong>Open the Extension Studio</strong></a>. It runs entirely in your browser; nothing is uploaded.</p>
+
+  <h2>In the browser</h2>
+  <ol>
+    <li>Pick a starter (hello, or theme) or open an existing <code>.cpx</code> or <code>extension.json</code>.</li>
+    <li>Edit with the forms: Basics, Permissions, Options, Actions, Tabs/themes/i18n, Files.</li>
+    <li>Watch the Problems list. It uses the SDK's own <code>validate-core.mjs</code>, so it accepts exactly what the command-line validator accepts.</li>
+    <li>When it says Valid, the Export tab gives you the <code>.cpx</code>, its sha256 and a ready-made catalog entry.</li>
+  </ol>
+
+  <h2>On the command line</h2>
+<pre><code>node clackpad/extensions-sdk/create.mjs hello my-ext --id io.github.you.hello --author "You"
+node clackpad/extensions-sdk/validate.mjs my-ext
+node clackpad/extensions-sdk/pack.mjs my-ext hello.cpx</code></pre>
+  <p>Copy the <code>.cpx</code> to the phone and use Clackpad &gt; Extensions &gt; From file. Installing never enables an extension; you switch it on.</p>
+
+  <h2>The rules that matter</h2>
+  <table>
+    <tr><th>Field</th><th>Rule</th></tr>
+    <tr><td><code>schema</code></td><td>exactly <code>clackpad-extension/1</code></td></tr>
+    <tr><td><code>id</code></td><td>reverse-DNS, lower case, permanent (it names the install folder)</td></tr>
+    <tr><td><code>version</code></td><td>semver; never reuse a version number with different bytes</td></tr>
+    <tr><td><code>minClackpad</code></td><td>a Clackpad versionCode; older builds refuse the package</td></tr>
+    <tr><td><code>icon</code></td><td>a PNG in the package, at most 64 KB, ideally 64x64. Required to be listed in the store.</td></tr>
+    <tr><td>package</td><td>at most 5 MB packed, 200 entries; no native code, no symlinks</td></tr>
+  </table>
+  <p>Contribution kinds: <code>theme</code>, <code>toolsTab</code>, <code>action</code>, <code>suggestionSurface</code>, <code>settingsPage</code>. Permissions are the security boundary; ask for the fewest you can, and the install screen shows each one to the user.</p>
+
+  <h2>Publishing</h2>
+  <p>The store is <a href="https://www.asystemofcells.com/extensions/">asystemofcells.com/extensions</a>, filterable by app. Publishing is a pull request to the <code>extensions/clackpad/</code> folder of the site's repository: add your folder and an entry in <code>catalog.json</code>, run <code>node extensions/tools/build.mjs clackpad</code>, and commit what it writes. A reviewer checks your permissions against the review checklist before anything is listed.</p>
+  <p class="note">Extensions are non-commercial and unofficial unless stated; do not use third-party logos or trademarks as your icon.</p>
+</DocLayout>
