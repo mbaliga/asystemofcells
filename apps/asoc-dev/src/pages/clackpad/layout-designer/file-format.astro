@@ -1,0 +1,42 @@
+---
+import DocLayout from '../../../layouts/DocLayout.astro'
+---
+<DocLayout
+  title="The keymap file: asystemofcells.dev"
+  description="The clackpad-keymap/1 file format: layers, cell words, repairs and errors, and compatibility with newer cell kinds."
+  canonical="https://asystemofcells.dev/clackpad/layout-designer/file-format/"
+  crumbs={[{ href: '/clackpad/', label: 'clackpad' }, { href: '/clackpad/layout-designer/', label: 'layout designer' }]}
+>
+  <h1>The keymap file.</h1>
+  <p>Schema <code>clackpad-keymap/1</code>. Plain JSON, on-device, no telemetry.</p>
+<pre><code>&#123;
+  "schema": "clackpad-keymap/1",
+  "name": "My layout",
+  "layers": [
+    &#123; "id": "base", "name": "Base", "rows": null &#125;,
+    &#123; "id": "fn", "name": "Fn", "rows": [
+      ["1","2","3","4","5","6","7","8","9","0"],
+      ["!","@","#","$","%","^","&","*","(",")"],
+      ["trans","trans","trans","trans","trans","trans","trans","trans","tg:fn","bksp"]
+    ] &#125;
+  ]
+&#125;</code></pre>
+  <h2>Layers and rows</h2>
+  <p>1 to 8 layers. <code>id</code> matches <code>[a-z][a-z0-9_-]{0,15}</code> and is unique; <code>name</code> is optional (24 characters). Only the home layer may have <code>rows: null</code>. Otherwise <code>rows</code> is 1 to 8 rows of 1 to 12 cells.</p>
+  <h2>Cell words</h2>
+  <table>
+    <tr><th>Cell</th><th>Meaning</th></tr>
+    <tr><td><code>""</code></td><td>no key</td></tr>
+    <tr><td><code>none</code></td><td>a key that does nothing</td></tr>
+    <tr><td><code>trans</code></td><td>the home layer's key at this position</td></tr>
+    <tr><td><code>A</code> to <code>Z</code></td><td>a letter that follows Shift and caps</td></tr>
+    <tr><td>any other single character</td><td>typed literally (<code>1</code>, <code>!</code>, <code>é</code>, an emoji)</td></tr>
+    <tr><td><code>space bksp enter shift tools sym ctrl alt</code></td><td>the board's own actions; adjacent <code>space</code> cells make one wide bar</td></tr>
+    <tr><td><code>comma period question exclaim apostrophe colon semicolon hyphen at hash</code></td><td>that punctuation key</td></tr>
+    <tr><td><code>mo: tg: to: osl:</code> + layer id</td><td>layer keys, see <a href="/clackpad/layout-designer/layers/">Layers</a></td></tr>
+  </table>
+  <h2>Repairs and errors</h2>
+  <p>A bad <strong>cell</strong> is never fatal: it becomes empty and is counted. A bad <strong>structure</strong> means the keymap is not used and your live board stays: <code>too_large</code> (over 32768 characters), <code>not_json</code>, <code>schema</code>, <code>name</code>, <code>layers_count</code>, <code>layer_shape</code>, <code>layer_id</code>, <code>layer_dup</code>, <code>layer_name</code>, <code>rows_required</code>, <code>rows_shape</code>, <code>base_letters_dup</code>, <code>base_letters_missing</code>, <code>no_exit</code>.</p>
+  <h2>Forward compatibility</h2>
+  <p>A cell shaped <code>prefix:rest</code> whose prefix is not one of the four layer words is a <em>future cell kind</em> (chords, tap/hold, snippets, macros, extension actions are reserved). An app that does not know it keeps the cell exactly as written, draws an inert key and loses nothing on re-export. Unknown top-level and layer keys are kept too, within safe limits.</p>
+</DocLayout>

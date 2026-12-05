@@ -1,0 +1,27 @@
+---
+import DocLayout from '../../../layouts/DocLayout.astro'
+---
+<DocLayout
+  title="Getting a layout on your phone: asystemofcells.dev"
+  description="Import a Clackpad keymap file, switch layers on, know how portrait and landscape differ, and share a layout."
+  canonical="https://asystemofcells.dev/clackpad/layout-designer/on-your-phone/"
+  crumbs={[{ href: '/clackpad/', label: 'clackpad' }, { href: '/clackpad/layout-designer/', label: 'layout designer' }]}
+>
+  <h1>Getting it on your phone.</h1>
+  <h2>Import</h2>
+  <ol>
+    <li>Move the <code>.cpkeymap.json</code> file to the phone (any way you like; nothing goes through a server of ours).</li>
+    <li>In Clackpad, open Settings &gt; Keys &amp; Layout &gt; <strong>Layers keymap</strong> and use the Import picker. The file is stored in canonical form and switched on.</li>
+    <li>The same keymap also travels inside a normal settings export, under the <code>keymap_v1</code> and <code>keymap_on</code> keys.</li>
+  </ol>
+  <h2>Portrait and landscape</h2>
+  <p>Layers work in both. In landscape the grid is split at the middle column into the clusters either side of the trackpad. A layer taller than 4 rows or wider than 12 columns does not fit there, so the live landscape board stays. Landscape has no symbols layer, so a <code>sym</code> cell is inert. The katli key style keeps its own lattice.</p>
+  <h2>If something looks wrong</h2>
+  <ul>
+    <li>Switch <strong>Layers keymap</strong> off to get your normal board straight back; the file stays stored.</li>
+    <li>A keymap with a structural error is not used. The designer shows the error name; fix it there and import again.</li>
+    <li>Rotating the phone returns to the home layer.</li>
+  </ul>
+  <h2>Sharing</h2>
+  <p>A <code>.cpkeymap.json</code> is exactly the JSON from the <a href="/clackpad/layout-designer/file-format/">file format</a> page. Send it as it is.</p>
+</DocLayout>
