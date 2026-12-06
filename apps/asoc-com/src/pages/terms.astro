@@ -1,0 +1,48 @@
+---
+import SimplePageLayout from '../layouts/SimplePageLayout.astro'
+import { CONTACT_EMAIL as EMAIL } from '../lib/contact.js'
+---
+<SimplePageLayout
+  title="Terms of service: asystemofcells"
+  description="The terms for using asystemofcells apps: what you may do with them, what paid extras are, what they are not, and how to reach the maker."
+>
+  <p class="eyebrow">Terms of service</p>
+  <h1>Plain terms for small apps.</h1>
+  <p class="meta-line">Last updated December 2026.</p>
+
+  <h2>What these cover</h2>
+  <p>These terms cover the apps made by asystemofcells, one solo maker, and the pages of this site that describe them. They apply when you install or use an app. If you do not agree with them, do not use the app. The <a class="inline-link" href="/privacy">privacy policy</a> says what the apps do with your information; for most apps the answer is that nothing leaves your device.</p>
+
+  <h2>Using the apps</h2>
+  <p>You may install and use an app for yourself, on your own devices, for personal and other non-commercial purposes. The source is available, not open: it is under the PolyForm Noncommercial License, and using the code commercially needs a licence from the maker. Each repository carries its own licence file, and where it differs from this page the licence file wins for the code.</p>
+  <p>Do not use an app to break the law, to attack or disrupt anyone, or to copy and resell it as your own.</p>
+
+  <h2>Paid extras</h2>
+  <p>Some apps are free to install and use and offer optional paid extras. Where an app does, the price, what you get and what stays free are shown in the app and on its store page before you pay. Payment is taken by the store you installed the app from (for Android, Google Play), under that store's terms. The store, not the maker, handles refunds, and its refund rules apply, alongside any rights the law gives you that a contract cannot remove. Free features are not made worse to push you toward paying.</p>
+
+  <h2>Your content stays yours</h2>
+  <p>What you record, write or make in an app belongs to you. Most apps keep it only on your device, which means the maker cannot see it and cannot get it back for you. Back up anything you care about. Uninstalling an app removes what it stored on the device; files you exported stay where you put them.</p>
+
+  <h2 id="bocal">Bocal</h2>
+  <p>Bocal is a tuner and practice tool for woodwinds, harmonica, guitar and voice. It is a learning aid. Its fingering charts follow published references and no teacher has reviewed them; saxophone altissimo fingerings are marked Unverified. Its practice score is built only from pitch accuracy, steadiness, rhythm taps, fingering checks and the range of notes heard, and it does not judge tone, expression or technique. It is not a substitute for a teacher. Two 3D models in Bocal are by other people, under CC BY 4.0; their credits are in the app.</p>
+
+  <h2>No warranty</h2>
+  <p>The apps are small and made with care, and they are provided as they are. The maker does not promise they will be free of errors, work on every device, or suit a particular purpose, and is not liable for losses that come from using them, to the extent the law allows. Nothing here limits liability that cannot be limited by law, or takes away rights you have as a consumer where you live.</p>
+
+  <h2>Names</h2>
+  <p>Fonebrew&trade; is a trademark of the maker, and an application to register it has been filed. The other names are the house's own product names and carry no registration claim.</p>
+
+  <h2>Changes</h2>
+  <p>If these terms change, the date above changes with them and the new terms are published at this address. Continuing to use an app after a change means you accept it.</p>
+
+  <h2>Contact</h2>
+  {EMAIL ? (
+    <p>
+      <!--email_off-->
+      Questions about these terms or an app: <a class="inline-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>, or the <a class="inline-link" href="/contact">contact page</a>.
+      <!--/email_off-->
+    </p>
+  ) : (
+    <p>Questions about these terms or an app: use the <a class="inline-link" href="/contact">contact page</a>.</p>
+  )}
+</SimplePageLayout>
