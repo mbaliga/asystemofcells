@@ -15,6 +15,7 @@ import { classifyItem, TOPIC_LABEL } from '../topics.js';
 import { frameImage } from '../images.js';
 import { buildLoomStrip } from './loom.js';
 import { sanitizeHtml } from '../sanitize.js';
+import { buildFoundQuoteAside, insertFoundQuoteAside } from '../foundQuote.js';
 
 // Which spread of the Newspaper mode is open; kept across background re-renders.
 // Spread 0 is the front page (shown on its own); spread 1 is pages 2-3, etc.
@@ -43,11 +44,8 @@ export function render(container, state, actions) {
     return;
   }
 
-  const notice = buildFetchErrorNotice(state);
-
   if (state.items.length === 0) {
     paper.appendChild(buildMasthead(state));
-    if (notice) paper.appendChild(notice);
     paper.appendChild(
       state.searchQuery ? buildNoResultsEmptyState(state) : buildNothingFlowedEmptyState(actions)
     );
@@ -61,18 +59,23 @@ export function render(container, state, actions) {
   // Paper on a category/publisher/region.
   const focus = buildFocusBar(state, actions);
 
+  // The strip is a quiet echo of the Loom's own bar, meant to fly into and
+  // become it on open (see loom.js's flyStripToLoom). Once the Loom drawer is
+  // actually open, its own bar is already showing that same information --
+  // leaving the strip up too would just read as two duplicate bars, so it's
+  // hidden for as long as the drawer stays open.
+  const loomOpen = state.activeDrawer === 'loom';
+
   if (mode === 'newspaper') {
     // The big Nooz nameplate lives on the front page itself; inner pages carry
     // a plain running head -- standard newspaper format.
     if (focus) paper.appendChild(focus);
-    if (notice) paper.appendChild(notice);
-    paper.appendChild(buildLoomStrip(state, actions));
+    if (!loomOpen) paper.appendChild(buildLoomStrip(state, actions));
     paper.appendChild(buildNewspaper(state, actions));
   } else {
     paper.appendChild(buildMasthead(state));
     if (focus) paper.appendChild(focus);
-    if (notice) paper.appendChild(notice);
-    paper.appendChild(buildLoomStrip(state, actions));
+    if (!loomOpen) paper.appendChild(buildLoomStrip(state, actions));
     paper.appendChild(buildFrontPage(state, actions));
   }
 
@@ -259,10 +262,77 @@ function buildNewspaper(state, actions) {
     newspaperSpread = target;
     actions.refreshView();
   };
+  attachMarginTurn(frame, book, doTurn);
 
   wrap.appendChild(frame);
-  wrap.appendChild(buildPager(newspaperSpread, maxSpread, shown, pages.length, doTurn));
+  // Immersive: nothing below the page -- no page count, no turn buttons.
+  // Margin click/hold still turns pages; it doesn't depend on this row.
+  const immersive = state.settings && state.settings.immersiveNewspaper === true;
+  if (!immersive) wrap.appendChild(buildPager(newspaperSpread, maxSpread, shown, pages.length, doTurn));
   return wrap;
+}
+
+// Clicking the blank margin either side of the book turns the page that way --
+// the default way to move through Newspaper mode (its pages are the web's
+// equivalent of the app's immersive, chrome-free reading surface). Clicking
+// and holding repeats the turn, accelerating like a fast-forward/rewind, until
+// released. A plain click (target === frame, i.e. the flex container's own
+// background, not the book or anything in it -- headlines stay clickable)
+// turns once; holding past ~480ms takes over and the trailing click is
+// suppressed so a hold doesn't also count as one more single turn.
+//
+// holdTimer/heldFired are MODULE-level, not local to one call: every doTurn()
+// inside the repeat loop calls actions.refreshView(), which re-renders the
+// newspaper and hands buildNewspaper a brand-new `frame` element -- so the
+// listeners this function attaches are re-attached fresh on every tick, each
+// time to a different DOM node. If the timer lived in this function's own
+// closure, the release ("pointerup") would land on whichever frame is
+// current at that instant, not the (now-detached) one the timer's closure
+// captured, so the "stop" listener would never fire and the repeat would run
+// forever ("pages keep scrolling long after I release the click"). Module
+// scope plus a release listener on `window` (registered once, not per call)
+// sidesteps that: the same timer variable is visible from every call, and
+// `window` never gets swapped out from under the pointer.
+let holdTimer = null;
+let heldFired = false;
+let holdReleaseWired = false;
+
+function attachMarginTurn(frame, book, doTurn) {
+  const isBlank = (evt) => evt.target === frame;
+  const sideOf = (evt) => {
+    const r = book.getBoundingClientRect();
+    const mid = r.width > 0 ? r.left + r.width / 2 : frame.getBoundingClientRect().left + frame.getBoundingClientRect().width / 2;
+    return evt.clientX < mid ? -1 : 1;
+  };
+
+  frame.addEventListener('click', (evt) => {
+    if (!isBlank(evt)) return;
+    if (heldFired) { heldFired = false; return; }
+    doTurn(sideOf(evt));
+  });
+
+  frame.addEventListener('pointerdown', (evt) => {
+    if (!isBlank(evt)) return;
+    if (evt.button !== undefined && evt.button !== 0) return;
+    const dir = sideOf(evt);
+    clearTimeout(holdTimer);
+    heldFired = false;
+    let speed = 420; // ms between repeats; shrinks each tick, i.e. accelerates
+    const tick = () => {
+      heldFired = true;
+      doTurn(dir);
+      speed = Math.max(90, speed - 35);
+      holdTimer = setTimeout(tick, speed);
+    };
+    holdTimer = setTimeout(tick, 480); // grace period so a quick tap stays a single turn
+  });
+
+  if (!holdReleaseWired) {
+    holdReleaseWired = true;
+    const stop = () => { clearTimeout(holdTimer); holdTimer = null; };
+    window.addEventListener('pointerup', stop);
+    window.addEventListener('pointercancel', stop);
+  }
 }
 
 // Front alone, then two pages per spread when there's room (else one at a time),
@@ -636,7 +706,9 @@ function buildLeadStory(item, state, actions, showImages, imageStyle, continued)
   headline.textContent = item.title || '(untitled)';
   body.appendChild(headline);
 
-  if (item.summary) {
+  if (isFullDisplay(state)) {
+    body.appendChild(buildFullBody(item, state));
+  } else if (item.summary) {
     const dek = document.createElement('p');
     dek.className = 'nooz-lead-dek';
     dek.textContent = clampText(item.summary, continued ? 220 : 320);
@@ -653,6 +725,45 @@ function buildLeadStory(item, state, actions, showImages, imageStyle, continued)
   story.appendChild(body);
   wire(story, () => actions.openItem(item.id));
   return story;
+}
+
+// Continuous mode's article-length setting (Settings > Articles): full extracted
+// text inline (like a newspaper), or the short dek. Falls back to the dek while
+// full text is still being fetched (app.js prefetches it eagerly when this
+// setting is on) -- it upgrades in place on the next render once ready.
+function isFullDisplay(state) {
+  return !state.settings || state.settings.articleDisplay !== 'excerpt';
+}
+
+function buildFullBody(item, state) {
+  const extracted = state.articles && state.articles[item.id];
+  let frag = null;
+  if (extracted && extracted.html) frag = sanitizeHtml(extracted.html, { allowImages: false });
+  else if (item.contentHtml) frag = sanitizeHtml(item.contentHtml, { allowImages: false });
+
+  const wrap = document.createElement('div');
+  wrap.className = 'nooz-reader-body';
+  if (frag && frag.childNodes.length) {
+    wrap.appendChild(frag);
+  } else if (item.summary) {
+    for (const para of splitParagraphsLocal(item.summary)) {
+      const p = document.createElement('p');
+      p.textContent = para;
+      wrap.appendChild(p);
+    }
+  } else {
+    const p = document.createElement('p');
+    p.className = 'nooz-reader-thin';
+    p.textContent = 'The full text is not in this feed yet. Open the story to read it at the source.';
+    wrap.appendChild(p);
+  }
+
+  const aside = state.readingAside;
+  if (aside && aside.itemId === item.id) {
+    insertFoundQuoteAside(wrap, buildFoundQuoteAside(aside, state.settings && state.settings.foundQuoteStyle));
+  }
+
+  return wrap;
 }
 
 function buildColumnStory(item, state, actions, showImages) {
@@ -674,7 +785,9 @@ function buildColumnStory(item, state, actions, showImages) {
     if (figure) story.appendChild(figure);
   }
 
-  if (item.summary) {
+  if (isFullDisplay(state)) {
+    story.appendChild(buildFullBody(item, state));
+  } else if (item.summary) {
     const dek = document.createElement('p');
     dek.className = 'nooz-col-dek';
     dek.textContent = clampText(item.summary, 160);
@@ -727,24 +840,6 @@ function clampText(text, max) {
 // ---------------------------------------------------------------------------
 // Notices + empty states
 // ---------------------------------------------------------------------------
-
-function buildFetchErrorNotice(state) {
-  const fetchStatus = state.fetchStatus || {};
-  const failed = state.sources.filter((s) => s.enabled && fetchStatus[s.id] === 'error');
-  if (failed.length === 0) return null;
-  const notice = document.createElement('div');
-  notice.className = 'nooz-notice';
-  notice.setAttribute('role', 'status');
-  const label = document.createElement('p');
-  label.className = 'nooz-notice-title';
-  label.textContent = failed.length === 1 ? "Couldn't reach 1 source" : `Couldn't reach ${failed.length} sources`;
-  notice.appendChild(label);
-  const names = document.createElement('p');
-  names.className = 'nooz-notice-detail';
-  names.textContent = failed.map((s) => s.title).join(', ');
-  notice.appendChild(names);
-  return notice;
-}
 
 function buildNoSourcesEmptyState(actions) {
   const wrap = emptyState('Nothing on your paper yet', 'Add a feed, or pick from a short list of pre-checked starter sources -- open Sources from the footer.');

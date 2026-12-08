@@ -1,134 +1,376 @@
 ---
 // component: HomeCarousel
 //
-// The real asystemofcells.com landing mechanism — ported from the
-// owner-confirmed design reference (apple_style_reconstruction6.html's
-// "home" page, itself sourced from asoc_landing.html): a plinth-backed
-// card, one focused hero tile + a scrolling thumbnail strip, wheel-scrubbed
-// and looped infinitely via modulo indexing.
+// The asystemofcells.com landing mechanism, v4 - "the conveyor" on desktop,
+// "the reel" on mobile. Both are infinite loops, both traced frame-by-frame
+// from the owner's reference clips; the measurements are quoted inline where
+// they're used. Real roster data on both.
 //
-// Its layout (a warm off-white card on a stone-charcoal plinth, one focused
-// hero tile + a scrolling thumbnail strip) is its own thing, scoped under
-// [data-page="home"]. Type is the house Hyle system (Hyle Print display,
-// Hyle Grotesk body) via the shared --font-* tokens, so the whole site now
-// speaks in one voice.
+// Desktop - the conveyor. A rigid train of blank glossy cards steps up-left
+// along one diagonal. Measured from the reference (1080x1350, 60fps, 5s
+// seamless loop): every step moves *everything* by the same vector (-26.7%W,
+// -14.6%H), i.e. 34.3deg above horizontal and ~0.85x one card height; the
+// train steps every 5/7s (7 steps = 7 objects = 7 slots per loop); each step
+// is an ease-in / whip / long tail (half the move is done by 23% of the step,
+// settled by ~70%, then a hold); cards keep their size (no scaling) and each
+// rotates ~-9..-13deg per slot as it travels, passing through exactly 0deg
+// on the centre slot. Cards are 4:5, square-cornered, flat glossy, on a
+// flat black. The stage is the whole viewport; the only chrome floats over
+// it in the corners the train never crosses - the four section names
+// top-right, the link list and wordmark bottom-left - plus a small copyright
+// centre-bottom, and the centre-slot item's name and details written beside
+// the centre card. The motion is driven from JS (one rAF, one position per
+// stream) rather than per-card CSS animations because the whole train has
+// to move in lockstep and "in focus" is then plain arithmetic (the lane
+// nearest slot 0).
 //
-// Data is the real roster (packages/roster), not the reference file's
-// placeholder Music/Fitness/TV demo items — see the mapping below for
-// which real field stands in for each slot in the reference's shape.
-import { getRoster, TISSUES } from '@asoc/roster'
+// Sections. Apps (the roster), Practice, The Cabinet and Alloy prints each
+// have their own stream: a train like this one with its own position, laid
+// out beside the others across the line. Choosing one from the nav pans the
+// view across to the stream next door (nearer lanes a little further, for
+// parallax); the train you left stays where you left it. You move a stream by
+// hand (wheel, drag, arrow keys); left alone it goes lean-back and drifts.
+//
+// Mobile - the reel. A vertical list of names, one per screen-sixth, the
+// one on the centre line bright and the rest dimming by distance,
+// auto-advancing one name every 1.25s (measured: 10 items over a 12.5s
+// loop) with a crossfading full-bleed backdrop behind. The centre name is
+// caught in a drop of liquid - a soft-body membrane (a ring of spring-
+// coupled points on a canvas) anchored on the centre line that the passing
+// names drag viscously and that wobbles back, re-wrapping to each new name.
+// The list itself moves like something thick: it lags the finger and
+// settles with a heavy, overshoot-free spring rather than snapping.
+// Swipe/wheel step it by hand; touching it pauses the auto-advance.
+//
+// No texture/grain anywhere any more: flat colour, soft light, crisp edges.
+import { getVisibleRoster, displayName, cellHref, TISSUES } from '@asoc/roster'
+import { SECTIONS, getSectionItems, tileOf } from '@asoc/roster/sections'
+import { getCabinetItems, kickerOf, STATUS_LABEL } from '../lib/cabinet.js'
 
 const tissueLabel = Object.fromEntries(TISSUES.map((t) => [t.slug, t.label]))
-const statusLabel = { live: 'Live', beta: 'Beta', soon: 'Soon' }
+const statusLabel = { live: 'Live', beta: 'Beta', soon: 'Soon', building: 'Building' }
 
-function titleCase(slug) {
-  return slug
-    .split('-')
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ')
-}
-
-const items = getRoster().map((cell) => ({
+// Every tile, whichever section it belongs to, has the same shape - the
+// engine, the search and the details beside the centre card all read it:
+// { key, name, section, sectionLabel, kicker, status, oneLiner, color, href,
+//   external, image, placeholder, empty }.
+const appTiles = getVisibleRoster().map((cell) => ({
   key: cell.slug,
-  name: titleCase(cell.slug),
-  // No real version numbers exist in the roster — status stands in for the
-  // small meta line the reference used a version string for.
+  name: displayName(cell),
+  section: 'apps',
+  sectionLabel: 'Apps',
+  kicker: tissueLabel[cell.tissue] || cell.tissue,
   status: statusLabel[cell.status] || cell.status,
-  tissue: tissueLabel[cell.tissue] || cell.tissue,
   oneLiner: cell.oneLiner,
   color: cell.accent,
-  href: cell.isHub ? cell.hubUrl : `/${cell.slug}`,
+  href: cellHref(cell),
   external: !!cell.isHub,
+  image: null,
+  placeholder: false,
+  empty: false,
 }))
 
-// A non-product tile for the in-browser generators. It rides the same carousel
-// (and drives the backdrop hue) but points at the /tools hub, not a roster slug.
-items.push({
+// A non-product tile for the in-browser generators. It rides the same
+// conveyor/reel as any cell and points at the /tools hub, not a roster slug.
+appTiles.push({
   key: 'tools',
   name: 'Tools',
+  section: 'apps',
+  sectionLabel: 'Apps',
+  kicker: 'Maker cells',
   status: 'Open',
-  tissue: 'Maker cells',
   oneLiner: 'In-browser generators: grainy gradient backgrounds and the ASOC cells mark. On-device, nothing uploaded.',
   color: '#8e7bff',
   href: '/tools',
   external: false,
+  image: null,
+  placeholder: false,
+  empty: false,
 })
 
+// What a section with nothing published yet shows. The owner's rule is that
+// the four section names are always visible, and the honest-status rule is
+// that nothing pretends to exist: so an empty section rides the conveyor as
+// plain tinted glass with no link on the cards, and its details say so.
+function emptyTile(s) {
+  return {
+    key: `${s.slug}/empty`,
+    name: 'Nothing published yet',
+    section: s.slug,
+    sectionLabel: s.label,
+    kicker: s.label,
+    status: 'Soon',
+    oneLiner: 'Nothing is published in this section yet. Write to the maker to be told when it is.',
+    color: s.accent,
+    href: '/contact/',
+    external: false,
+    image: null,
+    placeholder: false,
+    empty: true,
+  }
+}
+
+// The Cabinet's pieces come from the content collection, not the sections file.
+const cabinetTiles = (await getCabinetItems()).map((e) => ({
+  key: `cabinet/${e.slug}`, name: e.data.title, section: 'cabinet', sectionLabel: 'The Cabinet', kicker: kickerOf(e.data),
+  status: STATUS_LABEL[e.data.status] || '', oneLiner: e.data.summary, color: '#B08D57', href: `/cabinet/${e.slug}/`,
+  external: false, image: null, placeholder: !!e.data.sample,
+}))
+
+const sectionData = Object.fromEntries(
+  SECTIONS.map((s) => {
+    const real = s.slug === 'apps' ? appTiles : s.slug === 'cabinet' ? cabinetTiles : getSectionItems(s.slug).map((it) => tileOf(s.slug, it))
+    const empty = real.length === 0
+    return [
+      s.slug,
+      { slug: s.slug, label: s.label, accent: s.accent, blurb: s.blurb, href: s.href, empty, items: empty ? [emptyTile(s)] : real },
+    ]
+  }),
+)
+const sectionOrder = SECTIONS.map((s) => s.slug)
+
+// The page starts on Apps; a #section in the URL is applied by the engine
+// before its first frame.
+const items = sectionData.apps.items
+// Every real tile of every section, for the search.
+const searchItems = sectionOrder.flatMap((slug) => (sectionData[slug].empty ? [] : sectionData[slug].items))
+
+const total = items.length
 const first = items[0]
-const initialThumbs = items.slice(1).map((it, i) => ({ ...it, idx: i + 1 }))
+
+// --- the train ---------------------------------------------------------
+// Unit step direction (up-left, 34.3deg above horizontal) and its
+// perpendicular (right-up), from the measured per-step vector.
+const DIR = { x: -0.8258, y: -0.5639 }
+const NRM = { x: 0.5639, y: -0.8258 }
+// One slot along the line = 0.85 card heights (measured 350px per step
+// against a 410px card).
+const STEP_H = 0.85
+// Lane k rides slot -k (plus `frac`, a small along-track nudge so a few
+// pairs overlap the way the reference's do), offset `lat` card-heights off
+// the line; each lane is exactly orthogonal (0deg) on the centre slot and
+// turns `rate` degrees per slot either side - owner's rule: the centre card
+// is never tilted. `aspect`/`scale` size it against one card height. The
+// reference's own objects vary a lot in size and shape, but on a landscape
+// screen that variety reads as clutter, so the train here is deliberately
+// regular: near-identical 4:5 panes, almost no sideways drift, one even
+// fan of tilt. Poise comes from that regularity.
+const LANES = [
+  { frac: 0, lat: 0, rate: -11, aspect: 0.78, scale: 1.0, z: 3 },
+  { frac: 0, lat: 0.02, rate: -10, aspect: 0.78, scale: 0.92, z: 4 },
+  { frac: 0, lat: -0.05, rate: -9.5, aspect: 0.79, scale: 1.02, z: 2 },
+  { frac: 0, lat: -0.04, rate: -10.5, aspect: 0.78, scale: 1.04, z: 3 },
+  { frac: 0.18, lat: -0.02, rate: -10, aspect: 0.8, scale: 0.94, z: 5 },
+  { frac: 0, lat: 0, rate: -10, aspect: 0.8, scale: 0.98, z: 4 },
+  { frac: 0.2, lat: 0.06, rate: -10.5, aspect: 0.8, scale: 0.96, z: 5 },
+  { frac: 0, lat: -0.03, rate: -10.5, aspect: 0.78, scale: 1.0, z: 3 },
+  { frac: 0.16, lat: 0.05, rate: -10, aspect: 0.78, scale: 0.94, z: 5 },
+  { frac: 0, lat: -0.05, rate: -10, aspect: 0.8, scale: 1.02, z: 2 },
+  { frac: 0, lat: 0.03, rate: -9.5, aspect: 0.8, scale: 0.95, z: 4 },
+  { frac: 0.18, lat: -0.04, rate: -10.5, aspect: 0.78, scale: 0.96, z: 5 },
+  { frac: 0, lat: 0.02, rate: -11, aspect: 0.78, scale: 1.0, z: 3 },
+  { frac: 0, lat: -0.03, rate: -10, aspect: 0.79, scale: 0.98, z: 4 },
+  { frac: 0, lat: 0.02, rate: -10.5, aspect: 0.78, scale: 1.0, z: 3 },
+]
+// What a typical desktop needs; the JS re-derives this from the real
+// viewport before the first frame and only ever shows that many lanes.
+const SERVER_LANES = 11
+
+// Lane k's slot at t=0, wrapped into [-n/2, n/2), and the roster item it
+// starts on: slot 0 gets items[0], the slots behind it (bottom-right) count
+// up, the slots already past centre (top-left) count back from the end of
+// the roster, so the centre slot sees the roster in order over time.
+function laneStart(k, n) {
+  const raw = -k + LANES[k].frac
+  const lap = Math.floor((raw + n / 2) / n)
+  return { along: raw - lap * n, item: items[(((k + lap * n) % total) + total) % total] }
+}
+const lanes = LANES.map((lane, k) => {
+  const { along, item } = laneStart(k, SERVER_LANES)
+  const kx = STEP_H * along * DIR.x + lane.lat * NRM.x
+  const ky = STEP_H * along * DIR.y + lane.lat * NRM.y
+  return {
+    ...lane,
+    item,
+    style: `--kx:${kx.toFixed(4)}; --ky:${ky.toFixed(4)}; --r:${(lane.rate * along).toFixed(2)}deg; --scale:${lane.scale}; --aspect:${lane.aspect}; --accent:${item.color}; z-index:${lane.z};${k >= SERVER_LANES ? ' display:none;' : ''}`,
+  }
+})
 ---
 
 <div class="home-outer" data-page="home">
   <div class="home-card">
-    <div class="home-gallery" id="homeGallery">
-      <div class="home-focus-group" id="homeFocusGroup">
-        <div class="home-details" id="homeDetails">
-          <div class="hd-title-row">
-            <span class="hd-name" id="home-d-name">{first.name}</span>
-            <span class="hd-version" id="homeVersion">{first.status}</span>
-          </div>
-          <p class="hd-oneliner" id="homeOneLiner">{first.oneLiner}</p>
-        </div>
+    <!-- ============================================================ -->
+    <!-- The four sections, always visible, first in the tab order.     -->
+    <!-- Real links to real pages (Apps is this page), so they work     -->
+    <!-- with no JavaScript and under reduced motion; with JS and       -->
+    <!-- motion allowed the engine intercepts a click and shifts the    -->
+    <!-- tiles to that section instead. The current one is lit          -->
+    <!-- (aria-current), the rest dimmed; an empty section says "Soon"  -->
+    <!-- in words.                                                      -->
+    <!-- ============================================================ -->
+    <nav class="home-sections" id="homeSections" aria-label="Sections">
+      {SECTIONS.map((s) => (
         <a
-          class="home-hero"
-          id="homeHero"
-          style={`background:${first.color};`}
-          href={first.href}
-          target={first.external ? '_blank' : undefined}
-          rel={first.external ? 'noopener noreferrer' : undefined}
-          aria-label={`${first.name}: ${first.oneLiner}`}
+          class="home-sections__link"
+          href={s.href}
+          data-section={s.slug}
+          style={`--sec:${s.accent}`}
+          aria-current={s.slug === 'apps' ? 'true' : undefined}
         >
-          <span class="home-tile-tag" id="home-hero-tag">{first.tissue}</span>
-          <span class="home-see-details" aria-hidden="true">See details &rarr;</span>
-          <span class="home-btn" aria-hidden="true">Explore</span>
+          <span class="home-sections__label">{s.label}</span>
+          {sectionData[s.slug].empty && <span class="home-sections__soon">Soon</span>}
         </a>
+      ))}
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- Desktop: the conveyor. Blank cards on one diagonal, stepping   -->
+    <!-- in lockstep; the name and details of whichever is on the       -->
+    <!-- centre slot are written beside it. JS drives the positions     -->
+    <!-- (see the engine below); prefers-reduced-motion swaps the whole -->
+    <!-- thing for a static grid of every item.                         -->
+    <!-- ============================================================ -->
+    <div class="scene scene--desktop" id="sceneDesktop" aria-hidden="false">
+      <div class="flow-stage" id="flowStage" aria-hidden="true">
+        {lanes.map((lane, k) => (
+          <a
+            class="flow-card"
+            data-lane={k}
+            href={lane.item.empty ? undefined : lane.item.href}
+            target={lane.item.external ? '_blank' : undefined}
+            rel={lane.item.external ? 'noopener noreferrer' : undefined}
+            aria-label={`${lane.item.kicker}: ${lane.item.name}`}
+            tabindex="-1"
+            style={lane.style}
+          ></a>
+        ))}
       </div>
-      <div id="homeThumbs" style="display:contents">
-        {
-          initialThumbs.map((it) => (
-            <a
-              class="home-thumb"
-              style={`background-color:${it.color};`}
-              data-index={it.idx}
-              href={it.href}
-              target={it.external ? '_blank' : undefined}
-              rel={it.external ? 'noopener noreferrer' : undefined}
-              aria-label={it.name}
-            >
-              <span class="home-tile-tag">{it.name}</span>
-            </a>
-          ))
-        }
+
+      <!-- The current centre-slot item: its name with a few details beside
+           it, set against the centre card's top-right edge (the one place
+           beside the card nothing but the incoming tile ever crosses - see
+           .flow-focus). The name is on the left and the details on the
+           right where there is room, stacked where there is not. Text never
+           sits on glass, so it needs no scrim; it is hidden for the part of
+           each step in which the incoming tile sweeps past it. The link is
+           real (the one interactive bit), so this is not aria-hidden; the
+           name itself duplicates the card's accessible name, which stays
+           reachable via .flow-fallback/search. -->
+      <div class="flow-focus" id="flowFocus" style={`--focus-accent:${first.color}`}>
+        <div class="flow-focus__body">
+          <p class="flow-focus__name" id="flowFocusName">{first.name}</p>
+          <div class="flow-focus__details">
+            <p class="flow-focus__kicker">
+              <span id="flowFocusKicker">{first.kicker}</span>
+              <span class="flow-focus__status" id="flowFocusStatus">{first.status}</span>
+            </p>
+            <p class="flow-focus__line" id="flowFocusLine">{first.oneLiner}</p>
+            <div class="flow-focus__links">
+              <a
+                class="flow-focus__link"
+                id="flowFocusLink"
+                href={first.href}
+                target={first.external ? '_blank' : undefined}
+                rel={first.external ? 'noopener noreferrer' : undefined}>View <span aria-hidden="true">&rarr;</span></a
+              >
+              <a class="flow-focus__link" id="flowFocusMore" href="/" hidden></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Every item of every section, in plain order, as real tab-focusable
+           links - visually hidden (standard sr-only clip) while the conveyor
+           is what's shown, revealed as a panel the moment a keyboard user
+           tabs into it, and the visible page outright under reduced motion. -->
+      <div class="flow-fallback">
+        {SECTIONS.map((s) => (
+          <section class="flow-fallback__group" id={`section-${s.slug}`} aria-labelledby={`fb-${s.slug}`}>
+            <h2 class="flow-fallback__heading" id={`fb-${s.slug}`}>{s.label}</h2>
+            {sectionData[s.slug].empty ? (
+              <p class="flow-fallback__empty">
+                Nothing is published here yet. <a href="/contact/">Write to be told when it is.</a>
+              </p>
+            ) : (
+              sectionData[s.slug].items.map((it) => (
+                <a
+                  class="flow-fallback__card"
+                  href={it.href}
+                  target={it.external ? '_blank' : undefined}
+                  rel={it.external ? 'noopener noreferrer' : undefined}
+                  style={`--fb-accent:${it.color}`}
+                >
+                  <span class="flow-fallback__name">{it.name}</span>
+                  <span class="flow-fallback__tissue">{it.kicker}</span>
+                </a>
+              ))
+            )}
+            {s.slug !== 'apps' && (
+              <a class="flow-fallback__more" href={s.href}>
+                All {s.label.toLowerCase()} &rarr;
+              </a>
+            )}
+          </section>
+        ))}
       </div>
     </div>
 
-    <div class="home-foot">
-      <div class="home-brand">
-        <span class="home-brand-wordmark">asystemofcells</span>
+    <!-- ============================================================ -->
+    <!-- Mobile: the reel. A full-bleed backdrop (two layers so it can   -->
+    <!-- crossfade) behind a vertical stack of names that auto-advances, -->
+    <!-- the centre one caught in a liquid drop (the canvas). Every name -->
+    <!-- is a real link; JS adds the stepping, the drop, the dimming-by- -->
+    <!-- distance and the wrap-around clones.                            -->
+    <!-- ============================================================ -->
+    <div class="scene scene--mobile" id="sceneMobile" aria-hidden="true">
+      <div class="reel-bg reel-bg--a" id="reelBgA" style={`--bg-accent:${first.color}`}></div>
+      <div class="reel-bg reel-bg--b" id="reelBgB" style={`--bg-accent:${first.color}`}></div>
+      <div class="reel" id="reel">
+        <ul class="reel-track" id="reelTrack">
+          {items.map((it, i) => (
+            <li class={`pill-slot${i === 0 ? ' is-near' : ''}`} data-index={i}>
+              <a
+                class="pill"
+                href={it.href}
+                target={it.external ? '_blank' : undefined}
+                rel={it.external ? 'noopener noreferrer' : undefined}
+              >
+                <span class="pill__name">{it.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <canvas class="reel-cell" id="reelCell" aria-hidden="true"></canvas>
       </div>
-      <div class="home-meta">
-        <div class="home-legal-links">
-          <a href="/about">About</a>
-          <a href="/faq">FAQ</a>
-          <a href="/tools">Tools</a>
-          <a href="/hyle-fonts">Fonts</a>
-          <a href="/privacy">Privacy policy</a>
-          <a href="/contact">Contact</a>
-          <span class="home-rights">&copy; 2026 ASYSTEMOFCELLS</span>
+    </div>
+
+    <!-- Floating chrome, over the stage (nothing sits in its own band):
+         links as a list over the wordmark bottom-left, the search icon
+         beside the wordmark, the copyright centre-bottom. -->
+    <footer class="home-foot">
+      <div class="home-foot__left">
+        <ul class="home-links">
+          <li><a href="/about">About</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+        <div class="home-brand">
+          <span class="home-brand-wordmark">asystemofcells</span>
           <button class="home-search-btn" type="button" id="homeSearchBtn" aria-label="Search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </button>
         </div>
       </div>
-    </div>
+      <span class="home-rights">&copy; 2026 ASYSTEMOFCELLS</span>
+    </footer>
   </div>
 </div>
 
 <div class="search-overlay" id="searchOverlay" data-page="home" aria-hidden="true">
-  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search apps">
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
     <div class="search-input-row">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <input type="text" id="searchInput" class="search-input" placeholder="Search apps" autocomplete="off" />
+      <input type="text" id="searchInput" class="search-input" placeholder="Search" autocomplete="off" />
       <button type="button" id="searchClose" class="search-close" aria-label="Close search">Esc</button>
     </div>
     <ul class="search-results" id="searchResults"></ul>
@@ -136,34 +378,39 @@ const initialThumbs = items.slice(1).map((it, i) => ({ ...it, idx: i + 1 }))
 </div>
 
 <style is:global>
-  /* Global (not Astro-scoped): the thumbnail strip is re-rendered client-side
-     on every carousel step via innerHTML, and elements created that way never
-     receive Astro's auto-injected data-astro-cid scoping attribute, so scoped
-     styles would silently stop matching them after the first cycle. Namespaced
-     instead the same way the reference does it: every selector below is under
-     [data-page="home"] or a home-*-prefixed class, so nothing here can collide
-     with packages/kit's tokens.css or component classes. */
-  /* Registered so it interpolates: when JS swaps the focused product's colour,
-     the card's accent-tinted gradients morph hue smoothly instead of snapping.
-     This is what makes the scroll-through colour change buttery, not abrupt. */
-  @property --home-accent {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: #c98a3d;
+  /* Global (not Astro-scoped): several elements below are re-targeted or
+     cloned client-side (lanes retint per lap, the reel clones its pills) and
+     the search results list is built via innerHTML - none of which would
+     carry Astro's data-astro-cid scoping attribute. Namespaced instead:
+     every selector is under [data-page="home"] or a home-/flow-/reel-/pill-
+     prefixed class, so nothing collides with packages/kit. */
+  [data-page='home'] {
+    --home-bg: #050506;
+    --home-ink: #f0ede6;
+    --home-muted: rgba(240, 237, 230, 0.58);
+    --home-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --home-panel: #16161a;
+    --home-hairline: rgba(240, 237, 230, 0.14);
   }
 
-  [data-page='home'] {
-    --home-card: #efeeec;
-    --home-card-2: #e8e7e5;
-    --home-ink: #1a1a1a;
-    /* Darker than the reference's #6f6f6f on purpose. The backdrop used to be
-       a near-white wash, so mid grey was safe; it is now a real gradient, and
-       on the warm accents (Clackpad, Fonebrew, Figma Suite) the footer strip
-       sits on coral rather than cream, where #6f6f6f falls under 3:1. This
-       still reads as clearly secondary against the #1a1a1a ink. */
-    --home-muted: #4a4a4a;
-    --home-ease: cubic-bezier(0.4, 0, 0.2, 1);
-    --home-accent: #c98a3d;
+  /* Daytime: set by scripts/daytheme.js (dark from civil dusk to sunrise,
+     light otherwise). Lean-back is always the dark, black-ground mode. */
+  html[data-theme='light'] body {
+    background: #f4f1ea;
+  }
+  html[data-theme='light'] [data-page='home'] {
+    --home-bg: #f4f1ea;
+    --home-ink: #17171a;
+    --home-muted: rgba(23, 23, 26, 0.62);
+    --home-panel: #ffffff;
+    --home-hairline: rgba(23, 23, 26, 0.16);
+  }
+  html[data-theme='light'] .home-outer.is-leanback {
+    --home-bg: #000;
+    --home-ink: #f0ede6;
+    --home-muted: rgba(240, 237, 230, 0.58);
+    --home-panel: #16161a;
+    --home-hairline: rgba(240, 237, 230, 0.14);
   }
 
   .home-outer {
@@ -177,190 +424,717 @@ const initialThumbs = items.slice(1).map((it, i) => ({ ...it, idx: i + 1 }))
   .home-card {
     position: relative;
     width: 100%;
-    /* The real backdrop is a <canvas> painted by the house texture engine
-       (packages/kit/src/texture/texture.js), which is the same rendering core
-       the /tools generator uses. It is prepended as .texture-backdrop by the
-       module script at the bottom of this file and covers this box entirely.
-
-       What is left here is the no-JS / pre-hydration fallback: a plain CSS
-       gradient in the same 3-stop shape and the same corner orientation
-       (accent top-right, white bottom-left; CSS 225deg equals the engine's
-       135deg). It carries no grain, because CSS cannot produce per-pixel grain
-       composited in soft-light, and pretending otherwise with a turbulence
-       tile at 7% opacity is exactly what made the old backdrop look like a
-       flat milky wash instead of the generator's output. */
-    background-color: var(--home-card);
-    background-image: linear-gradient(
-      225deg,
-      var(--home-accent) 0%,
-      color-mix(in srgb, var(--home-accent) 40%, white) 35%,
-      #ffffff 100%
-    );
-    transition: --home-accent 750ms var(--home-ease);
+    background: var(--home-bg);
     display: flex;
     flex-direction: column;
     overflow: hidden;
   }
 
-  .home-gallery {
-    flex: 1;
-    display: flex;
-    align-items: flex-end;
-    gap: 8px;
-    padding: 0 3.2%;
-    position: relative;
-    z-index: 3;
-    overflow: hidden;
-  }
+  /* ------------------------------------------------------ section names --- */
 
-  .home-thumb {
-    flex: 0 0 auto;
-    width: min(156px, 13.2vw);
-    aspect-ratio: 3 / 4;
-    align-self: flex-end;
-    position: relative;
-    overflow: hidden;
-    opacity: 0.8;
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    transition: opacity 0.2s;
-  }
-  .home-thumb:hover,
-  .home-thumb:focus-visible {
-    opacity: 1;
-  }
-
-  .home-tile-tag {
+  /* The four sections, top-right where the project name used to be. All four
+     are always on screen. The current one is lit (full ink, bold, a soft glow
+     in its own accent) and carries a hairline underline - the non-colour
+     signal, so the state never rests on glow or hue alone; the rest are
+     dimmed. An empty section says "Soon" in words. */
+  .home-sections {
     position: absolute;
-    top: 8px;
-    left: 8px;
-    font-family: var(--font-mono);
-    font-size: 7px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    padding: 4px 7px;
-    background: rgba(20, 20, 20, 0.6);
-    color: #f3f2ef;
-    border-radius: 2px;
-    z-index: 2;
-    pointer-events: none;
-  }
-  .home-hero .home-tile-tag {
-    font-size: 8px;
-    padding: 5px 9px;
-  }
-
-  .home-focus-group {
-    flex: 0 0 auto;
-    align-self: flex-end;
-    display: flex;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .home-hero {
-    flex: 0 0 auto;
-    width: min(486px, 43.2vw);
-    min-width: 270px;
-    aspect-ratio: 3 / 4;
-    position: relative;
-    overflow: hidden;
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
-  }
-
-  .home-details {
-    flex: 0 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: min(486px, 43.2vw);
-    min-width: 270px;
-  }
-  .home-details .hd-title-row {
+    top: clamp(18px, 2.4vw, 32px);
+    right: 3.4%;
+    z-index: 7;
     display: flex;
     align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
+    gap: clamp(14px, 1.9vw, 28px);
   }
-  .home-details .hd-name {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(15px, 1.7vw, 21px);
-  }
-  .home-details .hd-version {
-    font-family: var(--font-mono);
-    font-size: clamp(8px, 0.9vw, 11px);
-    letter-spacing: 0.04em;
-    color: var(--home-muted);
-    white-space: nowrap;
-  }
-  .home-details .hd-oneliner {
-    /* Hidden for now per owner request - kept in the DOM (not removed) so
-       the JS that updates it on carousel-cycle keeps working untouched,
-       and this is a one-line revert if it comes back. */
-    display: none;
-    margin: 0;
+  .home-sections__link {
+    --sec: var(--home-ink);
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 6px 0 8px;
     font-family: var(--font-ui);
     font-weight: 500;
-    font-size: clamp(10px, 1.05vw, 13px);
-    line-height: 1.5;
+    font-size: clamp(13px, 1.3vw, 18px);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--home-ink);
+    text-decoration: none;
+    opacity: 0.5;
+    transition:
+      opacity 0.3s var(--home-ease),
+      text-shadow 0.3s var(--home-ease);
+  }
+  .home-sections__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--home-ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.35s var(--home-ease);
+  }
+  .home-sections__link:hover {
+    opacity: 0.85;
+  }
+  .home-sections__link:focus-visible {
+    opacity: 1;
+    outline: 2px solid var(--home-ink);
+    outline-offset: 4px;
+  }
+  .home-sections__link[aria-current] {
+    opacity: 1;
+    font-weight: 700;
+    text-shadow:
+      0 0 14px color-mix(in srgb, var(--sec) 85%, transparent),
+      0 0 36px color-mix(in srgb, var(--sec) 45%, transparent);
+  }
+  .home-sections__link[aria-current]::after {
+    transform: scaleX(1);
+  }
+  .home-sections__soon {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: var(--home-muted);
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-sections__link,
+    .home-sections__link::after {
+      transition: none;
+    }
+  }
+
+  /* ---------------------------------------------------------- desktop --- */
+
+  .scene--desktop {
+    flex: 1;
+    position: relative;
+    z-index: 3;
+    display: block;
+    /* One card height: ~31% of the viewport height (the reference's own
+       ratio), or 36% of the width on narrow screens - so on landscape the
+       height wins. Everything in the conveyor is sized off this. */
+    --card-h: clamp(170px, min(31vh, 36vw), 360px);
+  }
+
+  .flow-stage {
+    position: absolute;
+    inset: 0;
     overflow: hidden;
   }
 
-  .home-hero .home-see-details {
+  /* One blank card: a pane of glass. Position/rotation come in as --kx/--ky
+     (multiples of one card height along/off the line) and --r; the server
+     sets the t=0 layout inline and the JS overwrites all three every frame.
+     No texture, no streaks, no dark fall-off: a lightly tinted body you can
+     see the neighbouring panes through, a bright hairline where light
+     catches the top and left edges, one soft pool of light in the upper-left
+     corner, and a colour-matched glow instead of a black drop shadow. The
+     base rule is the plain flat-colour fallback for browsers without
+     relative colour syntax. */
+  .flow-card {
     position: absolute;
-    top: 10px;
-    right: 10px;
-    z-index: 2;
-    font-family: var(--font-mono);
-    font-size: clamp(7px, 0.85vw, 10px);
-    letter-spacing: 0.08em;
-    color: #f3f2ef;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    left: 50%;
+    top: 50%;
+    height: calc(var(--card-h) * var(--scale));
+    width: calc(var(--card-h) * var(--scale) * var(--aspect));
+    transform: translate(calc(-50% + var(--card-h) * var(--kx)), calc(-50% + var(--card-h) * var(--ky)))
+      rotate(var(--r));
+    background: var(--accent);
+    text-decoration: none;
+    will-change: transform;
   }
-  .home-hero .home-btn {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    z-index: 2;
-    font-family: var(--font-ui);
-    font-size: clamp(9px, 0.95vw, 12px);
-    letter-spacing: 0.06em;
-    font-weight: 600;
-    background: #f3f2ef;
-    color: var(--home-ink);
-    border: none;
-    padding: 9px 18px;
-    transition: opacity 0.2s;
+  @supports (color: oklch(from red l c h)) {
+    .flow-card {
+      /* Lift dark accents (slate, olive) to a minimum lightness so every
+         pane reads as lit glass rather than a dark hole in the black. */
+      --glass: oklch(from var(--accent) max(l, 0.74) c h);
+      background:
+        radial-gradient(140% 100% at 4% 0%, rgb(255 255 255 / 0.2) 0%, rgb(255 255 255 / 0.05) 44%, rgb(255 255 255 / 0) 72%),
+        linear-gradient(180deg, oklch(from var(--glass) l c h / 0.72) 0%, oklch(from var(--glass) l c h / 0.5) 100%);
+      -webkit-backdrop-filter: blur(6px) saturate(1.4);
+      backdrop-filter: blur(6px) saturate(1.4);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.7),
+        inset 1px 0 0 rgb(255 255 255 / 0.34),
+        inset 0 -1px 0 rgb(255 255 255 / 0.1),
+        inset -1px 0 0 rgb(255 255 255 / 0.06),
+        inset 0 0 30px rgb(255 255 255 / 0.07),
+        0 40px 90px -40px oklch(from var(--glass) l c h / 0.6);
+    }
   }
-  .home-hero:hover .home-btn {
-    opacity: 0.85;
+  @media (prefers-reduced-transparency: reduce) {
+    .flow-card {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
-  .home-hero:focus-visible {
-    outline: 2px solid #f3f2ef;
+  .flow-card:focus-visible {
+    outline: 2px solid var(--home-ink);
     outline-offset: 3px;
   }
 
-  .home-foot {
-    z-index: 3;
+  /* The centre item's name and details, against the centre card's top-right
+     edge. Geometry (in card heights, origin at the centre card's middle, from
+     the train's own constants): the centre card spans x +-0.42, y +-0.5; the
+     next tile down the train has its top-left corner at x 0.41, y -0.09 and
+     its top edge falls away to the right, so everything above about
+     y = -0.15 and right of x = 0.5 is free at rest. The block sits there -
+     its left edge 0.56 card heights from centre (a gap of at least 0.14 from
+     the card), its bottom edge 0.25 above the middle line (the tiles that
+     sit a little ahead on the track bring the next top edge up to about
+     -0.2) - and grows
+     upward, so however many lines it has it never gets lower. The one thing
+     that does cross that space is the tile stepping in to become the centre
+     card, sweeping up-left through it for part of each step; the block is
+     hidden for that part (.is-moving, driven from the step clock). */
+  .flow-focus {
+    position: absolute;
+    left: calc(50% + 0.56 * var(--card-h));
+    right: 3.4%;
+    bottom: calc(50% + 0.25 * var(--card-h));
+    z-index: 6;
+    container-type: inline-size;
+    pointer-events: none;
+    transition: opacity 100ms linear;
+    --focus-accent: var(--home-ink);
+  }
+  /* Out quickly (the tile is on its way), back in a little slower. */
+  .flow-focus.is-swapping,
+  .flow-focus.is-moving {
+    opacity: 0;
+    transition-duration: 50ms;
+  }
+  /* A rule in the centre card's own accent ties the block to that card. The
+     name is the signal; this only helps the eye. */
+  .flow-focus__body {
     display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-left: 2px solid var(--focus-accent);
+    padding-left: 14px;
+  }
+  .flow-focus__details {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+  /* Room for two columns: the name on the left, its details on the right. */
+  @container (min-width: 440px) {
+    .flow-focus__body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      column-gap: 26px;
+      align-items: start;
+    }
+  }
+  /* Too narrow beside the card for text (set by the engine from the real
+     viewport): fall back to the old corner, under the section names. */
+  .scene--desktop.is-compact .flow-focus {
+    left: auto;
+    bottom: auto;
+    top: clamp(54px, 5.4vw, 74px);
+    width: min(46vw, 300px);
+  }
+  .scene--desktop.is-compact .flow-focus__body {
     align-items: flex-end;
-    justify-content: space-between;
-    padding: 1.8% 3.4% 2.4%;
-    gap: 2%;
+    text-align: right;
+    border-left: 0;
+    padding-left: 0;
+    border-right: 2px solid var(--focus-accent);
+    padding-right: 14px;
+  }
+  /* Set at the wordmark's own size/weight, not a smaller mono label, so the
+     two fixed points - this name and .home-brand-wordmark - carry equal
+     weight on the page. */
+  .flow-focus__name {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: clamp(15px, 2vw, 26px);
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--home-ink);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  .flow-focus__kicker {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: clamp(9px, 0.72vw, 11px);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--home-muted);
+  }
+  /* The status is a word, never only a colour: an underline marks it as the
+     second part of the line. */
+  .flow-focus__status:not(:empty) {
+    color: var(--home-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .flow-focus__line {
+    margin: 0;
+    font-size: clamp(12px, 1vw, 14px);
+    line-height: 1.4;
+    color: var(--home-muted);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  .flow-focus__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    pointer-events: none;
+  }
+  .scene--desktop.is-compact .flow-focus__links {
+    justify-content: flex-end;
+  }
+  .scene--desktop.is-compact .flow-focus__details {
+    align-items: flex-end;
+  }
+  .flow-focus__link {
+    pointer-events: auto;
+    font-family: var(--font-mono);
+    font-size: clamp(9px, 0.72vw, 11px);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--home-ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--home-hairline);
+    padding-bottom: 2px;
+    transition: border-color 0.15s;
+  }
+  .flow-focus__link:hover,
+  .flow-focus__link:focus-visible {
+    border-bottom-color: var(--home-ink);
+  }
+  .flow-focus__link:focus-visible {
+    outline: 2px solid var(--home-ink);
+    outline-offset: 3px;
+  }
+
+  /* While the view pans to another stream nothing on the stage is a target
+     (a moving card can't be clicked). The stage is dragged by hand, so the
+     browser must not take the gesture for a scroll. */
+  .flow-stage {
+    touch-action: none;
+  }
+  .flow-stage.is-panning {
+    pointer-events: none;
+  }
+
+  /* ------------------------------------------------------- lean-back --- */
+  /* After a while with no input the page leans back: the chrome fades away,
+     the ground goes to true black, the stream drifts on its own, and what is
+     left is the wordmark, the stream and the name of the centred item,
+     enlarged. Any input reverses all of it at once (the engine drops the
+     class). The fade out is slow so it reads as a mode, not a glitch; the
+     fade back is quick so the page answers the hand. */
+  .home-card {
+    transition: background-color 0.5s var(--home-ease);
+  }
+  .home-sections,
+  .home-links,
+  .home-search-btn,
+  .home-rights,
+  .flow-focus__details {
+    transition: opacity 0.4s var(--home-ease);
+  }
+  .flow-focus__name {
+    transform-origin: left bottom;
+    transition: transform 0.5s var(--home-ease);
+  }
+  .home-outer.is-leanback {
+    --home-bg: #000;
+    cursor: none;
+  }
+  .home-outer.is-leanback .home-card {
+    transition-duration: 1.8s;
+  }
+  .home-outer.is-leanback .home-sections,
+  .home-outer.is-leanback .home-links,
+  .home-outer.is-leanback .home-search-btn,
+  .home-outer.is-leanback .home-rights,
+  .home-outer.is-leanback .flow-focus__details {
+    opacity: 0;
+    pointer-events: none;
+    transition-duration: 1.4s;
+  }
+  /* The name alone, enlarged. It is laid out at 1/1.55 of the block's width
+     and scaled up from its bottom-left corner, so its larger self just fills
+     the block and never runs off the right edge; it spans both columns of
+     the two-column layout, now that the details beside it are gone. The glow
+     is a drop-shadow on the block, not a text-shadow on the name, because
+     the name clips its overflow (a line clamp) and would cut a text-shadow
+     off in a visible rectangle. */
+  .home-outer.is-leanback .flow-focus__name {
+    transform: scale(1.55);
+    width: calc(100% / 1.55);
+    grid-column: 1 / -1;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow-wrap: break-word;
+    transition-duration: 1.4s;
+  }
+  .flow-focus__body {
+    transition: filter 1.4s var(--home-ease);
+  }
+  .home-outer.is-leanback .flow-focus__body {
+    filter: drop-shadow(0 0 22px color-mix(in srgb, var(--focus-accent) 70%, transparent));
+  }
+  .home-outer.is-leanback .home-brand-wordmark {
+    opacity: 1;
+  }
+  @media (max-width: 880px) {
+    /* The phone's backdrop is the item's own colour; in lean-back it goes dark
+       and the names of the list stay. */
+    .reel-bg {
+      transition:
+        opacity 420ms var(--home-ease),
+        filter 0.5s var(--home-ease);
+    }
+    .home-outer.is-leanback .reel-bg {
+      filter: brightness(0.06);
+      transition-duration: 420ms, 1.8s;
+    }
+  }
+
+  .flow-fallback {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  /* Scoped to no-preference: under reduced motion .flow-fallback is already
+     the plain static grid below, and :focus-within's higher specificity
+     would otherwise pop it into a floating panel the moment a link inside
+     it is focused. */
+  @media (prefers-reduced-motion: no-preference) {
+    .flow-fallback:focus-within {
+      position: fixed;
+      inset: auto 4vw 92px 4vw;
+      width: auto;
+      height: auto;
+      max-height: 55vh;
+      margin: 0;
+      overflow: auto;
+      clip: auto;
+      white-space: normal;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 16px;
+      background: var(--home-panel);
+      border: 1px solid var(--home-hairline);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+    }
+  }
+  /* One group per section: a heading, then its cards (or the honest empty
+     line), then a link to the section's own page. */
+  .flow-fallback__group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    align-content: start;
+  }
+  .flow-fallback__heading {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--home-muted);
+  }
+  .flow-fallback__empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 14px;
+    color: var(--home-muted);
+  }
+  .flow-fallback__empty a,
+  .flow-fallback__more {
+    color: var(--home-ink);
+  }
+  .flow-fallback__more {
+    grid-column: 1 / -1;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid var(--home-hairline);
+    justify-self: start;
+    padding-bottom: 2px;
+  }
+  .flow-fallback__card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px;
+    border: 1px solid var(--home-hairline);
+    border-top: 3px solid var(--fb-accent, var(--home-ink));
+    text-decoration: none;
+    color: var(--home-ink);
+  }
+  .flow-fallback__name {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .flow-fallback__tissue {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--home-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow-stage {
+      display: none;
+    }
+    .flow-focus {
+      display: none;
+    }
+    .flow-fallback {
+      position: static;
+      width: auto;
+      height: auto;
+      /* Top clears the section names; bottom clears the footer (the links
+         and wordmark float over the bottom of the page). */
+      padding: calc(clamp(18px, 2.4vw, 32px) + 56px) 4vw 190px;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+      justify-content: center;
+    }
+  }
+
+  /* ----------------------------------------------------------- mobile --- */
+
+  .scene--mobile {
+    display: none;
+  }
+
+  @media (max-width: 880px) {
+    .scene--desktop {
+      display: none;
+    }
+    .scene--mobile {
+      display: block;
+      flex: 1;
+      position: relative;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    /* The full-bleed backdrop: the item's accent as one lit, glossy studio
+       sweep (brighter where the key light lands upper-left, falling to a
+       deep shade at the bottom). Two layers, the top one fading in over the
+       other, so an item change is a crossfade rather than a cut. */
+    .reel-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-accent);
+      background:
+        radial-gradient(90% 70% at 30% 20%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 62%),
+        linear-gradient(180deg, color-mix(in srgb, var(--bg-accent), #000 14%) 0%, color-mix(in srgb, var(--bg-accent), #000 66%) 100%);
+      transition: opacity 420ms var(--home-ease);
+    }
+    .reel-bg--b {
+      opacity: 0;
+    }
+
+    .reel {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition:
+        opacity 190ms var(--home-ease),
+        transform 190ms var(--home-ease);
+    }
+    /* Changing section: the list slides off one way as it fades, the new
+       one arrives from the other (JS sets --swap-dir to +1 or -1 by nav
+       direction). */
+    .reel.is-swapping {
+      opacity: 0;
+      transform: translateY(calc(var(--swap-dir, 1) * -6vh));
+    }
+    /* The stack: one name per screen-sixth (measured: pitch = 1/6 of the
+       frame height, the focused one on the centre line). JS positions the
+       track every frame from its spring; --pitch's 1/6-of-viewport default
+       only covers the first paint, before JS measures the real reel. */
+    .reel-track {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      --pitch: 16.6667vh;
+      transform: translateY(calc(var(--pitch) * -0.5));
+      will-change: transform;
+    }
+    .pill-slot {
+      height: var(--pitch);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.12;
+    }
+    .pill-slot.is-near {
+      opacity: 1;
+    }
+    /* Plain names, no box: the drop (the canvas over the track) is what
+       holds the centre one. Generous padding keeps the tap target tall
+       without drawing anything. */
+    .pill {
+      position: relative;
+      display: inline-block;
+      padding: 0.35em 0.9em;
+      color: #fff;
+      text-decoration: none;
+      font-family: var(--font-ui);
+      font-weight: 400;
+      font-size: clamp(20px, 3.8vh, 34px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      /* Section entries have longer names than apps: let a name wrap onto a
+         second line (balanced, centred) rather than run off the edge. */
+      white-space: normal;
+      text-align: center;
+      text-wrap: balance;
+      max-width: 84vw;
+    }
+    .pill-slot.is-near .pill {
+      font-weight: 500;
+    }
+    .pill__name {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+    }
+    .pill:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 4px;
+    }
+    /* The drop: a canvas the height of three pitches, centred on the
+       centre line, above the names (they read through it) and never in
+       the way of a tap. */
+    .reel-cell {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 100%;
+      height: calc(var(--pitch, 16.6667vh) * 3);
+      transform: translateY(-50%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reel-bg,
+      .reel {
+        transition: none;
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------ footer -- */
+
+  /* Floats over the stage (the stage is the whole viewport; nothing gets
+     its own band). Three columns: the link list + wordmark bottom-left,
+     the copyright centre-bottom, nothing right - the current product's
+     name already lives top-right. Only the words themselves take the
+     pointer, so the train underneath stays hoverable around them. */
+  .home-foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    padding: 0 3.4% 2.4%;
+    pointer-events: none;
+  }
+  .home-foot__left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .home-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .home-links a {
+    pointer-events: auto;
+    font-family: var(--font-mono);
+    font-size: clamp(9px, 0.72vw, 11px);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--home-muted);
+    text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .home-links a:hover {
+    color: var(--home-ink);
   }
   .home-brand {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 12px;
+    pointer-events: auto;
   }
   .home-brand-wordmark {
     font-family: var(--font-ui);
@@ -370,42 +1144,14 @@ const initialThumbs = items.slice(1).map((it, i) => ({ ...it, idx: i + 1 }))
     letter-spacing: 0.01em;
     white-space: nowrap;
   }
-  .home-meta {
-    display: flex;
-    align-items: center;
-  }
-  .home-legal-links {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-  .home-legal-links a {
-    font-family: var(--font-mono);
-    font-size: clamp(5px, 0.7vw, 9px);
-    letter-spacing: 0.1em;
-    color: var(--home-muted);
-    text-decoration: none;
-  }
-  .home-legal-links a:hover {
-    color: var(--home-ink);
-  }
-  .home-rights {
-    font-family: var(--font-mono);
-    font-size: clamp(5px, 0.7vw, 9px);
-    letter-spacing: 0.14em;
-    color: var(--home-muted);
-    white-space: nowrap;
-  }
   .home-search-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     background: none;
-    border: none;
+    border: 0;
     padding: 0;
     cursor: pointer;
     color: var(--home-muted);
@@ -416,34 +1162,54 @@ const initialThumbs = items.slice(1).map((it, i) => ({ ...it, idx: i + 1 }))
     color: var(--home-ink);
   }
   .home-search-btn svg {
-    width: 13px;
-    height: 13px;
+    width: 14px;
+    height: 14px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.8;
   }
+  .home-rights {
+    grid-column: 2;
+    justify-self: center;
+    pointer-events: auto;
+    font-family: var(--font-mono);
+    font-size: clamp(7px, 0.7vw, 9px);
+    letter-spacing: 0.14em;
+    color: var(--home-muted);
+    white-space: nowrap;
+  }
 
-  @media (max-width: 720px) {
-    .home-card {
-      min-height: 560px;
+  @media (max-width: 880px) {
+    .home-foot {
+      grid-template-columns: 1fr;
+      padding-bottom: 14px;
+      row-gap: 10px;
     }
-    .home-hero,
-    .home-details {
-      width: min(351px, 78.3vw);
-    }
-    .home-thumb {
-      width: min(115px, 24vw);
-    }
-    .home-legal-links {
+    .home-foot__left {
       gap: 10px;
     }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .home-thumb {
-      transition: none;
+    /* On the phone the reel takes the whole screen and the four section
+       names take the top, so About / Privacy / Contact sit in a row above
+       the wordmark, bottom-left. */
+    .home-links {
+      flex-direction: row;
+      gap: 14px;
+    }
+    .home-sections {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 0;
+      right: 0;
+      justify-content: center;
+      gap: 18px;
+      padding-inline: 4vw;
+    }
+    .home-rights {
+      grid-column: 1;
     }
   }
+
+  /* ------------------------------------------------------------- search - */
 
   .search-overlay {
     position: fixed;
@@ -453,8 +1219,8 @@ const initialThumbs = items.slice(1).map((it, i) => ({ ...it, idx: i + 1 }))
     align-items: flex-start;
     justify-content: center;
     padding: 12vh 5vw 0;
-    background: rgba(20, 18, 16, 0.55);
-    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
   }
   .search-overlay.open {
     display: flex;
@@ -464,9 +1230,10 @@ const initialThumbs = items.slice(1).map((it, i) => ({ ...it, idx: i + 1 }))
     max-height: 70vh;
     display: flex;
     flex-direction: column;
-    background: var(--home-card);
+    background: var(--home-panel);
+    border: 1px solid var(--home-hairline);
     border-radius: 14px;
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
     overflow: hidden;
     font-family: var(--font-ui);
   }
@@ -475,7 +1242,7 @@ const initialThumbs = items.slice(1).map((it, i) => ({ ...it, idx: i + 1 }))
     align-items: center;
     gap: 10px;
     padding: 16px 18px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid var(--home-hairline);
   }
   .search-input-row svg {
     flex: 0 0 auto;
@@ -503,7 +1270,7 @@ const initialThumbs = items.slice(1).map((it, i) => ({ ...it, idx: i + 1 }))
     font-size: 11px;
     letter-spacing: 0.06em;
     color: var(--home-muted);
-    background: rgba(0, 0, 0, 0.06);
+    background: rgba(255, 255, 255, 0.08);
     border: none;
     border-radius: 4px;
     padding: 4px 8px;
@@ -532,7 +1299,7 @@ const initialThumbs = items.slice(1).map((it, i) => ({ ...it, idx: i + 1 }))
   }
   .search-result:hover,
   .search-result.active {
-    background: rgba(0, 0, 0, 0.06);
+    background: rgba(255, 255, 255, 0.08);
   }
   .search-result-swatch {
     flex: 0 0 auto;
@@ -565,174 +1332,994 @@ const initialThumbs = items.slice(1).map((it, i) => ({ ...it, idx: i + 1 }))
   }
 </style>
 
-<script define:vars={{ items }}>
-  const HOME_STEP_THRESHOLD = 60
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const fadeMs = reducedMotion ? 0 : 220
+<script type="application/json" id="rosterData" set:html={JSON.stringify(searchItems)} />
+<script type="application/json" id="sectionsData" set:html={JSON.stringify({ order: sectionOrder, sections: sectionData })} />
+<script type="application/json" id="flowLanes" set:html={JSON.stringify({ lanes: LANES, dir: DIR, nrm: NRM, stepH: STEP_H })} />
 
-  const homeCardEl = document.querySelector('.home-card')
-  const homeGallery = document.getElementById('homeGallery')
-  const homeHeroEl = document.getElementById('homeHero')
-  const homeHeroTagEl = document.getElementById('home-hero-tag')
-  const homeDetailsEl = document.getElementById('homeDetails')
-  const homeThumbsEl = document.getElementById('homeThumbs')
-  const homeNameEl = document.getElementById('home-d-name')
-  const homeVersionEl = document.getElementById('homeVersion')
-  const homeOneLinerEl = document.getElementById('homeOneLiner')
+<script>
+  // The conveyor + reel engine. Roster and lane data come in via the JSON
+  // islands above so the same numbers the server laid out with drive the
+  // motion here.
+  const { order: SECTION_ORDER, sections: SECTIONS_DATA } = JSON.parse(document.getElementById('sectionsData').textContent)
+  // The mobile reel's list: starts as Apps (what the server rendered) and is
+  // swapped wholesale when the section changes. The desktop conveyor keeps
+  // its own (cItems, below) so the two scenes can be on different sections
+  // for the moment between a resize and the next frame.
+  let items = SECTIONS_DATA.apps.items
+  let total = items.length
+  const { lanes: LANES, dir: DIR, nrm: NRM, stepH: STEP_H } = JSON.parse(
+    document.getElementById('flowLanes').textContent,
+  )
 
-  let homeCurrent = 0
-  let homeAnimating = false
+  const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const mobileQuery = window.matchMedia('(max-width: 880px)')
 
-  // Seed the backdrop with the first product's accent (applyHero only runs on
-  // subsequent steps; the first tile is server-rendered).
-  if (homeCardEl && items[homeCurrent]) {
-    homeCardEl.style.setProperty('--home-accent', items[homeCurrent].color)
+  const sceneDesktopEl = document.getElementById('sceneDesktop')
+  const sceneMobileEl = document.getElementById('sceneMobile')
+
+  // ---- idle and lean-back ----------------------------------------------------
+  // Nothing moves on its own while you are here. After IDLE_MS with no input
+  // the page goes lean-back: the chrome fades, the ground goes to black, and
+  // the stream (desktop) or the list (phone) drifts on its own, one card every
+  // AUTO_MS, with only the wordmark and the name of the centred item left.
+  // Any input brings everything back at once. (window.__asocIdleMs and
+  // __asocAutoMs exist so the tests do not have to wait nine seconds.)
+  const IDLE_MS = Number(window.__asocIdleMs) || 9000
+  const AUTO_MS = Number(window.__asocAutoMs) || 4200
+  const homeEl = document.querySelector('.home-outer')
+  const searchOverlayEl = document.getElementById('searchOverlay')
+  const searchIsOpen = () => !!searchOverlayEl && searchOverlayEl.classList.contains('open')
+  let leanBack = false
+  let lastInput = performance.now()
+  function setLeanBack(on) {
+    if (on === leanBack) return
+    leanBack = on
+    homeEl.classList.toggle('is-leanback', on)
+    // The first drift comes a moment after the fade starts, not a full period later.
+    if (on) {
+      lastAutoStep = performance.now() - AUTO_MS + 1300
+      lastAuto = performance.now() - AUTO_MS + 1300
+    }
   }
+  function activity() {
+    lastInput = performance.now()
+    if (leanBack) setLeanBack(false)
+  }
+  function idleCheck(ts) {
+    if (!leanBack && !document.hidden && !reducedQuery.matches && !searchIsOpen() && ts - lastInput > IDLE_MS) setLeanBack(true)
+  }
+  let lastX = -1
+  let lastY = -1
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (Math.hypot(e.clientX - lastX, e.clientY - lastY) > 4) {
+        lastX = e.clientX
+        lastY = e.clientY
+        activity()
+      }
+    },
+    { passive: true },
+  )
+  for (const ev of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'focusin']) window.addEventListener(ev, activity, { passive: true, capture: true })
 
-  function applyHero(item) {
-    // Drive the backdrop hue from the focused product. The CSS variable still
-    // drives the no-JS fallback gradient; the canvas backdrop listens for the
-    // event, because this script is a define:vars script (opted out of Vite
-    // bundling) and so cannot import the texture module directly.
-    if (homeCardEl) homeCardEl.style.setProperty('--home-accent', item.color)
-    document.dispatchEvent(new CustomEvent('asoc:accent', { detail: { color: item.color } }))
-    homeHeroEl.style.backgroundColor = item.color
-    homeHeroEl.href = item.href
-    homeHeroEl.setAttribute('aria-label', `${item.name}: ${item.oneLiner}`)
+  function applyLink(el, item) {
+    // An empty section's tiles are plain glass: no destination, so no href
+    // (never '#').
+    if (item.empty) el.removeAttribute('href')
+    else el.href = item.href
+    el.setAttribute('aria-label', `${item.kicker}: ${item.name}`)
     if (item.external) {
-      homeHeroEl.setAttribute('target', '_blank')
-      homeHeroEl.setAttribute('rel', 'noopener noreferrer')
+      el.setAttribute('target', '_blank')
+      el.setAttribute('rel', 'noopener noreferrer')
     } else {
-      homeHeroEl.removeAttribute('target')
-      homeHeroEl.removeAttribute('rel')
+      el.removeAttribute('target')
+      el.removeAttribute('rel')
     }
-    homeHeroTagEl.textContent = item.tissue
-    homeNameEl.textContent = item.name
-    homeVersionEl.textContent = item.status
-    homeOneLinerEl.textContent = item.oneLiner
   }
 
-  function renderThumbs() {
-    let html = ''
-    for (let i = 1; i < items.length; i++) {
-      const idx = (homeCurrent + i) % items.length // modulo wrap = the infinite loop
-      const it = items[idx]
-      html += `<a class="home-thumb" style="background-color:${it.color}" data-index="${idx}" href="${it.href}"${
-        it.external ? ' target="_blank" rel="noopener noreferrer"' : ''
-      } aria-label="${it.name}"><span class="home-tile-tag">${it.name}</span></a>`
-    }
-    homeThumbsEl.innerHTML = html
+  // ======================================================================
+  // Desktop: the conveyor - one stream per section, side by side
+  // ======================================================================
+  // Each section is its own stream: a train of cards on the same diagonal,
+  // with its own position, laid out beside the others across the line (the
+  // perpendicular, NRM). Choosing a section does not make this train run
+  // faster to somewhere else; the view pans across to the stream next door,
+  // which has been standing where you left it. You move a stream by hand
+  // (wheel, drag, arrow keys) and it settles on a card; left alone for a
+  // while the page goes lean-back and the stream drifts on its own (see
+  // the idle logic above, and the .is-leanback rules in the styles).
+  const stageEl = document.getElementById('flowStage')
+  const cardEls = Array.from(stageEl.querySelectorAll('.flow-card'))
+  const focusEl = document.getElementById('flowFocus')
+  const focusNameEl = document.getElementById('flowFocusName')
+  const focusKickerEl = document.getElementById('flowFocusKicker')
+  const focusStatusEl = document.getElementById('flowFocusStatus')
+  const focusLineEl = document.getElementById('flowFocusLine')
+  const focusLinkEl = document.getElementById('flowFocusLink')
+  const focusMoreEl = document.getElementById('flowFocusMore')
+
+  // Motion. A hand move settles with a firm critically-damped spring; the
+  // lean-back drift uses a much softer one, so a tile glides rather than
+  // whips, then holds for most of AUTO_MS.
+  const SPRING_HAND = 64
+  const SPRING_AUTO = 12
+  const ZETA = 1.05
+  const WHEEL_SLOTS_PER_PX = 0.0045 // a mouse-wheel notch (~100px) is about half a slot
+  const WHEEL_SNAP_MS = 150
+  const PAN_MS = 900 // one stream over; a longer hop takes a little longer
+  function easeInOutCubic(p) {
+    return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2
   }
 
-  function cycleTo(idx) {
-    if (homeAnimating || idx === homeCurrent) return
-    homeAnimating = true
+  let laneCount = 9
+  let cardH = 300
+  let compactMode = false
+  let gap = 2.6 // distance between streams, in card heights, set from the viewport
+  let activeIdx = 0
+  let cam = 0 // which stream the view is on, continuous; an integer at rest
+  let pan = null
+  let lastAutoStep = 0
 
-    const commit = () => {
-      homeCurrent = idx
-      applyHero(items[idx])
-      renderThumbs()
+  const streams = SECTION_ORDER.map((slug, j) => {
+    const its = SECTIONS_DATA[slug].items
+    const cards = j === 0 ? cardEls : cardEls.map((c) => {
+      const el = c.cloneNode(false)
+      el.dataset.stream = String(j)
+      el.style.display = 'none'
+      stageEl.append(el)
+      return el
+    })
+    return { slug, j, items: its, total: its.length, pos: 0, target: 0, vel: 0, cards, lap: new Array(LANES.length).fill(null), item: new Array(LANES.length).fill(null), shown: j === 0, focused: -1 }
+  })
+  const mod = (a, n) => ((a % n) + n) % n
+  let focusedStream = -1
+  let focusedLane = -1
+  let swapTimer = null
+  let blockHidden = false
+
+  // How many lanes this viewport needs: enough that the point where a lane
+  // wraps from the far top-left back to the far bottom-right is always past
+  // the stage edge plus a card, so the wrap is never seen. Odd, like the
+  // reference's seven.
+  function layout() {
+    const w = stageEl.clientWidth
+    const h = stageEl.clientHeight
+    cardH = cardEls[0].offsetHeight / LANES[0].scale || cardH
+    const halfExtent = (w / 2) * Math.abs(DIR.x) + (h / 2) * Math.abs(DIR.y)
+    const need = 2 * Math.ceil((halfExtent + 0.7 * cardH) / (STEP_H * cardH)) + 1
+    const n = Math.max(7, Math.min(LANES.length, need))
+    if (n !== laneCount) {
+      laneCount = n
+      for (const st of streams) st.lap.fill(null)
     }
-
-    if (fadeMs === 0) {
-      commit()
-      homeAnimating = false
-      return
-    }
-
-    homeHeroEl.style.transition = `opacity ${fadeMs}ms ease`
-    homeDetailsEl.style.transition = `opacity ${fadeMs}ms ease`
-    homeHeroEl.style.opacity = '0.4'
-    homeDetailsEl.style.opacity = '0'
-
-    setTimeout(() => {
-      commit()
-      homeHeroEl.style.opacity = '1'
-      homeDetailsEl.style.opacity = '1'
-      setTimeout(() => {
-        homeAnimating = false
-      }, fadeMs)
-    }, fadeMs)
+    // The next stream sits just past the edge of the screen across the
+    // line: the half-extent of the viewport along the perpendicular, plus
+    // the card's own reach and some air. Parallax (below) only ever pushes
+    // a lane further out, so at rest no neighbour is in view.
+    const halfAcross = ((w / 2) * Math.abs(NRM.x) + (h / 2) * Math.abs(NRM.y)) / cardH
+    gap = halfAcross + 0.9
+    focusedLane = -1
+    // The name and details start 0.56 card heights right of centre. If what
+    // is left of the viewport to their right is too narrow to read, they move
+    // up to the corner under the section names instead.
+    const room = w * (0.5 - 0.034) - 0.56 * cardH
+    compactMode = room < 220
+    sceneDesktopEl.classList.toggle('is-compact', compactMode)
   }
 
-  let homeWheelAccum = 0
-  homeGallery.addEventListener(
+  function setLinkTarget(a, href, external) {
+    a.href = href
+    if (external) {
+      a.setAttribute('target', '_blank')
+      a.setAttribute('rel', 'noopener noreferrer')
+    } else {
+      a.removeAttribute('target')
+      a.removeAttribute('rel')
+    }
+  }
+  function setArrowLabel(a, label) {
+    const arrow = document.createElement('span')
+    arrow.setAttribute('aria-hidden', 'true')
+    arrow.textContent = '→'
+    a.replaceChildren(document.createTextNode(`${label} `), arrow)
+  }
+
+  // Write an item into the name-and-details block.
+  function writeFocus(item) {
+    focusEl.style.setProperty('--focus-accent', item.color)
+    focusNameEl.textContent = item.name
+    focusKickerEl.textContent = item.kicker
+    focusStatusEl.textContent = item.status || ''
+    focusLineEl.textContent = item.oneLiner
+    setLinkTarget(focusLinkEl, item.href, item.external)
+    setArrowLabel(focusLinkEl, item.empty ? 'Contact' : 'View')
+    const sec = SECTIONS_DATA[item.section]
+    focusMoreEl.hidden = item.section === 'apps'
+    if (item.section !== 'apps') {
+      setLinkTarget(focusMoreEl, sec.href, false)
+      setArrowLabel(focusMoreEl, `All ${sec.label.toLowerCase()}`)
+    }
+  }
+
+  function setFocus(st, k) {
+    focusedStream = st.j
+    focusedLane = k
+    const item = st.item[k]
+    focusEl.classList.add('is-swapping')
+    clearTimeout(swapTimer)
+    swapTimer = setTimeout(() => {
+      writeFocus(item)
+      // While the view is panning the label stays hidden; landing re-reads it.
+      if (!pan) focusEl.classList.remove('is-swapping')
+    }, 110)
+  }
+
+  // Lay one stream out. Lane k sits at slot -k + pos (wrapped into [-n/2,
+  // n/2)); each time it wraps (off-screen) it takes the item n further on,
+  // so the centre slot sees the section's items in order and no two lanes
+  // share one. `across` is how many streams this one is from the view.
+  function renderStream(st, across) {
+    const n = laneCount
+    const visible = Math.abs(across) < 1.2
+    if (!visible) {
+      if (st.shown) {
+        st.shown = false
+        for (const el of st.cards) el.style.display = 'none'
+      }
+      return null
+    }
+    if (!st.shown) st.shown = true
+    let bestK = 0
+    let bestAbs = Infinity
+    for (let k = 0; k < LANES.length; k++) {
+      const el = st.cards[k]
+      if (k >= n) {
+        if (el.style.display !== 'none') el.style.display = 'none'
+        continue
+      }
+      if (el.style.display === 'none') el.style.display = ''
+      const L = LANES[k]
+      const raw = -k + L.frac + st.pos
+      const lap = Math.floor((raw + n / 2) / n)
+      const along = raw - lap * n
+      if (lap !== st.lap[k]) {
+        st.lap[k] = lap
+        const item = st.items[mod(k + lap * n, st.total)]
+        st.item[k] = item
+        applyLink(el, item)
+        el.style.setProperty('--accent', item.color)
+      }
+      // The pan moves the lanes of nearer depth a little further than the far
+      // ones: the parallax of looking across rather than sliding a flat sheet.
+      const lat = L.lat + across * gap * (1 + 0.045 * (L.z - 2))
+      el.style.setProperty('--kx', (STEP_H * along * DIR.x + lat * NRM.x).toFixed(4))
+      el.style.setProperty('--ky', (STEP_H * along * DIR.y + lat * NRM.y).toFixed(4))
+      el.style.setProperty('--r', `${(L.rate * along).toFixed(2)}deg`)
+      const a = Math.abs(along)
+      if (a < bestAbs) {
+        bestAbs = a
+        bestK = k
+      }
+    }
+    return bestK
+  }
+
+  // --- changing section: pan across to the next stream ---------------------
+  function switchStream(idx) {
+    if (idx === activeIdx) return
+    const dist = Math.abs(idx - cam)
+    pan = { from: cam, to: idx, start: null, dur: PAN_MS + 220 * Math.max(0, dist - 1) }
+    activeIdx = idx
+    stageEl.classList.add('is-panning')
+    focusEl.classList.add('is-swapping')
+    focusedLane = -1
+  }
+
+  // No pan: a #section URL on first paint, reduced motion, catching up after
+  // the phone layout was live.
+  function snapToSection(slug) {
+    activeIdx = Math.max(0, SECTION_ORDER.indexOf(slug))
+    cam = activeIdx
+    pan = null
+    stageEl.classList.remove('is-panning')
+    focusedLane = -1
+  }
+
+  // --- moving a stream by hand ----------------------------------------------
+  const activeStream = () => streams[activeIdx]
+  const settled = (st) => Math.abs(st.target - st.pos) < 0.02 && Math.abs(st.vel) < 0.05
+  function nudge(slots) {
+    const st = activeStream()
+    st.target = Math.round(st.target) + slots
+  }
+
+  let wheelTimer = 0
+  let wheelBase = null
+  sceneDesktopEl.addEventListener(
     'wheel',
     (e) => {
+      if (searchIsOpen()) return
       e.preventDefault()
-      if (homeAnimating) return
-      homeWheelAccum += Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX
-      if (Math.abs(homeWheelAccum) > HOME_STEP_THRESHOLD) {
-        const next =
-          homeWheelAccum > 0 ? (homeCurrent + 1) % items.length : (homeCurrent - 1 + items.length) % items.length
-        homeWheelAccum = 0
-        cycleTo(next)
-      }
+      const st = activeStream()
+      const px = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY
+      if (wheelBase == null) wheelBase = Math.round(st.target)
+      st.target += Math.max(-300, Math.min(300, px)) * WHEEL_SLOTS_PER_PX
+      clearTimeout(wheelTimer)
+      // When the wheel stops, settle on a card: any real movement is at least
+      // one card, in the direction it was going.
+      wheelTimer = setTimeout(() => {
+        const d = st.target - wheelBase
+        st.target = wheelBase + (Math.abs(d) < 0.12 ? 0 : Math.sign(d) * Math.max(1, Math.round(Math.abs(d))))
+        wheelBase = null
+      }, WHEEL_SNAP_MS)
     },
     { passive: false },
   )
 
-  // Keyboard parity for the same scrub gesture — the wheel listener above
-  // is the primary mechanism the reference specifies; this just makes the
-  // same step reachable without a wheel/trackpad.
-  homeGallery.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+  window.addEventListener('keydown', (e) => {
+    if (!rafId || searchIsOpen() || e.metaKey || e.ctrlKey || e.altKey) return
+    const t = e.target
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') (e.preventDefault(), nudge(1))
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') (e.preventDefault(), nudge(-1))
+  })
+
+  // Drag along the train. Up-left (the way the train travels) is forward.
+  let drag = null
+  let suppressStageClick = false
+  stageEl.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || pan) return
+    const st = activeStream()
+    drag = { x: e.clientX, y: e.clientY, startPos: st.pos, lastT: e.timeStamp, lastPos: st.pos, v: 0, moved: 0 }
+  })
+  window.addEventListener('pointermove', (e) => {
+    if (!drag) return
+    const st = activeStream()
+    const d = (e.clientX - drag.x) * DIR.x + (e.clientY - drag.y) * DIR.y
+    drag.moved = Math.max(drag.moved, Math.hypot(e.clientX - drag.x, e.clientY - drag.y))
+    if (drag.moved < 6) return
+    const want = drag.startPos + d / (STEP_H * cardH)
+    const dt = e.timeStamp - drag.lastT
+    if (dt > 0) drag.v = (want - drag.lastPos) / dt
+    drag.lastT = e.timeStamp
+    drag.lastPos = want
+    st.pos = want
+    st.target = want
+    st.vel = 0
+  })
+  function endStageDrag(e) {
+    if (!drag) return
+    const st = activeStream()
+    const moved = drag.moved
+    // A still-moving hand carries one card more at most; one that paused before lifting carries nothing.
+    const carry = e && e.timeStamp - drag.lastT < 80 ? Math.max(-1, Math.min(1, drag.v * 140)) : 0
+    drag = null
+    if (moved >= 6) {
+      suppressStageClick = true
+      st.target = Math.round(st.pos + carry)
+    }
+  }
+  window.addEventListener('pointerup', endStageDrag)
+  window.addEventListener('pointercancel', endStageDrag)
+  stageEl.addEventListener(
+    'click',
+    (e) => {
+      if (suppressStageClick) {
+        e.preventDefault()
+        e.stopPropagation()
+        suppressStageClick = false
+      }
+    },
+    true,
+  )
+
+  // --- the frame ---------------------------------------------------------------
+  let lastTs = null
+  let rafId = 0
+  function frame(ts) {
+    const dt = lastTs == null ? 0 : Math.min(0.05, (ts - lastTs) / 1000)
+    lastTs = ts
+    idleCheck(ts)
+    const st = activeStream()
+    // Lean-back: one card every AUTO_MS, once the last has settled.
+    if (leanBack && !document.hidden && !pan && ts - lastAutoStep > AUTO_MS && settled(st)) {
+      nudge(1)
+      lastAutoStep = ts
+    }
+    // Every stream settles on its own spring; the ones you are not on are at rest.
+    const K = leanBack ? SPRING_AUTO : SPRING_HAND
+    const c = 2 * ZETA * Math.sqrt(K)
+    for (const s of streams) {
+      if (drag && s === st && drag.moved >= 6) continue // the hand has it
+      s.vel += (K * (s.target - s.pos) - c * s.vel) * dt
+      s.pos += s.vel * dt
+      if (Math.abs(s.target - s.pos) < 0.0005 && Math.abs(s.vel) < 0.002) {
+        s.pos = s.target
+        s.vel = 0
+      }
+    }
+    if (pan) {
+      if (pan.start == null) pan.start = ts
+      const p = Math.min(1, (ts - pan.start) / pan.dur)
+      cam = pan.from + (pan.to - pan.from) * easeInOutCubic(p)
+      if (p >= 1) {
+        cam = pan.to
+        pan = null
+        stageEl.classList.remove('is-panning')
+        focusedLane = -1 // the next render re-reads and reveals the label
+      }
+    }
+    let bestK = -1
+    for (const s of streams) {
+      const k = renderStream(s, s.j - cam)
+      if (s === st) bestK = k
+    }
+    // The name block is hidden while a tile is in motion (the incoming tile
+    // sweeps through the space it occupies) and while the view pans.
+    const off = Math.abs(st.pos - Math.round(st.pos))
+    const hide = !compactMode && (!!pan || off > (blockHidden ? 0.06 : 0.1))
+    if (hide !== blockHidden) {
+      blockHidden = hide
+      focusEl.classList.toggle('is-moving', hide)
+    }
+    if (bestK != null && bestK >= 0 && !pan && (focusedStream !== st.j || bestK !== focusedLane)) setFocus(st, bestK)
+    rafId = requestAnimationFrame(frame)
+  }
+  function conveyorShouldRun() {
+    return !mobileQuery.matches && !reducedQuery.matches
+  }
+  function startConveyor() {
+    if (rafId) return
+    layout()
+    lastTs = null
+    rafId = requestAnimationFrame(frame)
+  }
+  function stopConveyor() {
+    if (!rafId) return
+    cancelAnimationFrame(rafId)
+    rafId = 0
+    blockHidden = false
+    focusEl.classList.remove('is-moving')
+    setLeanBack(false)
+  }
+  function syncConveyor() {
+    if (conveyorShouldRun()) {
+      if (SECTION_ORDER[activeIdx] !== currentSection) snapToSection(currentSection)
+      startConveyor()
+    } else stopConveyor()
+  }
+
+  // The details link is the one interactive bit beside the train: it is
+  // plain hover/focus now, and since the train no longer moves on its own
+  // while you are there, there is nothing to hold.
+  new ResizeObserver(() => {
+    if (rafId) layout()
+  }).observe(stageEl)
+
+  // ======================================================================
+  // Mobile: the reel, and the drop it runs through
+  // ======================================================================
+  const reelEl = document.getElementById('reel')
+  const trackEl = document.getElementById('reelTrack')
+  const cellCanvas = document.getElementById('reelCell')
+  const cellCtx = cellCanvas.getContext('2d')
+  const bgAEl = document.getElementById('reelBgA')
+  const bgBEl = document.getElementById('reelBgB')
+
+  // Three copies of the list so the stack wraps seamlessly: the middle copy
+  // is the real one (real links, in the tab order); the copies either side
+  // are decorative clones the position slides through before being shifted
+  // back a whole copy - which is invisible, since the copies are identical.
+  const baseSlots = Array.from(trackEl.children)
+  function cloneSlot(el) {
+    const c = el.cloneNode(true)
+    c.setAttribute('aria-hidden', 'true')
+    c.classList.remove('is-near')
+    c.querySelectorAll('a').forEach((a) => {
+      a.tabIndex = -1
+    })
+    return c
+  }
+  trackEl.prepend(...baseSlots.map(cloneSlot))
+  trackEl.append(...baseSlots.map(cloneSlot))
+  let slotEls = Array.from(trackEl.children)
+  let reelSection = 'apps'
+
+  // Reference: one name every 1.25s.
+  const REEL_PERIOD = 1250 // the reference's pace; lean-back drifts slower (AUTO_MS)
+  // The list's spring, in slot units: stiff enough to arrive in well under
+  // a second, damped past critical so it never overshoots - it pours into
+  // place rather than snapping. (zeta > 1 = overdamped.)
+  const LIST_K = 34
+  const LIST_ZETA = 1.12
+  // While a finger is down the list chases it through a low-pass, not
+  // 1:1 - that lag is the viscosity you feel.
+  const DRAG_FOLLOW = 9
+
+  let pitch = 140
+  let pos = total // continuous position, in slots; the centre line sits on slot `pos`
+  let target = total
+  let vel = 0
+  let near = -1
+  let bgVisible = bgAEl
+  let bgItem = null
+  let lastAuto = 0 // when lean-back last stepped the reel
+  let reelRaf = 0
+  let reelLast = null
+  let paintedLo = 0
+  let paintedHi = -1
+
+  // --- the drop: a soft-body membrane ----------------------------------
+  // A ring of points, each on a spring to its rest position on an ellipse
+  // wrapped around the centre name, sprung to its neighbours so the skin
+  // stays smooth, underdamped so it wobbles a couple of times before it
+  // settles, and dragged by the list's velocity - most at the top and
+  // bottom, where the passing names pull on it - so it stretches along
+  // with them and springs back. The ellipse's width chases each new
+  // centre name, so the drop re-wraps rather than jumps.
+  const CELL_N = 28
+  const CELL_K = 180
+  const CELL_KN = 120
+  const CELL_C = 2 * 0.3 * Math.sqrt(CELL_K)
+  const CELL_DRAG = 5.5
+  const cell = Array.from({ length: CELL_N }, () => ({ x: 0, y: 0, vx: 0, vy: 0 }))
+  let cellA = 90
+  let cellB = 32
+  let cellATarget = 90
+  let cellBTarget = 32
+  let cellAccent = items[0].color
+  let cellTime = 0
+  let cellDpr = 1
+
+  function layoutReel() {
+    pitch = reelEl.clientHeight / 6
+    trackEl.style.setProperty('--pitch', `${pitch}px`)
+    cellDpr = Math.min(2, window.devicePixelRatio || 1)
+    const w = reelEl.clientWidth
+    const h = pitch * 3
+    cellCanvas.width = Math.round(w * cellDpr)
+    cellCanvas.height = Math.round(h * cellDpr)
+    cellCanvas.style.height = `${h}px`
+    cellCtx.setTransform(cellDpr, 0, 0, cellDpr, 0, 0)
+    // Rest shape from the centre name's real box.
+    fitCell()
+  }
+
+  function fitCell() {
+    const slot = slotEls[near]
+    const name = slot && slot.querySelector('.pill__name')
+    if (!name) return
+    const r = name.getBoundingClientRect()
+    cellATarget = r.width / 2 + Math.max(22, pitch * 0.18)
+    cellBTarget = r.height / 2 + Math.max(14, pitch * 0.12)
+  }
+
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '')
+    const n = parseInt(h.length === 3 ? h.replace(/./g, (c) => c + c) : h, 16)
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+  }
+
+  function stepCell(dt, listVelPx, animate) {
+    cellTime += dt
+    cellA += (cellATarget - cellA) * (1 - Math.exp(-dt * 7))
+    cellB += (cellBTarget - cellB) * (1 - Math.exp(-dt * 7))
+    for (let i = 0; i < CELL_N; i++) {
+      const th = (i / CELL_N) * Math.PI * 2
+      const c = Math.cos(th)
+      const s = Math.sin(th)
+      const r = (cellA * cellB) / Math.sqrt(cellB * cellB * c * c + cellA * cellA * s * s)
+      const breathe = animate ? 1 + 0.022 * Math.sin(cellTime * 1.1 + th * 3) + 0.014 * Math.sin(cellTime * 1.9 - th * 2) : 1
+      const rx = r * c * breathe
+      const ry = r * s * breathe + (s > 0 ? 5 * s * s : 0) // a little sag at the bottom
+      const p = cell[i]
+      const prev = cell[(i + CELL_N - 1) % CELL_N]
+      const next = cell[(i + 1) % CELL_N]
+      let fx = CELL_K * (rx - p.x) + CELL_KN * ((prev.x + next.x) / 2 - p.x) - CELL_C * p.vx
+      let fy = CELL_K * (ry - p.y) + CELL_KN * ((prev.y + next.y) / 2 - p.y) - CELL_C * p.vy
+      if (animate) fy -= CELL_DRAG * listVelPx * (0.35 + 0.65 * Math.abs(s))
+      p.vx += fx * dt
+      p.vy += fy * dt
+      p.x += p.vx * dt
+      p.y += p.vy * dt
+    }
+  }
+
+  function drawCell() {
+    const w = cellCanvas.width / cellDpr
+    const h = cellCanvas.height / cellDpr
+    const cx = w / 2
+    const cy = h / 2
+    const ctx = cellCtx
+    ctx.clearRect(0, 0, w, h)
+    ctx.beginPath()
+    for (let i = 0; i < CELL_N; i++) {
+      const p0 = cell[(i + CELL_N - 1) % CELL_N]
+      const p1 = cell[i]
+      const p2 = cell[(i + 1) % CELL_N]
+      const p3 = cell[(i + 2) % CELL_N]
+      if (i === 0) ctx.moveTo(cx + p1.x, cy + p1.y)
+      ctx.bezierCurveTo(
+        cx + p1.x + (p2.x - p0.x) / 6,
+        cy + p1.y + (p2.y - p0.y) / 6,
+        cx + p2.x - (p3.x - p1.x) / 6,
+        cy + p2.y - (p3.y - p1.y) / 6,
+        cx + p2.x,
+        cy + p2.y,
+      )
+    }
+    ctx.closePath()
+    const [ar, ag, ab] = hexToRgb(cellAccent)
+    // Body: a translucent film with a key light from the upper-left and
+    // the accent gathering at the lower-right edge - the name reads through
+    // it. Drawn with a soft shadow so it sits on the backdrop.
+    ctx.save()
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.3)'
+    ctx.shadowBlur = 26
+    ctx.shadowOffsetY = 10
+    const body = ctx.createRadialGradient(cx - cellA * 0.4, cy - cellB * 0.7, 0, cx, cy, cellA * 1.25)
+    body.addColorStop(0, 'rgba(255, 255, 255, 0.22)')
+    body.addColorStop(0.42, 'rgba(255, 255, 255, 0.09)')
+    body.addColorStop(1, `rgba(${ar}, ${ag}, ${ab}, 0.3)`)
+    ctx.fillStyle = body
+    ctx.fill()
+    ctx.restore()
+    // Meniscus: a soft, diffuse rim - wet, not glass.
+    ctx.save()
+    ctx.clip()
+    ctx.shadowColor = 'rgba(255, 255, 255, 0.35)'
+    ctx.shadowBlur = 14
+    ctx.lineWidth = 1.6
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)'
+    ctx.stroke()
+    // Depth: the underside darkens.
+    const under = ctx.createRadialGradient(cx, cy + cellB * 0.9, 0, cx, cy + cellB * 0.6, cellA * 0.95)
+    under.addColorStop(0, 'rgba(0, 0, 0, 0.18)')
+    under.addColorStop(1, 'rgba(0, 0, 0, 0)')
+    ctx.fillStyle = under
+    ctx.fillRect(0, 0, w, h)
+    // Specular: one soft, spread highlight, upper-left, off the letters.
+    ctx.shadowColor = 'rgba(255, 255, 255, 0.5)'
+    ctx.shadowBlur = 16
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.3)'
+    ctx.beginPath()
+    ctx.ellipse(cx - cellA * 0.5, cy - cellB * 0.48, cellA * 0.22, cellB * 0.17, -0.35, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.restore()
+  }
+
+  // --- changing section ---------------------------------------------------
+  function buildSlot(it, i) {
+    const li = document.createElement('li')
+    li.className = 'pill-slot'
+    li.dataset.index = String(i)
+    const a = document.createElement('a')
+    a.className = 'pill'
+    a.href = it.href
+    if (it.external) {
+      a.target = '_blank'
+      a.rel = 'noopener noreferrer'
+    }
+    const name = document.createElement('span')
+    name.className = 'pill__name'
+    name.textContent = it.name
+    a.append(name)
+    li.append(a)
+    return li
+  }
+
+  // Replace the whole stack with a section's names, keeping the three-copy
+  // layout, and put the centre line on its first one.
+  function rebuildReel(slug) {
+    items = SECTIONS_DATA[slug].items
+    total = items.length
+    reelSection = slug
+    const real = items.map(buildSlot)
+    trackEl.replaceChildren(...real.map(cloneSlot), ...real, ...real.map(cloneSlot))
+    slotEls = Array.from(trackEl.children)
+    pos = target = dragStartPos = total
+    vel = 0
+    near = -1
+    paintedLo = 0
+    paintedHi = -1
+    lastAuto = performance.now()
+    setNear(total)
+    paintList()
+  }
+
+  let reelSwapTimer = 0
+  // The live way to change section on the phone: the list slides off in the
+  // direction of travel as it fades, then the new section's list arrives
+  // from the other side. Latest request wins.
+  function swapReel(slug, animate) {
+    if (!reelRaf) return // the reel isn't what's showing; startReel catches up
+    if (!animate) {
+      rebuildReel(slug)
+      return
+    }
+    const dir = SECTION_ORDER.indexOf(slug) >= SECTION_ORDER.indexOf(reelSection) ? 1 : -1
+    reelEl.style.setProperty('--swap-dir', String(dir))
+    reelEl.classList.add('is-swapping')
+    clearTimeout(reelSwapTimer)
+    reelSwapTimer = setTimeout(() => {
+      rebuildReel(currentSection)
+      // Come in from the opposite side: move there with no transition, then
+      // release.
+      reelEl.style.transition = 'none'
+      reelEl.style.setProperty('--swap-dir', String(-dir))
+      void reelEl.offsetWidth
+      reelEl.style.transition = ''
+      reelEl.classList.remove('is-swapping')
+    }, 200)
+  }
+
+  // --- the list ----------------------------------------------------------
+  function setBackdrop(item) {
+    if (item === bgItem) return
+    bgItem = item
+    cellAccent = item.color
+    const show = bgVisible === bgAEl ? bgBEl : bgAEl
+    show.style.setProperty('--bg-accent', item.color)
+    show.style.opacity = '1'
+    bgVisible.style.opacity = '0'
+    bgVisible = show
+  }
+
+  function setNear(n) {
+    if (n === near) return
+    if (near >= 0) slotEls[near].classList.remove('is-near')
+    near = n
+    slotEls[n].classList.add('is-near')
+    setBackdrop(items[((n % total) + total) % total])
+    fitCell()
+  }
+
+  function opacityFor(d) {
+    if (d <= 1) return 1 - 0.5 * d
+    if (d <= 4) return 0.5 - 0.12 * (d - 1)
+    return 0.12
+  }
+
+  function paintList() {
+    const lo = Math.max(0, Math.floor(pos) - 6)
+    const hi = Math.min(slotEls.length - 1, Math.ceil(pos) + 6)
+    for (let i = paintedLo; i <= paintedHi; i++) if (i < lo || i > hi) slotEls[i].style.opacity = ''
+    for (let i = lo; i <= hi; i++) slotEls[i].style.opacity = opacityFor(Math.abs(i - pos)).toFixed(3)
+    paintedLo = lo
+    paintedHi = hi
+    trackEl.style.transform = `translateY(${(-(pos + 0.5) * pitch).toFixed(2)}px)`
+  }
+
+  // Keep pos inside the middle copy by shifting a whole copy at a time -
+  // the copies are identical, so this never shows.
+  function wrapPos() {
+    if (pos >= 2 * total) {
+      pos -= total
+      target -= total
+      dragStartPos -= total
+      if (near >= 0) setNear(near - total)
+    } else if (pos < total) {
+      pos += total
+      target += total
+      dragStartPos += total
+      if (near >= 0) setNear(near + total)
+    }
+  }
+
+  let dragging = false
+  let dragStartY = 0
+  let dragStartPos = 0
+  let dragY = 0
+  let dragPrevY = 0
+  let dragPrevT = 0
+  let dragVel = 0 // px per ms, screen-down positive
+  let suppressClick = false
+
+  function reelFrame(ts) {
+    reelRaf = requestAnimationFrame(reelFrame)
+    if (reelLast == null) reelLast = ts
+    const dt = Math.min(0.05, (ts - reelLast) / 1000)
+    reelLast = ts
+    const animate = !reducedQuery.matches
+    idleCheck(ts)
+    if (leanBack && !document.hidden && animate && !dragging && ts - lastAuto > AUTO_MS) {
+      target += 1
+      lastAuto = ts
+    }
+    if (dragging) {
+      const want = dragStartPos + (dragStartY - dragY) / pitch
+      vel = (want - pos) * DRAG_FOLLOW
+      pos += vel * dt
+    } else {
+      const c = 2 * LIST_ZETA * Math.sqrt(LIST_K)
+      vel += (LIST_K * (target - pos) - c * vel) * dt
+      pos += vel * dt
+      if (Math.abs(target - pos) < 0.0005 && Math.abs(vel) < 0.002) {
+        pos = target
+        vel = 0
+      }
+    }
+    wrapPos()
+    setNear(Math.round(pos))
+    paintList()
+    stepCell(dt, vel * pitch, animate)
+    drawCell()
+  }
+
+  function startReel() {
+    if (reelRaf) return
+    // The section may have changed while the reel was off screen.
+    if (reelSection !== currentSection) rebuildReel(currentSection)
+    layoutReel()
+    reelLast = null
+    lastAuto = performance.now()
+    reelRaf = requestAnimationFrame(reelFrame)
+  }
+  function stopReel() {
+    if (!reelRaf) return
+    cancelAnimationFrame(reelRaf)
+    reelRaf = 0
+  }
+
+  function touched() {
+    activity()
+  }
+
+  // Swipes drive the list by hand (touch-action: none on .reel hands every
+  // vertical drag to these instead of the page): while the finger is down
+  // the list follows it with lag; on release it settles onto the nearest
+  // slot, or one further along if the finger was still moving. A tap still
+  // clicks the name's link; a drag that ends on one must not.
+  // No pointer capture here: a captured pointer's click lands on the
+  // capturing element, which would swallow a tap on a name's link. The
+  // window-level listeners catch a finger that lifts off the reel instead.
+  reelEl.addEventListener('pointerdown', (e) => {
+    dragging = true
+    dragStartY = dragY = dragPrevY = e.clientY
+    dragStartPos = pos
+    dragPrevT = e.timeStamp
+    dragVel = 0
+    touched(performance.now())
+  })
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return
+    dragY = e.clientY
+    const dtms = e.timeStamp - dragPrevT
+    if (dtms > 0) dragVel = (dragY - dragPrevY) / dtms
+    dragPrevY = dragY
+    dragPrevT = e.timeStamp
+  })
+  function endDrag() {
+    if (!dragging) return
+    dragging = false
+    const moved = dragStartY - dragY
+    // Throw: a still-moving finger carries it one more slot at most - thick
+    // liquid doesn't fling - and a finger that paused before lifting
+    // carries nothing (its last measured velocity is stale).
+    if (performance.now() - dragPrevT > 80) dragVel = 0
+    const carry = Math.max(-1, Math.min(1, (-dragVel * 1000) / pitch / 6))
+    const base = Math.round(pos)
+    target = Math.max(base - 1, Math.min(base + 1, Math.round(pos + carry)))
+    suppressClick = Math.abs(moved) > 10
+    touched(performance.now())
+  }
+  window.addEventListener('pointerup', endDrag)
+  window.addEventListener('pointercancel', endDrag)
+  reelEl.addEventListener(
+    'click',
+    (e) => {
+      if (suppressClick) {
+        e.preventDefault()
+        suppressClick = false
+      }
+    },
+    true,
+  )
+  let wheelAcc = 0
+  let wheelLock = 0
+  reelEl.addEventListener(
+    'wheel',
+    (e) => {
       e.preventDefault()
-      cycleTo((homeCurrent + 1) % items.length)
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-      e.preventDefault()
-      cycleTo((homeCurrent - 1 + items.length) % items.length)
+      const now = performance.now()
+      touched(now)
+      if (now < wheelLock) return
+      wheelAcc += e.deltaY
+      if (Math.abs(wheelAcc) > 40) {
+        target = Math.round(pos) + (wheelAcc > 0 ? 1 : -1)
+        wheelAcc = 0
+        wheelLock = now + 450
+      }
+    },
+    { passive: false },
+  )
+  // Keyboard: tabbing onto a name centres it and holds the auto-advance.
+  trackEl.addEventListener('focusin', (e) => {
+    const slot = e.target.closest('.pill-slot')
+    if (!slot || slot.getAttribute('aria-hidden') === 'true') return
+    activity()
+    target = total + Number(slot.dataset.index)
+  })
+  new ResizeObserver(() => {
+    if (reelRaf) layoutReel()
+  }).observe(reelEl)
+
+  // ======================================================================
+  // Which section is showing
+  // ======================================================================
+  // The nav links are real pages, so everything here is an enhancement:
+  // without JS, or under reduced motion, a click simply navigates.
+  let currentSection = 'apps'
+  const navEl = document.getElementById('homeSections')
+  const navLinks = Array.from(navEl.querySelectorAll('[data-section]'))
+
+  function markNav(slug) {
+    for (const a of navLinks) {
+      if (a.dataset.section === slug) a.setAttribute('aria-current', 'true')
+      else a.removeAttribute('aria-current')
+    }
+  }
+
+  function goSection(slug, { animate = true, updateUrl = true } = {}) {
+    if (!SECTIONS_DATA[slug] || slug === currentSection) return
+    currentSection = slug
+    markNav(slug)
+    if (updateUrl) history.replaceState(null, '', slug === 'apps' ? location.pathname + location.search : `#${slug}`)
+    if (mobileQuery.matches) return swapReel(slug, animate)
+    // The conveyor isn't running (first paint, or it is stopped): syncConveyor
+    // sets it straight when it starts.
+    if (!rafId) return
+    if (!animate || reducedQuery.matches) return snapToSection(slug)
+    // Pan across to the stream next door (a new request mid-pan simply
+    // re-aims the pan from where the view is).
+    switchStream(SECTION_ORDER.indexOf(slug))
+  }
+
+  navEl.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-section]')
+    if (!a) return
+    // Reduced motion, or a modified click (new tab etc.): plain navigation.
+    if (reducedQuery.matches || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    goSection(a.dataset.section)
+  })
+  window.addEventListener('hashchange', () => {
+    const slug = location.hash.slice(1)
+    goSection(SECTIONS_DATA[slug] ? slug : 'apps', { updateUrl: false })
+  })
+  // A shared #section link lands on that section with no flight.
+  {
+    const slug = location.hash.slice(1)
+    if (SECTIONS_DATA[slug] && slug !== 'apps') goSection(slug, { animate: false, updateUrl: false })
+  }
+
+  // ======================================================================
+  // Which scene is live
+  // ======================================================================
+  function syncScenes() {
+    const isMobile = mobileQuery.matches
+    sceneDesktopEl.setAttribute('aria-hidden', String(isMobile))
+    sceneMobileEl.setAttribute('aria-hidden', String(!isMobile))
+    syncConveyor()
+    if (isMobile) startReel()
+    else stopReel()
+  }
+  mobileQuery.addEventListener('change', syncScenes)
+  reducedQuery.addEventListener('change', syncScenes)
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      lastTs = null
+      reelLast = null
     }
   })
-</script>
-
-<script type="application/json" id="rosterData" set:html={JSON.stringify(items)} />
-
-<script>
-  // The home backdrop, painted by the same engine as /tools/texture-background.
-  //
-  // Values follow the owner's reference settings: linear fill, 135 degrees,
-  // grain at 40, scale 1.0x, no vignette. The palette is derived per product
-  // from its roster accent so every cell gets a version of that look.
-  //
-  // Motion is 'drift', not the reference's 'rotate', and this is a deliberate
-  // departure: a rotating linear gradient swings its saturated end through a
-  // full circle, so once per cycle the darkest corner passes under the
-  // wordmark and the product title and takes their contrast with it. Drift
-  // translates the gradient instead of spinning it, so the accent corner stays
-  // put (top-right, over empty space) and the white end stays under the type.
-  // If the swing is wanted anyway, this is a one-word change to 'rotate'.
-  import { mountTextureBackdrop, REFERENCE_STOPS } from '@asoc/kit/texture.js'
-
-  const card = document.querySelector('.home-card')
-  const rosterEl = document.getElementById('rosterData')
-
-  if (card && rosterEl) {
-    const roster = JSON.parse(rosterEl.textContent)
-    const backdrop = mountTextureBackdrop(card, {
-      accent: roster[0]?.color || '#c98a3d',
-      fill: 'linear',
-      angle: 135,
-      stops: REFERENCE_STOPS,
-      texType: 'grain',
-      grain: 40,
-      scale: 10,
-      vig: 0,
-      motion: 'drift',
-      speed: 22,
-    })
-    document.addEventListener('asoc:accent', (e) => backdrop.setAccent(e.detail.color))
-  }
+  syncScenes()
 </script>
 
 <script>
   // Search - client-side fuzzy match over the same roster data, no backend.
   // No server, no third-party API - Fuse.js fuzzy-matches the roster data
   // that's already bundled into this page at build time, entirely client-side.
-  // A separate, normally-bundled script from the carousel logic above:
-  // `define:vars` scripts are opted out of Vite's bundling (so the browser
-  // can't resolve a bare "fuse.js" import), so `items` comes in via a JSON
-  // data island instead, read at runtime rather than injected at build time.
   import Fuse from 'fuse.js'
 
   const items = JSON.parse(document.getElementById('rosterData').textContent)
@@ -746,7 +2333,8 @@ const initialThumbs = items.slice(1).map((it, i) => ({ ...it, idx: i + 1 }))
   const fuse = new Fuse(items, {
     keys: [
       { name: 'name', weight: 2 },
-      { name: 'tissue', weight: 1 },
+      { name: 'sectionLabel', weight: 1 },
+      { name: 'kicker', weight: 1 },
       { name: 'oneLiner', weight: 1 },
     ],
     threshold: 0.35,
@@ -755,22 +2343,26 @@ const initialThumbs = items.slice(1).map((it, i) => ({ ...it, idx: i + 1 }))
 
   let activeIndex = -1
 
+  // Text from the page's own data or the visitor's own typing goes into
+  // innerHTML below, so it is escaped first.
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+
   function renderResults(query) {
     const results = query.trim() ? fuse.search(query, { limit: 8 }).map((r) => r.item) : items.slice(0, 8)
     activeIndex = -1
     if (results.length === 0) {
-      searchResultsEl.innerHTML = `<li class="search-empty">No apps match "${query}"</li>`
+      searchResultsEl.innerHTML = `<li class="search-empty">No results for \u201c${esc(query)}\u201d</li>`
       return
     }
     searchResultsEl.innerHTML = results
       .map(
         (it, i) => `
       <li>
-        <a class="search-result" data-index="${i}" href="${it.href}"${it.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>
-          <span class="search-result-swatch" style="background:${it.color}"></span>
+        <a class="search-result" data-index="${i}" href="${esc(it.href)}"${it.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>
+          <span class="search-result-swatch" style="background:${esc(it.color)}"></span>
           <span class="search-result-text">
-            <span class="search-result-name">${it.name}</span>
-            <span class="search-result-meta">${it.tissue} &middot; ${it.status}</span>
+            <span class="search-result-name">${esc(it.name)}</span>
+            <span class="search-result-meta">${esc(it.sectionLabel)} &middot; ${esc(it.status || it.kicker)}</span>
           </span>
         </a>
       </li>`,
