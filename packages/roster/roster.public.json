@@ -203,28 +203,12 @@
       ]
     },
     {
-      "slug": "hyle",
-      "name": "Hyle",
-      "tissue": "connective-tissue",
-      "type": "D",
-      "status": "live",
-      "accent": "#4A4A55",
-      "oneLiner": "The house design system. State is shown by how a material behaves, never said in words.",
-      "isHub": false,
-      "repo": "mbaliga/Hyle-Design-System",
-      "imagery": "hyle",
-      "ctaLabel": "See the system",
-      "ctaUrl": "https://github.com/mbaliga/Hyle-Design-System",
-      "kind": "design-system"
-    },
-    {
       "slug": "hyle-deco",
       "name": "Hyle Deco",
       "tissue": "connective-tissue",
       "type": "D",
       "status": "live",
       "accent": "#C77DFF",
-      "parent": "hyle",
       "oneLiner": "A hairline display face for interfaces where one thin line of light has to carry the whole identity.",
       "isHub": false,
       "web": {

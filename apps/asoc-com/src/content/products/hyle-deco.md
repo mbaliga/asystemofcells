@@ -52,6 +52,6 @@ ownerNotes:
   - No product imagery exists. The manifest has no entries for the hyle-deco imagery key. A web-lane capture of the .deco-specimen blocks on /hyle-fonts (dark scheme) would fill it, labelled Web.
   - The page-view counting line for /hyle-fonts was not checked. The never-happens lines make no claim about it.
 ---
-Hyle Deco is part of the Hyle type system. The Fonts page shows both styles set in the real files, and carries the downloads.
+Hyle Deco is the first face of what is becoming the Hyle font family. The Fonts page shows both styles set in the real files, and carries the downloads.
 
 The Regular outlines are kept as a UFO source. The Italic exists only as a compiled TTF. This page does not claim a reproducible build or Google Fonts acceptance.
