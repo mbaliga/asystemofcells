@@ -46,6 +46,8 @@
 import { getVisibleRoster, displayName, cellHref, TISSUES } from '@asoc/roster'
 import { SECTIONS, getSectionItems, tileOf } from '@asoc/roster/sections'
 import { getCabinetItems, kickerOf, STATUS_LABEL } from '../lib/cabinet.js'
+import { getImage } from 'astro:assets'
+import { getHero } from '@asoc/roster/screens'
 
 const tissueLabel = Object.fromEntries(TISSUES.map((t) => [t.slug, t.label]))
 const statusLabel = { live: 'Live', beta: 'Beta', soon: 'Soon', building: 'Building' }
@@ -69,6 +71,27 @@ const appTiles = getVisibleRoster().map((cell) => ({
   placeholder: false,
   empty: false,
 }))
+
+// The cards are clear: no pane, no tint. What shows on a card is the product's
+// own picture. A render, poster or screenshot (the product's hero in
+// screenshots/manifest.json) wins; failing that its logo, alone; failing that,
+// a plain organic cell mark in its accent (drawn in CSS). Sized here, at build
+// time, so each card is one small image.
+const logoFiles = import.meta.glob('../assets/logos/*.png', { eager: true, import: 'default' })
+const screenFiles = import.meta.glob('/src/assets/screens/**/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' })
+const cellBySlug = Object.fromEntries(getVisibleRoster().map((c) => [c.slug, c]))
+async function artFor(cell) {
+  const hero = getHero(cell.imagery || cell.slug)
+  const heroFile = hero && screenFiles['/' + String(hero.src).split('apps/asoc-com/')[1]]
+  if (heroFile) return { kind: 'render', src: (await getImage({ src: heroFile, width: 720, format: 'webp' })).src }
+  const logo = logoFiles[`../assets/logos/${cell.slug}.png`]
+  if (logo) return { kind: 'logo', src: (await getImage({ src: logo, width: 360, format: 'webp' })).src }
+  return null
+}
+for (const t of appTiles) {
+  const cell = cellBySlug[t.key]
+  t.art = cell ? await artFor(cell) : null
+}
 
 // A non-product tile for the in-browser generators. It rides the same
 // conveyor/reel as any cell and points at the /tools hub, not a roster slug.
@@ -242,7 +265,9 @@ const lanes = LANES.map((lane, k) => {
             aria-label={`${lane.item.kicker}: ${lane.item.name}`}
             tabindex="-1"
             style={lane.style}
-          ></a>
+          >{lane.item.art
+            ? <img class={`flow-card__img flow-card__img--${lane.item.art.kind}`} src={lane.item.art.src} alt="" decoding="async" />
+            : <span class="flow-card__mark"></span>}</a>
         ))}
       </div>
 
@@ -546,34 +571,33 @@ const lanes = LANES.map((lane, k) => {
     width: calc(var(--card-h) * var(--scale) * var(--aspect));
     transform: translate(calc(-50% + var(--card-h) * var(--kx)), calc(-50% + var(--card-h) * var(--ky)))
       rotate(var(--r));
-    background: var(--accent);
+    /* Clear: the card is only its picture, with no pane behind it. */
+    background: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-decoration: none;
     will-change: transform;
   }
-  @supports (color: oklch(from red l c h)) {
-    .flow-card {
-      /* Lift dark accents (slate, olive) to a minimum lightness so every
-         pane reads as lit glass rather than a dark hole in the black. */
-      --glass: oklch(from var(--accent) max(l, 0.74) c h);
-      background:
-        radial-gradient(140% 100% at 4% 0%, rgb(255 255 255 / 0.2) 0%, rgb(255 255 255 / 0.05) 44%, rgb(255 255 255 / 0) 72%),
-        linear-gradient(180deg, oklch(from var(--glass) l c h / 0.72) 0%, oklch(from var(--glass) l c h / 0.5) 100%);
-      -webkit-backdrop-filter: blur(6px) saturate(1.4);
-      backdrop-filter: blur(6px) saturate(1.4);
-      box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.7),
-        inset 1px 0 0 rgb(255 255 255 / 0.34),
-        inset 0 -1px 0 rgb(255 255 255 / 0.1),
-        inset -1px 0 0 rgb(255 255 255 / 0.06),
-        inset 0 0 30px rgb(255 255 255 / 0.07),
-        0 40px 90px -40px oklch(from var(--glass) l c h / 0.6);
-    }
+  .flow-card__img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 22px 34px rgb(0 0 0 / 0.28));
   }
-  @media (prefers-reduced-transparency: reduce) {
-    .flow-card {
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
+  /* A logo on its own sits at logo size, not blown up to the card. */
+  .flow-card__img--logo {
+    width: 66%;
+    height: auto;
+  }
+  /* No picture and no logo yet: one soft organic cell in the accent. */
+  .flow-card__mark {
+    width: 52%;
+    aspect-ratio: 1;
+    border-radius: 58% 42% 55% 45% / 47% 57% 43% 53%;
+    background: radial-gradient(120% 120% at 28% 22%, color-mix(in srgb, var(--accent) 55%, #fff) 0%, var(--accent) 62%);
+    opacity: 0.9;
   }
   .flow-card:focus-visible {
     outline: 2px solid var(--home-ink);
@@ -1403,6 +1427,27 @@ const lanes = LANES.map((lane, k) => {
   )
   for (const ev of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'focusin']) window.addEventListener(ev, activity, { passive: true, capture: true })
 
+  // What a card shows: the product's picture, else its logo, else a plain
+  // cell mark in its accent (see the frontmatter). Children are replaced, and
+  // every picture is warmed below so a lap change never waits on the network.
+  function applyArt(el, item) {
+    el.replaceChildren()
+    if (item.art) {
+      const img = document.createElement('img')
+      img.className = `flow-card__img flow-card__img--${item.art.kind}`
+      img.src = item.art.src
+      img.alt = ''
+      img.decoding = 'async'
+      el.append(img)
+    } else {
+      const m = document.createElement('span')
+      m.className = 'flow-card__mark'
+      el.append(m)
+    }
+  }
+  const warmed = []
+  for (const slug of SECTION_ORDER) for (const it of SECTIONS_DATA[slug].items) if (it.art) { const i = new Image(); i.src = it.art.src; warmed.push(i) }
+
   function applyLink(el, item) {
     // An empty section's tiles are plain glass: no destination, so no href
     // (never '#').
@@ -1588,6 +1633,7 @@ const lanes = LANES.map((lane, k) => {
         const item = st.items[mod(k + lap * n, st.total)]
         st.item[k] = item
         applyLink(el, item)
+        applyArt(el, item)
         el.style.setProperty('--accent', item.color)
       }
       // The pan moves the lanes of nearer depth a little further than the far
