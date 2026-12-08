@@ -393,6 +393,26 @@ const lanes = LANES.map((lane, k) => {
     --home-hairline: rgba(240, 237, 230, 0.14);
   }
 
+  /* Daytime: set by scripts/daytheme.js (dark from civil dusk to sunrise,
+     light otherwise). Lean-back is always the dark, black-ground mode. */
+  html[data-theme='light'] body {
+    background: #f4f1ea;
+  }
+  html[data-theme='light'] [data-page='home'] {
+    --home-bg: #f4f1ea;
+    --home-ink: #17171a;
+    --home-muted: rgba(23, 23, 26, 0.62);
+    --home-panel: #ffffff;
+    --home-hairline: rgba(23, 23, 26, 0.16);
+  }
+  html[data-theme='light'] .home-outer.is-leanback {
+    --home-bg: #000;
+    --home-ink: #f0ede6;
+    --home-muted: rgba(240, 237, 230, 0.58);
+    --home-panel: #16161a;
+    --home-hairline: rgba(240, 237, 230, 0.14);
+  }
+
   .home-outer {
     min-height: 100vh;
     display: flex;
