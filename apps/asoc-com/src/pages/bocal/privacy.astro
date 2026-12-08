@@ -1,0 +1,124 @@
+---
+import SimplePageLayout from '../../layouts/SimplePageLayout.astro'
+---
+<SimplePageLayout
+  title="Bocal privacy policy: asystemofcells"
+  description="Bocal has no accounts, no ads, no analytics and no internet permission. Your playing is analysed on your device and never uploaded."
+>
+  <p class="eyebrow">Bocal · Privacy policy</p>
+  <h1>Bocal stays on your phone.</h1>
+  <p class="meta-line">Last updated 4 November 2026.</p>
+<p>Bocal is a music practice app for woodwinds, harmonica, guitar and vocals (package
+<code>com.asoc.bocal</code>), made by A System of Cells. It listens to you play or sing, so this policy
+is specific about what happens to that audio.</p>
+<h2>The short version</h2>
+<p>Bocal has no accounts, no advertising, no analytics and no tracking, and the app does not ask
+for the internet permission. <strong>Your playing is analysed in real time on your device and is
+never uploaded.</strong> If you choose to record a take, it stays on your device unless you export it
+yourself.</p>
+<h2>The microphone</h2>
+<p>Bocal listens through your microphone to detect pitch and analyse your tone. That is how a
+tuner works, and it is the core function of the app.</p>
+<ul>
+<li>Audio is processed <strong>as it arrives</strong>, on your device. The tuner and the live analysis views
+  keep no audio. When a tuner session ends (you stop it, leave the Tune screen or switch apps)
+  and the tuner has locked onto at least 15 pitch readings (about half a second of steady
+  sound), Bocal saves a short summary on your device: the date and time, how long the tuner was
+  listening, which notes were detected, and overall figures for how far from pitch you were. It
+  is used for your practice history and skill rating.</li>
+<li><strong>Recording starts only when you press Record take</strong>, on the Analyze screen (after Start
+  analysis) or the Vocal screen. On the Analyze screen you can also import an audio file you
+  choose (under 32 MiB); it is copied into the same library. The Transcribe panel can read an
+  audio file you choose too; that is analysed on your device and is not saved. A recorded take
+  stops when you press Finish take (or Stop analysis on the Analyze screen), after 10 minutes
+  (or at the recording size limit), if the
+  microphone is interrupted, or if you leave the screen or switch apps, and what was recorded
+  so far is kept. The library holds up to 12 takes, and Bocal never deletes a take on its
+  own.</li>
+<li>Takes are saved in the app's private storage on your device (the browser storage inside the
+  app, IndexedDB), so they survive closing the app. If that storage fails, a take is kept only
+  while you stay on that screen, and the app tells you to export it before you leave.</li>
+<li>You can rename, export (the Analyze screen calls this Download) and delete the takes Bocal
+  lists, and add tags and notes to them on the Analyze screen. Deleting asks you to confirm.
+  Uninstalling Bocal removes them. A file you export goes where you choose and is not removed
+  by uninstalling.</li>
+<li>Bocal stops listening when you leave the app, and does not start again until you ask.
+  You can revoke the microphone permission at any time in Android's settings.</li>
+</ul>
+<h2>What else is stored, and where</h2>
+<p>In the app's private storage on your device: your settings and preferences, your practice log
+and weekly goal, saved practice-session times and lengths, your practice checklist ticks, the
+tuning summaries above, the results of fingering checks and rhythm taps (the figures your skill
+rating is calculated from), a lesson note, a coach plan (names, focus, assignment and check-in
+date) if you type one, song titles you add, equipment notes, saved exercises, melodies,
+metronome presets and sequences, your vocal range, and your takes with their tags and notes.
+Some lists keep only the most recent entries and drop the oldest once full.</p>
+<p>Bocal does not add any encryption of its own to this data. It is protected only by Android's
+app sandbox and, on devices where it is switched on, Android's device storage encryption.
+The app turns off Android's cloud backup, so Android Auto Backup does not copy this data to
+your Google account. It does not configure Android's phone-to-phone transfer, and on
+some devices that transfer can still carry app data to a new phone.</p>
+<p><strong>Keeping and deleting.</strong> You can delete individual takes, practice-log entries, saved
+exercises, melodies, metronome presets and sequences, equipment notes, and clear your vocal
+range, inside the app. There is no delete-all button, and some items cannot be removed in the
+app: the lesson note and the coach plan (you can only overwrite them), song titles, saved
+sessions, and the saved tuning summaries, fingering checks and rhythm-tap results that the
+skill rating is calculated from (deleting a practice-log entry does not remove them). A saved
+take that the app cannot read is not listed and cannot be deleted in the app. Removing
+everything is done with Android's Clear storage for Bocal, or by uninstalling. Neither removes
+files you exported.</p>
+<h2>What is sent off your device, and to whom</h2>
+<p><strong>Nothing, by Bocal.</strong> The app has no internet permission, loads nothing from the web, and
+contains no analytics or advertising code.</p>
+<p>A few things you tap hand over to another app, which then has its own policy:</p>
+<ul>
+<li>A credit or source link opens in your browser or another app (the sites linked are
+  sketchfab.com, creativecommons.org, cgtrader.com, yamaha.com and legere.com).</li>
+<li>The Privacy policy link in Settings, and in the first-run guide, opens this page
+(asystemofcells.com/bocal/privacy) in your browser.</li>
+<li>If your Android System WebView is too old or cannot be read, Bocal shows a screen whose
+  Update WebView button opens the Google Play page for Android System WebView (in the Play
+  Store app, or in your browser if that app is missing).</li>
+<li>The buttons that save a file (Export on Vocal takes, MIDI, MusicXML and your own exercises,
+  Download on Analyze takes, and Share my progress) open Android's own save-file screen, and
+  Share the notes may open a share sheet instead, so you pick where a file goes. That can be
+  a cloud-backed folder, in which case that service handles the file.</li>
+</ul>
+<p>Android System WebView, which runs the app's screens, is a part of Android with its own
+settings and policies. Bocal adds nothing to it.</p>
+<h2>Permissions, and why each exists</h2>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RECORD_AUDIO</code></td>
+<td>To hear the note you play or sing, so the app can show your pitch and tone. Analysed live; recorded only when you press Record take, and only to your device.</td>
+</tr>
+<tr>
+<td><code>VIBRATE</code></td>
+<td>Granted at install. Used only when you turn on the metronome's Feel the beat switch, which is off each time you open that screen.</td>
+</tr>
+</tbody>
+</table>
+<p>The app asks for no location, contacts, storage, camera or network permission.</p>
+<h2>Children</h2>
+<p>Bocal is a general music practice app, is not directed at children, and A System of Cells
+collects no personal information from anyone, including children.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the "Last updated" date above changes with it, and the revised policy
+is published at this same URL.</p>
+<h2>Contact</h2>
+<p>Bocal is made by <strong>A System of Cells</strong>. Questions about this policy or the app:
+bocal@asystemofcells.com</p>
+</SimplePageLayout>
+
+<style is:global>
+  .simple-content table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.95em; }
+  .simple-content th, .simple-content td { border-bottom: 1px solid var(--rule, #ddd); padding: 0.5em 0.6em; text-align: left; vertical-align: top; }
+  .simple-content code { font-size: 0.92em; }
+</style>

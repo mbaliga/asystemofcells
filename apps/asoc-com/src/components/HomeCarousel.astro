@@ -43,7 +43,7 @@
 // Swipe/wheel step it by hand; touching it pauses the auto-advance.
 //
 // No texture/grain anywhere any more: flat colour, soft light, crisp edges.
-import { getVisibleRoster, displayName, TISSUES } from '@asoc/roster'
+import { getVisibleRoster, displayName, cellHref, TISSUES } from '@asoc/roster'
 import { SECTIONS, getSectionItems, tileOf } from '@asoc/roster/sections'
 import { getCabinetItems, kickerOf, STATUS_LABEL } from '../lib/cabinet.js'
 
@@ -63,7 +63,7 @@ const appTiles = getVisibleRoster().map((cell) => ({
   status: statusLabel[cell.status] || cell.status,
   oneLiner: cell.oneLiner,
   color: cell.accent,
-  href: cell.isHub ? cell.hubUrl : `/${cell.slug}`,
+  href: cellHref(cell),
   external: !!cell.isHub,
   image: null,
   placeholder: false,
@@ -389,6 +389,26 @@ const lanes = LANES.map((lane, k) => {
     --home-ink: #f0ede6;
     --home-muted: rgba(240, 237, 230, 0.58);
     --home-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --home-panel: #16161a;
+    --home-hairline: rgba(240, 237, 230, 0.14);
+  }
+
+  /* Daytime: set by scripts/daytheme.js (dark from civil dusk to sunrise,
+     light otherwise). Lean-back is always the dark, black-ground mode. */
+  html[data-theme='light'] body {
+    background: #f4f1ea;
+  }
+  html[data-theme='light'] [data-page='home'] {
+    --home-bg: #f4f1ea;
+    --home-ink: #17171a;
+    --home-muted: rgba(23, 23, 26, 0.62);
+    --home-panel: #ffffff;
+    --home-hairline: rgba(23, 23, 26, 0.16);
+  }
+  html[data-theme='light'] .home-outer.is-leanback {
+    --home-bg: #000;
+    --home-ink: #f0ede6;
+    --home-muted: rgba(240, 237, 230, 0.58);
     --home-panel: #16161a;
     --home-hairline: rgba(240, 237, 230, 0.14);
   }

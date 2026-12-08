@@ -47,6 +47,8 @@ for (const c of roster.cells || []) {
   if (c.model !== undefined && c.model !== 'freemium') fail(`${w}: model must be "freemium"`)
   if (c.kind !== undefined && !KINDS.includes(c.kind)) fail(`${w}: bad kind "${c.kind}"`)
   if (c.imagery !== undefined && !isStr(c.imagery)) fail(`${w}: imagery must be a string`)
+  if (c.path !== undefined && !(isStr(c.path) && /^\/[a-z0-9/-]*\/$/.test(c.path))) fail(`${w}: path must be a site path with a trailing slash, like /alloy/forge/`)
+  if (c.platform !== undefined && c.platform !== 'web') fail(`${w}: platform must be "web" (omit it for an Android app)`)
   imageryKeys.add(c.imagery || c.slug)
   if (c.install !== undefined) {
     if (typeof c.install !== 'object' || c.install === null || Array.isArray(c.install)) fail(`${w}: install must be an object`)
@@ -63,7 +65,7 @@ for (const c of roster.cells || []) {
   if (c.leaves !== undefined && !(c.leaves && isStr(c.leaves.heading) && isStr(c.leaves.body))) {
     fail(`${w}: leaves needs heading and body`)
   }
-  for (const f of ['privacyUrl', 'ctaUrl', 'readerUrl']) if (c[f] !== undefined && !isUri(c[f])) fail(`${w}: ${f} is not a URL`)
+  for (const f of ['privacyUrl', 'termsUrl', 'ctaUrl', 'readerUrl']) if (c[f] !== undefined && !isUri(c[f])) fail(`${w}: ${f} is not a URL`)
   if (c.hubUrl !== undefined && !isHttp(c.hubUrl)) fail(`${w}: hubUrl must be an http(s) URL`)
   if (c.isHub && !c.hubUrl) fail(`${w}: a hub cell needs hubUrl`)
   if (c.verify !== undefined && !(Array.isArray(c.verify) && c.verify.every((v) => typeof v === 'string'))) {

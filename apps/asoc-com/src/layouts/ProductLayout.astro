@@ -15,6 +15,7 @@
 // forms, canvases, workers and fetches (docs/handoff/tools/check-analytics-boundary.sh).
 import { Image } from 'astro:assets'
 import WingLayout from './WingLayout.astro'
+import ExtensionWall from '../components/ExtensionWall.astro'
 import CellMark from '@asoc/kit/CellMark.astro'
 import Provenance from '@asoc/kit/Provenance.astro'
 import { cellCta, displayName as nameOf, installLinks, STATUS_MEANING } from '@asoc/roster'
@@ -22,7 +23,8 @@ import { getHero, getScreens } from '@asoc/roster/screens'
 
 // The app's logo, when assets/logos/<slug>.png exists (brand/logos/index.json lists which do).
 const logos = import.meta.glob('../assets/logos/*.png', { eager: true, import: 'default' })
-const logo = logos[`../assets/logos/${Astro.props.cell.slug}.png`]
+// A cell with a `parent` and no logo of its own shows the parent's (Alloy Forge shows the Alloy mark).
+const logo = logos[`../assets/logos/${Astro.props.cell.slug}.png`] || logos[`../assets/logos/${Astro.props.cell.parent}.png`]
 
 const { cell, product, title: pageTitle, description } = Astro.props
 const displayName = nameOf(cell)
@@ -146,8 +148,8 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: displayName,
-  applicationCategory: 'MobileApplication',
-  operatingSystem: 'Android',
+  applicationCategory: cell.platform === 'web' ? 'DesignApplication' : 'MobileApplication',
+  operatingSystem: cell.platform === 'web' ? 'Any (runs in a web browser)' : 'Android',
   description: copy.headline || cell.oneLiner,
 }
 // Only when the app is really on Google Play (02 section 7). No price is
@@ -169,6 +171,8 @@ const hasBody = Astro.slots.has('default')
   analytics
 >
   <Fragment slot="hero">
+    <div class="product-hero-wrap">
+    {copy.extensionWall && <ExtensionWall set={copy.extensionWall} />}
     <div class="product-hero">
       {logo && <Image class="product-logo" src={logo} alt="" width={96} height={96} loading="eager" />}
       <h1>{displayName}</h1>
@@ -180,6 +184,7 @@ const hasBody = Astro.slots.has('default')
       <p class="product-headline">{copy.headline}</p>
       {copy.lede && <p class="product-lede">{copy.lede}</p>}
       <div class="product-cta">
+        {copy.extensionWall && <a class="btn btn--ghost" href="/tools/viewer/">Open a file you can't open</a>}
         {readerUrl && <a class="btn btn--primary" href={readerUrl}>{readerLabel}</a>}
         {primaryCta && (
           <a
@@ -199,6 +204,7 @@ const hasBody = Astro.slots.has('default')
       )}
       {/* The roster's 'building' meaning promises a repository link; show it only when the product file names a repo. */}
       {!primaryCta && !readerUrl && (cell.status !== 'building' || copy.openSource?.repo) && <p class="product-status-line">{STATUS_MEANING[cell.status]}</p>}
+    </div>
     </div>
   </Fragment>
 
@@ -380,6 +386,7 @@ const hasBody = Astro.slots.has('default')
   </section>
 
   {cell.privacyUrl && <a slot="footer-links" href={cell.privacyUrl}>{displayName} privacy</a>}
+  {cell.termsUrl && <a slot="footer-links" href={cell.termsUrl}>{displayName} terms</a>}
 </WingLayout>
 
 <style is:global>

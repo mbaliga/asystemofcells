@@ -50,6 +50,14 @@ Every cell carries `slug`, `name` (the display name; the slug is the URL),
   `installLinks(cell)` returns them in that order.
 - `web`: `{ label, href }`, a same-origin web app. `readerUrl` stays as an
   older alias on Nooz.
+- `path`: the site path of the cell's page, with a trailing slash, when it is not
+  `/<slug>/`. A cell with a `path` is not built by `src/pages/[slug].astro`; it has
+  its own page file. `cellHref(cell)` returns it (or `/<slug>`, or the hub URL).
+  Used by the Alloy family (`/alloy/`, `/alloy/slicer/`, `/alloy/forge/`, `/alloy/draft/`).
+- `platform`: `web` for a tool that runs in the browser, so the page's structured
+  data says WebApplication instead of an Android app. Leave it out for an app.
+- `parent`: a cell this one belongs to. The page shows the parent's logo when the
+  cell has none of its own.
 - `hidden: true`: kept out of the home conveyor, the search and the developer
   roster, but the product page is still built. `getRoster()` returns every cell;
   `getVisibleRoster()` skips hidden ones.

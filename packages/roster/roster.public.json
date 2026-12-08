@@ -14,6 +14,7 @@
       "isHub": false,
       "packageId": "xyz.mdhv.clackpad",
       "imagery": "clackpad",
+      "termsUrl": "/clackpad/terms",
       "model": "freemium",
       "kind": "app",
       "verify": [
@@ -374,13 +375,93 @@
       "type": "C",
       "status": "building",
       "accent": "#6F7D86",
-      "oneLiner": "A phone-first slicer for the Bambu A1 mini, on the Orca/Prusa engine lineage. Slice in the browser now at /prints.",
+      "oneLiner": "Three tools for making small physical things: draw it, forge it, slice it. Forge runs in the browser now; the Slicer and Draft do not yet.",
       "isHub": false,
+      "path": "/alloy/",
+      "repo": "mbaliga/Alloy",
+      "imagery": "alloyfamily",
+      "kind": "app",
+      "web": {
+        "label": "Open Forge",
+        "href": "https://forge.asystemofcells.com"
+      },
+      "ctaLabel": "Or have it printed here",
+      "ctaUrl": "/prints/",
+      "verify": [
+        "family landing page; the old product page at /alloy is now the Slicer at /alloy/slicer/",
+        "status is the least finished of the three tools that has code: the Slicer is building"
+      ]
+    },
+    {
+      "slug": "alloy-slicer",
+      "name": "Alloy Slicer",
+      "tissue": "maker-cells",
+      "type": "C",
+      "status": "building",
+      "accent": "#6F7D86",
+      "oneLiner": "A slicer for the Bambu Lab A1 mini that runs on an Android phone. Not qualified to print yet.",
+      "isHub": false,
+      "path": "/alloy/slicer/",
+      "parent": "alloy",
       "repo": "mbaliga/Alloy",
       "imagery": "alloy",
       "kind": "app",
       "verify": [
-        "work is on branches, main is a README"
+        "work is in android/ of mbaliga/Alloy; no release",
+        "images are presentation art, not captured on device"
+      ]
+    },
+    {
+      "slug": "alloy-forge",
+      "name": "Alloy Forge",
+      "tissue": "maker-cells",
+      "type": "C",
+      "status": "beta",
+      "accent": "#6F7D86",
+      "oneLiner": "Parametric 3D CAD in the browser for electronics enclosures and small products. No install, no account.",
+      "isHub": false,
+      "path": "/alloy/forge/",
+      "parent": "alloy",
+      "repo": "mbaliga/Alloy",
+      "imagery": "alloyforge",
+      "kind": "app",
+      "platform": "web",
+      "web": {
+        "label": "Open Forge",
+        "href": "https://forge.asystemofcells.com"
+      },
+      "ctaLabel": "Read the source",
+      "ctaUrl": "https://github.com/mbaliga/Alloy/tree/main/forge",
+      "leaves": {
+        "heading": "The app at forge.asystemofcells.com has no analytics.",
+        "body": "It is a separate deployment of static files. Your models stay in the browser. If you add your own model key, the browser calls the endpoint you set and nothing else."
+      },
+      "verify": [
+        "status beta: ALLOY_FAMILY.md calls it a working beta",
+        "forge.asystemofcells.com could not be reached from the build sandbox (502); confirm the deployment is live before merging",
+        "accent shared with the family"
+      ]
+    },
+    {
+      "slug": "alloy-draft",
+      "name": "Alloy Draft",
+      "tissue": "maker-cells",
+      "type": "C",
+      "status": "soon",
+      "accent": "#6F7D86",
+      "oneLiner": "Precision 2D drafting in the browser. Planned. Nothing is built yet.",
+      "isHub": false,
+      "path": "/alloy/draft/",
+      "parent": "alloy",
+      "repo": "mbaliga/Alloy",
+      "imagery": "alloydraft",
+      "kind": "app",
+      "platform": "web",
+      "ctaLabel": "Read the spec",
+      "ctaUrl": "https://github.com/mbaliga/Alloy/blob/main/docs/DRAFT_SPEC.md",
+      "verify": [
+        "status soon is the nearest roster word; Draft has a spec and no code",
+        "no images: nothing exists to show"
       ]
     },
     {
