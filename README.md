@@ -101,7 +101,7 @@ confirm in the product roster, and `packages/loops/README.md` plus
 
 Multi-platform porting plan (a plan only, nothing in it is built): `docs/PORTING_PLAN.md`.
 
-Domain split plan (asystemofcells.com, asoc.tools, asoc.works; a plan only, nothing in it is built): `docs/DOMAIN_SPLIT_PLAN.md`.
+Domain split plan (asystemofcells.com, asoc.tools, asoc.works; a plan only, nothing in it is built): `docs/DOMAIN_SPLIT_PLAN.md`. Build handoff: `docs/DOMAIN_SPLIT_HANDOFF.md`.
 
 ## Licence
 

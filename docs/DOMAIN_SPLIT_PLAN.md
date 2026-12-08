@@ -55,7 +55,7 @@ Routes are those in `apps/asoc-com` today.
 | `/alloy`, `/alloy/{slicer,forge,draft}` | `asoc.tools/alloy`; Forge and Draft at `forge.asoc.tools`, `draft.asoc.tools` |
 | `/architecture`, `/architecture/work/{slug}`, `/architecture/{key}`, `/architecture/commission` | `asoc.works/`, `asoc.works/work/{slug}`, `asoc.works/{key}`, `asoc.works/commission` |
 | `/prints`, `/prints/slicer`, `/prints/{key}` | `prints.asoc.works/`, `/slicer`, `/{key}` |
-| `/orders` | follows whichever site takes orders (prints, and the Cabinet if it moves) |
+| `/orders` | stays (one order-status page for every kind of order) |
 | `/cabinet/*` | open (see 1.3) |
 
 ## 3. Phases
@@ -125,6 +125,10 @@ this repo, shared `packages/kit`.
 
 Do Phase 3 one domain at a time, tools first: it is the one with the reason to be short.
 
+Cutover order matters: the new site must be live on its domain before `.com` starts redirecting
+to it, or the two bounce forever. The build instructions, the link rules and the cutover runbook
+are in `docs/DOMAIN_SPLIT_HANDOFF.md`.
+
 ## 4. What breaks if it is moved carelessly
 
 These are the parts that depend on the origin. Each needs a decision before its page moves.
@@ -133,12 +137,12 @@ These are the parts that depend on the origin. Each needs a decision before its 
   same-origin CORS (`api/counter/_handler.js`) and `SITE_URL` defaulting to
   `https://asystemofcells.com` (`api/counter/_ctx.js`). The commission form and the print and
   cart checkouts post to it. Once those pages live on another domain they are cross-origin.
-  Options: proxy `/api/counter/*` from each new site to the `.com` functions (keeps same-origin
-  and needs no CORS change), or allow the new origins explicitly. The proxy is the smaller change.
+  Decision: allow the new origins explicitly, from one list shared with the link registry.
+  An allow-list does not depend on the host; a proxy would.
 - **Storage uploads.** The R2 bucket's CORS allows `PUT` from `https://asystemofcells.com`
   (`docs/handoff/GO-LIVE.md`, step 4). Add the origin that serves the slicer.
 - **Payment and mail.** The Razorpay webhook URL stays on `www.asystemofcells.com`; do not move
-  it. Order-status links built from `SITE_URL` must point at the site that serves `/orders`.
+  it. `/orders` stays on `.com`, so `SITE_URL` and the order-status links do not change.
   `MAIL_FROM` stays on the verified domain unless a new one is verified.
 - **Saved state is per origin.** Anything a tool keeps in `localStorage` or IndexedDB on
   `.com` (generator settings, the cart) does not follow the page to a new domain. Acceptable
@@ -181,3 +185,4 @@ printed address would then lead there.
 ## Progress log
 
 - 2026-12-08: plan recorded. `asoc.tools` registered. Nothing else done.
+- 2026-12-08: build handoff written (`docs/DOMAIN_SPLIT_HANDOFF.md`). Nothing built.
