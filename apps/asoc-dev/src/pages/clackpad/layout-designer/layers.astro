@@ -1,0 +1,30 @@
+---
+import DocLayout from '../../../layouts/DocLayout.astro'
+---
+<DocLayout
+  title="Layers: asystemofcells.dev"
+  description="How Clackpad layers work: home layer, hold, toggle, switch and one-shot layer keys, transparent cells and the no-strand guarantee."
+  canonical="https://asystemofcells.dev/clackpad/layout-designer/layers/"
+  crumbs={[{ href: '/clackpad/', label: 'clackpad' }, { href: '/clackpad/layout-designer/', label: 'layout designer' }]}
+>
+  <h1>Layers.</h1>
+  <p>A keymap is an ordered list of 1 to 8 layers. The first is <em>home</em>, what the board shows when nothing is active.</p>
+  <h2>Reaching a layer</h2>
+  <table>
+    <tr><th>Cell</th><th>What it does</th></tr>
+    <tr><td><code>mo:fn</code></td><td>layer <code>fn</code> while the key is held</td></tr>
+    <tr><td><code>tg:fn</code></td><td>toggle <code>fn</code> on or off</td></tr>
+    <tr><td><code>to:fn</code></td><td>switch to <code>fn</code> and stay</td></tr>
+    <tr><td><code>osl:fn</code></td><td><code>fn</code> for the next key only</td></tr>
+  </table>
+  <h2>Transparent cells</h2>
+  <p><code>trans</code> shows whatever home has at the same row and column, so a layer can change a few keys and inherit the rest. On the home layer itself, or when home is the live board, <code>trans</code> is blank.</p>
+  <h2>You cannot get stranded</h2>
+  <ul>
+    <li>A layer reached by <code>to:</code> or <code>tg:</code> must contain a <code>to:</code> (to any other layer) or a <code>tg:</code> of itself. Otherwise the keymap is rejected with <code>no_exit</code>. <code>mo:</code> and <code>osl:</code> return by themselves.</li>
+    <li>The app returns to home whenever the keyboard is hidden, a new field starts or settings change.</li>
+    <li>A key that points at a layer that does not exist is blanked, not fatal.</li>
+  </ul>
+  <h2>Things that behave differently</h2>
+  <p>Swipe typing is off while a non-home layer is showing. A screen reader's click on a <code>mo:</code> key acts as a one-shot layer, because a click cannot be held.</p>
+</DocLayout>

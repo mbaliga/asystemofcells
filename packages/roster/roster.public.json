@@ -55,8 +55,8 @@
       "name": "Odyssey",
       "tissue": "daily-cells",
       "type": "A",
-      "status": "soon",
-      "accent": "#2F855A",
+      "status": "beta",
+      "accent": "#D6B266",
       "oneLiner": "A live wallpaper of Odysseus's sea voyage, built book by book for accuracy, not just for looks.",
       "isHub": false,
       "imagery": "odyssey",
@@ -67,7 +67,8 @@
         "body": "The one optional exception is a weather lookup that asks Open-Meteo for local conditions using a coarse location. It stays off until you turn it on. No analytics, cookies or trackers are built in."
       },
       "verify": [
-        "accent color unconfirmed"
+        "accent color unconfirmed",
+        "Play listing not yet live, so the beta CTA has nowhere to send someone yet -- swap in a storeUrl once the closed-testing link exists"
       ]
     },
     {
@@ -362,7 +363,11 @@
         "working name pending clearance",
         "accent placeholder",
         "repo confirmed public 2026-11-04 (ui/typewright-explorer.html exists)"
-      ]
+      ],
+      "web": {
+        "label": "Make a font (desktop only)",
+        "href": "/tools/typewright/"
+      }
     },
     {
       "slug": "alloy",

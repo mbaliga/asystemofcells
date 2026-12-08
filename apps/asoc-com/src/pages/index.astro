@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import HomeCarousel from '../components/HomeCarousel.astro'
+// Inlined (not a deferred module) so day or night is decided before first paint.
+import dayThemeSrc from '../scripts/daytheme.js?raw'
+const dayTheme = dayThemeSrc.replace(/^export /gm, '') + '\napplyDayTheme()'
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -17,5 +20,6 @@ const jsonLd = {
   analytics
   noChrome
 >
+  <script is:inline set:html={dayTheme}></script>
   <HomeCarousel />
 </BaseLayout>

@@ -1,0 +1,45 @@
+---
+import DocLayout from '../../layouts/DocLayout.astro'
+---
+<DocLayout
+  title="Theme designer: asystemofcells.dev"
+  description="Clackpad theme packs: the clackpad-theme/1 JSON format, what each token changes, and how to ship a theme through the extension store."
+  canonical="https://asystemofcells.dev/clackpad/themes/"
+  crumbs={[{ href: '/clackpad/', label: 'clackpad' }]}
+>
+  <h1>Theme designer.</h1>
+  <p>A theme pack is one JSON file, or a <code>.cptheme</code> zip with <code>theme.json</code> plus at most two images. It is data only: no script, expression, URL or font file. A pack only overlays the settings you name; every token you leave out keeps the user's own setting.</p>
+  <p class="note">There is no separate visual theme designer yet. Today you tune the look with the skin controls in the <a href="https://www.asystemofcells.com/clackpad/layout-designer/">Studio</a>, then write the pack by hand or edit it in the <a href="https://www.asystemofcells.com/clackpad/extension-studio/">Extension Studio</a>, which starts from a theme template and validates it.</p>
+
+  <h2>A complete pack</h2>
+<pre><code>&#123;
+  "format": "clackpad-theme/1",
+  "id": "paper-amber",
+  "name": "Paper Amber",
+  "palette": &#123;
+    "surface": "#EEE9DC", "ink": "#2A2418",
+    "accent": "#FFA43D", "accent-ink": "#0B0B10"
+  &#125;,
+  "keys": &#123; "style": "chalk" &#125;
+&#125;</code></pre>
+
+  <h2>Tokens</h2>
+  <table>
+    <tr><th>Path</th><th>Applies to</th></tr>
+    <tr><td><code>palette.surface</code></td><td>the chin and board panel; the surface your ink is judged on</td></tr>
+    <tr><td><code>palette.ink</code></td><td>legend colour</td></tr>
+    <tr><td><code>palette.accent</code></td><td>glow and glide trail: the one accent</td></tr>
+    <tr><td><code>palette.accent-ink</code></td><td>checked against the accent (3:1) and corrected if it fails</td></tr>
+    <tr><td><code>palette.danger / warning / success</code></td><td>battery bar colours</td></tr>
+    <tr><td><code>keys.style</code></td><td>a built-in key style (soft, sharp, angled, candy, jelly, holo, stone, chalk, slate, katli) or a parametric form</td></tr>
+    <tr><td><code>keys.colorway</code>, <code>keys.fret</code></td><td>case colourway: silver, black, violet, forest, red, grey; fret bars: silver, black, violet, forest, gold</td></tr>
+    <tr><td><code>keys.legend</code></td><td>printed, blank, braille, stealth</td></tr>
+    <tr><td><code>keys.roles.letters / alt</code></td><td>letter ink and corner-symbol ink</td></tr>
+  </table>
+  <p>Colours are <code>#rgb</code>, <code>#rrggbb</code>, with or without alpha, or <code>rgb()</code>/<code>rgba()</code>. Translucent colours are flattened over <code>palette.background</code> when loaded. Packs are held to a contrast gate (4.5:1 text, 3:1 non-text), so a pack that cannot be read is refused or corrected.</p>
+
+  <h2>Shipping a theme</h2>
+  <p>Put the pack in an extension's manifest (up to four per extension):</p>
+<pre><code>"contributes": &#123; "theme": [ &#123; "file": "themes/dusk.json" &#125; ] &#125;</code></pre>
+  <p>It shows up in Settings &gt; Appearance &gt; Theme while the extension is on, and disappears with it. Package and publish as described on the <a href="/clackpad/extensions/">extension designer</a> page.</p>
+</DocLayout>
