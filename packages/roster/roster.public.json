@@ -20,7 +20,8 @@
       "verify": [
         "accent color unconfirmed",
         "Play URL to be supplied by the owner"
-      ]
+      ],
+      "privacyUrl": "/clackpad/privacy"
     },
     {
       "slug": "nooz",
@@ -69,7 +70,8 @@
       "verify": [
         "accent color unconfirmed",
         "Play listing not yet live, so the beta CTA has nowhere to send someone yet -- swap in a storeUrl once the closed-testing link exists"
-      ]
+      ],
+      "privacyUrl": "/odyssey/privacy"
     },
     {
       "slug": "crocodyl",
@@ -91,7 +93,8 @@
       "verify": [
         "accent color unconfirmed",
         "main branch is a stub, real app lives on a release branch"
-      ]
+      ],
+      "privacyUrl": "/crocodyl/privacy"
     },
     {
       "slug": "animalcules",
@@ -121,7 +124,8 @@
       "verify": [
         "accent color unconfirmed",
         "pre-release, private until the faces are finished"
-      ]
+      ],
+      "privacyUrl": "/globe/privacy"
     },
     {
       "slug": "timely",
@@ -172,7 +176,8 @@
         "product name pending, internally hnm_playground",
         "editor path not present on this site yet",
         "redirect /haptics-workbench to /hafx lives in vercel.json"
-      ]
+      ],
+      "privacyUrl": "/hafx/privacy"
     },
     {
       "slug": "figma-suite",
@@ -200,7 +205,8 @@
       "kind": "app",
       "verify": [
         "accent color unconfirmed"
-      ]
+      ],
+      "privacyUrl": "/ebbflow/privacy"
     },
     {
       "slug": "hyle-deco",
@@ -294,7 +300,8 @@
       "verify": [
         "accent placeholder",
         "shipped scope"
-      ]
+      ],
+      "privacyUrl": "/bocal/privacy"
     },
     {
       "slug": "runout",
