@@ -111,7 +111,9 @@
       "hubUrl": "https://animalcules.app",
       "imagery": "animalcules",
       "model": "freemium",
-      "kind": "app"
+      "kind": "app",
+      "privacyUrl": "https://animalcules.app/privacy",
+      "termsUrl": "https://animalcules.app/terms"
     },
     {
       "slug": "globe",
@@ -161,7 +163,9 @@
       "hubUrl": "https://fonebrew.app",
       "repo": "mbaliga/android-ide-core",
       "imagery": "fonebrew",
-      "kind": "app"
+      "kind": "app",
+      "privacyUrl": "https://fonebrew.app/privacy",
+      "termsUrl": "https://fonebrew.app/terms"
     },
     {
       "slug": "hafx",

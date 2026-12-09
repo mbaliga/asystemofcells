@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+<BaseLayout
+  title="Privacy policy: Fonebrew"
+  description="Fonebrew has no telemetry and no backend. Your data stays on your device; the few things that leave it are things you start."
+  canonical="https://fonebrew.app/privacy"
+>
+  <section class="shell band band--lead">
+    <p class="eyebrow">Privacy policy</p>
+    <h1>Your data stays on your phone.</h1>
+    <p class="lead">Last updated December 2026.</p>
+
+    <h2>The short version</h2>
+    <p>Fonebrew has no telemetry, no analytics and no backend. <strong>We do not collect, store or share your data.</strong> Your conversations, models, loops and settings live on your device, in app-private storage, and uninstalling the app deletes them. The few times data leaves your phone are things you start, listed below.</p>
+
+    <h2>What leaves your device, and when</h2>
+    <ul>
+      <li><strong>Model downloads.</strong> When you tap download, the file is fetched directly from the source you chose (for example Hugging Face). That host sees an ordinary web request from your device.</li>
+      <li><strong>Cloud AI providers (optional).</strong> If you add a provider with your own API key, the messages you send with that provider selected go to that provider, under its own privacy policy. Cloud use is opt-in per use, never a hidden fallback, and every cloud provider is marked as a "watched object" on screen.</li>
+      <li><strong>Sync and backup (optional).</strong> If you connect a Git host or storage service of your own, your data goes to the service you chose. We run no sync service.</li>
+      <li><strong>Reports.</strong> Crash reports and flagged responses are prepared as an email or share that you send yourself. Nothing is sent automatically.</li>
+    </ul>
+
+    <h2>API keys</h2>
+    <p>Keys are encrypted at rest with the Android Keystore, never logged, and sent only to the provider they belong to.</p>
+
+    <h2>Paid Studio edition</h2>
+    <p>The beta contains nothing paid. If a paid Studio edition is offered, its licence check sends only your licence key to the licence provider.</p>
+
+    <h2>This website</h2>
+    <p>fonebrew.app sets no cookies, runs no analytics and loads no third-party scripts.</p>
+
+    <h2>Permissions</h2>
+    <p>Fonebrew is a development environment and asks only for the capabilities its features need, each when you use the feature. The Play build leaves out the more sensitive ones (such as overlay, screen capture and USB host). We will list each permission and its purpose here as the app's release build is finalised.</p>
+
+    <h2>Contact and changes</h2>
+    <p>Questions or a request about your data: use the <a href="https://asystemofcells.com/contact">contact page</a>. If this policy changes, the date above changes and the new version is published at this address.</p>
+  </section>
+</BaseLayout>
