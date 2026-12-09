@@ -49,7 +49,8 @@
       "verify": [
         "accent color unconfirmed",
         "install.github dropped: repo has no releases yet; add it when the first release is published"
-      ]
+      ],
+      "termsUrl": "/nooz/terms"
     },
     {
       "slug": "odyssey",
@@ -71,7 +72,8 @@
         "accent color unconfirmed",
         "Play listing not yet live, so the beta CTA has nowhere to send someone yet -- swap in a storeUrl once the closed-testing link exists"
       ],
-      "privacyUrl": "/odyssey/privacy"
+      "privacyUrl": "/odyssey/privacy",
+      "termsUrl": "/odyssey/terms"
     },
     {
       "slug": "crocodyl",
@@ -94,7 +96,8 @@
         "accent color unconfirmed",
         "main branch is a stub, real app lives on a release branch"
       ],
-      "privacyUrl": "/crocodyl/privacy"
+      "privacyUrl": "/crocodyl/privacy",
+      "termsUrl": "/crocodyl/terms"
     },
     {
       "slug": "animalcules",
@@ -125,7 +128,8 @@
         "accent color unconfirmed",
         "pre-release, private until the faces are finished"
       ],
-      "privacyUrl": "/globe/privacy"
+      "privacyUrl": "/globe/privacy",
+      "termsUrl": "/globe/terms"
     },
     {
       "slug": "timely",
@@ -141,7 +145,9 @@
       "verify": [
         "accent color unconfirmed",
         "pre-release, private until the faces are finished"
-      ]
+      ],
+      "privacyUrl": "/timely/privacy",
+      "termsUrl": "/timely/terms"
     },
     {
       "slug": "fonebrew",
@@ -177,7 +183,8 @@
         "editor path not present on this site yet",
         "redirect /haptics-workbench to /hafx lives in vercel.json"
       ],
-      "privacyUrl": "/hafx/privacy"
+      "privacyUrl": "/hafx/privacy",
+      "termsUrl": "/hafx/terms"
     },
     {
       "slug": "figma-suite",
@@ -189,7 +196,9 @@
       "oneLiner": "A small suite of Figma plugins: export watchfaces, publish a Trusted Web Activity, one just for fun.",
       "isHub": false,
       "imagery": "figma-suite",
-      "kind": "plugins"
+      "kind": "plugins",
+      "privacyUrl": "/figma-suite/privacy",
+      "termsUrl": "/figma-suite/terms"
     },
     {
       "slug": "ebbflow",
@@ -206,7 +215,8 @@
       "verify": [
         "accent color unconfirmed"
       ],
-      "privacyUrl": "/ebbflow/privacy"
+      "privacyUrl": "/ebbflow/privacy",
+      "termsUrl": "/ebbflow/terms"
     },
     {
       "slug": "hyle-deco",
@@ -227,7 +237,9 @@
       "kind": "typeface",
       "verify": [
         "submission to Google Fonts prepared but not yet opened"
-      ]
+      ],
+      "privacyUrl": "/hyle-deco/privacy",
+      "termsUrl": "/hyle-deco/terms"
     },
     {
       "slug": "asom",
@@ -248,7 +260,9 @@
       "verify": [
         "accent color unconfirmed",
         "no local inference engine yet in v1, cloud routing only"
-      ]
+      ],
+      "privacyUrl": "/asom/privacy",
+      "termsUrl": "/asom/terms"
     },
     {
       "slug": "fylz",
@@ -266,7 +280,9 @@
       "verify": [
         "accent placeholder",
         "which features are shipped vs planned — read the repo plan"
-      ]
+      ],
+      "privacyUrl": "/fylz/privacy",
+      "termsUrl": "/fylz/terms"
     },
     {
       "slug": "fotoz",
@@ -283,7 +299,9 @@
       "kind": "app",
       "verify": [
         "accent placeholder"
-      ]
+      ],
+      "privacyUrl": "/fotoz/privacy",
+      "termsUrl": "/fotoz/terms"
     },
     {
       "slug": "bocal",
@@ -301,7 +319,8 @@
         "accent placeholder",
         "shipped scope"
       ],
-      "privacyUrl": "/bocal/privacy"
+      "privacyUrl": "/bocal/privacy",
+      "termsUrl": "/bocal/terms"
     },
     {
       "slug": "runout",
@@ -317,7 +336,9 @@
       "verify": [
         "private repo",
         "accent placeholder"
-      ]
+      ],
+      "privacyUrl": "/runout/privacy",
+      "termsUrl": "/runout/terms"
     },
     {
       "slug": "liftoff",
@@ -335,7 +356,9 @@
         "accent placeholder",
         "owner called it stalled before; repo pushed 2026-11-23"
       ],
-      "repo": "mbaliga/BOS_launcher"
+      "repo": "mbaliga/BOS_launcher",
+      "privacyUrl": "/liftoff/privacy",
+      "termsUrl": "/liftoff/terms"
     },
     {
       "slug": "typewright",
@@ -358,7 +381,9 @@
       "web": {
         "label": "Make a font (desktop only)",
         "href": "/tools/typewright/"
-      }
+      },
+      "privacyUrl": "/typewright/privacy",
+      "termsUrl": "/typewright/terms"
     },
     {
       "slug": "alloy",
@@ -382,7 +407,9 @@
       "verify": [
         "family landing page; the old product page at /alloy is now the Slicer at /alloy/slicer/",
         "status is the least finished of the three tools that has code: the Slicer is building"
-      ]
+      ],
+      "privacyUrl": "/alloy/privacy",
+      "termsUrl": "/alloy/terms"
     },
     {
       "slug": "alloy-slicer",
@@ -401,7 +428,9 @@
       "verify": [
         "work is in android/ of mbaliga/Alloy; no release",
         "images are presentation art, not captured on device"
-      ]
+      ],
+      "privacyUrl": "/alloy/privacy",
+      "termsUrl": "/alloy/terms"
     },
     {
       "slug": "alloy-forge",
@@ -432,7 +461,9 @@
         "status beta: ALLOY_FAMILY.md calls it a working beta",
         "forge.asystemofcells.com could not be reached from the build sandbox (502); confirm the deployment is live before merging",
         "accent shared with the family"
-      ]
+      ],
+      "privacyUrl": "/alloy/privacy",
+      "termsUrl": "/alloy/terms"
     },
     {
       "slug": "alloy-draft",
@@ -454,7 +485,9 @@
       "verify": [
         "status soon is the nearest roster word; Draft has a spec and no code",
         "no images: nothing exists to show"
-      ]
+      ],
+      "privacyUrl": "/alloy/privacy",
+      "termsUrl": "/alloy/terms"
     },
     {
       "slug": "assay",
@@ -470,7 +503,9 @@
       "kind": "app",
       "verify": [
         "owner judged not production-ready Nov 2026 — no install CTA, say so plainly"
-      ]
+      ],
+      "privacyUrl": "/assay/privacy",
+      "termsUrl": "/assay/terms"
     },
     {
       "slug": "orrery",
@@ -487,7 +522,9 @@
       "verify": [
         "never 'monitor'/'overseer' in copy",
         "web/ builds a page — capture it"
-      ]
+      ],
+      "privacyUrl": "/orrery/privacy",
+      "termsUrl": "/orrery/terms"
     },
     {
       "slug": "counter",
@@ -521,7 +558,9 @@
         "private repo (RTS-live-wallpapers, argo.html)",
         "status unconfirmed: owner said \"another live wallpaper\"",
         "accent placeholder"
-      ]
+      ],
+      "privacyUrl": "/argonautica/privacy",
+      "termsUrl": "/argonautica/terms"
     },
     {
       "slug": "brwzr",
@@ -540,7 +579,9 @@
         "repo name is brwsr, product name Brwzr (owner spelling)",
         "owner: \"ultra-minimalistic, privacy focused\"",
         "accent placeholder"
-      ]
+      ],
+      "privacyUrl": "/brwzr/privacy",
+      "termsUrl": "/brwzr/terms"
     },
     {
       "slug": "clavis",
@@ -557,7 +598,9 @@
       "verify": [
         "repo is seeded with docs and a reference web prototype; native build not confirmed",
         "accent placeholder"
-      ]
+      ],
+      "privacyUrl": "/clavis/privacy",
+      "termsUrl": "/clavis/terms"
     },
     {
       "slug": "picture-this",
@@ -576,7 +619,9 @@
         "\"AI-augmented\" is the owner's wording, not in the README",
         "licence PolyForm Noncommercial 1.0.0",
         "accent placeholder"
-      ]
+      ],
+      "privacyUrl": "/picture-this/privacy",
+      "termsUrl": "/picture-this/terms"
     },
     {
       "slug": "ping",
@@ -595,7 +640,9 @@
         "repo is csapp (owner: \"Ping is CSapp\")",
         "Apache-2.0",
         "accent placeholder"
-      ]
+      ],
+      "privacyUrl": "/ping/privacy",
+      "termsUrl": "/ping/terms"
     },
     {
       "slug": "youve-got-mail",
@@ -614,7 +661,9 @@
         "no LICENSE file in the repo: licence unstated",
         "status unconfirmed (no release found)",
         "accent placeholder"
-      ]
+      ],
+      "privacyUrl": "/youve-got-mail/privacy",
+      "termsUrl": "/youve-got-mail/terms"
     }
   ]
 }
