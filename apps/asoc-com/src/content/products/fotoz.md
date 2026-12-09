@@ -1,15 +1,15 @@
 ---
 headline: "An Android gallery with a local SQLite catalogue: one row per photo, with tags and flags beside the files."
-lede: "Foto Xplorr scans your library from MediaStore into a catalogue on the phone. Favourites, tags, collections and privacy flags are joins against that catalogue, and your photos stay where they are."
+lede: "Fotoz (formerly Foto Xplorr) scans your library from MediaStore into a catalogue on the phone. Favourites, tags, collections and privacy flags are joins against that catalogue, and your photos stay where they are."
 features:
   - title: "One catalogue row per asset"
     body: "The library is scanned into a local SQLite catalogue. Favourites, tags, collections, archive and privacy flags are joins against each row, so no view owns a photo. Rescans are incremental from a saved watermark."
     status: shipped
-  - title: "Ten destinations, eleven smart albums"
-    body: "A left-edge word wheel switches between ten lenses on the same catalogue: Pets, People, Identity, Screenshots, Photos, Videos, Favourites, Places, Protected and Audio. Smart albums cover favourites, recent, videos, screenshots, animated, large files, possible duplicates, sensitive, archived, trash and untagged."
+  - title: "Nine destinations, eleven smart albums"
+    body: "A left-edge word wheel switches between nine lenses on the same catalogue: Pets, People, Identity, Screenshots, Photos, Videos, Favourites, Experimental and Protected, with a Map button for the current view. Audio was removed. Smart albums cover favourites, recent, videos, screenshots, animated, large files, possible duplicates, sensitive, archived, trash and untagged."
     status: shipped
   - title: "Edge timeline scrubber"
-    body: "A strip down the right side of the grid sweeps the whole library. A bubble names the month under your thumb, with a haptic tick at each month boundary."
+    body: "A strip you can put on any edge, or switch off, sweeps the whole library. A bubble names the month under your thumb, with a haptic tick at each month boundary."
     status: shipped
   - title: "Sharing strips location and device metadata"
     body: "Clean-share makes temporary copies with EXIF location, device, timestamp, unique-ID and comment fields removed. Video is remuxed. An item that cannot be confirmed clean is not shared as the original."
@@ -49,10 +49,10 @@ openSource:
   repo: "mbaliga/Foto-Xplorr"
   note: "Free to read and to use for noncommercial purposes. Commercial use needs a licence from the maker."
 faq:
-  - q: "Does Foto Xplorr need an internet connection?"
+  - q: "Does Fotoz need an internet connection?"
     a: "The offline build cannot use one. The connect build declares INTERNET for bring-your-own-key AI, a similarity-model download and an online street map."
   - q: "Where is my photo data stored?"
-    a: "Your photos stay where they are. Foto Xplorr keeps a local SQLite catalogue with tags, collections, favourites, archive state and privacy flags. Those can be exported, without the photos, to a JSON file."
+    a: "Your photos stay where they are. Fotoz keeps a local SQLite catalogue with tags, collections, favourites, archive state and privacy flags. Those can be exported, without the photos, to a JSON file."
   - q: "Are password-protected folders encrypted?"
     a: "No. The password is an access gate inside the app. The files are not encrypted or moved, so other apps with photo access can still read them."
   - q: "Where can I install it?"
