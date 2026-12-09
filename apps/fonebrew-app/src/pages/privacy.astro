@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+/*
+ * The privacy policy Google Play links to for the Fonebrew listing
+ * (https://fonebrew.app/privacy/). Text source: docs/play/privacy-policy.md in
+ * the Fonebrew repo, widened to cover what the Play build's manifest declares
+ * (microphone for on-device dictation, Git host sync). If the app's egress
+ * rules or permissions change, this page changes in the same release.
+ *
+ * No `analytics` prop: see BaseLayout's boundary comment.
+ *
+ * CONTACT is the one address the house publishes (apps/asoc-com/src/lib/
+ * contact.js). It sits inside Cloudflare's email_off comments so Email Address
+ * Obfuscation does not rewrite it.
+ */
+const CONTACT = 'nooz@asystemofcells.com'
+const UPDATED = '9 December 2026'
+
+const PERMISSIONS = [
+  ['Internet, network state', 'Model downloads you start, requests to a cloud provider you added, and sync with a Git host you connected. Nothing else.'],
+  ['Microphone', 'Push-to-talk dictation. Speech is recognised on the device by Android’s on-device recogniser. Fonebrew never uses the networked recogniser and never listens in the background.'],
+  ['Foreground service', 'Keeps the app alive while a model loads, generates or downloads, with a visible notification.'],
+]
+---
+<BaseLayout
+  title="Privacy policy: Fonebrew"
+  description="Fonebrew collects nothing. No account, no analytics, no server. Your conversations, models and keys stay on your phone, and anything sent to a cloud provider is sent because you chose it."
+  canonical="https://fonebrew.app/privacy/"
+>
+  <section class="shell band band--lead">
+    <p class="eyebrow">Privacy policy</p>
+    <h1>Fonebrew collects nothing.</h1>
+    <p class="lead">
+      Fonebrew (Android package <code>dev.fonebrew</code>) is made by Madhav Baliga,
+      working as A System of Cells, in Hyderabad, India. There is no Fonebrew
+      account, no Fonebrew server, no analytics, no advertising and no crash
+      reporting. The developer receives no data from the app.
+    </p>
+    <p class="note">Last updated {UPDATED}.</p>
+  </section>
+
+  <section class="shell band">
+    <h2>What stays on your phone</h2>
+    <p class="prose">
+      Your conversations, loops, projects, downloaded models, settings and API
+      keys are kept in the app&rsquo;s private storage on your device. API keys are
+      encrypted with the Android Keystore. Fonebrew turns off Android&rsquo;s cloud
+      backup for its data, so none of it is copied to your Google account.
+    </p>
+  </section>
+
+  <section class="shell band">
+    <h2>What leaves your phone, and only when you ask</h2>
+    <div class="record">
+      <div class="record__row">
+        <span class="record__key">Model downloads</span>
+        <span class="record__val">When you tap download, the file comes straight from the source you picked, such as Hugging Face or a URL you typed. That host sees an ordinary request from your device.</span>
+      </div>
+      <div class="record__row">
+        <span class="record__key">Cloud providers</span>
+        <span class="record__val">Optional. If you add a provider with your own API key, the messages and attachments you send with that provider selected go to that provider, under its own privacy policy. Fonebrew marks every cloud provider on screen and never routes to the cloud by default. A key is sent only to the provider it belongs to.</span>
+      </div>
+      <div class="record__row">
+        <span class="record__key">Git hosts</span>
+        <span class="record__val">Optional. If you connect a Git host, such as GitHub or one you run yourself, what you choose to push goes to that host with the token you gave. Fonebrew has no copy.</span>
+      </div>
+      <div class="record__row">
+        <span class="record__key">Reports</span>
+        <span class="record__val">Flagging a model&rsquo;s output prepares an email or a share that you send yourself. Nothing is sent automatically.</span>
+      </div>
+      <div class="record__row">
+        <span class="record__key">Exports</span>
+        <span class="record__val">A file you export or share goes where you put it and is yours to manage from then on.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell band">
+    <h2>Microphone and camera</h2>
+    <p class="prose">
+      The microphone is used only while you hold push-to-talk. Speech is turned
+      into text on the device and the audio is not sent anywhere. To attach a
+      photo, Fonebrew opens your phone&rsquo;s own camera app; it does not hold the
+      camera permission itself.
+    </p>
+  </section>
+
+  <section class="shell band">
+    <h2>Permissions in the Google Play build</h2>
+    <div class="record">
+      {PERMISSIONS.map(([key, val]) => (
+        <div class="record__row">
+          <span class="record__key">{key}</span>
+          <span class="record__val">{val}</span>
+        </div>
+      ))}
+    </div>
+    <p class="note" style="margin-top:1.2rem">
+      The sideload build adds optional overlay, screen-capture, USB and
+      app-install features that Google Play does not carry. Android asks you
+      before any of them is used, and the rest of this policy applies to that
+      build unchanged.
+    </p>
+  </section>
+
+  <section class="shell band">
+    <h2>Keeping and deleting</h2>
+    <p class="prose">
+      Everything is on your device, so you hold the only copy. You can delete
+      conversations and models inside the app. Uninstalling Fonebrew, or using
+      Android&rsquo;s Clear storage, removes all of it. That does not remove files
+      you exported, anything you pushed to a Git host, or anything a cloud
+      provider received; those are removed where they live. There is nothing
+      for the developer to delete, because the developer has nothing.
+    </p>
+  </section>
+
+  <section class="shell band">
+    <h2>Children</h2>
+    <p class="prose">
+      Fonebrew is a developer tool and is not directed at children under 13.
+    </p>
+  </section>
+
+  <section class="shell band">
+    <h2>This website</h2>
+    <p class="prose">
+      fonebrew.app is static files with no cookies, no analytics and no
+      third-party scripts. The company that hosts it receives your IP address
+      in order to serve the page, as any web server does. The loop editor runs
+      in your browser and uploads nothing.
+    </p>
+  </section>
+
+  <section class="shell band band--last">
+    <h2>Changes and contact</h2>
+    <p class="prose">
+      If the app&rsquo;s behaviour changes, this page changes with that release and
+      the date above moves. Questions about privacy:
+      <!--email_off--><a href={`mailto:${CONTACT}`}>{CONTACT}</a><!--/email_off-->.
+    </p>
+  </section>
+</BaseLayout>
