@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+/*
+ * Terms of use for the Fonebrew app and for fonebrew.app. Follows the house
+ * pattern set by asoc-com's clackpad/terms.astro: plain language, the privacy
+ * policy named as the authority on data, no promise the app does not keep.
+ *
+ * Deliberately says nothing about paid features: the Play listing notes in the
+ * Fonebrew repo (docs/play/store-listing.md) record no in-app purchases. If a
+ * paid unlock ships, it gets its own section here in the same release.
+ *
+ * No `analytics` prop: see BaseLayout's boundary comment.
+ */
+const CONTACT = 'nooz@asystemofcells.com'
+const UPDATED = '9 December 2026'
+const SOURCE = 'https://github.com/mbaliga/Android-IDE-core'
+
+const SHORT = [
+  'Fonebrew runs on your phone. There is no account and no server of ours in the loop.',
+  'The source code is open under Apache 2.0. The Fonebrew name and marks are not part of that licence.',
+  'Models and cloud providers are things you choose. Their licences, terms and charges apply to what you do with them.',
+  'An agent can be wrong, and it can change files. Review its work and keep your own copies.',
+  'Fonebrew is beta software, provided as it is.',
+]
+
+const NOT = [
+  'Use Fonebrew to break the law, to harass or deceive people, or to attack a service or a device.',
+  'Use it to produce content that exploits or harms children, or content that is unlawful where you are.',
+  'Repackage the app and distribute it under the Fonebrew name, or in a way that suggests we made or endorse your version.',
+  'Publish a loop to the gallery that carries API keys, personal data, or instructions built to mislead the person who runs it.',
+]
+---
+<BaseLayout
+  title="Terms of use: Fonebrew"
+  description="The plain-language terms for using Fonebrew and fonebrew.app: what you may do, what you choose to connect, what an agent can get wrong, and the limits of what we promise."
+  canonical="https://fonebrew.app/terms/"
+>
+  <section class="shell band band--lead">
+    <p class="eyebrow">Terms of use</p>
+    <h1>Terms for using Fonebrew.</h1>
+    <p class="lead">
+      These terms cover the Fonebrew app for Android (package
+      <code>dev.fonebrew</code>) and this website, including the loop editor and
+      the loop gallery. Fonebrew is made by Madhav Baliga, working as A System
+      of Cells, in Hyderabad, India (&ldquo;we&rdquo;, &ldquo;us&rdquo;).
+    </p>
+    <p class="note">Last updated {UPDATED}.</p>
+  </section>
+
+  <section class="shell band">
+    <h2>The short version</h2>
+    <ul class="prose">
+      {SHORT.map((s) => <li>{s}</li>)}
+    </ul>
+    <p class="prose" style="margin-top:1rem">
+      By installing or using Fonebrew you agree to these terms. If you do not
+      agree, do not use it. How data is handled is covered by the
+      <a href="/privacy/">privacy policy</a>, which is part of these terms and
+      is the authority on data.
+    </p>
+  </section>
+
+  <section class="shell band">
+    <h2>What you may do</h2>
+    <p class="prose">
+      You may install and use Fonebrew on devices you own or control, for
+      personal or commercial work. The app&rsquo;s source code is published under
+      the Apache License 2.0 in its
+      <a href={SOURCE} rel="noopener noreferrer">repository</a>, and that licence
+      prevails for anything it covers. The Fonebrew name, the asystemofcells
+      name and mark, and the app&rsquo;s icons, fonts and artwork belong to us or to
+      their authors, and are not licensed under Apache 2.0. The trademark notice
+      in the repository says what you may do with the name.
+    </p>
+  </section>
+
+  <section class="shell band">
+    <h2>What you must not do</h2>
+    <ul class="prose">
+      {NOT.map((s) => <li>{s}</li>)}
+    </ul>
+  </section>
+
+  <section class="shell band">
+    <h2>Your work is yours</h2>
+    <p class="prose">
+      Your projects, conversations, loops and everything a model produces for
+      you stay on your device and belong to you, as far as the law and the
+      model&rsquo;s own licence allow. We claim no rights in any of it and never
+      receive it. You are responsible for what you make with Fonebrew and for
+      keeping a copy of anything that matters. Fonebrew is not a backup
+      service.
+    </p>
+  </section>
+
+  <section class="shell band">
+    <h2>Models, providers and hosts you choose</h2>
+    <div class="record">
+      <div class="record__row">
+        <span class="record__key">On-device models</span>
+        <span class="record__val">Each model you download comes from its publisher under its own licence, which may restrict what you can use it or its output for. Reading that licence is on you. Models you import by URL are your choice and your responsibility.</span>
+      </div>
+      <div class="record__row">
+        <span class="record__key">Cloud providers</span>
+        <span class="record__val">If you add a provider with your own API key, that provider&rsquo;s terms, privacy practices and prices apply to what you send it. You are responsible for the key and for every charge on it, including charges run up by an agent loop. Do not send material you are not permitted to share.</span>
+      </div>
+      <div class="record__row">
+        <span class="record__key">Git hosts</span>
+        <span class="record__val">If you connect a Git host, what you push is governed by that host&rsquo;s terms, and the token you gave is yours to guard and revoke.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell band">
+    <h2>Agents and generated output</h2>
+    <p class="prose">
+      Fonebrew lets a model plan and carry out work: writing and changing files,
+      running steps, committing to a repository. Models make mistakes, state
+      things that are false, and produce code that does not work or is not
+      safe. Read what an agent proposes before you accept it, test what it
+      wrote before you rely on it, and do not point it at anything you cannot
+      afford to lose without a copy. Generated output is not professional
+      advice of any kind. If a model produces something offensive or harmful,
+      long-press it and use Flag this output to report it.
+    </p>
+  </section>
+
+  <section class="shell band">
+    <h2>The loop editor and the gallery</h2>
+    <p class="prose">
+      The editor on this site runs in your browser and uploads nothing. A loop
+      joins the gallery only by a pull request you open, and is then served to
+      anyone as a plain file, so publish only what you have the right to share
+      and are content to make public. Loops in the gallery are made by their
+      authors, not by us. We check that a file is well formed before listing
+      it, which is not a guarantee of what it does: read a loop before you run
+      it. We may remove a loop that breaks these terms or puts people at risk.
+    </p>
+  </section>
+
+  <section class="shell band">
+    <h2>Beta software, and updates</h2>
+    <p class="prose">
+      Fonebrew is in beta. Features may change, move or be withdrawn, and an
+      update may change how something works. We try to keep your data intact
+      across updates and cannot promise it. Uninstalling removes Fonebrew&rsquo;s
+      data from your phone.
+    </p>
+  </section>
+
+  <section class="shell band">
+    <h2>No warranty</h2>
+    <p class="prose">
+      To the extent the law allows, Fonebrew and this website are provided
+      &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without promises that they will be
+      error-free, uninterrupted, fit for a particular purpose or compatible
+      with every device, model or provider. Nothing in these terms limits any
+      rights you have under the consumer law where you live that cannot be
+      limited by agreement.
+    </p>
+  </section>
+
+  <section class="shell band">
+    <h2>Limit of liability</h2>
+    <p class="prose">
+      To the extent the law allows, we are not liable for indirect or
+      consequential loss, lost or altered data or code, charges from a provider
+      you connected, lost profit or business interruption arising from your use
+      of Fonebrew, and our total liability for any claim relating to it is
+      limited to the amount you paid us for it (for the free app, nothing).
+      This does not limit liability that the law does not allow us to limit,
+      such as for fraud or for death or personal injury caused by negligence.
+    </p>
+  </section>
+
+  <section class="shell band">
+    <h2>Ending these terms, and changes to them</h2>
+    <p class="prose">
+      You can stop at any time by uninstalling Fonebrew. Your rights under the
+      Apache 2.0 licence to the source code are separate and continue on that
+      licence&rsquo;s own terms. If we change these terms, the new version is posted
+      here with a new date. Using Fonebrew after a change means you accept it.
+    </p>
+  </section>
+
+  <section class="shell band band--last">
+    <h2>Contact</h2>
+    <p class="prose">
+      Questions, complaints, or a report that the app or a loop is misbehaving:
+      <!--email_off--><a href={`mailto:${CONTACT}`}>{CONTACT}</a><!--/email_off-->.
+    </p>
+  </section>
+</BaseLayout>
