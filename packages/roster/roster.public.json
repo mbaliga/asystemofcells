@@ -362,7 +362,8 @@
       ],
       "repo": "mbaliga/BOS_launcher",
       "privacyUrl": "/liftoff/privacy",
-      "termsUrl": "/liftoff/terms"
+      "termsUrl": "/liftoff/terms",
+      "packageId": "com.asoc.liftoff"
     },
     {
       "slug": "typewright",
