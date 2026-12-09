@@ -1,0 +1,7 @@
+# Cloudflare Workers static assets: the header rules from vercel.json.
+/nooz/read/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/nooz/read/icons/*
+  Cache-Control: public, max-age=31536000, immutable
+/alloy/forge/*
+  X-Robots-Tag: noindex, nofollow

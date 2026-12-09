@@ -1,0 +1,41 @@
+# Hosting asystemofcells.com on Cloudflare
+
+`asystemofcells.com` is deployed to **Cloudflare Workers static assets**, which Cloudflare's docs recommend for new sites in place of Pages. `vercel.json` stays until the cutover is finished.
+
+## What runs where
+
+| Piece | Where | Notes |
+|---|---|---|
+| The site (Astro, `apps/asoc-com/dist`) | Workers static assets | Free and unlimited. `apps/asoc-com/public/_redirects` and `_headers` are `vercel.json`'s redirects and headers. |
+| Alloy Forge at `/alloy/forge/` | same assets | Built at deploy time from the commit in `forge.ref`, as before. Largest file `occt/replicad_single.wasm` is 22.9 MB; the cap is 25 MiB. |
+| Counter, `/api/counter/*` | `workers/asoc` | `api/counter/` is reused unchanged behind a Request/Response shim (`workers/asoc/core.js`). |
+| `/api/feed`, `/api/article` | `workers/asoc/proxy.js` | Fetch and stream only. Article extraction now runs in the reader (`nooz/read/js/extract.js`, Readability 0.5.0). |
+| Daily rebuild | Cron Trigger `17 3 * * *` | What the Vercel cron did, same time. |
+| Model files | R2 through presigned URLs | Unchanged: Counter already used R2 (`STORAGE_*`). No Vercel Blob was ever used. |
+
+## The free-plan limits and what was done about them
+
+Workers Free: 10 ms CPU and 50 subrequests per invocation, 100,000 requests a day for the whole account (static files do not count).
+
+- **Subrequests.** The GitHub ledger costs one request per file. Customer paths (place an order, status, webhook, accept) cost under 30 (`worker.test.js` counts them). The two owner routes that touch every order, `owner/orders` and `owner/rebuild`, run as **slices** of at most about 30 ledger requests each (`STEP_BUDGET` in `_service.js`). The outer request calls a loopback into the same Worker (`ctx.exports.Slice`) until the work is done, then answers exactly what Vercel answered, so the Android app is unchanged. One request may cause at most 32 invocations, so the sweep covers roughly 900 orders (about 90 if every one expires in the same pass). Past that it answers 503 `too_large` rather than doing half the work.
+- **CPU.** Nothing parses HTML or loops over data. The article proxy streams the page; the browser extracts.
+- **Daily quota.** `/api/feed` and `/api/article` accept same-origin requests only (`Sec-Fetch-Site`, `Origin` or `Referer`), because each call is a Worker request. This stops casual hotlinking, not a determined caller who forges headers. If it ever matters, add a rate-limiting rule in Cloudflare (Security > WAF) for `/api/feed` and `/api/article`.
+
+## Analytics
+
+`BaseLayout.astro` renders Vercel Analytics only in a Vercel build, and the Cloudflare Web Analytics beacon only when the build has `PUBLIC_CF_WEB_ANALYTICS_TOKEN`. Both stay opt-in per page, so the reader, the tools and Forge are outside the boundary by construction.
+
+In the Cloudflare dashboard add the site to Web Analytics with **Enable with JS Snippet installation**. Do not use the default automatic setup: it injects the beacon into every page, tools included. The beacon also sends page-load timing and Core Web Vitals (Cloudflare documents no way to switch that off), and the privacy page says so. If you want visit counts with no script at all, use Cloudflare's server-side traffic analytics for the zone instead and leave the token unset.
+
+## Build
+
+Workers Builds: build command `pnpm install --frozen-lockfile && pnpm run build`, deploy command `npx wrangler deploy`, Node 22 (build variable `NODE_VERSION=22`). The build clones `mbaliga/Alloy` (public) at the commit in `forge.ref`. A build of `main` counts as production (placeholders hidden) via `WORKERS_CI_BRANCH`; set `ASOC_PRODUCTION=1` or `0` to force it.
+
+## Local
+
+```bash
+pnpm install
+pnpm run build
+npx wrangler dev --test-scheduled --env-file dev.vars   # dev.vars: NODE_ENV=development, COUNTER_OWNER_TOKEN=...
+```
+`pnpm test` runs the Worker tests with the Counter tests.
