@@ -61,6 +61,8 @@ export const APP_LEGAL = {
       'No analytics or telemetry dependency is declared in the build file, and cleartext traffic is switched off.',
       'Browsing local files does not use the internet.',
       'Declining All files access does not lock you out; Fylz falls back to the Storage Access Framework.',
+      'Version history, the operation journal, backup plans and the recycle bin are stored on your phone. Backups go only to a folder you choose, and a restore writes to a new folder.',
+      'Archives are created and opened on the device. A password you set for a ZIP is used to encrypt it and is not stored or sent.',
     ],
     optional: ['Network locations you add (WebDAV, SFTP, SMB, S3-compatible) connect to the servers you name.', 'If you point the AI client at your own endpoint, your text goes there and nowhere else.'],
     perms: ['Internet: network locations and the optional AI client.', 'All files access: to browse shared local volumes without a picker.', 'Foreground service (data sync) and vibration.'] },

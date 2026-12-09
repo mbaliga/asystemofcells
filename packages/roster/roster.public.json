@@ -278,7 +278,7 @@
       "oneLiner": "A file manager where every file is inspectable, and every write you make can be undone.",
       "isHub": false,
       "repo": "mbaliga/Fyl-Manager",
-      "packageId": "io.github.mbaliga.fylz",
+      "packageId": "com.asoc.fylz",
       "imagery": "fylz",
       "kind": "app",
       "verify": [
