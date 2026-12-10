@@ -7,6 +7,7 @@ import { LedgerError } from './_ledger.js'
 import { canTransition, isPrePaid, releasesReservation, deletesModel, isOpen, nextAction } from './_machine.js'
 import { quoteCabinet, quotePrint, driftInr, TABLES } from './_quote.js'
 import { MODEL_TYPES } from './_storage.js'
+import { meterLedger } from './_meter.js'
 
 const RESERVATION_MS = 48 * 3600e3
 const PAYMENT_MS = 72 * 3600e3
@@ -509,7 +510,7 @@ export async function ownerMarkSoldOffline(ctx, item) {
     return cur && cur.sold ? cur : { item, orderId: 'offline', sold: true, expiresAt: null }
   }, { create: true })
   if (blocked) throw new HttpError(409, 'reserved', `That piece is held for order ${blocked.orderId}. Reject or cancel that order first.`, { expiresAt: blocked.expiresAt })
-  await ownerRebuild(ctx, { skipHook: true })
+  await (ctx.rebuild || ownerRebuild)(ctx, { skipHook: true }) // ctx.rebuild: a host with a per-invocation request cap runs it in slices
 }
 
 async function listOrderFiles(ctx, monthsBack = 14) {
@@ -525,19 +526,37 @@ async function listOrderFiles(ctx, monthsBack = 14) {
   return out
 }
 
-/** The owner's inbox: every order file from the last 14 months, newest first, as light summaries. */
-export async function ownerListOrders(ctx, { open = true } = {}) {
-  const out = []
-  for (const path of await listOrderFiles(ctx)) {
-    const o = (await ctx.ledger.readJson(path)).json
+/** Cost, in ledger subrequests, at which a step stops and hands back a cursor (Workers Free allows 50 per invocation; one order can need ~15). */
+export const STEP_BUDGET = 30
+
+const byNewest = (a, b) => b.createdAt.localeCompare(a.createdAt)
+export const sortOrderSummaries = (list) => list.sort(byNewest)
+
+/**
+ * One resumable slice of the owner's inbox. `state` is null to start, then whatever the previous slice returned.
+ * Returns { done, state, orders } where `orders` are the summaries read in this slice (unsorted; sortOrderSummaries when done).
+ * With the default (infinite) budget it is one slice, which is what the Vercel function does.
+ */
+export async function ownerListOrdersStep(ctx, { open = true, state = null, budget = Infinity } = {}) {
+  const L = meterLedger(ctx.ledger)
+  const c = { ...ctx, ledger: L }
+  const st = state || { files: await listOrderFiles(c), i: 0 }
+  const orders = []
+  while (st.i < st.files.length && L.meter.used < budget) {
+    const o = (await L.readJson(st.files[st.i++])).json
     if (open && !isOpen(o.status)) continue
-    out.push({
+    orders.push({
       id: o.id, kind: o.kind, status: o.status, createdAt: o.createdAt, nextAction: nextAction(o),
       customer: { firstName: o.customer.name.split(/\s+/)[0], city: o.shipTo.city, country: o.shipTo.country },
       total: o.accepted ? o.accepted.total : o.quote.total, flags: o.flags, summary: o.kind === 'print' ? o.items[0].model.name : o.items.map((i) => i.title).join(', '),
     })
   }
-  return out.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  return { done: st.i >= st.files.length, state: st, orders, used: L.meter.used }
+}
+
+/** The owner's inbox: every order file from the last 14 months, newest first, as light summaries. */
+export async function ownerListOrders(ctx, { open = true } = {}) {
+  return sortOrderSummaries((await ownerListOrdersStep(ctx, { open })).orders)
 }
 
 /** One order in full for the owner (address, items, estimate, events), plus a short-lived model download link. */
@@ -554,49 +573,74 @@ export async function ownerGetOrder(ctx, id) {
   return { order, events, modelUrl, nextAction: nextAction(o) }
 }
 
-/** Sweep expiries, apply retention, recompute derived files, trigger the deploy hook. */
-export async function ownerRebuild(ctx, { skipHook = false } = {}) {
+/**
+ * One resumable slice of the rebuild: sweep expiries and retention order by order, then the reservations, then write the
+ * derived files. `state` is null to start, then whatever the previous slice returned (it is plain JSON and small:
+ * a path list and one summary per order). Stops between orders once `budget` ledger subrequests are spent.
+ * Returns { done, state } or, when done, { done: true, result: { orders, counters } }.
+ */
+export async function ownerRebuildStep(ctx, { skipHook = false, state = null, budget = Infinity } = {}) {
+  const L = meterLedger(ctx.ledger)
+  const c = { ...ctx, ledger: L }
   const now = ctx.now()
-  const orders = []
-  for (const path of await listOrderFiles(ctx)) {
-    let o = (await ctx.ledger.readJson(path)).json
-    const expire = async () => {
-      try { return await finishUnpaid(ctx, o, 'expired') } catch (e) {
-        if (!(e instanceof HttpError) || e.status !== 409) throw e // a webhook paid it meanwhile: keep the fresh state
-        return (await ctx.ledger.readJson(path)).json
+  const st = state || { phase: 'orders', files: await listOrderFiles(c), i: 0, sums: [], items: {} }
+  if (st.phase === 'orders') {
+    while (st.i < st.files.length && L.meter.used < budget) {
+      const path = st.files[st.i++]
+      let o = (await L.readJson(path)).json
+      const expire = async () => {
+        try { return await finishUnpaid(c, o, 'expired') } catch (e) {
+          if (!(e instanceof HttpError) || e.status !== 409) throw e // a webhook paid it meanwhile: keep the fresh state
+          return (await L.readJson(path)).json
+        }
       }
+      if (o.status === 'accepted' && o.payment && Date.parse(o.payment.expiresAt) + PAY_GRACE_MS <= now) o = await expire()
+      else if (o.status === 'placed' && !o.emailVerified && now - Date.parse(o.createdAt) > UNVERIFIED_MS) o = await expire()
+      if (o.kind === 'print' && o.fulfilment.dispatchedAt && !o.fulfilment.modelDeletedAt && now - Date.parse(o.fulfilment.dispatchedAt) > RETAIN_MODEL_MS) {
+        await ctx.storage.delete(o.items[0].model.storageKey).catch(() => {})
+        o = await L.update(path, (cur) => ({ ...cur, fulfilment: { ...cur.fulfilment, modelDeletedAt: iso(now) } }))
+        await appendEvent(c, o.id, { type: 'model-deleted' })
+      }
+      // Only what the totals below need, so the state stays small enough to travel between slices.
+      st.sums.push({ kind: o.kind, status: o.status, action: nextAction(o), items: o.items.map((it) => ({ kind: it.kind, item: it.item, qty: it.qty })) })
     }
-    if (o.status === 'accepted' && o.payment && Date.parse(o.payment.expiresAt) + PAY_GRACE_MS <= now) o = await expire()
-    else if (o.status === 'placed' && !o.emailVerified && now - Date.parse(o.createdAt) > UNVERIFIED_MS) o = await expire()
-    if (o.kind === 'print' && o.fulfilment.dispatchedAt && !o.fulfilment.modelDeletedAt && now - Date.parse(o.fulfilment.dispatchedAt) > RETAIN_MODEL_MS) {
-      await ctx.storage.delete(o.items[0].model.storageKey).catch(() => {})
-      o = await ctx.ledger.update(path, (cur) => ({ ...cur, fulfilment: { ...cur.fulfilment, modelDeletedAt: iso(now) } }))
-      await appendEvent(ctx, o.id, { type: 'model-deleted' })
+    if (st.i < st.files.length) return { done: false, state: st, used: L.meter.used }
+    st.phase = 'reservations'; st.res = null; st.j = 0
+  }
+  if (st.phase === 'reservations') {
+    if (!st.res) st.res = (await L.list('reservations')).map((f) => f.path)
+    // Reservations: free the expired, keep the sold.
+    while (st.j < st.res.length && L.meter.used < budget) {
+      const path = st.res[st.j++]
+      const r = await L.readJson(path)
+      if (!r) continue
+      if (r.json.sold) st.items[r.json.item] = { status: 'sold' }
+      else if (Date.parse(r.json.expiresAt) <= now) await L.remove(path).catch(() => {})
+      else if (r.json.orderId !== 'offline' && now - Date.parse(r.json.at || 0) > GHOST_LOCK_MS && !(await L.read(orderPath(r.json.orderId)))) await L.remove(path).catch(() => {}) // lock from an attempt that never wrote its order
+      else st.items[r.json.item] = { status: 'reserved', reservedUntil: r.json.expiresAt }
     }
-    orders.push(o)
+    if (st.j < st.res.length) return { done: false, state: st, used: L.meter.used }
+    st.phase = 'write'
   }
-  // Reservations: free the expired, keep the sold.
-  const items = {}
-  for (const f of await ctx.ledger.list('reservations')) {
-    const r = await ctx.ledger.readJson(f.path)
-    if (!r) continue
-    if (r.json.sold) items[r.json.item] = { status: 'sold' }
-    else if (Date.parse(r.json.expiresAt) <= now) await ctx.ledger.remove(f.path).catch(() => {})
-    else if (r.json.orderId !== 'offline' && now - Date.parse(r.json.at || 0) > GHOST_LOCK_MS && !(await ctx.ledger.read(orderPath(r.json.orderId)))) await ctx.ledger.remove(f.path).catch(() => {}) // lock from an attempt that never wrote its order
-    else items[r.json.item] = { status: 'reserved', reservedUntil: r.json.expiresAt }
-  }
-  for (const o of orders) if (o.kind === 'cabinet' && ['paid', 'dispatched', 'delivered', 'in_production', 'finishing'].includes(o.status)) {
+  // 'write': four ledger requests and the hook; always fits after a slice that stopped on the budget.
+  const items = st.items
+  for (const o of st.sums) if (o.kind === 'cabinet' && ['paid', 'dispatched', 'delivered', 'in_production', 'finishing'].includes(o.status)) {
     for (const it of o.items) if (it.kind === 'made') { const cur = items[it.item] || { status: 'available' }; items[it.item] = { ...cur, soldQty: (cur.soldQty || 0) + it.qty } }
   }
   const counters = { open: { cabinet: 0, print: 0 }, byAction: {}, updatedAt: iso(now) }
-  for (const o of orders) if (isOpen(o.status)) {
+  for (const o of st.sums) if (isOpen(o.status)) {
     counters.open[o.kind]++
-    const a = nextAction(o); if (a) counters.byAction[a] = (counters.byAction[a] || 0) + 1
+    if (o.action) counters.byAction[o.action] = (counters.byAction[o.action] || 0) + 1
   }
-  await ctx.ledger.update('catalog-state.json', () => ({ items, updatedAt: iso(now) }), { create: true })
-  await ctx.ledger.update('counters.json', () => counters, { create: true })
+  await L.update('catalog-state.json', () => ({ items, updatedAt: iso(now) }), { create: true })
+  await L.update('counters.json', () => counters, { create: true })
   if (!skipHook && ctx.deployHook) await (ctx.fetchImpl || fetch)(ctx.deployHook, { method: 'POST' }).catch(() => {})
-  return { orders: orders.length, counters }
+  return { done: true, result: { orders: st.sums.length, counters }, used: L.meter.used }
+}
+
+/** Sweep expiries, apply retention, recompute derived files, trigger the deploy hook. */
+export async function ownerRebuild(ctx, { skipHook = false } = {}) {
+  return (await ownerRebuildStep(ctx, { skipHook })).result
 }
 
 // ---- mail text ------------------------------------------------------------------

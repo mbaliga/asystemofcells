@@ -78,6 +78,8 @@ convention, a pair of root scripts like the ones above.
 
 ### Deploying the second and third sites
 
+**Cloudflare.** The `.com` site also deploys to Cloudflare Workers (`wrangler.jsonc`, `workers/asoc/`, `apps/asoc-com/public/_redirects` and `_headers`); see `docs/CLOUDFLARE.md`. `.dev` and `fonebrew.app` are not moved yet.
+
 `vercel.json` at the repo root configures the `.com` project only: it pins
 `outputDirectory` to `apps/asoc-com/dist`, and the root `api/*.js` functions
 behind the Nooz reader require that project's Root Directory to stay `/`.

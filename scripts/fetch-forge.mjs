@@ -46,13 +46,13 @@ function main() {
     if (!existsSync(join(dist, 'index.html'))) throw new Error('Forge build produced no dist/index.html')
     // Boundary: the tool must never carry the Vercel analytics script.
     for (const f of walk(dist)) {
-      if (/\.(html|js|mjs)$/.test(f) && /vercel[^\n]{0,40}(insights|analytics)/i.test(readFileSync(f, 'utf8'))) {
+      if (/\.(html|js|mjs)$/.test(f) && /(vercel[^\n]{0,40}(insights|analytics)|cloudflareinsights)/i.test(readFileSync(f, 'utf8'))) {
         throw new Error(`analytics boundary: ${f} references Vercel analytics`)
       }
     }
     rmSync(target, { recursive: true, force: true })
     mkdirSync(dirname(target), { recursive: true })
-    cpSync(dist, target, { recursive: true })
+    cpSync(dist, target, { recursive: true, filter: (src) => !/[\\/]_(headers|redirects)$/.test(src) }) // Cloudflare reads those two only at the site root
     console.log(`fetch-forge: Forge ${pin.slice(0, 9)} copied to apps/asoc-com/public/alloy/forge`)
   } finally {
     rmSync(work, { recursive: true, force: true })

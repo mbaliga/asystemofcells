@@ -1,0 +1,26 @@
+{
+  // asystemofcells.com on Cloudflare Workers (static assets + one Worker for /api/*).
+  // Build: pnpm install && pnpm run build   ->  apps/asoc-com/dist.   Deploy: npx wrangler deploy.
+  // Details, limits and the dashboard checklist: docs/CLOUDFLARE.md
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "asystemofcells",
+  "main": "workers/asoc/index.js",
+  "compatibility_date": "2026-12-09",
+  // nodejs_compat: node:crypto and Buffer, which Counter uses.  enable_ctx_exports: the loopback the owner slices run through.
+  "compatibility_flags": ["nodejs_compat", "enable_ctx_exports"],
+  "assets": {
+    "directory": "./apps/asoc-com/dist",
+    "binding": "ASSETS",
+    // Static files never invoke the Worker (free, unlimited). Only /api/* does.
+    "run_worker_first": ["/api/*"],
+    // Astro is built with trailingSlash: 'always' (/privacy/ serves privacy/index.html; /privacy redirects to it).
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // The daily owner/rebuild that vercel.json ran at 03:17 UTC.
+  "triggers": { "crons": ["17 3 * * *"] }
+  // Secrets, set in the dashboard (Settings > Variables and Secrets), never here: COUNTER_OWNER_TOKEN, RAZORPAY_KEY_ID,
+  // RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET, LEDGER_PROVIDER, LEDGER_REPO, LEDGER_BRANCH, LEDGER_TOKEN, LEDGER_URL (gitea),
+  // STORAGE_ACCOUNT_ID, STORAGE_BUCKET, STORAGE_ACCESS_KEY_ID, STORAGE_SECRET_ACCESS_KEY, NTFY_URL, NTFY_TOPIC, NTFY_TOKEN,
+  // RESEND_API_KEY, MAIL_FROM, SITE_URL, CATALOG_URL (optional), DEPLOY_HOOK_URL (optional).
+}

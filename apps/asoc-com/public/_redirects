@@ -1,0 +1,18 @@
+# Cloudflare Workers static assets: the redirects from vercel.json (Vercel's permanent is 308, temporary 307).
+# Sources are listed with and without the trailing slash; destinations carry it, so there is one hop.
+/hyle /hyle-fonts/ 307
+/hyle/ /hyle-fonts/ 307
+/haptics-workbench /hafx/ 308
+/haptics-workbench/ /hafx/ 308
+/shop /cabinet/ 308
+/shop/ /cabinet/ 308
+/shop/:key /cabinet/:key/ 308
+/shop/:key/ /cabinet/:key/ 308
+/alloy-slicer /alloy/slicer/ 308
+/alloy-slicer/ /alloy/slicer/ 308
+/alloy-forge /alloy/forge/ 308
+/alloy-forge/ /alloy/forge/ 308
+/alloy-draft /alloy/draft/ 308
+/alloy-draft/ /alloy/draft/ 308
+/sphere /liftoff/ 308
+/sphere/ /liftoff/ 308

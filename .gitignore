@@ -10,3 +10,6 @@ apps/asoc-com/public/alloy/forge/
 # Published extension packages are committed: the catalog points at them.
 !extensions/*/dist/
 !extensions/*/dist/*.cpx
+
+# Cloudflare wrangler local state
+.wrangler/
