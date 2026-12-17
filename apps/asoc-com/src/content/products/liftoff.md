@@ -42,7 +42,7 @@ neverHappens:
   - "Voice recognition is done by your device's speech service, which may use the network. The app itself does not."
 openSource:
   isOpen: false
-  licence: "No licence file"
+  licence: "Apache License 2.0"
   repo: "mbaliga/BOS_launcher"
   note: "A change to PolyForm Noncommercial 1.0.0 is proposed on a branch and not merged. Until it is, the public code carries no licence grant."
 faq:

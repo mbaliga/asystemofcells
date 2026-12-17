@@ -1,0 +1,33 @@
+---
+import SimplePageLayout from '../../layouts/SimplePageLayout.astro'
+import { CONTACT_EMAIL as EMAIL } from '../../lib/contact.js'
+---
+<SimplePageLayout
+  title="HAfx privacy policy: asystemofcells"
+  description="The HAfx Android app asks for the vibration permission only. It declares no internet permission, so it cannot send anything off your device."
+  canonical="https://asystemofcells.com/hafx/privacy"
+>
+  <p class="eyebrow">HAfx (Haptics Workbench) · Privacy policy</p>
+  <h1>It can only vibrate. It cannot send anything.</h1>
+  <p class="meta-line">Last updated December 2026.</p>
+
+  <p>HAfx, shown on your phone as Haptics Workbench, is a tool for designing and playing haptic effects, made by A System of Cells.</p>
+
+  <h2>The short version</h2>
+  <p>The Android app asks for one permission, <strong>vibrate</strong>. It declares no internet permission and no microphone permission, so it cannot send anything off your device. A search of the main-branch source finds no analytics, tracking or network code.</p>
+
+  <h2>What is stored</h2>
+  <p>The effects and settings you create are stored on your phone. Uninstalling the app removes them. We have no accounts and no servers for it.</p>
+
+  <h2>The assistant panel</h2>
+  <p>The assistant panel generates on the device by default. A cloud option exists in the code as a seam but is not wired up in this release; if that changes, this policy will change first.</p>
+
+
+  <h2>Contact and changes</h2>
+  <p>
+    <!--email_off-->
+    Questions or a request about your data: {EMAIL ? <a class="inline-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> : <a class="inline-link" href="/contact">the contact page</a>}.
+    <!--/email_off-->
+    If this policy changes, the date above changes and the new version is published at this address. The house-wide <a class="inline-link" href="/privacy">privacy policy</a> covers this website, and the <a class="inline-link" href="/terms">terms of service</a> cover use of the app.
+  </p>
+</SimplePageLayout>

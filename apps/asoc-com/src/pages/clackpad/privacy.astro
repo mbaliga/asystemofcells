@@ -1,0 +1,55 @@
+---
+import SimplePageLayout from '../../layouts/SimplePageLayout.astro'
+import { CONTACT_EMAIL as EMAIL } from '../../lib/contact.js'
+---
+<SimplePageLayout
+  title="Clackpad privacy policy: asystemofcells"
+  description="Clackpad is a keyboard with no accounts, no analytics and no servers of its own. What you type stays on your phone unless you switch on an optional route that you choose."
+  canonical="https://asystemofcells.com/clackpad/privacy"
+>
+  <p class="eyebrow">Clackpad · Privacy policy</p>
+  <h1>What you type stays on your phone.</h1>
+  <p class="meta-line">Last updated December 2026.</p>
+
+  <p>Clackpad is a keyboard for Android (package <code>xyz.mdhv.clackpad</code>), made by A System of Cells. A keyboard sees everything you type, so this policy is specific about where that goes.</p>
+
+  <h2>The short version</h2>
+  <p>Clackpad has no accounts, no analytics and no servers of its own. <strong>By default nothing you type leaves your phone.</strong> Three optional features use the internet, and all three are off until you turn them on.</p>
+
+  <h2>The three optional internet paths</h2>
+  <ul>
+    <li><strong>Your own AI endpoint.</strong> If you enter an endpoint and key for rewriting or sentence completion, the text you send to that feature goes to that endpoint and nowhere else. That service's own terms and privacy policy then apply to it.</li>
+    <li><strong>Tenor GIF search.</strong> If you give it your own Tenor key, your search terms go to Tenor.</li>
+    <li><strong>One-time model downloads.</strong> On-device language models (translation, or a model file for local AI) are downloaded once from their host. The download carries no text you typed.</li>
+  </ul>
+  <p>Translate as you type runs on the device, even when you have set your own AI key. With no AI configured, the built-in dictionary does the work.</p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li><strong>Display over other apps:</strong> for the landscape side strips.</li>
+    <li><strong>Vibration:</strong> for haptic feedback.</li>
+    <li><strong>Microphone:</strong> only when you tap the mic for voice dictation. Dictation uses your device's speech recogniser, which is provided by your phone's maker or Google and governed by their policy, not ours.</li>
+    <li><strong>Notifications:</strong> for tips.</li>
+    <li><strong>Internet:</strong> only for the three optional paths above.</li>
+    <li><strong>Billing:</strong> Google Play handles any Clackpad Pro purchase. We never see your payment details.</li>
+  </ul>
+
+  <h2>What is kept on your device</h2>
+  <p>Clipboard history (the last few clips), your snippets, notes, dictionary and settings are stored on the phone. Typed-content recovery is off by default; if you switch it on, up to five things you typed and deleted are held in memory only, for one or five minutes, and nothing is kept from password or incognito fields. Uninstalling the app removes what it stored.</p>
+
+  <h2>What we do not do</h2>
+  <ul>
+    <li>We do not collect, sell or share what you type.</li>
+    <li>We do not run analytics, advertising or crash-reporting services in the app.</li>
+    <li>We do not have accounts, so there is no profile of you.</li>
+  </ul>
+
+
+  <h2>Contact and changes</h2>
+  <p>
+    <!--email_off-->
+    Questions or a request about your data: {EMAIL ? <a class="inline-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> : <a class="inline-link" href="/contact">the contact page</a>}.
+    <!--/email_off-->
+    If this policy changes, the date above changes and the new version is published at this address. The house-wide <a class="inline-link" href="/privacy">privacy policy</a> covers this website, and the <a class="inline-link" href="/terms">terms of service</a> cover use of the app.
+  </p>
+</SimplePageLayout>

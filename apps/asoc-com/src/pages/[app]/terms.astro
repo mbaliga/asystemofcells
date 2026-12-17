@@ -1,0 +1,51 @@
+---
+import SimplePageLayout from '../../layouts/SimplePageLayout.astro'
+import { CONTACT_EMAIL as EMAIL } from '../../lib/contact.js'
+import { APP_LEGAL, HAS_TERMS_PAGE } from '../../lib/legal.js'
+
+export function getStaticPaths() {
+  return Object.entries(APP_LEGAL)
+    .filter(([slug]) => !HAS_TERMS_PAGE.includes(slug))
+    .map(([slug, a]) => ({ params: { app: slug }, props: { slug, a } }))
+}
+const { slug, a } = Astro.props
+const what = a.termsKind === 'font' ? 'font' : a.kind === 'watchface' ? 'watch face' : a.kind === 'plugins' ? 'plugins' : 'app'
+const statusLine = a.status === 'beta' ? 'is in beta' : a.status === 'live' ? 'is released' : a.status === 'building' ? 'is still being built' : 'is not yet released'
+---
+<SimplePageLayout
+  title={`${a.name} terms of service: asystemofcells`}
+  description={`Plain terms for using ${a.name}: what you may do, what stays yours, and the limits of what is promised.`}
+  canonical={`https://asystemofcells.com/${slug}/terms`}
+>
+  <p class="eyebrow">{a.name} · Terms of service</p>
+  <h1>Terms for using {a.name}.</h1>
+  <p class="meta-line">Last updated December 2026.</p>
+
+  <h2>What these cover</h2>
+  <p>These terms cover {a.name}, made by asystemofcells, one solo maker ("we"). They apply when you install or use it; if you do not agree, do not use it. They sit alongside the <a class="inline-link" href="/terms">house terms of service</a>, which apply to every app we make, and the <a class="inline-link" href={`/${slug}/privacy`}>{a.name} privacy policy</a>. If they conflict, these terms win for {a.name}.</p>
+  <p>{a.name} {statusLine}. {a.status !== 'live' ? 'Beta and pre-release software is provided as it is and may change, break or be withdrawn.' : ''}</p>
+
+  <h2>Using it</h2>
+  <p>You may use this {what} for yourself, on your own devices, for personal and other non-commercial purposes. Source code, where it is published, is covered by the licence file in its repository, which prevails for the code. Do not use it to break the law, to attack or disrupt anyone, or to copy and resell it as your own. The names and artwork belong to us or to their authors, and using the {what} gives you no right to use them for anything else.</p>
+
+  {a.extraTerms && <>
+    <h2>Specific to {a.name}</h2>
+    {a.extraTerms.map(t => <p>{t}</p>)}
+  </>}
+
+  <h2>Your content stays yours</h2>
+  <p>What you make or store with {a.name} belongs to you. Where it is kept only on your device, we cannot see it or get it back for you, so back up anything you care about.</p>
+
+  <h2>Paid extras</h2>
+  <p>If {a.name} offers a paid extra, its price and what it includes are shown before you pay. The store you bought it from takes payment and handles refunds under its own rules, alongside any rights the law gives you that a contract cannot remove.</p>
+
+  <h2>No warranty</h2>
+  <p>{a.name} is provided as it is. We do not promise it will be free of errors, work on every device or suit a particular purpose, and we are not liable for losses from using it, to the extent the law allows. Nothing here limits liability that cannot be limited by law or removes your rights as a consumer.</p>
+
+  <h2>Changes and contact</h2>
+  <p>
+    <!--email_off-->
+    If these terms change, the date above changes and the new terms are published at this address. Questions: {EMAIL ? <a class="inline-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> : <a class="inline-link" href="/contact">the contact page</a>}.
+    <!--/email_off-->
+  </p>
+</SimplePageLayout>

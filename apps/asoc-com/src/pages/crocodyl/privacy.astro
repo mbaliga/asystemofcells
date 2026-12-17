@@ -1,0 +1,39 @@
+---
+import SimplePageLayout from '../../layouts/SimplePageLayout.astro'
+import { CONTACT_EMAIL as EMAIL } from '../../lib/contact.js'
+---
+<SimplePageLayout
+  title="Crocodyl privacy policy: asystemofcells"
+  description="Crocodyl analyses your session on the phone. Camera frames, video and photos are never sent anywhere, and with no coach key entered the app makes no network request."
+  canonical="https://asystemofcells.com/crocodyl/privacy"
+>
+  <p class="eyebrow">Crocodyl · Privacy policy</p>
+  <h1>The camera stays on your phone.</h1>
+  <p class="meta-line">Last updated December 2026.</p>
+
+  <p>Crocodyl is an archery form coach for Android, made by A System of Cells. It uses your camera, so this policy is specific about what happens to the picture.</p>
+
+  <h2>The short version</h2>
+  <p>Pose analysis runs on your phone, with a model bundled inside the app. <strong>Camera frames, video, photos and documents are never sent anywhere.</strong> The app declares no analytics or crash-reporting library, and with no coach key entered it makes no network request.</p>
+
+  <h2>The camera</h2>
+  <p>Frames are analysed and released, and the analysis saves no imagery. Raw video is off by default. If you switch it on, clips are written without sound to the app's private storage on your phone and stay there until you delete them or uninstall the app.</p>
+
+  <h2>The optional cloud coach</h2>
+  <p>The coach has an offline, rule-based mode that needs nothing. If you choose a cloud coach (Anthropic, OpenAI, Google or DeepSeek) and enter your own key, the app sends a redacted summary of facts, such as joint angles and timings, to that provider and to nowhere else. No images or video are part of it. That provider's own terms and privacy policy then apply. An on-device model works if you import the model file yourself.</p>
+
+  <h2>What is kept on your device</h2>
+  <p>Your sessions, training journals and settings are stored on the phone. Uninstalling the app removes them.</p>
+
+  <h2>Not a medical tool</h2>
+  <p>Crocodyl is not a medical device. Its recovery, pain and injury guidance has not had clinical review.</p>
+
+
+  <h2>Contact and changes</h2>
+  <p>
+    <!--email_off-->
+    Questions or a request about your data: {EMAIL ? <a class="inline-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> : <a class="inline-link" href="/contact">the contact page</a>}.
+    <!--/email_off-->
+    If this policy changes, the date above changes and the new version is published at this address. The house-wide <a class="inline-link" href="/privacy">privacy policy</a> covers this website, and the <a class="inline-link" href="/terms">terms of service</a> cover use of the app.
+  </p>
+</SimplePageLayout>

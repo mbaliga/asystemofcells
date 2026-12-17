@@ -1,0 +1,58 @@
+---
+import SimplePageLayout from '../../layouts/SimplePageLayout.astro'
+import { CONTACT_EMAIL as EMAIL } from '../../lib/contact.js'
+import { APP_LEGAL, HAS_PRIVACY_PAGE } from '../../lib/legal.js'
+
+export function getStaticPaths() {
+  return Object.entries(APP_LEGAL)
+    .filter(([slug, a]) => !HAS_PRIVACY_PAGE.includes(slug) && (a.facts || a.placeholder))
+    .map(([slug, a]) => ({ params: { app: slug }, props: { slug, a } }))
+}
+const { slug, a } = Astro.props
+const unreleased = a.placeholder
+---
+<SimplePageLayout
+  title={`${a.name} privacy policy: asystemofcells`}
+  description={unreleased ? `${a.name} is not released yet. It collects nothing today, and a full privacy policy will be published before release.` : a.summary}
+  canonical={`https://asystemofcells.com/${slug}/privacy`}
+>
+  <p class="eyebrow">{a.name} · Privacy policy</p>
+  <h1>{unreleased ? `${a.name} is not released yet.` : 'What this does with your data.'}</h1>
+  <p class="meta-line">Last updated December 2026.</p>
+
+  {unreleased ? (
+    <>
+      <h2>The short version</h2>
+      <p>{a.name} is still being built and has not been released, so there is nothing to install and nothing is collected. Every app in this house is built on-device by default, with no telemetry wired in.</p>
+      <p>Before {a.name} is released, this page will be replaced by a full policy that lists exactly what the app stores, what it sends, to whom, and which permissions it asks for. If you find this page after release and it still says this, tell us.</p>
+    </>
+  ) : (
+    <>
+      <h2>The short version</h2>
+      <p>{a.summary}</p>
+      {a.status !== 'live' && <p>{a.name} is {a.status === 'beta' ? 'in beta' : a.status === 'building' ? 'still being built' : 'not released yet'}. This page describes how it is written to behave, based on its source, and will be updated as it changes.</p>}
+
+      <h2>What it does with data</h2>
+      <ul>{a.facts.map(f => <li>{f}</li>)}</ul>
+
+      {a.optional && <>
+        <h2>Optional connections</h2>
+        <p>These are off until you turn them on. Once you do, the service you connect to handles the data under its own terms and privacy policy.</p>
+        <ul>{a.optional.map(f => <li>{f}</li>)}</ul>
+      </>}
+
+      {a.perms && <>
+        <h2>Permissions</h2>
+        <ul>{a.perms.map(f => <li>{f}</li>)}</ul>
+      </>}
+    </>
+  )}
+
+  <h2>Contact and changes</h2>
+  <p>
+    <!--email_off-->
+    Questions or a request about your data: {EMAIL ? <a class="inline-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> : <a class="inline-link" href="/contact">the contact page</a>}.
+    <!--/email_off-->
+    If this policy changes, the date above changes and the new version is published at this address. The house-wide <a class="inline-link" href="/privacy">privacy policy</a> covers this website, and the <a class="inline-link" href={`/${slug}/terms`}>terms for {a.name}</a> cover use of the app.
+  </p>
+</SimplePageLayout>

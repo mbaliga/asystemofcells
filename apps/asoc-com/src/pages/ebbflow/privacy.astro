@@ -1,0 +1,36 @@
+---
+import SimplePageLayout from '../../layouts/SimplePageLayout.astro'
+import { CONTACT_EMAIL as EMAIL } from '../../lib/contact.js'
+---
+<SimplePageLayout
+  title="Ebbflow privacy policy: asystemofcells"
+  description="Ebbflow reads EEG signal quality from a headset over Bluetooth and stores only quality summaries on your phone. It declares no internet permission."
+  canonical="https://asystemofcells.com/ebbflow/privacy"
+>
+  <p class="eyebrow">Ebbflow · Privacy policy</p>
+  <h1>Signal quality stays on your phone.</h1>
+  <p class="meta-line">Last updated December 2026.</p>
+
+  <p>Ebbflow is an Android app for the Master and Dynamic MW75 Neuro headphones, made by A System of Cells. It is still being built and has no public release; this policy describes how it is written to behave.</p>
+
+  <h2>The short version</h2>
+  <p>The app declares no internet permission, so as built it cannot open network connections itself. No analytics, crash-reporting or advertising library is in it, and the code has no upload, sync or export path.</p>
+
+  <h2>What it reads and keeps</h2>
+  <p>It connects to the headphones over Bluetooth and parses the EEG packets on the phone. Only signal-quality summaries (quality fractions and a mean, not raw EEG) are written, and only to a database on the phone. Bluetooth scanning is marked as not used for location.</p>
+
+  <h2>Phone backups</h2>
+  <p>Android's backup setting is currently on for this app, which means the on-device database can be included in your Google backup if you have backups enabled on your phone. We are not claiming that data never leaves the phone for that reason, and the setting is flagged for change before release.</p>
+
+  <h2>Baseline</h2>
+  <p>An optional, separate engine called Baseline may later supply estimates. It is not part of this app today.</p>
+
+
+  <h2>Contact and changes</h2>
+  <p>
+    <!--email_off-->
+    Questions or a request about your data: {EMAIL ? <a class="inline-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> : <a class="inline-link" href="/contact">the contact page</a>}.
+    <!--/email_off-->
+    If this policy changes, the date above changes and the new version is published at this address. The house-wide <a class="inline-link" href="/privacy">privacy policy</a> covers this website, and the <a class="inline-link" href="/terms">terms of service</a> cover use of the app.
+  </p>
+</SimplePageLayout>
