@@ -46,12 +46,18 @@ export const AVAILABILITY_LABEL = { available: 'Available', 'sold-out': 'Sold ou
 const FILES = { architecture, cabinet, prints }
 const HEX = /^#[0-9a-fA-F]{6}$/
 
-// A production deploy (Vercel sets VERCEL_ENV at build time) must never show a
-// placeholder; previews and local builds do, so the pages and the conveyor can
-// be seen working. ASOC_SHOW_PLACEHOLDERS=1 overrides, for a deliberate
-// staging build.
-export function placeholdersHidden() {
-  return process.env.VERCEL_ENV === 'production' && process.env.ASOC_SHOW_PLACEHOLDERS !== '1'
+// A production deploy must never show a placeholder; previews and local builds
+// do, so the pages and the conveyor can be seen working. Production is: Vercel's
+// VERCEL_ENV=production, or a Cloudflare Workers Builds build of the `main` branch
+// (WORKERS_CI=1, WORKERS_CI_BRANCH=main). ASOC_PRODUCTION=1 or 0 forces it either
+// way; ASOC_SHOW_PLACEHOLDERS=1 overrides, for a deliberate staging build.
+export function isProductionBuild(env = process.env) {
+  if (env.ASOC_PRODUCTION === '1') return true
+  if (env.ASOC_PRODUCTION === '0') return false
+  return env.VERCEL_ENV === 'production' || (env.WORKERS_CI === '1' && env.WORKERS_CI_BRANCH === 'main')
+}
+export function placeholdersHidden(env = process.env) {
+  return isProductionBuild(env) && env.ASOC_SHOW_PLACEHOLDERS !== '1'
 }
 
 function validate(slug, items) {
