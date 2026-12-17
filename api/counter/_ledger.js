@@ -1,5 +1,5 @@
-// Ledger adapter (08 §4). The ledger is a private git repo; one JSON file per
-// order. Interface (all async):
+// Ledger adapter (08 §4). The ledger is a private git repo (or, on Cloudflare, optionally a D1 table: _ledger.d1.js);
+// one JSON file per order. Interface (all async):
 //   read(path)               -> { text, sha } | null
 //   readJson(path)           -> { json, sha } | null
 //   create(path, value)      -> { sha }       throws LedgerError('EXISTS') if the path exists
@@ -181,7 +181,10 @@ export function createGithubLedger({ repo, token, branch, baseUrl = 'https://api
 // ---- selection -----------------------------------------------------------------
 
 let singleton
-/** LEDGER_PROVIDER=github|gitea|memory. Production must be configured; dev falls back to memory. */
+let d1Binding
+/** On Cloudflare the D1 database is a binding, not a string, so the Worker hands it over here (workers/asoc/core.js). */
+export const setLedgerD1 = (db) => { d1Binding = db }
+/** LEDGER_PROVIDER=github|gitea|d1|memory. Production must be configured; dev falls back to memory. */
 export async function getLedger() {
   if (singleton) return singleton
   const provider = env('LEDGER_PROVIDER') || (isProd() ? '' : 'memory')
@@ -193,8 +196,11 @@ export async function getLedger() {
   } else if (provider === 'gitea') {
     const { createGiteaLedger } = await import('./_ledger.gitea.js')
     singleton = createGiteaLedger({ baseUrl: env('LEDGER_URL', { required: true }), repo: env('LEDGER_REPO', { required: true }), token: env('LEDGER_TOKEN', { required: true }), branch: env('LEDGER_BRANCH') || undefined })
+  } else if (provider === 'd1') {
+    const { createD1Ledger } = await import('./_ledger.d1.js')
+    singleton = createD1Ledger({ db: d1Binding })
   } else {
-    throw new Error('Counter: LEDGER_PROVIDER must be github, gitea or memory')
+    throw new Error('Counter: LEDGER_PROVIDER must be github, gitea, d1 or memory')
   }
   return singleton
 }

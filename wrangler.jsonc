@@ -19,6 +19,9 @@
   },
   // The daily owner/rebuild that vercel.json ran at 03:17 UTC.
   "triggers": { "crons": ["17 3 * * *"] }
+  // Optional: Counter orders in D1 instead of the GitHub ledger repo (docs/CLOUDFLARE.md, "Order storage").
+  // Uncomment with your database's id and set LEDGER_PROVIDER=d1. GitHub stays the default.
+  // , "d1_databases": [{ "binding": "LEDGER_DB", "database_name": "asoc-counter", "database_id": "<from wrangler d1 create>" }]
   // Secrets, set in the dashboard (Settings > Variables and Secrets), never here: COUNTER_OWNER_TOKEN, RAZORPAY_KEY_ID,
   // RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET, LEDGER_PROVIDER, LEDGER_REPO, LEDGER_BRANCH, LEDGER_TOKEN, LEDGER_URL (gitea),
   // STORAGE_ACCOUNT_ID, STORAGE_BUCKET, STORAGE_ACCESS_KEY_ID, STORAGE_SECRET_ACCESS_KEY, NTFY_URL, NTFY_TOPIC, NTFY_TOKEN,

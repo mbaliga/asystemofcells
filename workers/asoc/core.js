@@ -15,13 +15,24 @@ import { dispatch } from '../../api/counter/_router.js'
 import { send, sendError, HttpError } from '../../api/counter/_util.js'
 import { ctx as counterCtx, requireOwner } from '../../api/counter/_ctx.js'
 import { ownerListOrdersStep, ownerRebuildStep, sortOrderSummaries, STEP_BUDGET } from '../../api/counter/_service.js'
+import { setLedgerD1 } from '../../api/counter/_ledger.js'
 import { handleFeed, handleArticle } from './proxy.js'
 
 export const MAX_SLICES = 30 // one request may cause at most 32 Worker invocations (itself included)
 
-/** Worker env bindings are what process.env was on Vercel. Strings only; NODE_ENV=production makes the counter refuse to run unconfigured. */
+// With LEDGER_PROVIDER=d1 each ledger call is a D1 query, which counts against the 1,000 Cloudflare-service calls an
+// invocation may make, not the 50 external subrequests. So a slice can read ten times as many orders: about 9,000 per
+// sweep. The rebuild also stops a slice after D1_MAX_ACTIONS expiries, because those call Razorpay, R2 and ntfy.
+export const D1_STEP_BUDGET = 300
+export const D1_MAX_ACTIONS = 5
+const isD1 = () => process.env.LEDGER_PROVIDER === 'd1'
+const stepBudget = () => (isD1() ? D1_STEP_BUDGET : STEP_BUDGET)
+
+/** Worker env bindings are what process.env was on Vercel. Strings only; NODE_ENV=production makes the counter refuse to run unconfigured.
+ *  The one non-string binding used is LEDGER_DB, the D1 database for LEDGER_PROVIDER=d1. */
 export function applyEnv(env) {
   for (const [k, v] of Object.entries(env || {})) if (typeof v === 'string') process.env[k] = v
+  if (env && env.LEDGER_DB) setLedgerD1(env.LEDGER_DB)
   if (!process.env.NODE_ENV) process.env.NODE_ENV = 'production'
 }
 
@@ -69,8 +80,8 @@ async function runSlice(request) {
     let body
     try { body = JSON.parse(await new Response(request.body).text() || '{}') } catch { throw new HttpError(400, 'bad_json', 'Bad slice.') }
     const c = await counterCtx()
-    const out = body.op === 'list' ? await ownerListOrdersStep(c, { open: body.open !== false, state: body.state, budget: STEP_BUDGET })
-      : body.op === 'rebuild' ? await ownerRebuildStep(c, { skipHook: !!body.skipHook, state: body.state, budget: STEP_BUDGET })
+    const out = body.op === 'list' ? await ownerListOrdersStep(c, { open: body.open !== false, state: body.state, budget: stepBudget() })
+      : body.op === 'rebuild' ? await ownerRebuildStep(c, { skipHook: !!body.skipHook, state: body.state, budget: stepBudget(), maxActions: isD1() ? D1_MAX_ACTIONS : Infinity })
         : (() => { throw new HttpError(400, 'invalid', 'Unknown slice.') })()
     send(res, 200, out)
   } catch (e) { sendError(res, e) }

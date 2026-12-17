@@ -579,13 +579,16 @@ export async function ownerGetOrder(ctx, id) {
  * a path list and one summary per order). Stops between orders once `budget` ledger subrequests are spent.
  * Returns { done, state } or, when done, { done: true, result: { orders, counters } }.
  */
-export async function ownerRebuildStep(ctx, { skipHook = false, state = null, budget = Infinity } = {}) {
+export async function ownerRebuildStep(ctx, { skipHook = false, state = null, budget = Infinity, maxActions = Infinity } = {}) {
   const L = meterLedger(ctx.ledger)
   const c = { ...ctx, ledger: L }
   const now = ctx.now()
   const st = state || { phase: 'orders', files: await listOrderFiles(c), i: 0, sums: [], items: {} }
+  // maxActions: orders that expire or lose their model in one slice. Each can call Razorpay, R2 and ntfy, which are
+  // external subrequests even when the ledger is not (D1), so a slice with a large ledger budget still stops early.
+  let acted = 0
   if (st.phase === 'orders') {
-    while (st.i < st.files.length && L.meter.used < budget) {
+    while (st.i < st.files.length && L.meter.used < budget && acted < maxActions) {
       const path = st.files[st.i++]
       let o = (await L.readJson(path)).json
       const expire = async () => {
@@ -594,9 +597,10 @@ export async function ownerRebuildStep(ctx, { skipHook = false, state = null, bu
           return (await L.readJson(path)).json
         }
       }
-      if (o.status === 'accepted' && o.payment && Date.parse(o.payment.expiresAt) + PAY_GRACE_MS <= now) o = await expire()
-      else if (o.status === 'placed' && !o.emailVerified && now - Date.parse(o.createdAt) > UNVERIFIED_MS) o = await expire()
+      if (o.status === 'accepted' && o.payment && Date.parse(o.payment.expiresAt) + PAY_GRACE_MS <= now) { o = await expire(); acted++ }
+      else if (o.status === 'placed' && !o.emailVerified && now - Date.parse(o.createdAt) > UNVERIFIED_MS) { o = await expire(); acted++ }
       if (o.kind === 'print' && o.fulfilment.dispatchedAt && !o.fulfilment.modelDeletedAt && now - Date.parse(o.fulfilment.dispatchedAt) > RETAIN_MODEL_MS) {
+        acted++
         await ctx.storage.delete(o.items[0].model.storageKey).catch(() => {})
         o = await L.update(path, (cur) => ({ ...cur, fulfilment: { ...cur.fulfilment, modelDeletedAt: iso(now) } }))
         await appendEvent(c, o.id, { type: 'model-deleted' })

@@ -17,9 +17,31 @@
 
 Workers Free: 10 ms CPU and 50 subrequests per invocation, 100,000 requests a day for the whole account (static files do not count).
 
-- **Subrequests.** The GitHub ledger costs one request per file. Customer paths (place an order, status, webhook, accept) cost under 30 (`worker.test.js` counts them). The two owner routes that touch every order, `owner/orders` and `owner/rebuild`, run as **slices** of at most about 30 ledger requests each (`STEP_BUDGET` in `_service.js`). The outer request calls a loopback into the same Worker (`ctx.exports.Slice`) until the work is done, then answers exactly what Vercel answered, so the Android app is unchanged. One request may cause at most 32 invocations, so the sweep covers roughly 900 orders (about 90 if every one expires in the same pass). Past that it answers 503 `too_large` rather than doing half the work.
+- **Subrequests.** The GitHub ledger costs one request per file. Customer paths (place an order, status, webhook, accept) cost under 30 (`worker.test.js` counts them). The two owner routes that touch every order, `owner/orders` and `owner/rebuild`, run as **slices** of at most about 30 ledger requests each (`STEP_BUDGET` in `_service.js`). The outer request calls a loopback into the same Worker (`ctx.exports.Slice`) until the work is done, then answers exactly what Vercel answered, so the Android app is unchanged. One request may cause at most 32 invocations, so the sweep covers roughly 900 orders (about 90 if every one expires in the same pass). Past that it answers 503 `too_large` rather than doing half the work. To lift that ceiling without a paid plan, see "Order storage" below.
 - **CPU.** Nothing parses HTML or loops over data. The article proxy streams the page; the browser extracts.
 - **Daily quota.** `/api/feed` and `/api/article` accept same-origin requests only (`Sec-Fetch-Site`, `Origin` or `Referer`), because each call is a Worker request. This stops casual hotlinking, not a determined caller who forges headers. If it ever matters, add a rate-limiting rule in Cloudflare (Security > WAF) for `/api/feed` and `/api/article`.
+
+## Order storage: GitHub (default) or D1
+
+Counter keeps every order as a file in a ledger. Two backends run on Cloudflare, and the choice is one variable.
+
+| | GitHub repo (`LEDGER_PROVIDER=github`, default) | D1 (`LEDGER_PROVIDER=d1`) |
+|---|---|---|
+| Cost | Free | Free (5 million rows read and 100,000 written a day, 5 GB) |
+| Owner list and daily rebuild | Sliced, about 900 orders per sweep | Sliced, about 9,000 orders per sweep (D1 calls count against the 1,000 Cloudflare-service calls per invocation, not the 50 external ones) |
+| Seeing the orders | Browse, diff and restore them on GitHub; every write is a commit | SQL only (`wrangler d1 execute`, or the D1 console in the dashboard); D1 Time Travel restores the last 7 days |
+| Secrets | `LEDGER_REPO`, `LEDGER_TOKEN` | None, it is a binding |
+| Over the daily quota | n/a | Queries fail until 00:00 UTC, so orders fail too. At shop scale that is far away. |
+
+Both pass the same tests (`api/counter/__tests__/ledger-d1.test.js` runs the D1 one on SQLite, which is what D1 is). With D1 the rebuild also stops a slice after 5 expiries (`D1_MAX_ACTIONS`), because expiring an order calls Razorpay, R2 and ntfy, which are external.
+
+To switch to D1:
+
+1. `npx wrangler d1 create asoc-counter`, and put the id it prints into the commented `d1_databases` block in `wrangler.jsonc` (binding `LEDGER_DB`).
+2. If there are orders already: clone the ledger repo, `node scripts/ledger-to-d1.mjs <clone> > ledger.sql`, then `npx wrangler d1 execute asoc-counter --remote --file ledger.sql`. The script only writes SQL; nothing is sent until you run the second command.
+3. Set `LEDGER_PROVIDER=d1` and remove `LEDGER_REPO` and `LEDGER_TOKEN`. Deploy. The table is created on first use.
+
+To go back, set `LEDGER_PROVIDER=github` again. Orders written to D1 in the meantime stay in D1 and are not copied back.
 
 ## Analytics
 
