@@ -176,7 +176,7 @@ button{font:inherit;color:inherit}
 #top{display:none}
 /* desktop: the same floating toolbar as the phone, so the section names sit on glass, not over the lines */
 #sec{display:none}
-#pbar{display:flex;position:absolute;left:0;right:0;top:clamp(16px,2vw,28px);z-index:8;justify-content:center;align-items:center;pointer-events:none;padding:0 3.4%;transition:opacity .5s var(--ease)}
+#pbar{display:flex;position:absolute;left:0;right:0;top:clamp(16px,2vw,28px);z-index:8;justify-content:flex-end;align-items:center;pointer-events:none;padding:0 calc(3.4% + 60px) 0 3.4%;transition:opacity .5s var(--ease)}
 #pbar>*{pointer-events:auto;height:50px;border:1px solid var(--hair);background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 10px 28px -14px rgb(7 7 10/.35),0 1px 2px rgb(7 7 10/.06)}
 #tabs{display:flex;align-items:center;justify-content:center;gap:clamp(18px,2vw,30px);padding:0 clamp(20px,2vw,30px);border-radius:999px}
 #tabs button{background:none;border:0;padding:10px 2px;height:48px;font-size:clamp(14px,1.1vw,16px);color:var(--mute);position:relative;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:color .25s}
