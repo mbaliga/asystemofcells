@@ -106,8 +106,9 @@ const artOf=(it)=>it.img?`<img src="${it.img}" alt="" draggable="false">`:ART[it
 const app=document.getElementById('app'),stage=document.getElementById('stage'),focusEl=document.getElementById('focus');
 /* desktop: measured from the live site's reference clip (34.3 degrees above horizontal, 0.85 card heights a step) */
 const DIR={x:-.8258,y:-.5639},NRM={x:.5639,y:-.8258},STEP=.85,TILT=10;
-const streams=ROWS.map((R,j)=>({R,j,n:R.items.length,pos:0,tgt:0,vel:0,els:[]}));
+const streams=ROWS.map((R,j)=>({R,j,n:R.items.length,pos:0,tgt:0,vel:0,lean:0,leanV:0,els:[]}));
 let cardW=400,SP=180,WR=900,WX=300,IS=60,IG=24,IR=700;
+const CA=1.62; /* card aspect: wider strips */
 const PHONE_WHEEL=true; /* phone: true = same turning wheel as desktop, false = the upright carousel */
 const carousel=()=>phone&&!PHONE_WHEEL;
 const NR=3,wrapd=x=>x-NR*Math.round(x/NR),curJ=()=>mod(Math.round(camT),NR);
@@ -132,9 +133,9 @@ function build(){stage.innerHTML='';
  for(const st of streams){st.els=[];st.ics=[];const m=2*K+1;for(let s=0;s<m;s++){const el=cardEl(st,s);el.dataset.i='';stage.append(el);st.els.push(el);const ic=document.createElement('a');ic.className='ri';ic.tabIndex=-1;ic.setAttribute('aria-hidden','true');ic.draggable=false;ic.dataset.i='';stage.append(ic);st.ics.push(ic)}}}
 function measure(){W=stage.clientWidth;H=stage.clientHeight;phone=PH.matches;
  if(carousel()){cardH=Math.max(130,Math.min(innerWidth*.86/1.34,H*.48));cardW=cardH*1.34;K=3}
- else if(phone){cardW=Math.min(W*.7,H*.5*1.34);cardH=cardW/1.34;WR=H*1.25;IS=cardH*.2;IG=Math.max(14,cardH*.08);
+ else if(phone){cardW=Math.min(W*.8,H*.5*CA);cardH=cardW/CA;WR=H*1.7;IS=cardH*.2;IG=Math.max(14,cardH*.08);
   WX=W-14-cardW/2;SP=cardH*.95*WR/(WR-cardW*.5);IR=WR-cardW*.5-IG-IS*.5;K=Math.ceil((H/2+cardH)/SP)+2}
- else{cardH=Math.max(150,Math.min(H*.34,W*.22,380));cardW=cardH*1.34;WR=H*1.25;IS=cardH*.2;IG=Math.max(22,cardH*.09);WX=Math.max(W*.27,cardW*.5+IG+IS+30);SP=cardH*.95*WR/(WR-cardW*.5);IR=WR-cardW*.5-IG-IS*.5;
+ else{cardH=Math.max(140,Math.min(H*.3,W*.19,340));cardW=cardH*CA;WR=H*1.85;IS=cardH*.2;IG=Math.max(22,cardH*.09);WX=Math.max(W*.27,cardW*.5+IG+IS+30);SP=cardH*.95*WR/(WR-cardW*.5);IR=WR-cardW*.5-IG-IS*.5;
   K=Math.ceil((H/2+cardH)/SP)+2;compact=false}
  build();layoutFocus();frame(true)}
 
@@ -151,14 +152,16 @@ function place(st,off,vis){
     rx=-sg*Math.min(a,1)*38,tz=-Math.min(a,2.4)*cardH*.46,sc=off.s;
    tf=`translate3d(${(W/2+off.x).toFixed(1)}px,${(H/2+y*sc).toFixed(1)}px,0) scale(${sc.toFixed(3)}) translateZ(${tz.toFixed(1)}px) rotateX(${rx.toFixed(1)}deg)`;
    el.style.opacity=(a>2.4?Math.max(0,3-a)/0.6:1)*off.o}
-  else{const th=u*SP/WR+off.a,x=WX-WR+WR*Math.cos(th),y=H/2+WR*Math.sin(th),sc=1-Math.min(Math.abs(u),5)*.015;
-   tf=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(th*180/Math.PI).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+  else{const L=st.lean,au=Math.min(Math.abs(u),4),th=u*SP/WR+off.a+L*.012*(SP/WR)*au,
+    push=Math.min(cardW*.04,Math.abs(L)*cardW*.015*(1+au*.1)),R2=WR+push,x=WX-WR+R2*Math.cos(th),y=H/2+R2*Math.sin(th),
+    tilt=Math.max(-3,Math.min(3,-L*.8*(1+au*.1))),sc=1-Math.min(Math.abs(u),5)*.015;
+   tf=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(th*180/Math.PI+tilt).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
    el.style.opacity=off.o*(Math.abs(th)>1.25?Math.max(0,(1.45-Math.abs(th))/.2):1)}
   el.style.transform=tf;el.style.zIndex=carousel()?z+(off.front?200:0):(off.front?4000:2000)+Math.max(-999,Math.min(999,i-base));
   const ic=st.ics&&st.ics[mod(i,m)];if(!ic)continue;
   if(carousel()){ic.style.display='none';continue}
   if(ic.dataset.i!==String(i)){const it=st.R.items[mod(i,st.n)];ic.dataset.i=i;ic.href=it.href;ic.innerHTML=artOf(it);fixVars(ic)}
-  const th=u*SP/WR+off.a,ix=WX-WR+IR*Math.cos(th),iy=H/2+IR*Math.sin(th);
+  const L=st.lean,au=Math.min(Math.abs(u),4),th=u*SP/WR+off.a+L*.012*(SP/WR)*au,ix=WX-WR+IR*Math.cos(th),iy=H/2+IR*Math.sin(th);
   ic.style.display='';ic.style.setProperty('--s',IS+'px');ic.style.transform=`translate3d(${ix.toFixed(1)}px,${iy.toFixed(1)}px,0) rotate(${(th*180/Math.PI).toFixed(2)}deg)`;
   ic.style.opacity=el.style.opacity;ic.style.zIndex=off.front?1500:500}}
 
@@ -172,12 +175,19 @@ const a=streams[mod(Math.round(cam),NR)],moving=Math.abs(a.tgt-a.pos)>.04||Math.
 
 /* ---------- the centre card's details ---------- */
 const shown={j:-1,i:-1};
+/* the facts strip under an app's line: age rating first, then price and licence. A missing age shows as a dash until it is filled in. */
+const FACTS={clackpad:['Free','Pro $4.99'],nooz:['Free','tips welcome'],odyssey:['Free'],crocodyl:['Free','source public'],hafx:['Free','open source'],
+ alloy:['One-time licence','free for students'],fylz:['Free','open source'],liftoff:['Free','open source'],brwzr:['Free','open source'],typewright:['Free','open source'],
+ clavis:['Free','open source'],orrery:['Free to read','paid write-back'],bocal:['Mostly free'],runout:['Free'],asom:['Free','Apache 2.0']};
+const AGE={};
+function factStrip(it){const f=FACTS[it.slug]||[],a=AGE[it.slug];
+ return `<div class="fx mono"><span class="${a?'':'na'}"><b>age</b> ${a?esc(a):'–'}</span>${f.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`}
 function showFocus(j,i){shown.j=j;shown.i=i;const R=ROWS[j],it=R.items[i];
  let acts='';
  if(j===0){acts+=`<button class="btn pri" type="button" data-get="${i}">Get it</button>`;if(it.web)acts+=`<a class="btn" href="${esc(it.web[1])}">${esc(it.web[0])}</a>`;acts+=`<a class="btn" href="${esc(it.href)}">Read the story</a>`}
  else acts+=`<a class="btn pri" href="${esc(it.href)}">${it.status==='soon'?'Take a look':it.art==='commission'?'Get in touch':'Open'}</a><a class="btn" href="${esc(R.siteHref)}">${esc(R.site)}</a>`;
  focusEl.style.setProperty('--k',R.k);
- focusEl.innerHTML=`<div class="b"><p class="kk mono"><i class="${it.status}"></i>${R.key} / ${STW[it.status]} / ${pad(i+1)} of ${pad(R.items.length)}</p><h2><span class="lg" aria-hidden="true">${artOf(it)}</span><span>${esc(it.name)}</span></h2><p>${esc(it.line)}</p><div class="acts">${acts}</div><p class="hint mono">scroll, drag or use the arrow keys</p></div>`+
+ focusEl.innerHTML=`<div class="b"><p class="kk mono"><i class="${it.status}"></i>${R.key} / ${STW[it.status]} / ${pad(i+1)} of ${pad(R.items.length)}</p><h2><span class="lg" aria-hidden="true">${artOf(it)}</span><span>${esc(it.name)}</span></h2><p>${esc(it.line)}</p>${j===0?factStrip(it):''}<div class="acts">${acts}</div><p class="hint mono">scroll, drag or use the arrow keys</p></div>`+
   `<nav id="mlinks" class="mono" aria-label="Studio"><a href="${SITE}/about/">about</a><i>/</i><a href="${SITE}/privacy/">privacy</a><i>/</i><a href="${SITE}/contact/">contact</a></nav>`;
  syncNav()}
 function layoutFocus(){focusEl.classList.toggle('compact',!phone&&compact);
@@ -203,17 +213,20 @@ function moveWordmark(){if(PH.matches){if(wm.parentNode!==wslot)wslot.append(wm)
 
 /* ---------- motion ---------- */
 const KH=64,KA=11,KC=34;let auto=false,lastIn=performance.now(),lastStep=performance.now(),last=performance.now(),dragging=null,raf=0,lean=false;
-function spring(p,t,v,k,dt){const c=2*1.02*Math.sqrt(k);const acc=k*(t-p)-c*v;v+=acc*dt;p+=v*dt;if(Math.abs(t-p)<.0005&&Math.abs(v)<.002){p=t;v=0}return[p,v]}
+function spring(p,t,v,k,dt,z=1.02){const c=2*z*Math.sqrt(k);const acc=k*(t-p)-c*v;v+=acc*dt;p+=v*dt;if(Math.abs(t-p)<.0005&&Math.abs(v)<.002){p=t;v=0}return[p,v]}
 function tick(now){raf=requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;
  const idle=now-lastIn,a=streams[curJ()],busy=ppOpen||pick.classList.contains('on')||srch.classList.contains('on')||dragging;
- if(!RM.matches&&!busy&&!document.hidden&&idle>5000&&now-lastStep>3600){a.tgt=Math.round(a.tgt)+1;auto=true;lastStep=now}
- for(const st of streams){if(dragging&&dragging.st===st&&dragging.axis==='x')continue;
-  if(RM.matches){st.pos=st.tgt;st.vel=0}else[st.pos,st.vel]=spring(st.pos,st.tgt,st.vel,auto?KA:KH,dt)}
+ if(!RM.matches&&!busy&&!document.hidden&&idle>5000&&now-lastStep>3600){a.tgt=Math.round(a.tgt)+1;a.vel-=.12;auto=true;lastStep=now}
+ for(const st of streams){if(dragging&&dragging.st===st&&dragging.axis==='x'){const dv=dt>0?(st.pos-(st.pp??st.pos))/dt:0;st.pp=st.pos;
+   if(!RM.matches)[st.lean,st.leanV]=spring(st.lean,Math.max(-2.5,Math.min(2.5,dv)),st.leanV,40,dt,.85);continue}
+  st.pp=st.pos;
+  if(RM.matches){st.pos=st.tgt;st.vel=0;st.lean=0}else{[st.pos,st.vel]=spring(st.pos,st.tgt,st.vel,auto?KA:KH,dt,.95);
+   [st.lean,st.leanV]=spring(st.lean,Math.max(-2.5,Math.min(2.5,st.vel)),st.leanV,40,dt,.85)}}
  if(!(dragging&&dragging.axis==='y')){if(RM.matches)cam=camT;else[cam,camV]=spring(cam,camT,camV,KC,dt)}
  frame(false)}
 function wake(){lastIn=performance.now();lastStep=lastIn;auto=false;if(lean){lean=false;document.documentElement.classList.remove('lean')}}
 const cur=()=>streams[curJ()];
-function stepBy(n){const st=cur();st.tgt=Math.round(st.tgt)+n;wake()}
+function stepBy(n){const st=cur();st.tgt=Math.round(st.tgt)+n;if(Math.abs(st.vel)<.5)st.vel-=Math.sign(n)*.2;wake()}
 
 /* wheel and trackpad: about half a card a notch, then settle on the nearest */
 let wheelT=0;

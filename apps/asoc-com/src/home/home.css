@@ -125,6 +125,12 @@ button{font:inherit;color:inherit}
 #focus .kk i.beta,#focus .kk i.free,#focus .kk i.open{border-color:var(--vio)}
 #focus p{margin:0;color:var(--mute);font-size:clamp(14px,1.05vw,16px);line-height:1.45;max-width:36ch}
 #focus .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;pointer-events:auto}
+#focus .fx{display:inline-flex;align-self:flex-start;flex-wrap:wrap;border:1px solid var(--hair);border-radius:8px;overflow:hidden;font-size:11px;color:var(--mute);line-height:1}
+#focus .fx span{padding:6px 9px;border-left:1px solid var(--hair);white-space:nowrap}
+#focus .fx span:first-child{border-left:0}
+#focus .fx b{font-weight:400;color:var(--ink);margin-right:3px}
+#focus .fx .na{color:var(--sil)}
+.lean #focus .fx{opacity:0}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--hair);background:var(--card);color:var(--ink);text-decoration:none;font-size:15px;font-weight:300;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:var(--sil)}
 .btn.pri{background:var(--ink);color:var(--ground);border-color:var(--ink);font-weight:500}
@@ -167,7 +173,20 @@ button{font:inherit;color:inherit}
 #pick .x{display:block;margin:8px auto 0;background:none;border:0;min-height:44px;padding:0 16px;color:var(--mute);cursor:pointer}
 
 /* phone: categories on top, one upright carousel in the middle, the wordmark at the foot */
-#top,#pbar{display:none}
+#top{display:none}
+/* desktop: the same floating toolbar as the phone, so the section names sit on glass, not over the lines */
+#sec{display:none}
+#pbar{display:flex;position:absolute;left:0;right:0;top:clamp(16px,2vw,28px);z-index:8;justify-content:center;align-items:center;pointer-events:none;padding:0 3.4%;transition:opacity .5s var(--ease)}
+#pbar>*{pointer-events:auto;height:50px;border:1px solid var(--hair);background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 10px 28px -14px rgb(7 7 10/.35),0 1px 2px rgb(7 7 10/.06)}
+#tabs{display:flex;align-items:center;justify-content:center;gap:clamp(18px,2vw,30px);padding:0 clamp(20px,2vw,30px);border-radius:999px}
+#tabs button{background:none;border:0;padding:10px 2px;height:48px;font-size:clamp(14px,1.1vw,16px);color:var(--mute);position:relative;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:color .25s}
+#tabs button:hover{color:var(--ink)}
+#tabs button sup{font-family:var(--mono);font-size:11px;vertical-align:0}
+#tabs button[aria-current]{color:var(--ink);font-weight:500}
+#tabs button[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:11px;height:1px;background:var(--ink)}
+#pfind{position:absolute;right:3.4%;top:0;width:50px;flex:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;color:var(--ink)}
+#pfind svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.6}
+@media (min-width:761px){.lean #pbar{opacity:0;pointer-events:none}.lean #pbar>*{pointer-events:none}}
 @media (max-width:760px){
  #sec,#brand,#legal{display:none}
  #app{display:flex;flex-direction:column}
