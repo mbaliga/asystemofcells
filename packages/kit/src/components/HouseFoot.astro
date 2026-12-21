@@ -1,0 +1,24 @@
+---
+// component: HouseFoot
+// The footer shared by the three sites. One line of studio links (all on the house) and one quiet line of siblings.
+//   studio:   [{ label, href }]  about, privacy, terms, contact
+//   siblings: [{ label, href, current? }]
+//   home:     the house home, for "made by A System of Cells"
+const { studio = [], siblings = [], home, note } = Astro.props
+---
+<footer class="hf">
+  <p class="hf-made">Made by <a href={home}>A System of Cells</a>{note && <span> · {note}</span>}</p>
+  <nav class="hf-row" aria-label="Studio">{studio.map((l, i) => <>{i > 0 && <i>/</i>}<a href={l.href}>{l.label}</a></>)}</nav>
+  <nav class="hf-row hf-sib" aria-label="Sites">{siblings.map((l) => <a href={l.href} aria-current={l.current ? 'true' : undefined}>{l.label}</a>)}</nav>
+</footer>
+
+<style>
+  .hf { margin-top: 96px; padding: 28px 4% calc(28px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--hair, #dadadf); display: grid; gap: 10px; font-family: var(--mono, ui-monospace, monospace); font-size: 12px; letter-spacing: .02em; color: var(--mute, #55555e); }
+  .hf a { color: inherit; text-decoration: none; padding: 6px 0; }
+  .hf a:hover { color: var(--ink, #07070a); }
+  .hf-made a { color: var(--ink, #07070a); }
+  .hf-row { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+  .hf-row i { font-style: normal; opacity: .5; }
+  .hf-sib { gap: 8px 22px; }
+  .hf-sib a[aria-current] { color: var(--ink, #07070a); }
+</style>

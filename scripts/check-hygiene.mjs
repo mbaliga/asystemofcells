@@ -83,7 +83,7 @@ compare('nooz/privacy', 'apps/asoc-com/public/nooz/privacy')
 // (c) analytics boundary: the reader and the tools are static files that must
 // never load or mention Vercel or Cloudflare analytics.
 const forbidden = [/@vercel\/analytics/i, /_vercel\/insights/i, /va\.vercel-scripts\.com/i, /vercel\/speed-insights/i, /cloudflareinsights\.com/i, /cdn-cgi\/rum/i]
-const guarded = ['nooz/read', 'apps/asoc-com/public/nooz/read', 'apps/asoc-com/public/tools']
+const guarded = ['nooz/read', 'apps/asoc-com/public/nooz/read', 'apps/asoc-com/public/tools', 'apps/asoc-tools']
 for (const dir of guarded) {
   for (const f of files.filter((x) => x.startsWith(dir + '/'))) {
     let text

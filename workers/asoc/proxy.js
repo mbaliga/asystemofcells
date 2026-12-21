@@ -77,3 +77,18 @@ export async function handleArticle(request, fetchImpl = fetch) {
     'cache-control': 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800',
   } })
 }
+
+/**
+ * Same-origin only for the two proxies: they cost a Worker request each, and the free plan allows 100,000 a day for
+ * the whole account. Shared by the house Worker (workers/asoc) and the asoc.tools Worker (apps/asoc-tools/worker).
+ */
+export function sameSite(request) {
+  const site = request.headers.get('sec-fetch-site')
+  if (site) return site === 'same-origin' || site === 'same-site'
+  const host = new URL(request.url).host
+  for (const h of ['origin', 'referer']) {
+    const v = request.headers.get(h)
+    if (v) { try { return new URL(v).host === host } catch { return false } }
+  }
+  return false
+}

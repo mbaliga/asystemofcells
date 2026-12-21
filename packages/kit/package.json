@@ -13,7 +13,9 @@
     "./Seo.astro": "./src/components/Seo.astro",
     "./texture.js": "./src/texture/texture.js",
     "./CellMark.astro": "./src/components/CellMark.astro",
-    "./Provenance.astro": "./src/components/Provenance.astro"
+    "./Provenance.astro": "./src/components/Provenance.astro",
+    "./HouseBar.astro": "./src/components/HouseBar.astro",
+    "./HouseFoot.astro": "./src/components/HouseFoot.astro"
   },
   "peerDependencies": {
     "astro": "^4.0.0"

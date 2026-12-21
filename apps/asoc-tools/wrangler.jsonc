@@ -1,0 +1,18 @@
+{
+  // asoc.tools on Cloudflare Workers: static assets plus one small Worker for the Nooz reader's /api/feed and
+  // /api/article. Its own Worker, separate from asystemofcells.com, so the tools can be moved or retired alone.
+  // Build (repo root): pnpm install --frozen-lockfile && pnpm run build:tools   ->  apps/asoc-tools/dist
+  // Deploy (repo root): npx wrangler deploy --config apps/asoc-tools/wrangler.jsonc
+  // No secrets, no bindings beyond the assets, no analytics.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "asoc-tools",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

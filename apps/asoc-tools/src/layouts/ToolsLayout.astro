@@ -1,0 +1,53 @@
+---
+// Every page on asoc.tools. The shared bar on top, the shared footer below, and no analytics: none is imported in
+// this app at all (README, "The analytics boundary"). Canonical, Open Graph and JSON-LD name this site's own origin.
+import HouseBar from '@asoc/kit/HouseBar.astro'
+import HouseFoot from '@asoc/kit/HouseFoot.astro'
+import { BAR, STUDIO, SIBLINGS, L } from '../lib/site.js'
+import '../styles/tools.css'
+
+// crumb: false for none, or [{ label, href? }] after the site's own home. Never crosses into another site.
+const { title, description, crumb = [], related = [], wide = false } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+const fullTitle = title ? `${title} · asoc.tools` : 'asoc.tools · free tools that run on your device'
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': 'https://www.asystemofcells.com/#org', name: 'A System of Cells', url: L('house.home') },
+    { '@type': 'WebSite', '@id': `${Astro.site.origin}/#site`, url: `${Astro.site.origin}/`, name: 'asoc.tools', publisher: { '@id': 'https://www.asystemofcells.com/#org' } },
+  ],
+}
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="asoc.tools" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <link rel="preload" href="/fonts/Poppins-300-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</head>
+<body>
+  <HouseBar items={BAR} home={L('house.home')} name="tools" />
+  <main class={wide ? 'tp tp-wide' : 'tp'}>
+    {crumb !== false && (
+      <p class="tp-crumb mono"><a href={L('tools.home')}>asoc.tools</a>{(crumb || []).map((c) => <><i>&gt;</i>{c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</>)}</p>
+    )}
+    <slot />
+    {related.length > 0 && (
+      <nav class="tp-rel" aria-label="Related">{related.map((r) => <a href={r.href}>{r.label}</a>)}</nav>
+    )}
+  </main>
+  <HouseFoot home={L('house.home')} studio={STUDIO} siblings={SIBLINGS} note="nothing you make here is uploaded or counted" />
+</body>
+</html>
