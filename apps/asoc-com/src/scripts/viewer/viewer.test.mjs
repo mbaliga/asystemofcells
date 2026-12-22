@@ -17,7 +17,7 @@ test('extension to kind', () => {
   assert.equal(kindForExt('mkv'), 'video')
   assert.equal(kindForExt('ts'), 'text')
   assert.equal(kindForExt('blend'), 'hex')
-  assert.equal(opens('7z'), false)
+  assert.equal(opens('blend'), false)
   assert.equal(editable('image'), true)
   assert.equal(editable('pdf'), false)
   assert.ok(Object.keys(FORMATS).length > 60)
@@ -235,4 +235,47 @@ test('sniff knows the new containers', () => {
   assert.equal(sniff(enc('ISO-10303-21;\nHEADER;')).ext, 'step')
   assert.equal(sniff(Uint8Array.from([0x76, 0x2f, 0x31, 0x01])).ext, 'exr')
   const t = tarOf([['a', enc('x')]]); assert.equal(sniff(t).ext, 'tar')
+})
+
+// ---- 3D and light-value pictures (three.js) --------------------------------------
+test('3D: STL, OBJ, PLY and GLB load, with counts and size', async () => {
+  const { loadModel, describeModel } = await import('./model3d.js')
+  const stl = enc('solid t\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 4 0 0\nvertex 0 2 0\nendloop\nendfacet\nendsolid t\n')
+  let d = describeModel(await loadModel(stl, 'stl'))
+  assert.equal(d.triangles, 1); assert.deepEqual(d.size.toArray(), [4, 2, 0])
+  d = describeModel(await loadModel(enc('v 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nf 1 2 3 4\n'), 'obj'))
+  assert.equal(d.triangles, 2)
+  d = describeModel(await loadModel(enc('ply\nformat ascii 1.0\nelement vertex 3\nproperty float x\nproperty float y\nproperty float z\nelement face 1\nproperty list uchar int vertex_indices\nend_header\n0 0 0\n1 0 0\n0 1 0\n3 0 1 2\n'), 'ply'))
+  assert.equal(d.triangles, 1)
+  // a GLB with one triangle
+  const pos = new Float32Array([0, 0, 0, 2, 0, 0, 0, 3, 0])
+  const json = enc(JSON.stringify({ asset: { version: '2.0' }, scene: 0, scenes: [{ nodes: [0] }], nodes: [{ mesh: 0 }], meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }], buffers: [{ byteLength: 36 }], bufferViews: [{ buffer: 0, byteLength: 36 }], accessors: [{ bufferView: 0, componentType: 5126, count: 3, type: 'VEC3', min: [0, 0, 0], max: [2, 3, 0] }] }).padEnd(220, ' '))
+  const glb = new Uint8Array(12 + 8 + json.length + 8 + 36), dv = new DataView(glb.buffer)
+  glb.set(enc('glTF')); dv.setUint32(4, 2, true); dv.setUint32(8, glb.length, true)
+  dv.setUint32(12, json.length, true); glb.set(enc('JSON'), 16); glb.set(json, 20)
+  dv.setUint32(20 + json.length, 36, true); glb.set(enc('BIN\0'), 24 + json.length); glb.set(new Uint8Array(pos.buffer), 28 + json.length)
+  d = describeModel(await loadModel(glb, 'glb'))
+  assert.equal(d.triangles, 1); assert.deepEqual(d.size.toArray(), [2, 3, 0])
+  await assert.rejects(loadModel(enc('nothing'), 'skp'))
+})
+
+test('TGA comes out the right way up', async () => {
+  const { decodeTextureImage } = await import('./model3d.js')
+  for (const desc of [0x00, 0x20]) { // bottom-left origin, top-left origin
+    const w = 2, h = 2, tga = new Uint8Array(18 + w * h * 3)
+    tga[2] = 2; tga[12] = w; tga[14] = h; tga[16] = 24; tga[17] = desc
+    // the top row is red, the bottom row is blue (pixels stored as BGR)
+    const rows = desc ? [[0, 0, 255], [255, 0, 0]] : [[255, 0, 0], [0, 0, 255]]
+    let o = 18; for (const px of rows) for (let x = 0; x < w; x++) { tga.set(px, o); o += 3 }
+    const img = await decodeTextureImage(tga, 'tga')
+    assert.deepEqual([...img.rgba.subarray(0, 3)], [255, 0, 0], `origin ${desc}`)
+    assert.deepEqual([...img.rgba.subarray(8, 11)], [0, 0, 255], `origin ${desc}`)
+  }
+})
+
+test('7z, ISO and SQLite are known kinds', () => {
+  for (const e of ['7z', 'rar', 'iso', 'cab', 'xz']) assert.equal(kindForExt(e), 'archive')
+  assert.equal(kindForExt('sqlite'), 'sqlite'); assert.equal(kindForExt('db'), 'sqlite')
+  assert.equal(sniff(enc('SQLite format 3\0')).ext, 'sqlite')
+  assert.equal(sniff(Uint8Array.from([0x37, 0x7a, 0xbc, 0xaf, 0x27, 0x1c, 0, 4])).ext, '7z')
 })

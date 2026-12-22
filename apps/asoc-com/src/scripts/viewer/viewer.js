@@ -55,7 +55,7 @@ export async function openFile(name, bytes, origin = 'dropped') {
   if (bytes.length > WARN_BYTES) stage.append(note(`This file is ${humanSize(bytes.length)}. Large files can be slow or fail in a browser tab.`))
   const base = { name, bytes, ext }
   try {
-    const fn = { image, svg, video: media, audio: media, pdf, text, json: text, csv, zip, font, tar, gz, rar, model, dxf, dwg, step, tiff, psd, raw, heic, hdr, strings: details }[kind] || details
+    const fn = { image, svg, video: media, audio: media, pdf, text, json: text, csv, zip, font, tar, gz, archive, sqlite, model, dxf, dwg, step, tiff, psd, raw, heic, hdr, strings: details }[kind] || details
     await fn(base, kind)
   } catch (e) {
     reset(); meta.textContent = lines.join(' · ')
@@ -260,9 +260,84 @@ async function gz({ name, bytes }) {
   const innerName = /\.t?gz$/i.test(name) ? name.replace(/\.gz$/i, '').replace(/\.tgz$/i, '.tar') : `${name}.out`
   stack.push({ name, bytes }); await openFile(innerName, inner)
 }
-function rar({ name, bytes }) {
-  listing(name, bytes, listRar(bytes), null, 'RAR files are listed here, not unpacked: unpacking RAR needs its own decompressor, which this page does not carry.')
-  bar.append(btn('Save a copy', () => save(name, bytes, 'application/octet-stream')))
+// 7z, RAR, ISO, CAB, tar.xz and the rest: libarchive in WebAssembly, fetched only when one of these is opened.
+// Its worker and .wasm are copied to /vendor/libarchive/ at build time (scripts/vendor-viewer.mjs).
+async function archive({ name, bytes, ext }) {
+  stage.append(note('Opening the archive…'))
+  let list = null, arc = null
+  try {
+    const { Archive } = await import('libarchive.js')
+    Archive.init({ workerUrl: '/vendor/libarchive/worker-bundle.js' })
+    arc = await Archive.open(new File([bytes], name))
+    list = (await arc.getFilesArray()).map((e) => ({ name: `${e.path}${e.file.name}`, size: e.file.size, file: e.file }))
+  } catch (e) { list = null }
+  stage.replaceChildren()
+  if (!list || !list.length) {
+    if (ext === 'rar') { try { listing(name, bytes, listRar(bytes), null, 'This RAR could not be unpacked here, so only its list of names is shown.'); return } catch {} }
+    if (ext === 'xz' || ext === 'bz2' || ext === 'lzma') throw new Error(`A single file squeezed with ${ext.toUpperCase()} cannot be unpacked here yet; a .tar.${ext} opens.`)
+    throw new Error('This archive could not be opened. It may be damaged, split into parts, or use a method this page does not have.')
+  }
+  const locked = await arc.hasEncryptedData().catch(() => null)
+  const take = async (e) => new Uint8Array(await (await e.file.extract()).arrayBuffer())
+  const tbody = el('tbody')
+  for (const e of list.slice(0, 5000)) {
+    const leaf = e.name.split('/').pop()
+    tbody.append(el('tr', {}, el('td', {}, e.name), el('td', { class: 'v-num' }, humanSize(e.size)),
+      el('td', {}, locked ? 'password-protected' : el('span', {},
+        btn('Open', async () => { try { const b = await take(e); stack.push({ name, bytes }); await openFile(leaf, b) } catch (err) { alert(err.message) } }), ' ',
+        btn('Save', async () => { try { save(leaf, await take(e), 'application/octet-stream') } catch (err) { alert(err.message) } })))))
+  }
+  stage.append(el('h3', { class: 'v-h' }, `${list.length} items inside`), el('div', { class: 'v-tablewrap' }, el('table', { class: 'v-grid v-list' }, tbody)),
+    note(locked ? 'This archive is password-protected. The names show, but its contents cannot be opened here.' : 'Unpacked in this tab with libarchive. Opening an archive never runs anything inside it.'))
+}
+
+// ---- SQLite: sql.js in WebAssembly, fetched only when a database is opened --------------
+async function sqlite({ name, bytes }) {
+  if (new TextDecoder().decode(bytes.subarray(0, 15)) !== 'SQLite format 3') throw new Error('This is not a SQLite database.')
+  stage.append(note('Opening the database…'))
+  const [{ default: initSqlJs }, { default: wasmUrl }] = await Promise.all([import('sql.js/dist/sql-wasm.js'), import('sql.js/dist/sql-wasm.wasm?url')])
+  const SQL = await initSqlJs({ locateFile: () => wasmUrl })
+  const db = new SQL.Database(bytes)
+  cleanups.push(() => db.close())
+  stage.replaceChildren()
+  const q = (sql) => db.exec(sql)
+  const things = (q("select name, type from sqlite_master where type in ('table','view') and name not like 'sqlite_%' order by type, name")[0]?.values || [])
+  const quote = (n) => `"${String(n).replace(/"/g, '""')}"`
+  const pick = el('select', { 'aria-label': 'Table' }, ...things.map(([n, t]) => el('option', { value: n }, `${n}${t === 'view' ? ' (view)' : ''}`)))
+  const sqlBox = el('textarea', { class: 'v-text v-sql', spellcheck: false, 'aria-label': 'SQL query' })
+  const msg = el('p', { class: 'v-note', role: 'status' })
+  const holder = el('div', { class: 'v-tablewrap' })
+  let last = null
+  const show = (res) => {
+    last = res
+    if (!res) { holder.replaceChildren(); return }
+    holder.replaceChildren(el('table', { class: 'v-grid v-list' },
+      el('thead', {}, el('tr', {}, ...res.columns.map((c) => el('th', {}, c)))),
+      el('tbody', {}, ...res.values.map((r) => el('tr', {}, ...r.map((v) => el('td', {}, v instanceof Uint8Array ? `(${humanSize(v.length)} of bytes)` : v == null ? '' : String(v))))))))
+  }
+  const run = () => {
+    try {
+      const t0 = performance.now()
+      const res = q(sqlBox.value)
+      const r = res[res.length - 1]
+      show(r)
+      msg.textContent = r ? `${r.values.length} row${r.values.length === 1 ? '' : 's'} in ${Math.round(performance.now() - t0)} ms.` : 'Done. The query returned no rows.'
+    } catch (e) { msg.textContent = `The query did not run: ${e.message}` }
+  }
+  const openTable = () => {
+    if (!pick.value) return
+    sqlBox.value = `select * from ${quote(pick.value)} limit 500`
+    run()
+    try { const n = q(`select count(*) from ${quote(pick.value)}`)[0].values[0][0]; msg.textContent = `${Number(n).toLocaleString()} rows in ${pick.value}${n > 500 ? ', first 500 shown' : ''}.` } catch {}
+  }
+  pick.addEventListener('change', openTable)
+  stage.append(el('h3', { class: 'v-h' }, `${things.length} tables and views`), el('label', { class: 'v-field' }, 'Show ', pick), holder, msg,
+    el('h3', { class: 'v-h' }, 'Your own query'), sqlBox,
+    note('Queries run on a copy in this tab. The file on your device is not changed; save a copy to keep any change.'))
+  bar.append(btn('Run query', run, 'v-primary'),
+    btn('Save result as CSV', () => { if (last) save(`${stem(name)}-result.csv`, toCsv([last.columns, ...last.values.map((r) => r.map((v) => (v == null ? '' : String(v))))], ','), 'text/csv') }),
+    btn('Save database copy', () => save(name, db.export(), 'application/vnd.sqlite3')))
+  if (things.length) openTable(); else msg.textContent = 'This database has no tables.'
 }
 
 // ---- 3D -------------------------------------------------------------------
@@ -271,7 +346,15 @@ async function model({ name, bytes, ext }) {
   stage.append(host)
   host.append(note('Loading the 3D view…'))
   const { showModel } = await import('./model3d.js')
-  const { facts, tools } = await showModel(host, { name, bytes, ext })
+  let shown
+  try { shown = await showModel(host, { name, bytes, ext }) } catch (e) {
+    if (ext !== 'usdz') throw e
+    // most USDZ files hold binary USD, which three.js cannot read yet; a USDZ is a zip, so list it instead
+    stage.replaceChildren(note(`This USDZ could not be drawn: ${e.message} Most USDZ files from Apple apps hold binary USD, which this page cannot read yet. Here is what is inside.`))
+    await zip({ name, bytes, ext: 'zip' })
+    return
+  }
+  const { facts, tools } = shown
   cleanups.push(() => tools.dispose())
   stage.append(note(`${facts.triangles.toLocaleString()} triangles · ${facts.vertices.toLocaleString()} points · ${facts.meshes} part${facts.meshes === 1 ? '' : 's'} · ${facts.size} (file units)`), note('Drag to turn, pinch or scroll to zoom. Drawn on this device; the file is not uploaded.'))
   bar.append(btn('Wireframe', () => tools.wireframe()), btn('Reset view', () => tools.reset()),

@@ -30,7 +30,11 @@ const LOAD = {
   '3ds': async (b) => { const { TDSLoader } = await import('three/examples/jsm/loaders/TDSLoader.js'); return new TDSLoader().parse(buf(b), '') },
   amf: async (b) => { const { AMFLoader } = await import('three/examples/jsm/loaders/AMFLoader.js'); return new AMFLoader().parse(buf(b)) },
   wrl: async (b) => { const { VRMLLoader } = await import('three/examples/jsm/loaders/VRMLLoader.js'); return new VRMLLoader().parse(txt(b), '') },
-  vtk: async (b) => { const { VTKLoader } = await import('three/examples/jsm/loaders/VTKLoader.js'); const g = new VTKLoader().parse(buf(b), ''); g.computeVertexNormals(); return asMesh(g) },
+  vtk: async (b) => {
+    const { VTKLoader } = await import('three/examples/jsm/loaders/VTKLoader.js')
+    // the loader reads a 250-byte header, so a tiny file is padded with blank lines
+    if (b.length < 250) { const p = new Uint8Array(250).fill(10); p.set(b); b = p }
+    const g = new VTKLoader().parse(buf(b), ''); g.computeVertexNormals(); return asMesh(g) },
   usdz: async (b) => { const { USDZLoader } = await import('three/examples/jsm/loaders/USDZLoader.js'); return new USDZLoader().parse(buf(b)) },
   pcd: async (b) => { const { PCDLoader } = await import('three/examples/jsm/loaders/PCDLoader.js'); return new PCDLoader().parse(buf(b)) },
   xyz: async (b) => { const { XYZLoader } = await import('three/examples/jsm/loaders/XYZLoader.js'); const g = new XYZLoader().parse(txt(b)); g.userData.points = true; return asMesh(g) },
@@ -44,14 +48,18 @@ LOAD.gco = LOAD.gcode
 
 export const MODEL_EXTS = Object.keys(LOAD)
 
-/** Draw a 3D file into `host`. Returns facts about it and the tools the viewer's bar offers. */
-export async function showModel(host, { name, bytes, ext }) {
+/** Parse a 3D file into a three.js object (no drawing, so it also runs in tests). */
+export async function loadModel(bytes, ext) {
   const load = LOAD[ext]
   if (!load) throw new Error(`.${ext} is not a 3D format this page reads.`)
   const object = await load(bytes)
+  if (!object) throw new Error('This file could not be read as 3D.')
   object.updateMatrixWorld(true)
+  return object
+}
 
-  // facts
+/** Counts and size of a parsed model. Fills in a plain material where a loader left none. */
+export function describeModel(object) {
   let tris = 0, verts = 0, meshes = 0
   object.traverse((o) => {
     if (!o.geometry || !o.geometry.attributes.position) return
@@ -64,6 +72,13 @@ export async function showModel(host, { name, bytes, ext }) {
   const box = new THREE.Box3().setFromObject(object)
   if (box.isEmpty()) throw new Error('This file opened, but there is nothing in it to draw.')
   const size = box.getSize(new THREE.Vector3()), centre = box.getCenter(new THREE.Vector3())
+  return { meshes, triangles: Math.round(tris), vertices: verts, size, centre }
+}
+
+/** Draw a 3D file into `host`. Returns facts about it and the tools the viewer's bar offers. */
+export async function showModel(host, { name, bytes, ext }) {
+  const object = await loadModel(bytes, ext)
+  const { meshes, triangles, vertices, size, centre } = describeModel(object)
   object.position.sub(centre)
   const radius = Math.max(size.x, size.y, size.z) / 2 || 1
 
@@ -99,7 +114,7 @@ export async function showModel(host, { name, bytes, ext }) {
     dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); object.traverse((o) => { o.geometry && o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => m.dispose()) }); renderer.dispose() },
   }
   const fmt = (v) => (v >= 100 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toPrecision(2))
-  return { facts: { meshes, triangles: Math.round(tris), vertices: verts, size: `${fmt(size.x)} × ${fmt(size.y)} × ${fmt(size.z)}` }, tools }
+  return { facts: { meshes, triangles, vertices, size: `${fmt(size.x)} × ${fmt(size.y)} × ${fmt(size.z)}` }, tools }
 }
 
 /** A three.js data texture (HDR, EXR, TGA) as 8-bit RGBA, tone-mapped where it holds light values. */
@@ -112,12 +127,24 @@ export async function decodeTextureImage(bytes, ext) {
   const ch = data.length / (width * height)
   const rgba = new Uint8ClampedArray(width * height * 4)
   const float = data instanceof Float32Array
+  // HDR and EXR hold linear light. Expose so that the brightest 0.5% may clip, then encode for the screen (sRGB).
+  let scale = 1
+  if (float) {
+    const lum = new Float32Array(Math.min(width * height, 65536))
+    const step = Math.max(1, Math.floor((width * height) / lum.length))
+    for (let i = 0, j = 0; j < lum.length && i < width * height; i += step, j++) { const s = i * ch; lum[j] = Math.max(data[s], data[s + Math.min(1, ch - 1)], data[s + Math.min(2, ch - 1)]) }
+    lum.sort()
+    const hi = lum[Math.floor(lum.length * 0.995)] || 1
+    if (hi > 1) scale = 1 / hi
+  }
+  const enc = (v) => { v = Math.max(0, Math.min(1, v * scale)); return 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055) }
+  // three's EXR loader hands rows bottom-up (ready for a texture); its TGA and RGBE (HDR) loaders give them top-down.
+  const flip = ext === 'exr'
   for (let y = 0; y < height; y++) {
-    // TGA rows come bottom-up from the loader unless flipped; HDR and EXR are top-down
-    const sy = ext === 'tga' && r.flipY ? height - 1 - y : y
+    const sy = flip ? height - 1 - y : y
     for (let x = 0; x < width; x++) {
       const s = (sy * width + x) * ch, d = (y * width + x) * 4
-      for (let k = 0; k < 3; k++) { const v = data[s + Math.min(k, ch - 1)]; rgba[d + k] = float ? 255 * Math.pow(v / (1 + v), 1 / 2.2) : v }
+      for (let k = 0; k < 3; k++) { const v = data[s + Math.min(k, ch - 1)]; rgba[d + k] = float ? enc(v) : v }
       rgba[d + 3] = ch > 3 ? (float ? 255 * Math.min(1, data[s + 3]) : data[s + 3]) : 255
     }
   }

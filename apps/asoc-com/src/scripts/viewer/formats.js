@@ -11,7 +11,9 @@
 //   text    editable text. json and csv get small extra tools.
 //   zip     archive listing; entries open in the viewer. Word, Excel, PowerPoint and OpenDocument files also
 //           show their text or first sheet.
-//   tar / gz / rar   archive listing (tar and gzip entries open; rar lists only)
+//   tar / gz   archive listing; entries open
+//   archive 7z, RAR, ISO, CAB, tar.xz, tar.bz2 and more, unpacked by libarchive (MIT/BSD, WebAssembly, loaded only when needed)
+//   sqlite  SQLite databases, read by sql.js (MIT, WebAssembly, loaded only when needed): tables, rows, your own queries
 //   font    drawn with the font itself
 //   model   3D, drawn with three.js (loaded only when a 3D file is opened): turn, zoom, save as STL or GLB
 //   dxf     2D drawing, drawn as lines; dwg shows the preview picture AutoCAD saved inside
@@ -34,7 +36,8 @@ export const FORMATS = Object.fromEntries([
   ...row('zip', 'zip jar apk aab apks xpi crx epub docx docm xlsx xlsm pptx ppsx odt ods odp odg sketch xd'),
   ...row('tar', 'tar'),
   ...row('gz', 'gz tgz'),
-  ...row('rar', 'rar'),
+  ...row('archive', '7z rar iso cab xar pkg lzh lha cpio deb rpm tbz tbz2 txz cbr cb7 xz bz2 lzma'),
+  ...row('sqlite', 'sqlite sqlite3 db db3 s3db sl3 gpkg mbtiles'),
   ...row('font', 'ttf otf woff woff2'),
   ...row('model', 'stl obj ply glb gltf 3mf fbx dae 3ds amf wrl vrml vtk vtp usdz pcd xyz gcode gco lwo kmz'),
   ...row('dxf', 'dxf'),
@@ -49,10 +52,10 @@ export const FORMATS = Object.fromEntries([
 ])
 
 /** Extensions people meet that open only as their details, readable text and bytes. */
-export const IDENTIFIED_ONLY = 'ai eps indd 7z bz2 xz zst iso dmg exe dll so db sqlite sqlite3 bin dat skp blend max c4d'.split(' ')
+export const IDENTIFIED_ONLY = 'ai eps indd zst dmg exe dll so bin dat skp blend max c4d'.split(' ')
 
 /** How fully each kind opens, for the page's own list and for honest notes. */
-export const PARTIAL = new Set(['dwg', 'step', 'rar', 'raw', 'strings', 'heic'])
+export const PARTIAL = new Set(['dwg', 'step', 'raw', 'strings', 'heic'])
 
 export function extOf(name) {
   const m = /\.([A-Za-z0-9]+)$/.exec(String(name))

@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node ../../scripts/vendor-viewer.mjs . && astro dev",
+    "build": "node ../../scripts/vendor-viewer.mjs . && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -18,6 +18,8 @@
     "@vercel/analytics": "^2.0.1",
     "astro": "^4.16.0",
     "fuse.js": "^7.0.0",
+    "libarchive.js": "2.0.2",
+    "sql.js": "1.17.0",
     "three": "0.170.0"
   }
 }

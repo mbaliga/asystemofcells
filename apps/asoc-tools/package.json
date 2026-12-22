@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node scripts/sync-static.mjs && astro dev",
-    "build": "node scripts/sync-static.mjs && astro build",
+    "dev": "node scripts/sync-static.mjs && node ../../scripts/vendor-viewer.mjs . && astro dev",
+    "build": "node scripts/sync-static.mjs && node ../../scripts/vendor-viewer.mjs . && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -13,6 +13,8 @@
     "@asoc/sites": "workspace:*",
     "@astrojs/sitemap": "3.2.1",
     "astro": "^4.16.0",
+    "libarchive.js": "2.0.2",
+    "sql.js": "1.17.0",
     "three": "0.170.0"
   }
 }

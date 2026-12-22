@@ -51,6 +51,8 @@
 .v-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 13px; margin: 0 0 8px; }
 .v-dl dt { color: rgba(240,237,230,.6); }
 .v-dl dd { margin: 0; overflow-wrap: anywhere; }
+.v-sql { min-height: 90px; }
+.v-grid th { text-align: left; font-weight: 500; padding: 7px 10px; border: 1px solid rgba(240,237,230,.14); color: rgba(240,237,230,.7); position: sticky; top: 0; background: #282828; }
 .v-slide { border-top: 1px solid rgba(240,237,230,.14); padding: 10px 0; }
 .v-slide b { display: block; font-size: 12px; font-weight: 500; color: rgba(240,237,230,.6); margin-bottom: 4px; }
 .v-stage select { font: inherit; font-size: 13px; padding: 5px 8px; border-radius: 6px; }
