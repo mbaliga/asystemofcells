@@ -12,43 +12,41 @@ const loops = getLoops()
 
 /*
  * Distribution, stated as it actually is rather than as it would look best.
- * The current build is v0.13.0, sideload-only, pushed as `fonebrew-sd.apk` on
- * the orphan `apk-dist` branch of the source repo (Fonebrew CLAUDE.md, and
- * docs/STATE.md §10). There is no Play Store listing: a `play` flavour exists
- * in the build (policy-safe, no overlay/screen-capture/USB-host) but has not
- * been published, so no store link is invented here. The repo is private as of
- * this writing, so the link below is honest about not resolving for everyone
- * yet — a link that 404s silently would be worse than one that says why.
+ * The current build is 0.4.1 (32) of 3 November 2026, sideload-only, pushed as
+ * `fonebrew-sd.apk` on the orphan `apk-dist` branch of the source repo, which
+ * is public. (v0.13.0 was an older development number.) There is no Play Store
+ * listing: a `play` flavour exists in the build but has not been published, so
+ * no store link is invented here.
  */
 const APK_REPO = 'https://github.com/mbaliga/Android-IDE-core'
 const APK_BRANCH = `${APK_REPO}/tree/apk-dist`
-const APK_VERSION = 'v0.13.0'
+const APK_VERSION = '0.4.1'
 const APK_FILE = 'fonebrew-sd.apk'
 
 const RULES = [
-  ['No telemetry', 'No analytics, no phoning home, not ever. Zero dependencies that could.'],
+  ['No telemetry', 'Fonebrew has no server and no analytics of its own. One gap is open: the sideload build includes Google’s ML Kit to read text in screenshots, and Google says it sends usage data to Google. It is being removed.'],
+  ['You approve every change', 'The agent proposes changes to your code. Only the parts you approve are committed.'],
   ['On-device by default', 'Cloud is opt-in per use and never a hidden fallback. Every cloud provider is marked a watched object on screen.'],
   ['Your keys stay yours', 'API keys are encrypted at rest via the Android Keystore, never logged, and never sent anywhere but the provider they belong to.'],
   ['Standard files', 'A loop is standard BPMN 2.0 XML and the message tree is an append-only git-like structure. Both export, both sync to your own Git host.'],
 ]
 ---
 <BaseLayout
-  title="Fonebrew: a sovereign, on-device AI computing environment for the phone"
-  description="Fonebrew is a local-first Android app for working with multiple AI models. On-device by default, no telemetry, and every workflow is a standard BPMN file you own. Home of the Loop editor and the loop gallery."
+  title="Fonebrew: a coding agent for your phone that you can check"
+  description="Fonebrew works from your phone, shows what ran on the phone and what went to the cloud, and changes your code only after you approve it. Home of the Loop editor and the loop gallery."
   canonical="https://fonebrew.app/"
 >
   <section class="shell band band--lead">
     <p class="eyebrow">A cell of asystemofcells</p>
-    <h1>The phone as the primary device.</h1>
+    <h1>The coding agent you can check.</h1>
     <p class="lead">
-      Fonebrew is a local-first Android app for working with several AI models at
-      once: a sovereign, on-device computing environment rather than a chat
-      client. Models run on the phone by default and cloud is opt-in per use,
-      never a silent fallback. Every conversation is one append-only, git-like
+      Fonebrew works from your phone, shows what ran on the phone and what went
+      to the cloud, and changes your code only after you approve it. Models run
+      on the phone by default and cloud is opt-in per use, never a silent
+      fallback. Every conversation is one append-only, git-like
       message tree you can branch, restore and export; every workflow is a
       <strong>loop</strong> &mdash; a graph of steps saved as standard BPMN 2.0 that
-      syncs to your own Git host. It is the tool the rest of this house was
-      built with.
+      syncs to your own Git host.
     </p>
     <div class="btn-row">
       <a class="btn btn--primary" href="/loops/">Browse the loop gallery <span aria-hidden="true">&rarr;</span></a>
@@ -94,8 +92,8 @@ const RULES = [
       otherwise.
     </p>
     <p class="note" style="margin-top:1rem">
-      The repository is private as of this writing, so the link below may not
-      resolve for you until it is opened up.
+      It is a beta, signed with a test key. A later build may ask you to remove
+      this one first, so export anything you want to keep.
     </p>
     <div class="btn-row">
       <a class="btn btn--primary" href={APK_BRANCH} rel="noopener noreferrer">
