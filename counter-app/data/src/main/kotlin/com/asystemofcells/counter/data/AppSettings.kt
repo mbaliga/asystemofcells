@@ -2,22 +2,20 @@ package com.asystemofcells.counter.data
 
 import android.content.Context
 
-/** Plain settings (no secrets). Print capacity and vacation mode are the owner's switches; the site reads them from the ledger once the server supports it. */
+/** Plain settings, no secrets. The address has the www because the bare domain only redirects there. */
 data class Settings(
-    val apiBase: String = "https://asystemofcells.com", val ntfyUrl: String = "https://ntfy.sh", val ntfyTopic: String = "",
-    val pollMinutes: Int = 15, val printCapacity: Int = 5, val vacationUntil: String = "",
+    val apiBase: String = "https://www.asystemofcells.com", val ntfyUrl: String = "https://ntfy.sh", val ntfyTopic: String = "",
+    val pollMinutes: Int = 15, val ticks: Boolean = false,
 )
 
 class SettingsStore(context: Context) {
     private val p = context.getSharedPreferences("counter_settings", Context.MODE_PRIVATE)
+    private val d = Settings()
     fun load() = Settings(
-        p.getString("apiBase", "https://asystemofcells.com")!!, p.getString("ntfyUrl", "https://ntfy.sh")!!, p.getString("ntfyTopic", "")!!,
-        p.getInt("pollMinutes", 15), p.getInt("printCapacity", 5), p.getString("vacationUntil", "")!!,
+        p.getString("apiBase", d.apiBase)!!, p.getString("ntfyUrl", d.ntfyUrl)!!, p.getString("ntfyTopic", d.ntfyTopic)!!,
+        p.getInt("pollMinutes", d.pollMinutes), p.getBoolean("ticks", d.ticks),
     )
-    fun save(s: Settings) = p.edit().putString("apiBase", s.apiBase.trimEnd('/')).putString("ntfyUrl", s.ntfyUrl.trimEnd('/')).putString("ntfyTopic", s.ntfyTopic)
-        .putInt("pollMinutes", s.pollMinutes.coerceIn(15, 24 * 60)).putInt("printCapacity", s.printCapacity).putString("vacationUntil", s.vacationUntil).apply()
-
-    /** Order ids already announced, so a poll only notifies about new ones. */
-    fun seen(): Set<String> = p.getStringSet("seen", emptySet()) ?: emptySet()
-    fun markSeen(ids: Set<String>) = p.edit().putStringSet("seen", ids).apply()
+    fun save(s: Settings) = p.edit().putString("apiBase", s.apiBase).putString("ntfyUrl", s.ntfyUrl.trim().trimEnd('/')).putString("ntfyTopic", s.ntfyTopic.trim())
+        .putInt("pollMinutes", s.pollMinutes.coerceIn(15, 24 * 60)).putBoolean("ticks", s.ticks).apply()
+    fun clear() = p.edit().clear().apply()
 }

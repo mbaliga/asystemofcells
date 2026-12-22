@@ -1,0 +1,75 @@
+name: Counter app
+
+# Tests and debug build for counter-app/ (the shop's orders app). It runs only when the app changes.
+# The client is also run against the shop's real server code (api/counter/) with an in-memory ledger: no payment,
+# mail, push or live address is involved.
+
+on:
+  pull_request:
+    paths: ['counter-app/**', '.github/workflows/counter-app.yml']
+  push:
+    branches: [main]
+    paths: ['counter-app/**', '.github/workflows/counter-app.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: counter-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Start a counter to test against
+        run: |
+          node counter-app/tools/dev-counter.mjs > dev-counter.log 2>&1 &
+          for i in $(seq 20); do grep -q 'counter dev:' dev-counter.log && exit 0; sleep 1; done
+          cat dev-counter.log; exit 1
+      - name: Unit tests, screens, lint, debug build
+        working-directory: counter-app
+        env:
+          COUNTER_DEV: http://localhost:8789
+        run: ./gradlew --no-daemon --continue :core:test :data:testDebugUnitTest :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+      - name: Say what failed
+        if: failure()
+        working-directory: counter-app
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as E
+          for f in glob.glob('*/build/test-results/**/*.xml', recursive=True):
+              for c in E.parse(f).getroot().iter('testcase'):
+                  for x in list(c.findall('failure')) + list(c.findall('error')): print('FAILED', c.get('classname'), c.get('name'), '\n   ', (x.text or '')[:900])
+          PY
+          grep -h -A6 ': Error' app/build/reports/lint-results-debug.txt || true
+      - name: Counts
+        if: always()
+        working-directory: counter-app
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as E
+          for m in ('core', 'data', 'app'):
+              r = [E.parse(f).getroot() for f in glob.glob(m + '/build/test-results/**/*.xml', recursive=True)]
+              print(m, 'tests', sum(int(x.get('tests')) for x in r), 'failed', sum(int(x.get('failures')) + int(x.get('errors')) for x in r), 'skipped', sum(int(x.get('skipped')) for x in r))
+          PY
+          grep -h -E 'errors|warnings' app/build/reports/lint-results-debug.txt | tail -n 1 || true
+      - name: Print the screens, when the commit asks with [shots]
+        if: always() && github.event_name == 'pull_request'
+        run: |
+          git log -1 --format=%B HEAD^2 | grep -q '\[shots\]' || exit 0
+          for f in counter-app/build/shots/*.jpg; do echo "SHOT-BEGIN $(basename "$f")"; base64 -w 4000 "$f"; echo "SHOT-END"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: counter-screens, path: counter-app/build/shots, retention-days: 14, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        with: { name: counter-debug-apk, path: counter-app/app/build/outputs/apk/debug/*.apk, retention-days: 14 }
