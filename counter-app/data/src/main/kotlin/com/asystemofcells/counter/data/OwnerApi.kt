@@ -14,10 +14,12 @@ import kotlinx.serialization.json.put
 import okhttp3.ConnectionPool
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import okhttp3.MediaType
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.RequestBody
+import okio.BufferedSink
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
@@ -33,9 +35,16 @@ class OwnerApi(private val base: () -> String, private val token: () -> String?,
     // Listing reads one file per order on the server, so it can be slow. Redirects are followed by hand: a redirect
     // that OkHttp follows to another host loses the token, and the bare domain redirects to www.
     private val client = client.newBuilder().callTimeout(60, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).followRedirects(false).followSslRedirects(false).build()
-    // OkHttp quietly sends a request again when a connection drops, a POST too. An action must go out once per try, so
-    // writes take a new connection each time and are never repeated behind the queue's back.
-    private val writer = this.client.newBuilder().retryOnConnectionFailure(false).connectionPool(ConnectionPool(0, 1, TimeUnit.SECONDS)).build()
+    // OkHttp quietly repeats a request when a connection drops, a POST too. An action must go out once per try, so its
+    // body may be sent only once (trying the site's other addresses before that is fine), on a connection of its own.
+    private val writer = this.client.newBuilder().connectionPool(ConnectionPool(0, 1, TimeUnit.SECONDS)).build()
+    private class Once(text: String, private val type: MediaType) : RequestBody() {
+        private val bytes = text.toByteArray()
+        override fun contentType() = type
+        override fun contentLength() = bytes.size.toLong()
+        override fun isOneShot() = true
+        override fun writeTo(sink: BufferedSink) { sink.write(bytes) }
+    }
     private val json = "application/json; charset=utf-8".toMediaType()
 
     /** The API is one function at /api/counter/ and the route travels as ?__p= (the site's trailing-slash rule breaks dynamic routes). */
@@ -48,7 +57,7 @@ class OwnerApi(private val base: () -> String, private val token: () -> String?,
         val first = Request.Builder().url(url).header("Accept", "application/json").apply {
             if (owner) header("Authorization", "Bearer ${token().orEmpty()}")
             if (key != null) header("Idempotency-Key", key)
-            if (body != null) post(body.toString().toRequestBody(json))
+            if (body != null) post(Once(body.toString(), json))
         }.build()
         var req = first; var hops = 0
         while (true) {

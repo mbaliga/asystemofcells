@@ -87,7 +87,7 @@ class RepoTest {
         val r = repo(); r.refresh()
         writes += MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST)
         assertEquals(Sent.Waiting, r.act(order(r), OwnerAction.Reject, reason = "Too thin"))
-        status = "rejected"; sent.clear() // the server had it after all
+        assertEquals(1, sent.size, "one try is one request"); status = "rejected"; sent.clear() // the server had it after all
         assertTrue(r.flush()); assertEquals(0, sent.size, "the customer must not get two mails"); assertEquals(emptyList(), r.state.value.queue)
     }
 
