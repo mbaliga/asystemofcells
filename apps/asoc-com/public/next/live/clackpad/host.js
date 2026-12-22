@@ -38,13 +38,13 @@
   document.head.append(st);
   var run = 0, wait = function (ms) { var r = run; return new Promise(function (ok, no) { setTimeout(function () { r === run ? ok() : no(0); }, ms); }); };
   var q = function (s) { return document.querySelector(s); };
-  function sync() { try { window.onCursorContext(T.slice(Math.max(0, c - 80), c)); } catch (e) {} }
+  function sync() { try { window.onCursorContext(T.slice(Math.max(0, c - 80), c)); } catch (e) {} if (L && L.on) letters().forEach(function (k) { if (k.lay) paint(k, 1); }); }
   function keyEl(ch) { if (ch === ' ') return q('.cpspace') || q('[aria-label=space]'); if (ch === '\n') return q('.cpenter'); if (ch === '\b') return q('.cpbksp'); var u = ch.toUpperCase(); for (var i = 0; i < keyReg.length; i++) { var k = keyReg[i]; if ((k.p || '').toUpperCase() === u || k.a === ch) return k.el; } }
-  function dip(el, ms) { if (!el) return; el.classList.add('pressed'); setTimeout(function () { el.classList.remove('pressed'); }, ms || 90); ring(el); }
+  function dip(el, ms) { if (!el) return; var auto = busy; el.classList.add('pressed'); setTimeout(function () { el.classList.remove('pressed'); }, ms || 90); if (!auto) ring(el); }
   function ring(el) { var r = el.getBoundingClientRect(); window.tell({ ring: [r.left, r.top, r.width, r.height], mine: busy ? 1 : 0 }); }
   // every touch the visitor makes ends whatever the page was typing
   function hand() { if (busy) { run++; busy = 0; sync(); } window.tell({ hand: 1 }); }
-  ['pointerdown', 'touchstart'].forEach(function (n) { addEventListener(n, function (e) { if (!e.isTrusted) return; hand(); var k = e.target.closest && e.target.closest('button,.fi,.cptpad'); if (k && n === 'pointerdown') ring(k); }, { capture: true, passive: true }); });
+  ['pointerdown', 'touchstart'].forEach(function (n) { addEventListener(n, function (e) { if (!e.isTrusted) return; hand(); var k = e.target.closest && e.target.closest('.cpk,.lport-key,.fi'); if (k && n === 'pointerdown') ring(k); }, { capture: true, passive: true }); });
   window.pageKey = function (k) { hand(); var ch = k === 'Backspace' ? '\b' : k === 'Enter' ? '\n' : k; if (L.on && k.length === 1 && L.map[k.toUpperCase()]) { put(L.map[k.toUpperCase()]); after(); dip(keyEl(ch)); click('key'); return; } if (k === 'Backspace') B.deleteBack(); else if (k === 'Enter') { if (!(CFG.codeMode && window.handleAutoIndent())) B.pressEnter(); } else if (k.length === 1 && !(CFG.codeMode && window.autoPairHandle(k))) put(k); dip(keyEl(ch)); click(k === 'Backspace' ? 'del' : 'key'); sync(); };
 
   // the keyboard listens for fingers, so a mouse on a key is handed over as one finger
@@ -86,7 +86,7 @@
     letters().forEach(function (k) { list.push([k.el, k.row === 2 ? pitch * .5 : k.row === 3 ? pitch * 1.5 : 0, up, k.row]); });
     var bk = q('.cpbksp'), en = q('.cpenter'), sp = q('.cpspace'), cap = q('.cpcaps');
     list.push([bk, 0, up + rh, 3], [en, 0, 0, 4], [sp, -(SP_X - COL_X_CUR[2]) , 0, 4, SP_W, COL_X_CUR[7] + KEY_W_CUR - COL_X_CUR[2]]);
-    M = { list: list, rows: [].filter.call(kb.children, function (e) { return e.matches('.cprbn,.cpfstrip,.cptpad,.cporb') || (e.offsetTop < R1_Y - 60 && !e.matches('.cpcasebg,.padbloom,canvas,.cpk')); }), fr: [].slice.call(kb.querySelectorAll('.cpfret,.cpfret-top')), cap: cap, bg: q('.cpcasebg'), up: up, kb: kb };
+    M = { list: list, rows: [].filter.call(kb.children, function (e) { return e.matches('.cprbn,.cpfstrip') || (e.offsetTop < R1_Y - 60 && !e.matches('.cpcasebg,.padbloom,canvas,.cpk')); }), fr: [].slice.call(kb.querySelectorAll('.cpfret,.cpfret-top')), cap: cap, bg: q('.cpcasebg'), up: up, kb: kb };
     sp.style.top = (R3_Y + 4) + 'px';
   }
   function morph(p) {
@@ -100,7 +100,7 @@
   // ---- the page's own hands
   function speed() { return matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 1; }
   async function type(s, ms, code) {
-    for (var i = 0; i < s.length; i++) { var ch = s[i]; if (code) { if (ch === '\n') { if (!window.handleAutoIndent()) B.pressEnter(); } else if (!window.autoPairHandle(ch)) put(ch); } else put(ch); dip(keyEl(ch), 80); if (ch === ' ' || i === s.length - 1) sync(); await wait((ms || 42) * (.7 + Math.random() * .7) + (ch === ' ' ? 26 : 0) + (ch === '\n' ? 160 : 0)); }
+    for (var i = 0; i < s.length; i++) { var ch = s[i]; if (code) { if (ch === '\n') { if (!window.handleAutoIndent()) B.pressEnter(); } else if (!window.autoPairHandle(ch)) put(ch); } else put(ch); dip(keyEl(ch), 80); sync(); await wait((ms || 42) * (.7 + Math.random() * .7) + (ch === ' ' ? 26 : 0) + (ch === '\n' ? 160 : 0)); }
   }
   async function wipe() { while (T.length) { a = c = T.length; a = Math.max(0, c - Math.max(1, Math.ceil(T.length / 7))); put(''); await wait(22); } }
   async function glide(words) {
@@ -108,12 +108,12 @@
       var at = {}; letters().forEach(function (k) { var r = k.el.getBoundingClientRect(); at[k.p.toLowerCase()] = [r.left + r.width / 2, r.top + r.height / 2, k.el]; });
       var P = words[w].split('').map(function (l) { return at[l]; }), first = P[0][2], n = Math.max(12, P.length * 9), was = T.length; finger('touchstart', first, P[0][0], P[0][1]);
       for (var i = 1; i <= n; i++) { var u = i / n * (P.length - 1), j = Math.min(P.length - 2, Math.floor(u)), f = u - j, s = f * f * (3 - 2 * f); finger('touchmove', first, P[j][0] + (P[j + 1][0] - P[j][0]) * s, P[j][1] + (P[j + 1][1] - P[j][1]) * s); await wait(15); }
-      var e = P[P.length - 1]; finger('touchend', first, e[0], e[1]); ring(e[2]); await wait(230);
+      var e = P[P.length - 1]; finger('touchend', first, e[0], e[1]); await wait(230);
       if (T.length === was) put(words[w] + ' ');
     }
   }
-  function padEvent(n, x, y) { var p = q('.cptpad'); p && p.dispatchEvent(new PointerEvent(n, { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 1, isPrimary: true })); }
-  async function slideTo(i) { var p = q('.cptpad'); if (!p) return; var r = p.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, d = i < c ? -1 : 1, n = 0; padEvent('pointerdown', x, y); await wait(200); while (c !== i && n++ < 900) { x += d * 2.4; padEvent('pointermove', x, y); if ((c - i) * d > 0) break; await wait(14); } padEvent('pointerup', x, y); if (c !== i) go(i); }
+  function padEvent(n, x, y) { var p = q('.cporbpad'); p && p.dispatchEvent(new PointerEvent(n, { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 1, isPrimary: true })); }
+  async function slideTo(i) { var p = q('.cporbpad'); if (!p) return; var r = p.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, d = i < c ? -1 : 1, n = 0; padEvent('pointerdown', x, y); await wait(200); while (c !== i && n++ < 900) { x += d * 2.4; padEvent('pointermove', x, y); if ((c - i) * d > 0) break; await wait(14); } padEvent('pointerup', x, y); if (c !== i) go(i); }
   function field(s) { T = s; a = c = s.length; undo = []; say(); sync(); }
 
   async function play(s) {
@@ -124,7 +124,7 @@
       if (s.how === 'glide') { await wait(260); window.setShift && window.setShift(true); await glide(s.text.toLowerCase().replace(/[^a-z ]/g, '').split(' ')); a = c = T.length; B.deleteBack(); put('.'); }
       else await type(s.text, s.ms, s.how === 'code');
       if (s.fix) { sync(); busy = 0; await wait(5200); busy = 1; await slideTo(s.fix[0]); await wait(360); for (var i = 0; i < s.fix[1]; i++) { B.deleteBack(); dip(keyEl('\b')); await wait(150); } await type(s.fix[2], 120); }
-      if (s.hold) { await wait(500); layer(1); await wait(900); for (var w of s.hold) { var k = letters().find(function (z) { return z.lay === w; }); if (k) { dip(k.el, 110); put(w); } await wait(190); } await wait(700); layer(0); }
+      if (s.hold) { await wait(500); layer(1); await wait(900); put(' '); for (var w of s.hold) { var k = letters().find(function (z) { return z.lay === w; }); if (k) { dip(k.el, 110); put(w); } await wait(190); } await wait(700); layer(0); }
     } catch (e) { if (e) console.warn(e); } finally { if (me === run) { busy = 0; sync(); window.tell({ done: s.id }); } }
   }
   function shutPanels() { try { if (typeof hideClipboard === 'function') hideClipboard(); else if (clipPanelEl) clipPanelEl.classList.remove('show'); } catch (e) {} }

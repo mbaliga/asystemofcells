@@ -128,7 +128,7 @@ function ring(q, n, own) {
 function draw(t) {
   const [x, W, H] = get(); x.clearRect(0, 0, W, H); const ink = getComputedStyle(hold).color;
   for (let i = R.length - 1; i >= 0; i--) {
-    const r = R[i], u = (t - r.t) / 1500; if (u >= 1) { R.splice(i, 1); continue; } if (u < 0) continue; const e = 1 - (1 - u) ** 2.4, g = e * Math.min(W * .42, 460);
+    const r = R[i], u = (t - r.t) / 1100; if (u >= 1) { R.splice(i, 1); continue; } if (u < 0) continue; const e = 1 - (1 - u) ** 2.4, g = e * Math.min(W * .16, 190);
     x.strokeStyle = ink; x.globalAlpha = .34 * r.a * (1 - u) ** 1.6; x.lineWidth = 1.6 + 5 * (1 - u) ** 3; x.beginPath(); x.roundRect(r.x - r.w / 2 - g, r.y - r.k / 2 - g, r.w + 2 * g, r.k + 2 * g, 8 + g * .72); x.stroke();
   }
   x.globalAlpha = 1; raf = R.length ? requestAnimationFrame(draw) : 0;
