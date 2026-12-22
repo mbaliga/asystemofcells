@@ -120,7 +120,7 @@ class CounterViewModel(app: Application) : AndroidViewModel(app), CounterActions
             try {
                 when (val r = g.repo.act(summary, action, form.total, form.note, form.reason, form.carrier, form.tracking)) {
                     Sent.Done -> { load(id); refresh() }
-                    Sent.Waiting -> { Jobs.send(getApplication()); say("No connection. It goes out when there is one.") }
+                    Sent.Waiting -> { Jobs.send(getApplication()); say("Not sent yet. It goes out by itself.") }
                     is Sent.Refused -> { say(r.why); load(id); refresh() }
                 }
             } finally { _state.update { it.copy(busy = false) } }

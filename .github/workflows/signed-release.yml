@@ -48,6 +48,7 @@ jobs:
           java-version: '21'
       - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
       - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
 
       - name: Build release outputs
         working-directory: counter-app
