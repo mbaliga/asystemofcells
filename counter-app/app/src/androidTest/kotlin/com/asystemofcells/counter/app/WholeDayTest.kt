@@ -35,7 +35,7 @@ class WholeDayTest {
     private fun play(path: String): String = (URL("$base/dev/$path").openConnection() as HttpURLConnection).run { requestMethod = "POST"; connectTimeout = 5000; doOutput = true; outputStream.close(); inputStream.bufferedReader().readText() }
     private fun shell(cmd: String) = ParcelFileDescriptor.AutoCloseInputStream(inst.uiAutomation.executeShellCommand(cmd)).use { it.readBytes().decodeToString() }
     private fun see(text: String, ms: Long = 20_000) = rule.waitUntilAtLeastOneExists(hasText(text, substring = true), ms)
-    private fun tap(text: String) { see(text); rule.onAllNodesWithText(text).onFirst().performClick() }
+    private fun tap(text: String) { rule.waitUntilAtLeastOneExists(hasText(text) and hasClickAction() and isEnabled(), 20_000); rule.onAllNodes(hasText(text) and hasClickAction()).onFirst().performClick() }
     private fun type(field: String, text: String) = rule.onNodeWithContentDescription(field).performTextReplacement(text)
     private fun snap(name: String) { rule.waitForIdle(); shell("screencap -p /sdcard/Download/counter-$name.png") }
 

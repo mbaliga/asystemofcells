@@ -57,7 +57,7 @@ import com.asystemofcells.counter.core.*
     Text(text, style = Type.room, modifier = Modifier.weight(1f).semantics { heading() }); end()
 }
 
-@Composable private fun SearchGlyph(onClick: () -> Unit) = Box(Modifier.size(48.dp).clip(CellShape).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = "Search" }, contentAlignment = Alignment.Center) {
+@Composable private fun SearchGlyph(onClick: () -> Unit) = Box(Modifier.offset(x = 13.dp).size(48.dp).clip(CellShape).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = "Search" }, contentAlignment = Alignment.Center) {
     Canvas(Modifier.size(22.dp)) {
         val w = 1.8.dp.toPx(); val r = size.width * .34f
         drawCircle(Tok.ink, r, Offset(r + w, r + w), style = Stroke(w)); drawLine(Tok.ink, Offset(r * 1.78f + w, r * 1.78f + w), Offset(size.width - w, size.height - w), w, StrokeCap.Round)
@@ -74,7 +74,7 @@ import com.asystemofcells.counter.core.*
                 RoomTitle("Orders") { SearchGlyph(search) }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(when { s.at == null && s.loading -> "Reading the counter"; s.at == null -> "Not read yet"; waiting == 0 -> "Nothing needs you"; waiting == 1 -> "1 needs you"; else -> "$waiting need you" }, Modifier.weight(1f), color = Tok.muted)
-                    if (!s.loading) Act(if (s.offline || s.problem != null) "Try again" else "Refresh", style = Type.small, color = Tok.muted, onClick = on::refresh)
+                    if (!s.loading) Act(if (s.offline || s.problem != null) "Try again" else "Refresh", Modifier.offset(x = 6.dp), style = Type.small, color = Tok.muted, onClick = on::refresh)
                 }
                 if (s.offline) Notice("No connection." + (s.at?.let { " This is from ${When.stamp(it)}." } ?: ""))
                 if (s.problem != null) Notice(s.problem)
@@ -134,7 +134,7 @@ private val CellRow = androidx.compose.foundation.shape.RoundedCornerShape(18.dp
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     BasicTextField(q, { q = it }, Modifier.weight(1f).focusRequester(focus).semantics { contentDescription = "Search orders" }, singleLine = true, textStyle = Type.lead.copy(color = Tok.ink), cursorBrush = SolidColor(Tok.violet),
                         keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search), decorationBox = { inner -> Box(contentAlignment = Alignment.CenterStart) { if (q.isEmpty()) Text("Name, city or item", style = Type.lead, color = Tok.off); inner() } })
-                    Act("Close", color = Tok.muted, onClick = close)
+                    Act("Close", Modifier.offset(x = 6.dp), color = Tok.muted, onClick = close)
                 }
                 Spacer(Modifier.height(14.dp))
             }

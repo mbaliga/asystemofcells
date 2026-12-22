@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.asystemofcells.counter.core.*
 
@@ -33,8 +34,8 @@ private fun Context.go(i: Intent) { try { startActivity(i) } catch (_: ActivityN
     var asking by remember(o.id) { mutableStateOf(startAsk) }
     BackHandler { on.close() }
     if (d == null) {
-        Page { Row(Modifier.padding(top = 14.dp)) { Act("Back", color = Tok.muted, onClick = on::close) }; Spacer(Modifier.weight(1f))
-            Text(when { o.problem != null -> o.problem; o.offline -> "No connection, and this order is not on the phone yet."; else -> "Opening the order" }, color = Tok.muted, modifier = Modifier.align(Alignment.CenterHorizontally))
+        Page { Row(Modifier.padding(top = 14.dp)) { Act("Back", Modifier.offset(x = (-6).dp), color = Tok.muted, onClick = on::close) }; Spacer(Modifier.weight(1f))
+            Text(when { o.problem != null -> o.problem; o.offline -> "No connection, and this order is not on the phone yet."; else -> "Opening the order" }, color = Tok.muted, textAlign = TextAlign.Center, modifier = Modifier.align(Alignment.CenterHorizontally).widthIn(max = 300.dp))
             if (!o.loading) Act("Try again", Modifier.align(Alignment.CenterHorizontally)) { on.open(o.id) }
             Spacer(Modifier.weight(1.4f)) }
         return
@@ -47,7 +48,7 @@ private fun Context.go(i: Intent) { try { startActivity(i) } catch (_: ActivityN
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 620.dp).fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp)) {
             Row(Modifier.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                Act("Back", color = Tok.muted, onClick = on::close); Spacer(Modifier.weight(1f))
+                Act("Back", Modifier.offset(x = (-6).dp), color = Tok.muted, onClick = on::close); Spacer(Modifier.weight(1f))
                 CellMark(stageOf(status?.let { Machine.nextAction(order.kind, it) }), size = 20.dp); Spacer(Modifier.width(10.dp)); Text(status?.let { Words.status(it.wire) } ?: order.status)
             }
             if (o.offline) Notice("No connection. This is the copy on this phone.")
@@ -63,7 +64,7 @@ private fun Context.go(i: Intent) { try { startActivity(i) } catch (_: ActivityN
             Spacer(Modifier.height(26.dp))
             order.printItem()?.let { PrintPart(it, order, d.modelUrl != null || o.offline) { on.openModel(o.id) } }
             order.cabinetItems().forEach { i ->
-                Row(Modifier.padding(vertical = 4.dp)) { Text(i.title + if (i.qty > 1) "  × ${i.qty}" else "", Modifier.weight(1f)); Text(Money.inr(i.unitInr * i.qty), style = Type.money) }
+                Row(Modifier.padding(vertical = 4.dp)) { Text(i.title + if (i.qty > 1) "  × ${i.qty}" else "", Modifier.weight(1f).alignByBaseline()); Text(Money.inr(i.unitInr * i.qty), Modifier.alignByBaseline(), style = Type.money) }
             }
             if ("intl" in order.flags) Text("Ships abroad", color = Tok.muted)
 

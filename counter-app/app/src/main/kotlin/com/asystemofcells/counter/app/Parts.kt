@@ -59,7 +59,7 @@ import androidx.compose.ui.unit.sp
     Column(modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             content()
-            Box(Modifier.size(48.dp).clip(CellShape).clickable(role = Role.Button) { open = !open }.semantics { contentDescription = if (open) "Hide the explanation" else "Explain" }, contentAlignment = Alignment.Center) {
+            Box(Modifier.offset(x = 14.dp).size(48.dp).clip(CellShape).clickable(role = Role.Button) { open = !open }.semantics { contentDescription = if (open) "Hide the explanation" else "Explain" }, contentAlignment = Alignment.Center) {
                 Canvas(Modifier.size(20.dp)) {
                     drawPath(cellPath(androidx.compose.ui.geometry.Rect(Offset.Zero, size)), Tok.muted, style = androidx.compose.ui.graphics.drawscope.Stroke(1.3.dp.toPx()))
                     val x = size.width / 2; drawCircle(Tok.muted, 1.1.dp.toPx(), Offset(x, size.height * .33f)); drawLine(Tok.muted, Offset(x, size.height * .47f), Offset(x, size.height * .7f), 1.6.dp.toPx())

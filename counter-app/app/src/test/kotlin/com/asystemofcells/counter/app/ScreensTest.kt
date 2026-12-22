@@ -54,7 +54,7 @@ class ScreensTest {
         File(dir, "$name.jpg").outputStream().use { small.compress(Bitmap.CompressFormat.JPEG, 82, it) }
         assertTrue(full.getPixel(full.width / 2, 2) != 0, "$name drew nothing")
     }
-    private fun tap(text: String) { rule.onNodeWithText(text).performClick(); rule.waitForIdle() }
+    private fun tap(text: String) { rule.onNode(hasText(text) and hasClickAction()).performClick(); rule.waitForIdle() }
     private fun app(s: UiState, start: Room = Room.INBOX, search: Boolean = false): @Composable () -> Unit = { CounterApp(s, on, start, search) }
 
     @Test fun `01 connect`() {
@@ -71,7 +71,7 @@ class ScreensTest {
 
     @Test fun `03 rooms`() {
         show("03-rooms", app(Samples.state)); tap("Cabinet"); rule.onNodeWithText("On hold").assertExists(); shot("04-cabinet")
-        tap("Mark sold"); shot("05-cabinet-sold"); rule.onNodeWithText("Sold: Pocket compass, brass").assertExists(); rule.onNodeWithText("Mark sold").performClick(); assertEquals("sold pocket-compass", did.last())
+        tap("Mark sold"); shot("05-cabinet-sold"); rule.onNodeWithText("Sold: Pocket compass, brass").assertExists(); tap("Mark sold"); assertEquals("sold pocket-compass", did.last())
         tap("Rebuild the site"); tap("Rebuild"); assertEquals("rebuild", did.last())
         tap("Settings"); shot("06-settings"); tap("30 min"); assertEquals("poll 30", did.last()); tap("ntfy"); shot("07-settings-ntfy")
     }

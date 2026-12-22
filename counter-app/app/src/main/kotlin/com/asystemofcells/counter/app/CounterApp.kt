@@ -18,6 +18,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -46,9 +48,10 @@ enum class Room(val label: String) { CABINET("Cabinet"), INBOX("Orders"), SETTIN
             else -> {
                 BackHandler(pager.currentPage != Room.INBOX.ordinal) { scope.launch { pager.animateScrollToPage(Room.INBOX.ordinal) } }
                 Column(Modifier.fillMaxSize()) {
-                    HorizontalPager(pager, Modifier.weight(1f), beyondViewportPageCount = 1) { page ->
+                    Box(Modifier.weight(1f)) { HorizontalPager(pager) { page ->
                         when (Room.entries[page]) { Room.CABINET -> CabinetRoom(s, on, pager.currentPage == page); Room.INBOX -> InboxRoom(s, on) { searching = true }; Room.SETTINGS -> SettingsRoom(s, on) }
                     }
+                        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(36.dp).background(Brush.verticalGradient(listOf(Color.Transparent, Tok.ground)))) }
                     Rooms(pager) { r -> scope.launch { pager.animateScrollToPage(r.ordinal) } }
                 }
             }
