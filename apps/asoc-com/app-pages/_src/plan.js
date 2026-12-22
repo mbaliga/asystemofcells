@@ -15,7 +15,7 @@ const hub = $('.hub'); HUB.forEach(([s, n, t]) => { hub.insertAdjacentHTML('befo
 const fr = $('#frame'), back = $('.back'); let keep = 0;
 const route = () => { const m = /^#open-?(\w+)?$/.exec(location.hash), on = !!m, A = on && APPS.find((q) => q.done && q.s === (m[1] || 'runout')), old = $('iframe', fr);
   if (old && (!A || old.dataset.s !== A.s)) { old.remove(); if (!A) scrollTo(0, keep); }
-  if (A && !$('iframe', fr)) { keep = scrollY; const f = document.createElement('iframe'); f.src = `${A.s}/index.html`; f.dataset.s = A.s; f.title = A.n; f.allow = 'autoplay; vibrate'; fr.append(f); }
-  fr.hidden = back.hidden = !A; document.body.style.overflow = A ? 'hidden' : ''; };
+  if (A && !$('iframe', fr)) { keep = scrollY; const f = document.createElement('iframe'); f.src = `${A.s}/index.html`; f.dataset.s = A.s; f.title = A.n; f.allow = 'autoplay; vibrate'; f.addEventListener('load', () => f.contentWindow.focus()); fr.append(f); }
+  fr.hidden = back.hidden = !A; back.classList.toggle('hi', !!A && A.s === 'clackpad'); document.body.style.overflow = A ? 'hidden' : ''; };
 document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const h = a.getAttribute('href'); if (h.startsWith('#open')) { e.preventDefault(); history.replaceState(null, '', h); route(); } else { const t = $(h); if (t) { e.preventDefault(); t.scrollIntoView({ block: 'start' }); } } });
 back.addEventListener('click', () => { history.replaceState(null, '', '#'); route(); }); addEventListener('hashchange', route); route(); { const t = location.hash.length > 1 && !location.hash.startsWith('#open') && document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 80); }
