@@ -9,9 +9,9 @@ neverHappens:
   - If you point it at your own AI endpoint, your text goes there and nowhere else.
 openSource:
   isOpen: true
-  licence: Apache-2.0
+  licence: GPL-3.0-or-later
   repo: mbaliga/android-ide-core
-  note: The LICENSE file in the repo says which terms apply to the version you have. The Studio layer and the Aarso lens are in separate private repos.
+  note: The app is under GPL-3.0-or-later and its open formats are under Apache-2.0. The Studio layer and the Aarso lens are in separate private repos.
 faq:
   - q: Can I install it?
     a: There are no releases or tags yet. Debug-signed APKs sit on the apk-dist branch of the repo, and device behaviour is verified by the maker only.
@@ -20,7 +20,7 @@ faq:
 hub: true
 statusProposal: Roster status "beta" is not contradicted, but no release, tag, store listing or fastlane metadata exists. Only debug-signed APKs on apk-dist. Consider "building" if "beta" implies a release channel.
 ownerNotes:
-  - Main has an Apache-2.0 LICENSE, so isOpen is true. Android-IDE-core PR 56 proposes GPL-3.0-or-later for the app and Apache-2.0 for the open formats. If it merges, change licence above to GPL-3.0-or-later. PR 23 there proposes PolyForm Noncommercial instead, which would make isOpen false.
+  - Licence settled on 22 December 2026 (Android-IDE-core PR 56). The app is GPL-3.0-or-later and the open formats are Apache-2.0. Earlier published copies keep Apache-2.0.
   - The brief's "core Apache-2.0" and "Studio going open" are not evidenced in the repo and are left out. Confirm before any "open" claim about Studio.
   - The brief's "the tool this house was built with" is not evidenced in the repo and is left out.
   - Manifest lists INTERNET, ACCESS_NETWORK_STATE, RECORD_AUDIO, FOREGROUND_SERVICE and FOREGROUND_SERVICE_DATA_SYNC in both builds. The sideload build adds more. The sideload build also links ML Kit, so "no telemetry" isn't claimed.
