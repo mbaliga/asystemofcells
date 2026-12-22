@@ -73,3 +73,61 @@ jobs:
         with: { name: counter-screens, path: counter-app/build/shots, retention-days: 14, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         with: { name: counter-debug-apk, path: counter-app/app/build/outputs/apk/debug/*.apk, retention-days: 14 }
+
+  # The debug app installed on an Android 16 emulator, used from first run to delivery against the same local counter.
+  # Slow, so it runs by hand (workflow_dispatch) or when a pull request's last commit says [emulator].
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: ask
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || { [ "$GITHUB_EVENT_NAME" = pull_request ] && git log -1 --format=%B HEAD^2 | grep -q '\[emulator\]'; }; then echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-java@v4
+        if: steps.ask.outputs.go
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-node@v4
+        if: steps.ask.outputs.go
+        with: { node-version: 22 }
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.ask.outputs.go
+      - name: Build
+        if: steps.ask.outputs.go
+        working-directory: counter-app
+        run: ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Use the app on an emulator
+        if: steps.ask.outputs.go
+        run: |
+          set -eu
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"; img='system-images;android-36;google_apis;x86_64'
+          yes | "$sdk/sdkmanager" --licenses >/dev/null || true
+          "$sdk/sdkmanager" --install emulator platform-tools "$img" >/dev/null
+          echo no | "$sdk/avdmanager" create avd -n counter -k "$img" -d pixel_6 >/dev/null
+          node counter-app/tools/dev-counter.mjs > dev-counter.log 2>&1 &
+          "$ANDROID_HOME/emulator/emulator" -avd counter -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulator.log 2>&1 &
+          adb="$ANDROID_HOME/platform-tools/adb"
+          timeout 300 "$adb" wait-for-device
+          timeout 300 bash -c "until [ \"\$($adb shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 3; done"
+          for s in window_animation_scale transition_animation_scale animator_duration_scale; do "$adb" shell settings put global $s 0; done
+          "$adb" install -r counter-app/app/build/outputs/apk/debug/app-debug.apk
+          "$adb" install -r counter-app/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          "$adb" logcat -c
+          "$adb" shell am instrument -w com.asystemofcells.counter.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt
+          mkdir -p counter-app/build/device; "$adb" pull /sdcard/Download counter-app/build/device >/dev/null || true
+          if ! grep -q '^OK (' result.txt; then "$adb" logcat -d '*:E' | tail -n 60; exit 1; fi
+      - name: Print the screens, when the commit asks with [shots]
+        if: always() && steps.ask.outputs.go && github.event_name == 'pull_request'
+        run: |
+          git log -1 --format=%B HEAD^2 | grep -q '\[shots\]' || exit 0
+          python3 -c 'import PIL' 2>/dev/null || pip install --quiet pillow
+          python3 - <<'PY'
+          import glob, io, base64, os
+          from PIL import Image
+          for f in sorted(glob.glob('counter-app/build/device/**/counter-*.png', recursive=True)):
+              im = Image.open(f).convert('RGB'); im = im.resize((400, im.height * 400 // im.width)); b = io.BytesIO(); im.save(b, 'JPEG', quality=80)
+              print('SHOT-BEGIN', os.path.basename(f)[:-4] + '.jpg'); print(base64.b64encode(b.getvalue()).decode()); print('SHOT-END')
+          PY

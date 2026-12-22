@@ -11,6 +11,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import okhttp3.ConnectionPool
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
@@ -32,6 +33,9 @@ class OwnerApi(private val base: () -> String, private val token: () -> String?,
     // Listing reads one file per order on the server, so it can be slow. Redirects are followed by hand: a redirect
     // that OkHttp follows to another host loses the token, and the bare domain redirects to www.
     private val client = client.newBuilder().callTimeout(60, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).followRedirects(false).followSslRedirects(false).build()
+    // OkHttp quietly sends a request again when a connection drops, a POST too. An action must go out once per try, so
+    // writes take a new connection each time and are never repeated behind the queue's back.
+    private val writer = this.client.newBuilder().retryOnConnectionFailure(false).connectionPool(ConnectionPool(0, 1, TimeUnit.SECONDS)).build()
     private val json = "application/json; charset=utf-8".toMediaType()
 
     /** The API is one function at /api/counter/ and the route travels as ?__p= (the site's trailing-slash rule breaks dynamic routes). */
@@ -48,7 +52,7 @@ class OwnerApi(private val base: () -> String, private val token: () -> String?,
         }.build()
         var req = first; var hops = 0
         while (true) {
-            client.newCall(req).execute().use { res ->
+            (if (body == null) client else writer).newCall(req).execute().use { res ->
                 val to = res.header("Location")?.let { req.url.resolve(it) }
                 if (res.code in 300..399 && to != null) {
                     if (hops++ >= 3 || !sameSite(req.url, to)) throw ApiError(res.code, "moved", "This address sends the app to ${to.host}. If that is yours, enter it in Settings.")

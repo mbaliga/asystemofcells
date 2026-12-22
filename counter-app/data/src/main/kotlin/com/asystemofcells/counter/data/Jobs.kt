@@ -53,6 +53,9 @@ object Jobs {
         WorkManager.getInstance(ctx).enqueueUniquePeriodicWork("poll", ExistingPeriodicWorkPolicy.UPDATE, req)
     }
 
+    /** One look right now, for the emulator test. */
+    fun pollNow(ctx: Context) { WorkManager.getInstance(ctx).enqueueUniqueWork("poll-now", ExistingWorkPolicy.REPLACE, OneTimeWorkRequestBuilder<PollWorker>().setConstraints(online).build()) }
+
     fun send(ctx: Context) {
         val req = OneTimeWorkRequestBuilder<SendWorker>().setConstraints(online).setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS).build()
         WorkManager.getInstance(ctx).enqueueUniqueWork("send", ExistingWorkPolicy.REPLACE, req)
