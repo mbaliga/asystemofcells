@@ -16,6 +16,7 @@ img,svg,canvas{display:block}
 .bar{position:fixed;inset:0 0 auto;z-index:40;height:60px;display:flex;align-items:center;gap:20px;font-size:16px;pointer-events:none}
 .bar>*{pointer-events:auto}
 .bar .home{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;min-height:44px}
+.bar .home,.bar .now{padding:0 14px 0 8px;margin-left:-8px;border-radius:23px;background:color-mix(in srgb,var(--bg,var(--g)) 62%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--bk,var(--k))}
 .bar .home img{width:28px;height:28px;border-radius:7px}
 .bar .sp{flex:1}
 .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 24px;border-radius:23px;background:var(--a);color:var(--on-a);font-weight:600;text-decoration:none;white-space:nowrap}

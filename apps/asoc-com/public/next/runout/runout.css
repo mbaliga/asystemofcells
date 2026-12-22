@@ -5,7 +5,7 @@
 @font-face{font-family:'Special Elite';src:url(../_/SpecialElite.woff2) format('woff2');font-display:swap}
 :root{--g:#121010;--s:#1D1A17;--k:#EFE6D2;--m:#A99F8C;--a:#E2592B;--on-a:#160b06;--tan:#CDA760;--text:Archivo,system-ui,sans-serif;--disp:Archivo,system-ui,sans-serif;--dw:640;--ds:70%}
 .bar .home{font-stretch:80%;font-size:19px}
-.now{display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px}.now[hidden]{display:none}
+.now{display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px;padding-left:14px!important}.now[hidden]{display:none}
 .now i{width:14px;height:14px;border-radius:50%;border:2px solid var(--a);border-right-color:transparent;animation:sp 1.8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 
 .hero{position:relative;background:#050505;height:min(100vh,calc(45.2vw + 330px));height:min(100svh,calc(45.2vw + 330px));min-height:540px;overflow:hidden}
@@ -56,10 +56,11 @@
 .dev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transition:opacity .35s,transform .7s cubic-bezier(.2,.7,.2,1);transform:translateY(3%)}
 .dev img.on{opacity:1;transform:none}
 .side{position:relative;height:320px;margin-right:6vw}
-.side .c{top:0;inset-inline:0}
+.side .c{top:50%;translate:0 -50%;inset-inline:0}
 .dots{position:absolute;right:26px;top:50%;translate:0 -50%;margin:0;padding:0;list-style:none;display:grid;gap:12px}
 .dots li{width:6px;height:6px;border-radius:50%;background:#5e564a;transition:.3s}.dots .on{background:var(--a);height:22px;border-radius:3px}
 @media(max-width:699px){
+ .side .c{top:0;translate:none}
  .phone .hold{grid-template-columns:1fr;grid-template-rows:1fr auto;gap:22px;padding:72px 20px 24px}
  .dev{justify-self:center;height:min(58svh,560px);align-self:end}
  .side{height:190px;margin:0}.side h2{font-size:33px;margin-bottom:8px}.side p{font-size:17px;line-height:1.4}
@@ -86,7 +87,7 @@
 .shells [aria-pressed=true]::after{content:"";display:block;width:8px;height:8px;border-radius:50%;background:#1c140a;margin:10px auto 0}
 
 .radio{position:relative;background:#0b0705;overflow:hidden}
-.radio>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.radio>canvas{position:absolute;inset:0;width:100%;height:100%}
 .radio .in{position:relative;padding-block:clamp(90px,15vh,170px)}
 .radio h2{font-size:clamp(40px,5.4vw,84px);max-width:12em}
 .radio .lead{margin-top:20px;max-width:33em;color:#cfc5b1;font-size:clamp(18px,1.4vw,21px)}

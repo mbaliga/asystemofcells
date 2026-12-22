@@ -30,7 +30,7 @@ function drawCoil() {
   }
   const bw = x1 - x0, bh = y1 - y0, fit = Math.min(W * (nar ? .88 : .86) / bw, (big * 2) / Math.max(bh, 1e-6)), s = lerp(Math.min(fit, W * .88 / bw), big, sm(.97, 1, k)) ;
   const cx = lerp(W / 2, nar ? W / 2 : W * .66, sm(.3, 1, k)), cy = lerp(H * .42, nar ? H * .36 : H * .5, k), mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
-  const gap = big * (r0 - r1) / T, A = lerp(lerp(2.2, Math.min(H * .15, 120), wave), gap * .44, sm(0, .55, k)), min = lerp(2.2, .8, wave), done = clamp(deck.pos / DUR), cut = Math.floor((t < .36 && !deck.pos ? .31 : done) * (N - 1));
+  const gap = big * (r0 - r1) / T, A = lerp(lerp(2.2, Math.min(H * .15, 120), wave), gap * .44, sm(0, .2, k)), min = lerp(2.2, .8, wave), done = clamp(deck.pos / DUR), cut = Math.floor((t < .36 && !deck.pos ? .31 : done) * (N - 1));
   if (k > .9) { const a = sm(.9, 1, k); x.globalAlpha = a; const g = x.createRadialGradient(cx, cy, big * .3, cx, cy, big * 1.07); g.addColorStop(0, '#0a0909'); g.addColorStop(1, '#0d0c0c'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, big * 1.07, 0, 7); x.fill(); x.strokeStyle = 'rgba(239,230,210,.16)'; x.lineWidth = 1.2; x.stroke(); if (label.complete && label.naturalWidth) { const q = big * .3; x.drawImage(label, cx - q, cy - q, q * 2, q * 2); } x.fillStyle = '#121010'; x.beginPath(); x.arc(cx, cy, big * .025, 0, 7); x.fill(); x.globalAlpha = 1; }
   for (let i = 0; i < N; i++) { px[i] = cx + (px[i] - mx) * s; py[i] = cy + (py[i] - my) * s; }
   const rib = (a, b, c) => { if (b <= a) return; x.beginPath(); for (let i = a; i <= b; i++) { const q = min + (A - min) * lerp(1, amp[i], wave); x.lineTo(px[i] + nx[i] * q, py[i] + ny[i] * q); } for (let i = b; i >= a; i--) { const q = min + (A - min) * lerp(1, amp[i], wave); x.lineTo(px[i] - nx[i] * q, py[i] - ny[i] * q); } x.closePath(); x.fillStyle = c; x.fill(); };
@@ -99,12 +99,20 @@ hear.addEventListener('click', () => {
     const c = sound.ctx, all = c.createGain(), noise = c.createGain(), song = c.createGain(), hp = c.createBiquadFilter(), lp = c.createBiquadFilter(), nb = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = nb.getChannelData(0); let q = 0;
     for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; q = q * .86 + w * .14; d[i] = q * 2.4 + (Math.random() < .0004 ? w * .8 : 0); }
     const a = c.createBufferSource(), b = c.createBufferSource(); a.buffer = nb; a.loop = true; b.buffer = sound.fwd; b.loop = true; hp.type = 'highpass'; hp.frequency.value = 280; lp.type = 'lowpass'; lp.frequency.value = 3400; noise.gain.value = song.gain.value = 0;
-    a.connect(noise).connect(all); b.connect(hp).connect(lp).connect(song).connect(all); all.connect(c.destination); a.start(); b.start(0, 5); R = { all, noise, song, a, b }; mix();
+    a.connect(noise).connect(all); b.connect(hp).connect(lp).connect(song).connect(all); const an = c.createAnalyser(); an.fftSize = 128; song.connect(an); all.connect(c.destination); a.start(); b.start(0, 5); R = { an, all, noise, song, a, b }; mix();
   }).catch(() => radioOff());
 });
 tune();
 function snow(t) {
-  shown += (clear - shown) * .2; const [x, W, H] = rget(); x.clearRect(0, 0, W, H); const n = Math.round((1 - shown) * Math.min(1600, W * 1.3)); x.fillStyle = 'rgba(255,190,120,.75)';
+  shown += (clear - shown) * .2; const [x, W, H] = rget(); x.clearRect(0, 0, W, H);
+  // a mast sending rings: whole when the needle sits on a station, torn between stations
+  const nar = W < 700, cx = W * (nar ? .86 : .77), cy = H * (nar ? .3 : .37), G = nar ? 34 : 58, R0 = Math.hypot(W, H) * .62, T = RM.matches ? 0 : t / 1000, lvl = R ? .5 + sound.vals[2] : .5, tear = 1 - shown;
+  if (R) { R.an.getByteFrequencyData(sound.bins); sound.vals[2] += (sound.bins[2] / 255 - sound.vals[2]) * .4; }
+  for (let k = 0; k < Math.ceil(R0 / G); k++) { const r = (k + (T * .42 % 1)) * G; const a = Math.max(0, 1 - r / R0) ** 1.7 * Math.min(1, r / 30) * (nar ? .34 : .62) * (.35 + .65 * shown);
+    x.strokeStyle = `rgba(255,${180 + 40 * shown | 0},${104 + 30 * shown | 0},${a.toFixed(3)})`; x.lineWidth = 1.2 + lvl * 1.5 * shown; x.beginPath(); let on = false;
+    for (let q = 0; q <= 120; q++) { const th = q / 120 * Math.PI * 2, w = Math.sin(th * 7 + k * 2.1 + T * 5) * Math.sin(th * 3 - k + T * 3), rr = r + w * tear * G * .42, cutq = Math.sin(th * 13 + k * 5.7 + Math.floor(T * 9)) > 1.15 - tear * 1.1; if (cutq) { on = false; continue; } const X = cx + Math.cos(th) * rr, Y = cy + Math.sin(th) * rr; on ? x.lineTo(X, Y) : x.moveTo(X, Y); on = true; } x.stroke(); }
+  x.fillStyle = '#ffd9a0'; x.beginPath(); x.arc(cx, cy, 5 + lvl * 3 * shown, 0, 7); x.fill();
+  const n = Math.round((1 - shown) * Math.min(1100, W)); x.fillStyle = 'rgba(255,190,120,.75)';
   for (let i = 0; i < n; i++) x.fillRect(Math.random() * W, Math.random() * H, 1 + Math.random() * 3, 1.2);
 }
 
@@ -116,7 +124,7 @@ function frame(t) {
   if (inView(coil)) { coilT = through(coil); if (RM.matches) coilT = coilT < .3 ? 0 : coilT < .6 ? .4 : 1; const i = coilT < .16 ? 0 : coilT < .52 ? 1 : 2; if (i !== capI) only(caps, capI = i); const k = coilT.toFixed(4) + deck.pos.toFixed(3) + ccv.width + ccv.height + label.complete; if (k !== cKey) { cKey = k; drawCoil(); } }
   if (inView(phone)) { const i = Math.min(4, Math.floor(through(phone) * 5)); if (i !== step) { step = i; only(pics, i); only(sides, i); only(dots, i); hold.style.backgroundColor = GR[i]; } }
   if (inView(cass, 40)) tapeFrame(dt);
-  if (inView(radio)) { if (!RM.matches) snow(t); }
+  if (inView(radio)) { snow(t); }
 }
 only(caps, 0); only(pics, 0); only(sides, 0); only(dots, 0);
 requestAnimationFrame(frame);

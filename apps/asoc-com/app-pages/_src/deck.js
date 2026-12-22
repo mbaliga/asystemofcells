@@ -1,6 +1,6 @@
 // The Runout turntable, running on the page. Geometry, arm, spiral and dot display are the app's own modules (runout/app).
 import { C, RDISC, SLOT, TRAVEL, thG, thS } from '../runout/app/geometry.js';
-import { M, makeTables, makeEnv, fillRibbon, playIndex, highlightRange, highlightAlpha, BUMP_STEP } from '../runout/app/spiral.js';
+import { M, makeTables, makeEnv, playIndex, highlightRange, highlightAlpha, AMP, computePeaks } from '../runout/app/spiral.js';
 import { DiscPainter } from '../runout/app/disc-draw.js';
 import { armPose } from '../runout/app/arm.js';
 import { topSvgInner, LABEL_SVG } from '../runout/app/stage-svg.js';
@@ -8,6 +8,7 @@ import { PEAKS, DUR } from '../runout/peaks.js';
 import { clamp, lerp, RM, fitCanvas, inView } from './lib.js';
 
 export { PEAKS, DUR };
+const BUMP_STEP = 20, BASE = 4.6;
 const TAU = Math.PI * 2;
 // The page turns the record clockwise, as a real one does (the app's spiral currently winds the other way).
 const phi = (s) => thS(s) + thG(s);
@@ -53,12 +54,19 @@ class Painter extends DiscPainter {
     const T = this.tables; for (let i = 0; i < T.n; i++) T.sU[i] = -T.sU[i];
     for (let i = 0; i < M; i++) { const v = PEAKS[Math.min(PEAKS.length - 1, Math.floor(i / M * PEAKS.length))] / 99; const j = .72 + .28 * Math.abs(Math.sin(i * 12.9898) * 43758.5453 % 1); this.env.hi[i] = v * j; this.env.lo[i] = -v * (1.72 - j); }
   }
+  /** the real groove, once the tune is decoded: loudest and quietest sample per point (the app's own computePeaks) */
+  cut(buf) { const a = buf.getChannelData(0), b = buf.numberOfChannels > 1 ? buf.getChannelData(1) : a; computePeaks(this.env, (i) => (a[i] + b[i]) * .5, Math.min(a.length, Math.round(DUR * buf.sampleRate))); this.real = true; }
+  /** as the app's fillRibbon, with a taller resting groove so the whole song can be read from a distance */
+  lay(s, wv, rot) {
+    const { rU, cU, sU, n } = this.tables, p = this.pts, e = this.env, c0 = Math.cos(rot), s0 = Math.sin(rot);
+    for (let i = 0; i < n; i++) { const d = (i / (n - 1) - s) / AMP.width, a = BASE + (AMP.peak - BASE) * Math.exp(-d * d) * wv, c = cU[i] * c0 - sU[i] * s0, q = sU[i] * c0 + cU[i] * s0, o = rU[i] + e.hi[i] * a + .5, l = rU[i] + e.lo[i] * a - .5, k = 4 * i; p[k] = C.x + o * c; p[k + 1] = C.y + o * q; p[k + 2] = C.x + l * c; p[k + 3] = C.y + l * q; }
+  }
   disc(ctx, s, wv, rot) {
     const g = this._grads(ctx);
     const circ = (r) => { ctx.beginPath(); ctx.arc(C.x, C.y, r, 0, TAU); };
     circ(RDISC); ctx.fillStyle = g.body; ctx.fill(); if (g.cone) { ctx.fillStyle = g.cone; ctx.fill(); }
     ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.13)'; circ(RDISC - 1.5); ctx.stroke();
-    fillRibbon(this.pts, this.tables, this.env, s, wv, rot);
+    this.lay(s, wv, rot);
     const iS = playIndex(s);
     this._ribbon(ctx, 0, iS, 'rgba(226,89,43,.72)'); this._ribbon(ctx, iS, M - 1, 'rgba(216,208,194,.86)');
     const [a0, a1] = highlightRange(iS);
@@ -125,6 +133,8 @@ export function createDeck(root, { onState } = {}) {
     nudge() { if (!RM.matches && !D.dT) D.nudge = 1; },
     step(dt, now) {
       D.d = RM.matches ? D.dT : clamp(D.d + Math.sign(D.dT - D.d) * dt / 1.05);
+      if (sound.fwd && !P.real) P.cut(sound.fwd);
+      if (!D.dT && D.d === 0 && D.pos >= DUR - .01) D.pos = 0;
       const down = D.d > .985 && !!sound.fwd;
       if (D.hand) {
         const ds = D.hand.acc / dphi(D.pos / DUR); D.hand.acc = 0; const to = clamp(D.pos / DUR + ds) * DUR, v = (to - D.pos) / Math.max(.004, dt);
