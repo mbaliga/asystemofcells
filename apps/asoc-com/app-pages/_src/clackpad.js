@@ -28,7 +28,7 @@ const S = [
   { id: 'land', w: 1.2, text: 'Turn the phone and it opens out.' },
   { id: 'look', w: 1.7, text: 'Make it yours.' },
   { id: 'code', w: 1.2, text: 'const board = [\n"qwerty",\n"asdfgh"]', how: 'code', ms: 62, dark: 1 },
-  { id: 'clips', w: 1.2, text: 'Everything you copied is one tap away.', ms: 26 }
+  { id: 'clips', w: 1.2, text: 'What you copied is one tap away.', ms: 26 }
 ];
 const total = S.reduce((a, s) => a + s.w, 0); { let a = 0; S.forEach((s) => { s.a = a / total; a += s.w; s.b = a / total; }); }
 rig.style.height = `${100 + total * 88}vh`;

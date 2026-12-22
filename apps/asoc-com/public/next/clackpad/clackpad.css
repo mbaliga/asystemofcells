@@ -45,20 +45,20 @@
  :root{--W:100vw}
  .bar .go{padding:0 16px}
  .desk{width:auto;align-self:stretch;padding:64px 20px 0}
- .field{font-size:clamp(32px,min(10.4vw,6.4vh),46px);min-height:3.12em}
+ .field{font-size:clamp(32px,min(11vw,6.4vh),54px);min-height:3.12em}
  .field.mono{font-size:clamp(20px,6vw,26px)}
  .caps{margin:12px 0 16px}
  .caps .c>p{font-size:17px;line-height:1.38;padding-right:14px}
  .opts{display:block;margin-top:8px}.opts p{gap:22px;margin-inline:-20px;padding-inline:20px}.opts button{min-height:40px;font-size:16px}
- .port{margin:0;border-radius:18px 18px 0 0;filter:none;padding:0}
+ .port{width:100%;margin:0;border-radius:18px 18px 0 0;filter:none;padding:0}
  .port iframe{border-radius:0;clip-path:none}
  .hold{padding-bottom:env(safe-area-inset-bottom)}
  .hold::after{content:"";position:absolute;inset:auto 0 0;height:env(safe-area-inset-bottom);background:#000}
  .dots{right:9px;gap:9px;top:42%}.dots li{width:5px;height:5px}
  /* the phone stays upright, so the board lies on its side along the edge */
- .land{--L:min(calc(100svh - 84px),760px);--H:calc(var(--L)/8.205);left:0;top:0;bottom:auto;right:auto;width:var(--L);height:var(--H);transform-origin:0 0;transform:translate(calc(100vw + var(--H) + 40px),72px) rotate(90deg);filter:none}
- .side .land{transform:translate(100vw,72px) rotate(90deg)}
- .side .desk{justify-content:center;padding-right:calc(min(calc(100svh - 84px),760px)/8.205 + 26px)}
+ .land{--L:min(calc(100svh - 90px),900px);--H:calc(var(--L)/8.205);left:100%;top:0;bottom:auto;right:auto;width:var(--L);height:var(--H);transform-origin:0 0;transform:translate(calc(var(--H) + 40px),72px) rotate(90deg);filter:none}
+ .side .land{transform:translate(0,72px) rotate(90deg)}
+ .side .desk{justify-content:center;padding-right:calc(min(calc(100svh - 90px),900px)/8.205 + 26px)}
  .side .port{transform:translateY(120%)}
  .side .dots{display:none}
 }
