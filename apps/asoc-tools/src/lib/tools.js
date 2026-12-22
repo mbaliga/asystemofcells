@@ -1,4 +1,6 @@
-// The tools on asoc.tools, grouped. Lines are short on purpose: what it does, in one breath. The longer word on
+// The tools on asoc.tools, grouped. Only free things live here (owner, 2026-12-22): paid apps and tools, such as
+// Alloy Forge, stay on the house.
+// Lines are short on purpose: what it does, in one breath. The longer word on
 // each tool lives behind its page's ⓘ. `app` names the house product page a tool belongs to, linked both ways.
 import { L } from './site.js'
 
@@ -27,7 +29,6 @@ export const GROUPS = [
     key: 'print', name: 'Print',
     tools: [
       { id: 'tools.plate', name: 'Plate', line: 'A model on the A1 mini plate, with its weight and print time.', marks: ['on device'], app: 'alloy', appName: 'Alloy' },
-      { id: 'forge.home', name: 'Alloy Forge', line: 'Parametric CAD for enclosures and small parts, in the browser.', marks: ['no account'], app: 'alloy', appName: 'Alloy', away: true },
     ],
   },
   {
