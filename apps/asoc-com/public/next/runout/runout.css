@@ -28,7 +28,7 @@
 .say h1{font-size:clamp(38px,4.4vw,74px)}
 .say p{max-width:46ch;font-size:clamp(16px,1.15vw,18px);line-height:1.42;color:#cfc5b1}
 .say .go{display:none;pointer-events:auto;align-self:flex-start}
-@media(max-height:760px) and (min-width:700px){.say h1{font-size:clamp(32px,3.5vw,56px)}}
+@media(max-height:880px) and (min-width:700px){.say h1{font-size:clamp(32px,3.5vw,56px)}}
 @media(max-width:699px){
  .hero{height:auto;min-height:0;background:var(--g)}
  .say{position:relative;left:0;height:auto;min-height:0;padding:84px 20px 26px;gap:16px}
