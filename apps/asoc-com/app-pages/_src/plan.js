@@ -1,0 +1,15 @@
+import { $, $$, clamp } from './lib.js';
+import { APPS, HUB } from '../plan/data.js';
+import { P } from './play2.js';
+const main = $('main'), list = $('.list');
+APPS.forEach((A, i) => {
+  const s = document.createElement('section'); s.id = A.s; s.className = 'app' + (A.light ? ' li' : ''); s.style.cssText = `--g:${A.g};--k:${A.k};--a:${A.a}`;
+  s.innerHTML = `<div class="live ${A.s}"></div><div class="say"><p class="n"><img src="logos/${A.s}.webp" alt="" width="34" height="34" loading="lazy">${A.n}</p><h2>${A.h}</h2><p class="try">${A.try}</p>${A.done ? '<a class="go" href="#open">Open the finished page</a>' : ''}<p class="best"><b>Best page today: ${A.best[0]}.</b> ${A.best[1]}</p><details><summary>The page, section by section</summary><ol>${A.beats.map(([t, b]) => `<li><b>${t}:</b> ${b}</li>`).join('')}</ol></details></div>`;
+  main.append(s); const live = $('.live', s); if (A.done) live.innerHTML = '<a href="#open" aria-label="Open the Runout page"><img src="plan/runout.webp" alt="The Runout page, a record under a tonearm"></a>'; else { try { P[A.s](live, A); } catch (e) { console.error(A.s, e); } }
+  const a = document.createElement('a'); a.href = '#' + A.s; a.innerHTML = `<img src="logos/${A.s}.webp" alt="" width="40" height="40">${A.n}`; list.append(a);
+});
+const hub = $('.hub'); HUB.forEach(([s, n, t]) => { hub.insertAdjacentHTML('beforeend', `<p><img src="logos/${s}.webp" alt="" width="44" height="44"><span><b>${n}</b> ${t}</span></p>`); });
+const fr = $('#frame'), back = $('.back'); let keep = 0;
+const route = () => { const on = location.hash === '#open'; if (on && !$('iframe', fr)) { keep = scrollY; const f = document.createElement('iframe'); f.src = 'runout/index.html'; f.title = 'Runout'; f.allow = 'autoplay'; fr.append(f); } if (!on) { const f = $('iframe', fr); if (f) { f.remove(); scrollTo(0, keep); } } fr.hidden = !on; back.hidden = !on; document.body.style.overflow = on ? 'hidden' : ''; };
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const h = a.getAttribute('href'); if (h === '#open') { e.preventDefault(); history.replaceState(null, '', '#open'); route(); } else { const t = $(h); if (t) { e.preventDefault(); t.scrollIntoView({ block: 'start' }); } } });
+back.addEventListener('click', () => { history.replaceState(null, '', '#'); route(); }); addEventListener('hashchange', route); route();
