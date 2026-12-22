@@ -1,0 +1,135 @@
+import { $, $$, clamp, sm, RM, fitCanvas, chrome } from './lib.js';
+chrome();
+const rig = $('.rig'), hold = $('.hold'), field = $('.field'), port = $('.port'), land = $('.land'), NAR = () => innerWidth < 700;
+
+/* ---------- the layers, in the app's own keymap format ---------- */
+const row = (s) => [...s];
+const ROWS = {
+  Numbers: [row('1234567890'), row('-/:;()₹&@'), row(`.,?!'"+`)],
+  Code: [row('1234567890'), row('{}[]()<>='), row('/\\|&_`$')],
+  'हिन्दी': [row('ौैाीूबहगदज'), row('ोे्िुपरकत'), row('ॆंमनवलस')],
+  Faces: [row('😀😂🥲😍😎🤔😴😡🥳👀'), row('👍👎👏🙏💪👋🤝✌🤞'), row('❤🔥✨🎉☕🌙🌧')]
+};
+const TOUCH = matchMedia('(hover:none) and (pointer:coarse)').matches;
+const lay = { rows: 'Numbers', kind: TOUCH ? 'mo' : 'tg' };
+
+/* ---------- the story: what is typed, and how the board is set while it is ---------- */
+const PLAIN = { colorway: 'black', keyStyle: 'soft', layoutGeometry: 'ortho', keyLightEffect: 'none', codeMode: false };
+const CLIPS = [
+  { id: 1, text: 'Platform 4, 6:15 AM, coach B2', at: 5 }, { id: 2, text: 'https://www.asystemofcells.com', at: 4 }, { id: 3, text: '482 913', at: 3, sensitive: true },
+  { id: 4, text: 'npm run build', at: 2 }, { id: 5, text: 'Two coconuts, curry leaves, a lemon', at: 1, pinned: true }];
+const S = [
+  { id: 'hero', w: .9, text: 'Type on it before you install it.' },
+  { id: 'why', w: 1, text: 'Built for want of a better one.' },
+  { id: 'cols', w: 2.1, text: 'Straighten the rows and one disappears.', ms: 26 },
+  { id: 'glide', w: 1.3, text: 'Or never lift your finger.', how: 'glide' },
+  { id: 'pad', w: 1.4, text: 'Put teh cursor where you want it.', fix: [7, 2, 'he'] },
+  { id: 'layers', w: 1.4, text: 'One key changes all the others.' },
+  { id: 'land', w: 1.2, text: 'Turn the phone and it opens out.' },
+  { id: 'look', w: 1.7, text: 'Make it yours.' },
+  { id: 'code', w: 1.2, text: 'const board = [\n"qwerty",\n"asdfgh"]', how: 'code', ms: 62, dark: 1 },
+  { id: 'clips', w: 1.2, text: 'Everything you copied is one tap away.', ms: 26 }
+];
+const total = S.reduce((a, s) => a + s.w, 0); { let a = 0; S.forEach((s) => { s.a = a / total; a += s.w; s.b = a / total; }); }
+rig.style.height = `${100 + total * 88}vh`;
+$('.dots').innerHTML = S.map(() => '<li></li>').join('');
+const dots = $$('.dots li'), caps = S.map((s) => $(`.c[data-s=${s.id}]`));
+
+/* ---------- what the visitor picks stays picked ---------- */
+const GROUND = { black: '#CDD1D5', silver: '#B4BAC0', violet: '#C9C1F0', forest: '#BBD0BD', red: '#EAC0B7', grey: '#DAD9D5' };
+const look = { keyStyle: 'soft', colorway: 'black', keyLightEffect: 'none', sound: 'thock' }; let picked = false;
+const OPTS = {
+  rows: [Object.keys(ROWS).map((k) => [k, k]), () => lay.rows, (v) => { lay.rows = v; send({ layer: { rows: ROWS[v], show: 1 } }); }],
+  kind: [[['While held', 'mo'], ['On and off', 'tg'], ['Next key only', 'osl']], () => lay.kind, (v) => { lay.kind = v; send({ layer: { kind: v } }); }],
+  panel: [[['Clipboard', 'clip'], ['Change case', 'xform'], ['Macros', 'macro'], ['Symbols', 'sym'], ['Password', 'pwgen']], () => 'clip', (v) => send({ panel: v })]
+};
+const LOOKS = {
+  keyStyle: [['Soft', 'soft'], ['Sharp', 'sharp'], ['Angled', 'angled'], ['Candy', 'candy'], ['Jelly', 'jelly'], ['Holo', 'holo'], ['Stone', 'stone']],
+  colorway: [['Black', 'black'], ['Silver', 'silver'], ['Violet', 'violet'], ['Forest', 'forest'], ['Red', 'red'], ['Grey', 'grey']],
+  keyLightEffect: [['Dark', 'none'], ['Breathing', 'breathing'], ['Splash', 'splash'], ['Gradient', 'gradient'], ['Swirl', 'swirl']],
+  sound: [['Thock', 'thock'], ['Clack', 'clack'], ['Tick', 'tick']]
+};
+Object.keys(LOOKS).forEach((k) => { OPTS[k] = [LOOKS[k], () => look[k], (v) => { picked = true; setLook({ [k]: v }); }]; });
+$$('.opts p').forEach((p) => {
+  const [list, get, set] = OPTS[p.dataset.o];
+  list.forEach(([t, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.dataset.v = v; b.setAttribute('aria-pressed', v === get()); b.addEventListener('click', () => { press(p, v); set(v); }); p.append(b); });
+});
+const press = (p, v) => $$('button', p).forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v));
+function setLook(o) { Object.assign(look, o); Object.keys(o).forEach((k) => press($(`.opts p[data-o=${k}]`), o[k])); send({ look: o, try: 1 }); ground(); }
+function ground() { const s = S[now] || S[0]; hold.classList.toggle('dark', !!s.dark); hold.style.setProperty('--g', s.dark ? '' : GROUND[look.colorway]); if (!s.dark) hold.style.setProperty('--g', GROUND[look.colorway]); else hold.style.removeProperty('--g'); $('.bar').style.color = s.dark && inRig ? '#EDEBFA' : ''; }
+
+/* ---------- the two boards, each the app's own keyboard in a frame ---------- */
+const frames = { port: null, land: null }, ready = { port: false, land: false };
+function open(n) { if (frames[n]) return; const f = document.createElement('iframe'); f.src = `../live/clackpad/index.html?page${n === 'land' ? '&mode=landport' : ''}`; f.title = n === 'land' ? 'Clackpad, sideways' : 'Clackpad, running'; f.allow = 'autoplay; vibrate'; f.setAttribute('scrolling', 'no'); (n === 'land' ? land : port).append(f); frames[n] = f; }
+const side = () => S[now] && S[now].id === 'land';
+const send = (set, n) => { const f = frames[n || (side() ? 'land' : 'port')]; if (f && f.contentWindow) f.contentWindow.postMessage({ set }, '*'); };
+let text = '', mine = false, won = false;
+function show(d) {
+  text = d.text; const cur = document.createElement('i'); field.textContent = '';
+  if (d.from !== d.to) { const m = document.createElement('mark'); m.textContent = d.text.slice(d.from, d.to); field.append(d.text.slice(0, d.from), m, d.text.slice(d.to)); }
+  else field.append(d.text.slice(0, d.cur), cur, d.text.slice(d.cur));
+  if (S[now].id === 'pad' && !won && /\bthe cursor\b/i.test(text)) { won = true; field.classList.add('won'); setTimeout(() => field.classList.remove('won'), 900); $('.ask').hidden = true; $('p.won').hidden = false; }
+}
+addEventListener('message', (e) => {
+  const d = e.data, n = ['port', 'land'].find((k) => frames[k] && e.source === frames[k].contentWindow); if (!n || !d || d.live !== 'clackpad') return;
+  if (d.h && n === 'port' && !NAR()) port.style.setProperty('--ph', d.h + 'px'); if (d.h && n === 'port' && NAR()) port.style.setProperty('--ph', d.h + 'px');
+  if (d.ready) { ready[n] = true; if ((n === 'land') === !!side()) play(first); first = false; }
+  if ((n === 'land') !== !!side()) return;
+  if (d.text !== undefined && ready[n] && (d.text || started)) show(d);
+  if (d.hand) mine = true;
+  if (d.ring) ring(d.ring, n, d.mine);
+});
+let first = true, started = false;
+function play(still) {
+  const s = S[now], o = { id: s.id, text: s.text, how: s.how, ms: s.ms, fix: s.fix, still: still ? 1 : 0, cfg: { ...PLAIN, ...look, codeMode: s.id === 'code' } };
+  mine = false; started = true; field.classList.toggle('mono', s.how === 'code');
+  if (s.id === 'pad') { won = false; $('.ask').hidden = false; $('p.won').hidden = true; }
+  if (s.id === 'cols') { o.morph = colP(); }
+  if (s.id === 'layers') { o.layer = { rows: ROWS[lay.rows], kind: lay.kind }; o.hold = lay.rows === 'Numbers' ? row('123') : null; }
+  if (s.id === 'clips') { o.clips = CLIPS; o.panel = 'clip'; press($('.opts p[data-o=panel]'), 'clip'); }
+  send({ scene: o });
+}
+
+/* ---------- scroll ---------- */
+let now = 0, want = 0, timer = 0, inRig = true, prog = 0, tour = -1;
+const colP = () => { const s = S[2]; return sm(.2, .74, clamp((prog - s.a) / (s.b - s.a))); };
+const TOUR = [{ keyStyle: 'soft', colorway: 'black' }, { keyStyle: 'candy', colorway: 'red' }, { keyStyle: 'jelly', colorway: 'violet' }, { keyStyle: 'sharp', colorway: 'forest' }, { keyStyle: 'stone', colorway: 'grey' }];
+function onScroll() {
+  const r = rig.getBoundingClientRect(); prog = clamp(-r.top / Math.max(1, r.height - innerHeight)); const was = inRig; inRig = r.bottom > 50;
+  let i = S.findIndex((s) => prog < s.b); if (i < 0) i = S.length - 1;
+  if (i !== want) { want = i; clearTimeout(timer); timer = setTimeout(go, 130); }
+  if (S[now].id === 'cols') send({ morph: colP() });
+  if (S[now].id === 'look' && !picked) { const s = S[now], t = Math.floor(clamp((prog - s.a) / (s.b - s.a), 0, .999) * TOUR.length); if (t !== tour) { tour = t; setLook(TOUR[t]); } }
+  if (was !== inRig) ground();
+  if (prog > S[3].a) open('land');
+}
+function go() {
+  if (want === now) return; if (S[now].id === 'look' && !picked) { tour = -1; Object.assign(look, TOUR[0]); Object.keys(TOUR[0]).forEach((k) => press($(`.opts p[data-o=${k}]`), TOUR[0][k])); }
+  now = want; caps.forEach((c, j) => c.classList.toggle('on', j === now)); dots.forEach((d, j) => d.classList.toggle('on', j === now)); hold.classList.toggle('side', !!side()); $$('.i>button[aria-expanded=true]').forEach((b) => b.setAttribute('aria-expanded', 'false')); ground();
+  if (side()) { open('land'); field.textContent = ''; if (ready.land) play(); } else if (ready.port) play();
+}
+dots[0].classList.add('on'); addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); open('port'); onScroll();
+
+/* the visitor's own keys go to the board too */
+addEventListener('keydown', (e) => {
+  if (!inRig || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,dialog')) return; const k = e.key, onB = e.target.closest('button,a,summary');
+  if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); send({ arrow: k === 'ArrowRight' ? 1 : -1 }); return; }
+  if ((k === ' ' || k === 'Enter') && (onB || !mine)) return; if (k.length !== 1 && k !== 'Backspace' && k !== 'Enter') return;
+  e.preventDefault(); send({ key: k });
+});
+
+/* ---------- each press leaves the board as an outline of its key ---------- */
+const cv = $('.rings'), get = fitCanvas(cv, 2), R = []; let raf = 0;
+function ring(q, n, own) {
+  if (RM.matches) return; const b = (n === 'land' ? land : port).getBoundingClientRect(), h = hold.getBoundingClientRect(); let [x, y, w, k] = q; if (w > 260) { x += w / 2 - 60; w = 120; }
+  const t = n === 'land' && NAR(); if (t) [x, y, w, k] = [b.width - y - k, x, k, w];
+  R.push({ x: b.left - h.left + x + w / 2, y: b.top - h.top + y + k / 2, w, k, t: performance.now(), a: own ? .55 : 1 }); if (R.length > 14) R.shift(); if (!raf) raf = requestAnimationFrame(draw);
+}
+function draw(t) {
+  const [x, W, H] = get(); x.clearRect(0, 0, W, H); const ink = getComputedStyle(hold).color;
+  for (let i = R.length - 1; i >= 0; i--) {
+    const r = R[i], u = (t - r.t) / 1500; if (u >= 1) { R.splice(i, 1); continue; } if (u < 0) continue; const e = 1 - (1 - u) ** 2.4, g = e * Math.min(W * .42, 460);
+    x.strokeStyle = ink; x.globalAlpha = .34 * r.a * (1 - u) ** 1.6; x.lineWidth = 1.6 + 5 * (1 - u) ** 3; x.beginPath(); x.roundRect(r.x - r.w / 2 - g, r.y - r.k / 2 - g, r.w + 2 * g, r.k + 2 * g, 8 + g * .72); x.stroke();
+  }
+  x.globalAlpha = 1; raf = R.length ? requestAnimationFrame(draw) : 0;
+}
