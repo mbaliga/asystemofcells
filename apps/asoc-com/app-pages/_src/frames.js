@@ -34,7 +34,7 @@ export function frame(el, A) {
     });
     el.append(r);
   }
-  const open = () => { if (f) return; f = make('iframe'); f.src = `live/${A.s}/index.html`; f.title = `${A.n}, running`; f.allow = 'autoplay; vibrate'; box.append(f); };
+  const open = () => { if (f) return; f = make('iframe'); f.src = `live/${A.s}/index.html` + (A.s === 'clackpad' && box.clientWidth > 700 ? '?mode=landport' : ''); f.title = `${A.n}, running`; f.allow = 'autoplay; vibrate'; box.append(f); };
   const shut = () => { if (!f) return; f.remove(); f = null; box.classList.remove('on'); };
   addEventListener('message', (e) => {
     if (!f || e.source !== f.contentWindow || !e.data || e.data.live !== A.s) return; const d = e.data;

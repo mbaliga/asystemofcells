@@ -1,6 +1,6 @@
 /* What the phone normally does for the keyboard: keep the text, move the cursor, buzz, play the key sound. */
 (function () {
-  window.FORCE_PORT = true;
+  window.FORCE_PORT = !/mode=landport/.test(location.search);
   var T = 'No phone keyboard was good enough. So this one ', c = T.length, a = c, undo = [], clip = '';
   function say() { window.tell({ text: T, from: Math.min(a, c), to: Math.max(a, c), cur: c }); }
   function put(s) { undo.push([T, c]); if (undo.length > 80) undo.shift(); var i = Math.min(a, c), j = Math.max(a, c); T = T.slice(0, i) + s + T.slice(j); a = c = i + s.length; if (T.length > 220) { var k = T.length - 220; T = T.slice(k); c = a = Math.max(0, c - k); } say(); }
@@ -24,6 +24,6 @@
   window.AndroidBridge = new Proxy(B, { get: function (t, p) { return typeof p !== 'string' ? undefined : t[p] || function () { return ''; }; } });
   var cfg = { colorway: 'black', layoutGeometry: 'ortho', keySound: 'thock', vibrate: true, proUnlocked: true, autocap: false, keyStyle: 'soft', popup: true };
   window.onset = function (o) { if (o.sound !== undefined) { snd = o.sound; cfg.keySound = o.sound; } if (o.type !== undefined) { put(o.type); return; } if (o.back) { B.deleteBack(); return; } for (var k in o) if (k in cfg || k === 'keyLightEffect') cfg[k] = o[k]; window.applyConfig && window.applyConfig(cfg); size(); };
-  function size() { var k = document.getElementById('portkb'); if (k) window.tell({ h: Math.round(k.getBoundingClientRect().height) }); }
+  function size() { var f = document.querySelector('.cpfit,.lport-fit'), k = f && f.querySelector('.cpkb,.lport-cv'); if (k && k.offsetWidth) window.tell({ h: Math.ceil(f.clientWidth * k.offsetHeight / k.offsetWidth) }); }
   addEventListener('load', function () { window.applyConfig(cfg); say(); setTimeout(size, 80); setTimeout(size, 500); addEventListener('resize', function () { setTimeout(size, 120); }); });
 })();

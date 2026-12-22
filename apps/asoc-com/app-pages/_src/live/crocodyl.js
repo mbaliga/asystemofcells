@@ -25,14 +25,14 @@ btn.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') l
 const apart = $('.apart'); apart.addEventListener('click', () => { S.apartT = S.apartT ? 0 : 1; S.held = 0; S.fly = null; apart.textContent = S.apartT ? 'Put it back together' : 'Take the bow apart'; apart.setAttribute('aria-pressed', !!S.apartT); btn.hidden = !!S.apartT; sc.style.visibility = S.apartT ? 'hidden' : ''; cv.style.touchAction = S.apartT ? 'none' : 'pan-y'; paint(); });
 
 const lineM = (a, b, r) => { const d = V.sub(b, a), l = Math.hypot(...d), x = V.mul(d, 1 / l), y = V.norm(V.cross(Math.abs(x[2]) > .9 ? [0, 1, 0] : [0, 0, 1], x)), z = V.cross(x, y); return new Float32Array([d[0], d[1], d[2], 0, y[0] * r, y[1] * r, y[2] * r, 0, z[0] * r, z[1] * r, z[2] * r, 0, a[0], a[1], a[2], 1]); };
-const CAM = { rest: [[-1.75, .34, 1.0], [1.5, -.01, .02], .74], aim: [[-1.35, .17, .2], [D, .02, .0], .30], hit: [[D - 2.7, .3, 1.05], [D, .02, 0], .62] };
+const CAM = { rest: [[-1.95, .3, 1.12], [1.35, -.02, .06], .74], aim: [[-1.35, .17, .2], [D, .02, .0], .30], hit: [[D - 2.7, .3, 1.05], [D, .02, 0], .62] };
 const cam = [CAM.rest[0].slice(), CAM.rest[1].slice(), CAM.rest[2]];
 function frame(dt, t) {
   if (S.sport !== 'archery' || !R) return; S.t += dt; const nar = innerWidth < 620;
   S.pull += ((S.held ? 1 : 0) - S.pull) * (S.held ? Math.min(1, dt * 3.4) : Math.min(1, dt * 26)); if (S.held && S.pull > .8) S.hand += dt; S.apart += (S.apartT - S.apart) * Math.min(1, dt * 5);
   if (S.fly) { S.fly.t += dt / .42; if (S.fly.t >= 1) { const p = S.fly.p; S.fly = null; land(p); } } else if (S.showT > 0) S.showT -= dt;
   const mode = S.apartT ? null : S.fly && S.fly.t > .12 || S.showT > 0 ? 'hit' : S.held ? 'aim' : 'rest';
-  let c = CAM[mode] || CAM.rest; if (S.apartT) { const r = nar ? 4.1 : 2.75; c = [[.28 + Math.sin(S.yaw) * Math.cos(S.pitch) * r, .02 + Math.sin(S.pitch) * r, Math.cos(S.yaw) * Math.cos(S.pitch) * r], [.28, .02, 0], .74]; } else if (nar && mode === 'rest') c = [[-1.95, .36, 1.05], [1.4, -.02, -.02], .92];
+  let c = CAM[mode] || CAM.rest; if (S.apartT) { const r = nar ? 3.9 : 2.3; c = [[.28 + Math.sin(S.yaw) * Math.cos(S.pitch) * r, .02 + Math.sin(S.pitch) * r, Math.cos(S.yaw) * Math.cos(S.pitch) * r], [.28, .02, 0], .74]; } else if (nar && mode === 'rest') c = [[-1.95, .36, 1.05], [1.4, -.02, -.02], .92];
   const k = RM.matches ? 1 : 1 - Math.exp(-dt * (mode === 'hit' ? 7 : S.apartT ? 9 : 4.6)); cam[0] = V.mix(cam[0], c[0], k); cam[1] = V.mix(cam[1], c[1], k); cam[2] += (c[2] - cam[2]) * k;
   const as = cv.clientWidth / Math.max(1, cv.clientHeight), fov = as < 1 ? 2 * Math.atan(Math.tan(cam[2] / 2) / Math.max(.62, as) * .9) : cam[2];
   R.begin(cam[0], cam[1], fov, .05, 60, .0012, [.035, .045, .035]);
