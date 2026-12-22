@@ -5,13 +5,19 @@ import { FORMATS, WALLS, extOf, kindForExt, opens, editable } from './formats.js
 import { sniff, looksLikeText } from './sniff.js'
 import { listZip, readEntry } from './zip.js'
 import { parseCsv, toCsv, formatJson, minifyJson, officeText, hexDump, humanSize } from './textkit.js'
+import { extractStrings, findJpegs, decodeTiff, tiffDetails, decodePsd, parseDxf, dxfToSvg, dwgInfo, stepHeader, listTar, gunzip, isTar, listRar, stlInfo } from './binkit.js'
+import { xlsxStrings, xlsxSheet, xlsxSheets, slideText, odfText } from './office.js'
 
 test('extension to kind', () => {
   assert.equal(extOf('Holiday.JPG'), 'jpg')
   assert.equal(extOf('noext'), '')
   assert.equal(kindForExt('apk'), 'zip')
-  assert.equal(kindForExt('heic'), 'hex')
-  assert.equal(opens('heic'), false)
+  assert.equal(kindForExt('heic'), 'heic')
+  assert.equal(kindForExt('stl'), 'model')
+  assert.equal(kindForExt('mkv'), 'video')
+  assert.equal(kindForExt('ts'), 'text')
+  assert.equal(kindForExt('blend'), 'hex')
+  assert.equal(opens('7z'), false)
   assert.equal(editable('image'), true)
   assert.equal(editable('pdf'), false)
   assert.ok(Object.keys(FORMATS).length > 60)
@@ -78,4 +84,155 @@ test('office text extraction', () => {
 test('hex dump and sizes', () => {
   assert.equal(hexDump(new TextEncoder().encode('AB')), `00000000  ${'41 42'.padEnd(47)}  AB`)
   assert.equal(humanSize(1536), '1.5 KB')
+})
+
+// ---- formats the browser cannot open by itself ---------------------------------
+const enc = (t) => new TextEncoder().encode(t)
+function tiff({ w, h, spp = 3, comp = 1, data }) {
+  // little-endian, one strip, uncompressed or deflate
+  const strip = comp === 8 ? new Uint8Array(zlib.deflateSync(data)) : data
+  const tags = [[256, 3, 1, w], [257, 3, 1, h], [258, 3, 1, 8], [259, 3, 1, comp], [262, 3, 1, spp === 1 ? 1 : 2], [273, 4, 1, 0], [277, 3, 1, spp], [278, 3, 1, h], [279, 4, 1, strip.length], [271, 2, 0, 'Asoc'], [272, 2, 0, 'Cam 1']]
+  const ifd = 8, ifdLen = 2 + tags.length * 12 + 4
+  let extra = ifd + ifdLen
+  const strings = []
+  const out = new Uint8Array(extra + 64 + strip.length)
+  const dv = new DataView(out.buffer)
+  out.set([0x49, 0x49, 42, 0]); dv.setUint32(4, ifd, true); dv.setUint16(ifd, tags.length, true)
+  tags.forEach(([tag, type, , v], i) => {
+    const at = ifd + 2 + i * 12
+    dv.setUint16(at, tag, true); dv.setUint16(at + 2, type, true)
+    if (type === 2) { const b = enc(v + '\0'); dv.setUint32(at + 4, b.length, true); dv.setUint32(at + 8, extra, true); out.set(b, extra); extra += b.length }
+    else { dv.setUint32(at + 4, 1, true); if (type === 3) dv.setUint16(at + 8, v, true); else dv.setUint32(at + 8, v, true) }
+  })
+  const stripAt = ifd + ifdLen + 64
+  tags.forEach(([tag], i) => { if (tag === 273) dv.setUint32(ifd + 2 + i * 12 + 8, stripAt, true) })
+  out.set(strip, stripAt)
+  return out
+}
+
+test('TIFF: plain and deflate strips decode to the right pixels, with camera details', async () => {
+  const w = 5, h = 3, data = new Uint8Array(w * h * 3).map((_, i) => (i * 37) % 256)
+  for (const comp of [1, 8]) {
+    const img = await decodeTiff(tiff({ w, h, comp, data }))
+    assert.equal(img.width, w); assert.equal(img.height, h)
+    assert.deepEqual([...img.rgba.subarray(4, 8)], [data[3], data[4], data[5], 255])
+  }
+  const grey = await decodeTiff(tiff({ w: 2, h: 2, spp: 1, data: Uint8Array.from([0, 85, 170, 255]) }))
+  assert.deepEqual([...grey.rgba.subarray(8, 12)], [170, 170, 170, 255])
+  const d = tiffDetails(tiff({ w, h, data }))
+  assert.equal(d.Make, 'Asoc'); assert.equal(d.Model, 'Cam 1')
+  assert.equal(sniff(tiff({ w, h, data })).ext, 'tif')
+})
+
+test('PSD: the flattened RGB picture', () => {
+  const w = 2, h = 2, b = []
+  const u16 = (v) => [v >> 8, v & 255], u32 = (v) => [v >>> 24, (v >> 16) & 255, (v >> 8) & 255, v & 255]
+  b.push(...enc('8BPS'), ...u16(1), 0, 0, 0, 0, 0, 0, ...u16(3), ...u32(h), ...u32(w), ...u16(8), ...u16(3))
+  b.push(...u32(0), ...u32(0), ...u32(0), ...u16(0))
+  b.push(10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120) // R plane, G plane, B plane
+  const img = decodePsd(Uint8Array.from(b))
+  assert.deepEqual([...img.rgba.subarray(0, 4)], [10, 50, 90, 255])
+  assert.deepEqual([...img.rgba.subarray(12, 16)], [40, 80, 120, 255])
+})
+
+test('camera raw: the embedded JPEG previews are found', () => {
+  const jpg = Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0, 4, 1, 2, 0xff, 0xda, 0, 2, 9, 9, 9, 0xff, 0xd9])
+  const file = new Uint8Array(200); file.set(jpg, 40); file.set(jpg, 120)
+  const found = findJpegs(file)
+  assert.ok(found.length >= 1)
+  assert.equal(found[0].end - found[0].start, jpg.length)
+})
+
+test('DXF: lines, circles and text become an SVG drawing', () => {
+  const pairs = ['0', 'SECTION', '2', 'ENTITIES', '0', 'LINE', '8', 'Walls', '10', '0', '20', '0', '11', '100', '21', '50', '0', 'CIRCLE', '8', 'Columns', '10', '50', '20', '25', '40', '5', '0', 'TEXT', '8', 'Notes', '10', '10', '20', '10', '40', '3', '1', 'Room', '0', 'ENDSEC', '0', 'EOF']
+  const parsed = parseDxf(pairs.join('\n'))
+  assert.equal(parsed.entities.length, 3)
+  const { svg, count, width } = dxfToSvg(parsed)
+  assert.equal(count, 3)
+  assert.ok(width >= 100)
+  assert.match(svg, /<svg/); assert.match(svg, /Room/)
+})
+
+test('DWG: the version is named', () => {
+  const b = new Uint8Array(64); b.set(enc('AC1032'))
+  assert.match(dwgInfo(b).version, /2018/)
+  assert.throws(() => dwgInfo(enc('nope nope')))
+})
+
+test('STEP: the header is read', () => {
+  const h = stepHeader("ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('Bracket'),'2;1');\nFILE_NAME('bracket.step','2026-12-22',(''),(''),'','','');\nFILE_SCHEMA(('AUTOMOTIVE_DESIGN'));\nENDSEC;\nDATA;\n#1=CARTESIAN_POINT('',(0.,0.,0.));\n#2=DIRECTION('',(0.,0.,1.));\nENDSEC;\nEND-ISO-10303-21;")
+  assert.equal(h.entities, 2)
+  assert.match(h.schema, /AUTOMOTIVE_DESIGN/)
+})
+
+function tarOf(files) {
+  const parts = []
+  for (const [name, body] of files) {
+    const hdr = new Uint8Array(512)
+    hdr.set(enc(name)); hdr.set(enc(body.length.toString(8).padStart(11, '0') + '\0'), 124); hdr[156] = 48; hdr.set(enc('ustar\0'), 257)
+    parts.push(hdr, body, new Uint8Array((512 - (body.length % 512)) % 512))
+  }
+  parts.push(new Uint8Array(1024))
+  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let o = 0
+  for (const p of parts) { out.set(p, o); o += p.length }
+  return out
+}
+
+test('tar and tar.gz: listed, and entries open', async () => {
+  const t = tarOf([['notes/a.txt', enc('hello')], ['b.csv', enc('x,y\n1,2\n')]])
+  assert.equal(isTar(t), true)
+  const list = listTar(t)
+  assert.deepEqual(list.map((e) => e.name), ['notes/a.txt', 'b.csv'])
+  assert.equal(new TextDecoder().decode(t.slice(list[0].offset, list[0].offset + list[0].size)), 'hello')
+  const back = await gunzip(new Uint8Array(zlib.gzipSync(t)))
+  assert.equal(listTar(back).length, 2)
+  assert.equal(sniff(new Uint8Array(zlib.gzipSync(t))).ext, 'gz')
+})
+
+test('RAR 4: names and sizes are listed', () => {
+  const name = enc('photo.jpg')
+  const head = new Uint8Array(32 + name.length), dv = new DataView(head.buffer)
+  head[2] = 0x74; dv.setUint16(3, 0x8000, true); dv.setUint16(5, head.length, true)
+  dv.setUint32(7, 0, true); dv.setUint32(11, 1234, true); dv.setUint16(26, name.length, true); head.set(name, 32)
+  const file = new Uint8Array(7 + head.length + 8); file.set(enc('Rar!\x1a\x07\x00')); file.set(head, 7)
+  assert.deepEqual(listRar(file), [{ name: 'photo.jpg', size: 1234, dir: false }])
+  assert.throws(() => listRar(enc('not a rar at all')))
+})
+
+test('STL: triangles counted, ascii and binary', () => {
+  assert.deepEqual(stlInfo(enc('solid t\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 1 0 0\nvertex 0 1 0\nendloop\nendfacet\nendsolid t\n')), { triangles: 1, ascii: true })
+  const bin = new Uint8Array(84 + 50 * 2); new DataView(bin.buffer).setUint32(80, 2, true)
+  assert.deepEqual(stlInfo(bin), { triangles: 2, ascii: false })
+})
+
+test('old binaries: readable text is pulled out, ASCII and UTF-16', () => {
+  const b = new Uint8Array(400)
+  b.set(enc('Quarterly budget'), 10)
+  b.set(Uint8Array.from([...'Hello world'].flatMap((c) => [c.charCodeAt(0), 0])), 100)
+  const words = extractStrings(b)
+  assert.ok(words.some((w) => w.includes('Quarterly budget')))
+  assert.ok(words.some((w) => w.includes('Hello world')))
+})
+
+test('Excel, PowerPoint and OpenDocument text', () => {
+  const shared = xlsxStrings('<sst><si><t>Item</t></si><si><t>Cost &amp; tax</t></si></sst>')
+  assert.deepEqual(shared, ['Item', 'Cost & tax'])
+  const rows = xlsxSheet('<worksheet><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="B1" t="s"><v>1</v></c></row><row r="2"><c r="A2" t="inlineStr"><is><t>Paint</t></is></c><c r="B2"><v>42.5</v></c></row></sheetData></worksheet>', shared)
+  assert.deepEqual(rows, [['Item', 'Cost & tax'], ['Paint', '42.5']])
+  const sheets = xlsxSheets('<workbook><sheets><sheet name="Budget &amp; plan" sheetId="1" r:id="rId1"/></sheets></workbook>', '<Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>')
+  assert.equal(sheets[0].name, 'Budget & plan'); assert.equal(sheets[0].path, 'xl/worksheets/sheet1.xml')
+  assert.match(slideText('<p:sld><a:p><a:r><a:t>Launch</a:t></a:r></a:p><a:p><a:r><a:t>Day one</a:t></a:r></a:p></p:sld>'), /Launch\s+Day one/)
+  assert.match(odfText('<office:text><text:p>First</text:p><text:p>Second</text:p></office:text>'), /First\s+Second/)
+})
+
+test('sniff knows the new containers', () => {
+  const ftyp = (brand) => { const b = new Uint8Array(16); b.set([0, 0, 0, 16]); b.set(enc('ftyp' + brand), 4); return b }
+  assert.equal(sniff(ftyp('crx ')).ext, 'cr3')
+  assert.equal(sniff(ftyp('3gp4')).ext, '3gp')
+  assert.equal(sniff(enc('glTF\x02\0\0\0')).ext, 'glb')
+  assert.equal(sniff(enc('ply\nformat ascii 1.0\n')).ext, 'ply')
+  assert.equal(sniff(enc('AC1027 more')).ext, 'dwg')
+  assert.equal(sniff(enc('ISO-10303-21;\nHEADER;')).ext, 'step')
+  assert.equal(sniff(Uint8Array.from([0x76, 0x2f, 0x31, 0x01])).ext, 'exr')
+  const t = tarOf([['a', enc('x')]]); assert.equal(sniff(t).ext, 'tar')
 })

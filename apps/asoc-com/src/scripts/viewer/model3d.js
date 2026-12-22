@@ -1,0 +1,125 @@
+// The 3D part of the file viewer. Loaded only when a 3D file is opened, so three.js and the format loaders
+// never weigh on the page otherwise. Everything is parsed and drawn on this device; nothing is uploaded.
+// three.js and its loaders are MIT licensed.
+import * as THREE from 'three'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+
+const buf = (b) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)
+const txt = (b) => new TextDecoder().decode(b)
+const solid = () => new THREE.MeshStandardMaterial({ color: 0xc9c6cf, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide })
+const asMesh = (geo) => {
+  if (geo.attributes.normal == null && geo.index != null) geo.computeVertexNormals()
+  const isPoints = !geo.index && !geo.attributes.normal && geo.attributes.position && geo.userData.points
+  return isPoints ? new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.01, sizeAttenuation: true, vertexColors: !!geo.attributes.color })) : new THREE.Mesh(geo, geo.attributes.color ? new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide }) : solid())
+}
+const gltf = async (b) => {
+  const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js')
+  return new Promise((res, rej) => new GLTFLoader().parse(buf(b), '', (g) => res(g.scene), (e) => rej(new Error(e && e.message ? e.message : 'This glTF could not be read. A .gltf that points to separate .bin or texture files needs those files too; a .glb carries everything.'))))
+}
+
+/** Each loader turns the file's bytes into a three.js object. */
+const LOAD = {
+  stl: async (b) => { const { STLLoader } = await import('three/examples/jsm/loaders/STLLoader.js'); const g = new STLLoader().parse(buf(b)); g.computeVertexNormals(); return asMesh(g) },
+  obj: async (b) => { const { OBJLoader } = await import('three/examples/jsm/loaders/OBJLoader.js'); return new OBJLoader().parse(txt(b)) },
+  ply: async (b) => { const { PLYLoader } = await import('three/examples/jsm/loaders/PLYLoader.js'); const g = new PLYLoader().parse(buf(b)); if (g.index) g.computeVertexNormals(); else g.userData.points = true; return asMesh(g) },
+  glb: gltf,
+  gltf,
+  '3mf': async (b) => { const { ThreeMFLoader } = await import('three/examples/jsm/loaders/3MFLoader.js'); return new ThreeMFLoader().parse(buf(b)) },
+  fbx: async (b) => { const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js'); return new FBXLoader().parse(buf(b), '') },
+  dae: async (b) => { const { ColladaLoader } = await import('three/examples/jsm/loaders/ColladaLoader.js'); const r = new ColladaLoader().parse(txt(b), ''); if (!r) throw new Error('This COLLADA file could not be read.'); return r.scene },
+  '3ds': async (b) => { const { TDSLoader } = await import('three/examples/jsm/loaders/TDSLoader.js'); return new TDSLoader().parse(buf(b), '') },
+  amf: async (b) => { const { AMFLoader } = await import('three/examples/jsm/loaders/AMFLoader.js'); return new AMFLoader().parse(buf(b)) },
+  wrl: async (b) => { const { VRMLLoader } = await import('three/examples/jsm/loaders/VRMLLoader.js'); return new VRMLLoader().parse(txt(b), '') },
+  vtk: async (b) => { const { VTKLoader } = await import('three/examples/jsm/loaders/VTKLoader.js'); const g = new VTKLoader().parse(buf(b), ''); g.computeVertexNormals(); return asMesh(g) },
+  usdz: async (b) => { const { USDZLoader } = await import('three/examples/jsm/loaders/USDZLoader.js'); return new USDZLoader().parse(buf(b)) },
+  pcd: async (b) => { const { PCDLoader } = await import('three/examples/jsm/loaders/PCDLoader.js'); return new PCDLoader().parse(buf(b)) },
+  xyz: async (b) => { const { XYZLoader } = await import('three/examples/jsm/loaders/XYZLoader.js'); const g = new XYZLoader().parse(txt(b)); g.userData.points = true; return asMesh(g) },
+  gcode: async (b) => { const { GCodeLoader } = await import('three/examples/jsm/loaders/GCodeLoader.js'); const l = new GCodeLoader(); l.splitLayer = false; return l.parse(txt(b)) },
+  lwo: async (b) => { const { LWOLoader } = await import('three/examples/jsm/loaders/LWOLoader.js'); const r = new LWOLoader().parse(buf(b), '', 'model'); const g = new THREE.Group(); r.meshes.forEach((m) => g.add(m)); return g },
+  kmz: async (b) => { const { KMZLoader } = await import('three/examples/jsm/loaders/KMZLoader.js'); return new KMZLoader().parse(buf(b)).scene },
+}
+LOAD.vrml = LOAD.wrl
+LOAD.vtp = LOAD.vtk
+LOAD.gco = LOAD.gcode
+
+export const MODEL_EXTS = Object.keys(LOAD)
+
+/** Draw a 3D file into `host`. Returns facts about it and the tools the viewer's bar offers. */
+export async function showModel(host, { name, bytes, ext }) {
+  const load = LOAD[ext]
+  if (!load) throw new Error(`.${ext} is not a 3D format this page reads.`)
+  const object = await load(bytes)
+  object.updateMatrixWorld(true)
+
+  // facts
+  let tris = 0, verts = 0, meshes = 0
+  object.traverse((o) => {
+    if (!o.geometry || !o.geometry.attributes.position) return
+    meshes++
+    const n = o.geometry.attributes.position.count
+    verts += n
+    if (o.isMesh) tris += o.geometry.index ? o.geometry.index.count / 3 : n / 3
+    if (o.isMesh && !o.material) o.material = solid()
+  })
+  const box = new THREE.Box3().setFromObject(object)
+  if (box.isEmpty()) throw new Error('This file opened, but there is nothing in it to draw.')
+  const size = box.getSize(new THREE.Vector3()), centre = box.getCenter(new THREE.Vector3())
+  object.position.sub(centre)
+  const radius = Math.max(size.x, size.y, size.z) / 2 || 1
+
+  // scene
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1))
+  renderer.outputColorSpace = THREE.SRGBColorSpace
+  const scene = new THREE.Scene()
+  scene.background = new THREE.Color(0x282828)
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3a40, 1.6))
+  const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(1, 2, 1.5); scene.add(sun)
+  const grid = new THREE.GridHelper(radius * 4, 20, 0x555555, 0x3a3a3a); grid.position.y = -size.y / 2; scene.add(grid)
+  scene.add(object)
+  const camera = new THREE.PerspectiveCamera(40, 1, radius / 100, radius * 100)
+  camera.position.set(radius * 1.6, radius * 1.2, radius * 2.2)
+  const controls = new OrbitControls(camera, renderer.domElement)
+  controls.enableDamping = true
+  host.replaceChildren(renderer.domElement)
+  renderer.domElement.setAttribute('aria-label', `3D view of ${name}. Drag to turn, pinch or scroll to zoom.`)
+  const fit = () => { const w = host.clientWidth || 640, h = host.clientHeight || 420; renderer.setSize(w, h, false); renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%'; camera.aspect = w / h; camera.updateProjectionMatrix() }
+  const ro = new ResizeObserver(fit); ro.observe(host); fit()
+  let raf = 0, alive = true
+  const tick = () => { if (!alive) return; controls.update(); renderer.render(scene, camera); raf = requestAnimationFrame(tick) }
+  tick()
+
+  let wire = false
+  const tools = {
+    wireframe() { wire = !wire; object.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { if ('wireframe' in m) m.wireframe = wire }) }) },
+    reset() { camera.position.set(radius * 1.6, radius * 1.2, radius * 2.2); controls.target.set(0, 0, 0); controls.update() },
+    async stl() { const { STLExporter } = await import('three/examples/jsm/exporters/STLExporter.js'); return new STLExporter().parse(object, { binary: true }) },
+    async glb() { const { GLTFExporter } = await import('three/examples/jsm/exporters/GLTFExporter.js'); return new GLTFExporter().parseAsync(object, { binary: true }) },
+    png() { renderer.render(scene, camera); return new Promise((r) => renderer.domElement.toBlob(r, 'image/png')) },
+    dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); object.traverse((o) => { o.geometry && o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => m.dispose()) }); renderer.dispose() },
+  }
+  const fmt = (v) => (v >= 100 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toPrecision(2))
+  return { facts: { meshes, triangles: Math.round(tris), vertices: verts, size: `${fmt(size.x)} × ${fmt(size.y)} × ${fmt(size.z)}` }, tools }
+}
+
+/** A three.js data texture (HDR, EXR, TGA) as 8-bit RGBA, tone-mapped where it holds light values. */
+export async function decodeTextureImage(bytes, ext) {
+  let r
+  if (ext === 'tga') { const { TGALoader } = await import('three/examples/jsm/loaders/TGALoader.js'); r = new TGALoader().parse(buf(bytes)) }
+  else if (ext === 'hdr') { const { RGBELoader } = await import('three/examples/jsm/loaders/RGBELoader.js'); const l = new RGBELoader(); l.setDataType(THREE.FloatType); r = l.parse(buf(bytes)) }
+  else { const { EXRLoader } = await import('three/examples/jsm/loaders/EXRLoader.js'); const l = new EXRLoader(); l.setDataType(THREE.FloatType); r = l.parse(buf(bytes)) }
+  const { width, height, data } = r
+  const ch = data.length / (width * height)
+  const rgba = new Uint8ClampedArray(width * height * 4)
+  const float = data instanceof Float32Array
+  for (let y = 0; y < height; y++) {
+    // TGA rows come bottom-up from the loader unless flipped; HDR and EXR are top-down
+    const sy = ext === 'tga' && r.flipY ? height - 1 - y : y
+    for (let x = 0; x < width; x++) {
+      const s = (sy * width + x) * ch, d = (y * width + x) * 4
+      for (let k = 0; k < 3; k++) { const v = data[s + Math.min(k, ch - 1)]; rgba[d + k] = float ? 255 * Math.pow(v / (1 + v), 1 / 2.2) : v }
+      rgba[d + 3] = ch > 3 ? (float ? 255 * Math.min(1, data[s + 3]) : data[s + 3]) : 255
+    }
+  }
+  return { width, height, rgba, hdr: float }
+}
