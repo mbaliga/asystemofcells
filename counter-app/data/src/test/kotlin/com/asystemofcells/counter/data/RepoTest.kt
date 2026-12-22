@@ -76,7 +76,7 @@ class RepoTest {
 
     @Test fun `without a connection the action waits, survives a restart, and goes out once with the same key`() = runBlocking {
         val r = repo(); r.refresh()
-        writes += MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AT_START)
+        writes += MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST)
         assertEquals(Sent.Waiting, r.act(order(r), OwnerAction.Accept)); assertEquals("waiting-for-payment", order(r).nextAction, "the inbox moves on at once")
         val again = repo(); assertEquals(1, again.state.value.queue.size, "it was written down")
         sent.clear(); assertTrue(again.flush())
@@ -98,20 +98,20 @@ class RepoTest {
     }
 
     @Test fun `when the order changed while the phone was offline, the owner is told`() = runBlocking {
-        val r = repo(); r.refresh(); writes += MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AT_START); r.act(order(r), OwnerAction.Accept)
+        val r = repo(); r.refresh(); writes += MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST); r.act(order(r), OwnerAction.Accept)
         status = "cancelled"; sent.clear(); assertTrue(r.flush()); assertEquals(0, sent.size)
         val q = r.state.value.queue.single(); assertNotNull(q.refused); r.discard(q.key); assertEquals(emptyList(), r.state.value.queue)
     }
 
     @Test fun `a server in trouble keeps the queue for later`() = runBlocking {
-        val r = repo(); r.refresh(); writes += MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AT_START); r.act(order(r), OwnerAction.Accept)
+        val r = repo(); r.refresh(); writes += MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST); r.act(order(r), OwnerAction.Accept)
         writes += error(500, "internal", "Something went wrong on the counter."); assertFalse(r.flush()); assertNull(r.state.value.queue.single().refused)
         assertTrue(r.flush()); assertEquals("accepted", status)
     }
 
     @Test fun `steps done offline go out in order, and undo takes the later ones too`() = runBlocking {
         status = "paid"; val r = repo(); r.refresh()
-        repeat(2) { writes += MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AT_START) }
+        repeat(2) { writes += MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST) }
         r.act(order(r), OwnerAction.StartMaking); r.act(order(r), OwnerAction.Finishing); assertEquals("finishing", order(r).status); assertEquals(2, r.state.value.queue.size)
         val twin = CounterRepo(File(dir, "twin").also { File(dir, "queue.json").copyTo(File(it, "queue.json")) }, api()); twin.discard(twin.state.value.queue.first().key); assertEquals(emptyList(), twin.state.value.queue)
         writes.clear(); sent.clear(); assertTrue(r.flush()); assertEquals("finishing", status); assertEquals(2, sent.size)
