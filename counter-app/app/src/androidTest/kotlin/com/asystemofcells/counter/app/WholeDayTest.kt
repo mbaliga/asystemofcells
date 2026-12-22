@@ -13,10 +13,13 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.asystemofcells.counter.data.Graph
 import com.asystemofcells.counter.data.Jobs
 import com.asystemofcells.counter.data.TokenStore
+import org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.Description
 import org.junit.runner.RunWith
+import org.junit.rules.TestWatcher
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -27,7 +30,10 @@ import java.net.URL
 @OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
 class WholeDayTest {
-    @get:Rule val rule = createEmptyComposeRule()
+    @get:Rule(order = 1) val rule = createEmptyComposeRule()
+    @get:Rule(order = 0) val onFail = object : TestWatcher() { override fun failed(e: Throwable, d: Description) { shell("screencap -p /sdcard/Download/counter-failed-${d.methodName}.png") } }
+    private var screen: ActivityScenario<MainActivity>? = null
+    @After fun down() { screen?.close() }
     private val base = "http://10.0.2.2:8789"
     private val inst = InstrumentationRegistry.getInstrumentation(); private val ctx: Context = inst.targetContext
 
@@ -46,9 +52,9 @@ class WholeDayTest {
     }
 
     @Test fun aDayAtTheCounter() {
-        ActivityScenario.launch(MainActivity::class.java)
+        screen = ActivityScenario.launch(MainActivity::class.java)
         // First run: a wrong token is refused, the right one goes in.
-        type("Shop address", base); type("Owner token", "wrong"); tap("Connect"); see("did not accept this token"); snap("1-connect")
+        type("Shop address", base); type("Owner token", "wrong"); rule.onNodeWithContentDescription("Owner token").performImeAction(); see("did not accept this token"); snap("1-connect")
         type("Owner token", "dev-token"); tap("Connect"); see("3 need you"); snap("2-orders")
 
         // A print order, from the decision to the door.
@@ -63,7 +69,7 @@ class WholeDayTest {
     }
 
     @Test fun offlineThenBack() {
-        ActivityScenario.launch(MainActivity::class.java); type("Shop address", base); type("Owner token", "dev-token"); tap("Connect"); see("3 need you")
+        screen = ActivityScenario.launch(MainActivity::class.java); type("Shop address", base); type("Owner token", "dev-token"); tap("Connect"); see("3 need you")
         tap("Meera, Chennai"); see("Hyle cell, brass"); see("Accept")
         shell("cmd connectivity airplane-mode enable"); rule.waitUntil(30_000) { !online() }
         try { tap("Accept"); see("Accept for"); tap("Accept"); see("To send: accept", 70_000); see("Waiting for payment"); snap("7-offline") } finally { shell("cmd connectivity airplane-mode disable") }
@@ -83,7 +89,7 @@ class WholeDayTest {
 
     @Test fun aLinkFromOutsideOpensOnlyAnOrder() {
         val g = Graph.of(ctx); g.settings.save(g.settings.load().copy(apiBase = base)); g.tokens.put(TokenStore.OWNER, "dev-token")
-        ActivityScenario.launch<MainActivity>(Intent(Intent.ACTION_VIEW, Uri.parse("asoc-counter://orders/..%2F..%2Fowner")).setPackage(ctx.packageName)); see("3 need you")
+        screen = ActivityScenario.launch(Intent(Intent.ACTION_VIEW, Uri.parse("asoc-counter://orders/..%2F..%2Fowner")).setPackage(ctx.packageName)); see("3 need you")
     }
 
     private fun read(route: String) = (URL("$base/api/counter/?__p=$route").openConnection() as HttpURLConnection).run { setRequestProperty("Authorization", "Bearer dev-token"); inputStream.bufferedReader().readText() }

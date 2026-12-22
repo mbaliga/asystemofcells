@@ -44,7 +44,8 @@ private fun Context.go(i: Intent) { try { startActivity(i) } catch (_: ActivityN
     val status = Actions.expected(o.id, s.queue) ?: Status.of(order.status)
     asking?.let { a -> ActionScreen(a, order, s.busy, { f -> on.act(o.id, a, f); asking = null }) { asking = null }; return }
 
-    val actions = status?.let { OwnerAction.available(order.kind, it) }.orEmpty()
+    // An accept that has not left the phone is taken back with Undo; a reject on top of it would mail the customer twice.
+    val actions = if (held.lastOrNull()?.target == Status.ACCEPTED.wire) emptyList() else status?.let { OwnerAction.available(order.kind, it) }.orEmpty()
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 620.dp).fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp)) {
             Row(Modifier.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
