@@ -56,7 +56,7 @@ $$('.opts p').forEach((p) => {
 });
 const press = (p, v) => $$('button', p).forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v));
 function setLook(o) { Object.assign(look, o); Object.keys(o).forEach((k) => press($(`.opts p[data-o=${k}]`), o[k])); send({ look: o, try: 1 }); ground(); }
-function ground() { const s = S[now] || S[0]; hold.classList.toggle('dark', !!s.dark); hold.style.setProperty('--g', s.dark ? '' : GROUND[look.colorway]); if (!s.dark) hold.style.setProperty('--g', GROUND[look.colorway]); else hold.style.removeProperty('--g'); $('.bar').style.color = s.dark && inRig ? '#EDEBFA' : ''; }
+function ground() { const s = S[now] || S[0]; hold.classList.toggle('dark', !!s.dark); hold.style.setProperty('--g', s.dark ? '' : GROUND[look.colorway]); if (!s.dark) hold.style.setProperty('--g', GROUND[look.colorway]); else hold.style.removeProperty('--g'); $('.bar').style.color = s.dark ? '#EDEBFA' : ''; $('.bar').classList.toggle('off', !inRig); }
 
 /* ---------- the two boards, each the app's own keyboard in a frame ---------- */
 const frames = { port: null, land: null }, ready = { port: false, land: false };
