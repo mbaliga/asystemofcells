@@ -133,3 +133,7 @@ function draw(t) {
   }
   x.globalAlpha = 1; raf = R.length ? requestAnimationFrame(draw) : 0;
 }
+
+/* clackpad/#look opens the story at that scene */
+const jump = () => { const s = S.find((q) => '#' + q.id === location.hash); if (s) scrollTo(0, rig.offsetTop + (s.a + (s.b - s.a) * .45) * (rig.offsetHeight - innerHeight)); };
+addEventListener('hashchange', jump); jump();
