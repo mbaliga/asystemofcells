@@ -11,10 +11,10 @@ a{color:inherit}button,input{font:inherit;color:inherit;letter-spacing:0}button{
 .list a{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:500}
 .list img{border-radius:10px;width:36px;height:36px}
 .app{background:var(--g);color:var(--k);display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(28px,4.6vw,80px);align-items:center;padding:clamp(56px,9vh,110px) clamp(20px,5vw,84px);min-height:min(100vh,900px)}
-.app:nth-child(even) .live{order:2}
+.app:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.62fr)}.app:nth-child(even) .live{order:2}
 .live{position:relative;height:clamp(400px,64vh,620px);user-select:none;-webkit-user-select:none}
 .live canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:6px}.live canvas:active{cursor:grabbing}
-.live.runout{height:auto}.live.runout img{display:block;width:100%;height:auto}
+  .live.runout{height:auto}.live.runout img{display:block;width:100%;height:auto}
 .app .n{display:flex;align-items:center;gap:11px;font-weight:600;font-size:18px}.app .n img{border-radius:9px}
 .app h2{font-size:clamp(38px,4.1vw,66px);margin:20px 0 14px}
 .try{font-size:18px;max-width:27em}

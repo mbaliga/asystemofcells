@@ -11,7 +11,7 @@ export function stage(el, make) {
   const up = (e) => { if (id !== e.pointerId) return; id = null; S.held = false; dirty = 200; a.up && a.up(pt(e)); }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
   if (a.keys) { c.tabIndex = 0; c.addEventListener('keydown', (e) => { if (a.keys(e.key)) { e.preventDefault(); dirty = 200; } }); }
   new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis) { last = performance.now(); requestAnimationFrame(f); } }, { rootMargin: '60px' }).observe(el);
-  function f(t) { if (!vis) return; requestAnimationFrame(f); const dt = Math.min(.05, (t - last) / 1000); last = t; if (RM.matches && dirty-- <= 0) return; if (!RM.matches || S.held) T += dt; if (w < 2) return; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); x.lineCap = x.lineJoin = 'round'; a.draw(x, w, h, T, dt); }
+  function f(t) { if (!vis) return; requestAnimationFrame(f); const dt = Math.max(0, Math.min(.05, (t - last) / 1000)); last = t; if (RM.matches && dirty-- <= 0) return; if (!RM.matches || S.held) T += dt; if (w < 2) return; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); x.lineCap = x.lineJoin = 'round'; a.draw(x, w, h, T, dt); }
   return S;
 }
 export const ease = (v, to, dt, k = 8) => v + (to - v) * (RM.matches ? 1 : 1 - Math.exp(-dt * k));

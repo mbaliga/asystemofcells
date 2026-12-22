@@ -29,14 +29,14 @@ P.fylz = (el, A) => {
 };
 
 P.fotoz = (el, A) => {
-  const N = 40, kinds = ['sea', 'hills', 'night', 'plant', 'cup'], pics = Array.from({ length: N }, (_, i) => ({ k: Math.floor(rnd(i) * 5), hue: rnd(i + 90) * 360, hr: Math.floor(rnd(i + 40) * 24), x: rnd(i + 7), y: rnd(i + 17), s: 1, i }));
+  const N = 40, kinds = ['sea', 'hills', 'night', 'plant', 'cup'], pics = Array.from({ length: N }, (_, i) => ({ k: Math.floor(rnd(i) * 5), hue: [22, 34, 205, 214, 158, 12, 338, 46, 192, 92][Math.floor(rnd(i + 90) * 10)] + rnd(i + 60) * 14, hr: Math.floor(rnd(i + 40) * 24), x: rnd(i + 7), y: rnd(i + 17), s: 1, i }));
   const bar = h('div', 'chips'); let mode = 0; ['When', 'Colour', 'What is in it'].forEach((n, i) => { const b = h('button', '', n); b.setAttribute('aria-pressed', i === 0); b.addEventListener('click', () => { mode = i; [...bar.children].forEach((o) => o.setAttribute('aria-pressed', o === b)); S.poke(); }); bar.append(b); });
   const S = stage(el, () => ({ draw(x, w, hh, t, dt) {
     const H = hh - 64, c = Math.ceil(Math.sqrt(N * w / H)), r = Math.ceil(N / c), g = 6, W = w / c, Q = H / r;
     const by = [(a, b) => a.hr - b.hr, (a, b) => a.hue - b.hue, (a, b) => a.k - b.k || a.hue - b.hue][mode], o = [...pics].sort(by);
     o.forEach((p, i) => { const col = mode === 2 ? Math.floor(i / r) : i % c, row = mode === 2 ? i % r : Math.floor(i / c), tx = col * W, ty = row * Q; const k = 4 + rnd(p.i + 3) * 5; if (p.px === undefined) { p.px = tx; p.py = ty; } const ox = p.px, oy = p.py; p.px = ease(p.px, tx, dt, k); p.py = ease(p.py, ty, dt, k); const v = Math.min(1, Math.hypot(p.px - ox, p.py - oy) / 14);
       x.save(); x.translate(p.px + W / 2, p.py + Q / 2); x.rotate((p.px - ox) * .004); x.scale(1 - v * .12, 1 - v * .12); const a = W - g, b = Q - g; rr(x, -a / 2, -b / 2, a, b, 3); x.clip(); const u = p.hue, dk = p.hr < 6 || p.hr > 19 ? 24 : 0;
-      const gr = x.createLinearGradient(0, -b / 2, 0, b / 2); gr.addColorStop(0, `hsl(${u} 46% ${78 - dk}%)`); gr.addColorStop(1, `hsl(${u + 34} 52% ${60 - dk}%)`); x.fillStyle = gr; x.fillRect(-a / 2, -b / 2, a, b); const deep = `hsl(${u + 12} 42% ${32 - dk * .6}%)`, lite = `hsl(${u + 50} 70% 90%)`, z = Math.min(a, b);
+      const gr = x.createLinearGradient(0, -b / 2, 0, b / 2); gr.addColorStop(0, `hsl(${u} 40% ${80 - dk}%)`); gr.addColorStop(1, `hsl(${u + 24} 40% ${64 - dk}%)`); x.fillStyle = gr; x.fillRect(-a / 2, -b / 2, a, b); const deep = `hsl(${u + 12} 42% ${32 - dk * .6}%)`, lite = `hsl(${u + 50} 70% 90%)`, z = Math.min(a, b);
       if (p.k === 0) { x.fillStyle = lite; x.beginPath(); x.arc(a * .18, -b * .12, z * .13, 0, 7); x.fill(); x.fillStyle = deep; x.fillRect(-a / 2, b * .08, a, b / 2); x.fillStyle = lite; for (let q = 0; q < 4; q++) x.fillRect(a * .18 - z * (.12 - q * .02), b * (.13 + q * .09), z * (.24 - q * .04), 1.6); }
       if (p.k === 1) { x.fillStyle = deep; x.beginPath(); x.moveTo(-a / 2, b / 2); x.quadraticCurveTo(-a * .2, -b * .3, a * .1, b * .2); x.quadraticCurveTo(a * .3, -b * .1, a / 2, b * .1); x.lineTo(a / 2, b / 2); x.fill(); }
       if (p.k === 2) { x.fillStyle = `hsl(${u} 40% 14%)`; x.fillRect(-a / 2, -b / 2, a, b); x.fillStyle = lite; for (let q = 0; q < 12; q++) x.fillRect((rnd(p.i * 9 + q) - .5) * a, (rnd(p.i * 7 + q) - .5) * b, 1.6, 1.6); x.beginPath(); x.arc(-a * .16, -b * .1, z * .12, 0, 7); x.fill(); }
