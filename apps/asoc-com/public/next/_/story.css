@@ -59,7 +59,7 @@ dialog.get::backdrop{background:rgb(0 0 0/.6)}
 
 .near{display:flex;flex-wrap:wrap;gap:20px 56px}
 .near a{display:flex;align-items:center;gap:14px;text-decoration:none;max-width:340px}
-.near img{width:52px;height:52px;border-radius:13px}
+.near img{flex:none;width:52px;height:52px;border-radius:13px}
 .near b{display:block;font-weight:600}.near span span{color:var(--m);font-size:16px;line-height:1.35;display:block}
 .foot{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;padding-block:44px;color:var(--m);font-size:15px}
 .foot a{text-decoration:none}.foot nav{display:flex;gap:10px}

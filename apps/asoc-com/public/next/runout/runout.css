@@ -61,8 +61,8 @@
 .dots li{width:6px;height:6px;border-radius:50%;background:#5e564a;transition:.3s}.dots .on{background:var(--a);height:22px;border-radius:3px}
 @media(max-width:699px){
  .side .c{top:0;translate:none}
- .phone .hold{grid-template-columns:1fr;grid-template-rows:1fr auto;gap:22px;padding:72px 20px 24px}
- .dev{justify-self:center;height:min(58svh,560px);align-self:end}
+ .phone .hold{grid-template-columns:1fr;grid-template-rows:1fr auto;gap:24px;padding:70px 20px 10px}
+ .dev{justify-self:center;height:min(64svh,640px);align-self:end}
  .side{height:190px;margin:0}.side h2{font-size:33px;margin-bottom:8px}.side p{font-size:17px;line-height:1.4}
  .dots{right:14px;top:36%}
  .coil .cap{bottom:6vh}.cap h2{font-size:36px}

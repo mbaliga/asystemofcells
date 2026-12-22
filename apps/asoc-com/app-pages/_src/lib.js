@@ -8,6 +8,7 @@ export const inView=(el,m=0)=>{const r=el.getBoundingClientRect();return r.botto
 export function fitCanvas(c,maxDpr=2){const x=c.getContext('2d');let w=0,h=0,d=1;const f=()=>{const r=c.getBoundingClientRect();w=r.width;h=r.height;d=Math.min(maxDpr,devicePixelRatio||1);c.width=Math.max(1,Math.round(w*d));c.height=Math.max(1,Math.round(h*d));c._new=true};
  new ResizeObserver(f).observe(c);f();return()=>{x.setTransform(d,0,0,d,0,0);return[x,w,h,d]}}
 export function chrome(){
+ if(self!==top)$$('a[href^=http]').forEach(a=>{a.target='_blank';a.rel='noopener'});
  document.addEventListener('click',e=>{const b=e.target.closest('.i>button');$$('.i>button[aria-expanded=true]').forEach(o=>{if(o!==b)o.setAttribute('aria-expanded','false')});
   if(b){const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);if(on){const s=b.nextElementSibling;s.style.marginLeft='0px';const r=s.getBoundingClientRect(),p=12;let d=0;if(r.left<p)d=p-r.left;else if(r.right>innerWidth-p)d=innerWidth-p-r.right;s.style.marginLeft=d+'px'}}
   const g=e.target.closest('[data-get]');if(g)$('dialog.get').showModal();
