@@ -1,7 +1,7 @@
 /* What the phone normally does for the keyboard: keep the text, move the cursor, buzz, play the key sound. */
 (function () {
   window.FORCE_PORT = !/mode=landport/.test(location.search); var PAGE = /[?&]page/.test(location.search), LAND = !window.FORCE_PORT;
-  var busy = 0, T = PAGE ? '' : 'No phone keyboard was good enough. So this one ', c = T.length, a = c, undo = [], clip = '', clips = '[]';
+  var busy = 0, T = PAGE ? '' : 'A more intuitive keyboard, with natural gestures. ', c = T.length, a = c, undo = [], clip = '', clips = '[]';
   function say() { window.tell({ text: T, from: Math.min(a, c), to: Math.max(a, c), cur: c }); }
   function put(s) { undo.push([T, c]); if (undo.length > 80) undo.shift(); var i = Math.min(a, c), j = Math.max(a, c); T = T.slice(0, i) + s + T.slice(j); a = c = i + s.length; if (T.length > 220 && !busy) { var k = T.length - 220; T = T.slice(k); c = a = Math.max(0, c - k); } say(); }
   function step(d, w) { d = d > 0 ? 1 : -1; if (!w) return Math.max(0, Math.min(T.length, c + d)); var i = c; if (d < 0) { while (i > 0 && T[i - 1] === ' ') i--; while (i > 0 && T[i - 1] !== ' ') i--; } else { while (i < T.length && T[i] === ' ') i++; while (i < T.length && T[i] !== ' ') i++; } return i; }
@@ -119,7 +119,7 @@
   async function play(s) {
     var me = ++run; busy = 1;
     try {
-      if (!speed() || s.still) { field(s.text); return; }
+      if (!speed() || s.still) { field(s.done || s.text); return; }
       if (T) await wipe(); undo = [];
       if (s.how === 'glide') { await wait(260); window.setShift && window.setShift(true); await glide(s.text.toLowerCase().replace(/[^a-z ]/g, '').split(' ')); a = c = T.length; B.deleteBack(); put('.'); }
       else await type(s.text, s.ms, s.how === 'code');

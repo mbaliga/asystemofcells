@@ -27,7 +27,7 @@ const S = [
   { id: 'layers', w: 1.4, text: 'One key changes all the others.' },
   { id: 'land', w: 1.2, text: 'Turn the phone and it opens out.' },
   { id: 'look', w: 1.7, text: 'Make it yours.' },
-  { id: 'code', w: 1.2, text: 'const board = [\n"qwerty",\n"asdfgh"]', how: 'code', ms: 62, dark: 1 },
+  { id: 'code', w: 1.2, text: 'const board = [\n"qwerty",\n"asdfgh"]', done: 'const board = [\n  "qwerty",\n  "asdfgh"]', how: 'code', ms: 62, dark: 1 },
   { id: 'clips', w: 1.2, text: 'What you copied is one tap away.', ms: 26 }
 ];
 const total = S.reduce((a, s) => a + s.w, 0); { let a = 0; S.forEach((s) => { s.a = a / total; a += s.w; s.b = a / total; }); }
@@ -81,7 +81,7 @@ addEventListener('message', (e) => {
 });
 let first = true, started = false;
 function play(still) {
-  const s = S[now], o = { id: s.id, text: s.text, how: s.how, ms: s.ms, fix: s.fix, still: still ? 1 : 0, cfg: { ...PLAIN, ...look, codeMode: s.id === 'code' } };
+  const s = S[now], o = { id: s.id, text: s.text, done: s.done, how: s.how, ms: s.ms, fix: s.fix, still: still ? 1 : 0, cfg: { ...PLAIN, ...look, codeMode: s.id === 'code' } };
   mine = false; started = true; field.classList.toggle('mono', s.how === 'code');
   if (s.id === 'pad') { won = false; $('.ask').hidden = false; $('p.won').hidden = true; }
   if (s.id === 'cols') { o.morph = colP(); }
