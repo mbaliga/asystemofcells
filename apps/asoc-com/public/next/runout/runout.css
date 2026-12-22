@@ -1,8 +1,8 @@
 /* Runout: the listening room. Black stage, sleeve cream, stamped-label orange, one tan cassette bench. */
-@font-face{font-family:'Patrick Hand';src:url(../_/PatrickHand.woff2) format('woff2');font-display:swap}
-@font-face{font-family:Caveat;src:url(../_/Caveat.woff2) format('woff2');font-weight:400 700;font-display:swap}
-@font-face{font-family:'Permanent Marker';src:url(../_/PermanentMarker.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Special Elite';src:url(../_/SpecialElite.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Patrick Hand';src:url(../kit/PatrickHand.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Caveat;src:url(../kit/Caveat.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Permanent Marker';src:url(../kit/PermanentMarker.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Special Elite';src:url(../kit/SpecialElite.woff2) format('woff2');font-display:swap}
 :root{--g:#121010;--s:#1D1A17;--k:#EFE6D2;--m:#A99F8C;--a:#E2592B;--on-a:#160b06;--tan:#CDA760;--text:Archivo,system-ui,sans-serif;--disp:Archivo,system-ui,sans-serif;--dw:640;--ds:70%}
 .bar .home{font-stretch:80%;font-size:19px}
 .now{display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px;padding-left:14px!important}.now[hidden]{display:none}
