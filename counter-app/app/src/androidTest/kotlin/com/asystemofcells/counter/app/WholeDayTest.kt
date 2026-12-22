@@ -17,9 +17,8 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
-import org.junit.runner.Description
 import org.junit.runner.RunWith
-import org.junit.rules.TestWatcher
+import org.junit.rules.TestName
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -31,9 +30,13 @@ import java.net.URL
 @RunWith(AndroidJUnit4::class)
 class WholeDayTest {
     @get:Rule(order = 1) val rule = createEmptyComposeRule()
-    @get:Rule(order = 0) val onFail = object : TestWatcher() { override fun failed(e: Throwable, d: Description) { shell("screencap -p /sdcard/Download/counter-failed-${d.methodName}.png") } }
+    @get:Rule val name = TestName()
     private var screen: ActivityScenario<MainActivity>? = null
-    @After fun down() { screen?.close() }
+    @After fun down() {
+        shell("screencap -p /sdcard/Download/counter-end-${name.methodName}.png")
+        println("END ${name.methodName}: online ${online()}, queue ${Graph.of(ctx).repo.state.value.queue}, orders ${Graph.of(ctx).repo.state.value.server?.map { it.id to it.status }}")
+        screen?.close()
+    }
     private val base = "http://10.0.2.2:8789"
     private val inst = InstrumentationRegistry.getInstrumentation(); private val ctx: Context = inst.targetContext
 

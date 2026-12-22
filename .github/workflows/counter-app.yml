@@ -109,20 +109,20 @@ jobs:
           # The tools disagree on where devices live on this runner, so say it.
           export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"; mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$sdk/avdmanager" create avd -n counter -k "$img" -d pixel_6 >/dev/null
-          printf 'disk.dataPartition.size=4G\nhw.keyboard=yes\n' >> "$ANDROID_AVD_HOME/counter.avd/config.ini"
+          printf 'disk.dataPartition.size=4G\n' >> "$ANDROID_AVD_HOME/counter.avd/config.ini"
           node counter-app/tools/dev-counter.mjs > dev-counter.log 2>&1 &
           "$ANDROID_HOME/emulator/emulator" -avd counter -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulator.log 2>&1 &
           adb="$ANDROID_HOME/platform-tools/adb"
           timeout 180 "$adb" wait-for-device || { tail -n 40 emulator.log; exit 1; }
           timeout 300 bash -c "until [ \"\$($adb shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 3; done" || { tail -n 40 emulator.log; exit 1; }
           for s in window_animation_scale transition_animation_scale animator_duration_scale; do "$adb" shell settings put global $s 0; done
-          "$adb" shell settings put secure show_ime_with_hard_keyboard 0
+          "$adb" shell pm disable-user --user 0 com.google.android.inputmethod.latin # a keyboard sliding in moves what the test taps
           "$adb" install -r counter-app/app/build/outputs/apk/debug/app-debug.apk
           "$adb" install -r counter-app/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           "$adb" logcat -c
           "$adb" shell am instrument -w com.asystemofcells.counter.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt
           mkdir -p counter-app/build/device; "$adb" pull /sdcard/Download counter-app/build/device >/dev/null || true
-          if ! grep -q '^OK (' result.txt; then "$adb" logcat -d '*:E' | tail -n 60; exit 1; fi
+          if ! grep -q '^OK (' result.txt; then "$adb" logcat -d -s System.out:I AndroidRuntime:E TestRunner:E | grep -v '	at ' | tail -n 60; exit 1; fi
       - name: Print the screens, when the commit asks with [shots]
         if: always() && steps.ask.outputs.go && github.event_name == 'pull_request'
         run: |

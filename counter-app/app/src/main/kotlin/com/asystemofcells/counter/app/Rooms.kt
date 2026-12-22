@@ -63,6 +63,7 @@ private val POLLS = listOf(15 to "15 min", 30 to "30 min", 60 to "1 hour", 180 t
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun SettingsRoom(s: UiState, on: CounterActions, startNtfy: Boolean = false) {
     var editing by rememberSaveable { mutableStateOf(false) }; var ntfy by rememberSaveable { mutableStateOf(startNtfy) }; var leaving by rememberSaveable { mutableStateOf(false) }
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
     if (leaving) {
         val held = s.queue.count { it.refused == null }
         Ask("Disconnect this phone", "The token and every saved order leave this phone. The shop keeps its own." + if (held > 0) " $held unsent ${if (held == 1) "action is" else "actions are"} lost." else "", "Disconnect", false, { on.forget() }, { leaving = false }); return
@@ -75,9 +76,9 @@ private val POLLS = listOf(15 to "15 min", 30 to "30 min", 60 to "1 hour", 180 t
             var address by rememberSaveable { mutableStateOf(s.settings.apiBase) }; var token by remember { mutableStateOf("") }; var checked by remember { mutableStateOf(false) }
             LaunchedEffect(s.connecting) { if (s.connecting) checked = true else if (checked) { checked = false; if (s.connectProblem == null) editing = false } }
             Spacer(Modifier.height(14.dp)); Field(address, { address = it }, "Shop address", keyboard = KeyboardType.Uri, needed = true)
-            Spacer(Modifier.height(14.dp)); Field(token, { token = it }, "Owner token", secret = true, last = true, hint = "Leave empty to keep the saved one")
+            Spacer(Modifier.height(14.dp)); Field(token, { token = it }, "Owner token", secret = true, last = true, hint = "Leave empty to keep the saved one", onDone = { focus.clearFocus() })
             s.connectProblem?.let { Text(it, modifier = Modifier.padding(start = 18.dp, top = 12.dp)) }
-            Row(Modifier.padding(top = 18.dp), verticalAlignment = Alignment.CenterVertically) { Go(if (s.connecting) "Checking" else "Check and save", enabled = !s.connecting) { on.connect(address, token) }; Spacer(Modifier.width(20.dp)); Act("Cancel", color = Tok.muted) { editing = false; on.dismissMessage() } }
+            Row(Modifier.padding(top = 18.dp), verticalAlignment = Alignment.CenterVertically) { Go(if (s.connecting) "Checking" else "Check and save", enabled = !s.connecting) { focus.clearFocus(); on.connect(address, token) }; Spacer(Modifier.width(20.dp)); Act("Cancel", color = Tok.muted) { editing = false; on.dismissMessage() } }
         }
 
         Head("Alerts")
@@ -92,7 +93,7 @@ private val POLLS = listOf(15 to "15 min", 30 to "30 min", 60 to "1 hour", 180 t
             var url by rememberSaveable { mutableStateOf(s.settings.ntfyUrl) }; var topic by rememberSaveable { mutableStateOf(s.settings.ntfyTopic) }; var token by remember { mutableStateOf("") }
             Field(url, { url = it }, "ntfy server", keyboard = KeyboardType.Uri); Spacer(Modifier.height(14.dp))
             Field(topic, { topic = it }, "Topic", keyboard = KeyboardType.Ascii); Spacer(Modifier.height(14.dp))
-            Field(token, { token = it }, "ntfy token, if the topic has one", secret = true, last = true, hint = if (s.hasNtfyToken) "Saved" else "")
+            Field(token, { token = it }, "ntfy token, if the topic has one", secret = true, last = true, hint = if (s.hasNtfyToken) "Saved" else "", onDone = { focus.clearFocus() })
             Go("Save", Modifier.padding(top = 18.dp)) { on.setNtfy(url, topic, token); ntfy = false }
         }
 

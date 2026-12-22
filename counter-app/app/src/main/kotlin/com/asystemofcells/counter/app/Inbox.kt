@@ -35,7 +35,8 @@ import com.asystemofcells.counter.core.*
 @Composable fun Connect(s: UiState, on: CounterActions) {
     var address by rememberSaveable { mutableStateOf(s.settings.apiBase) }
     var token by remember { mutableStateOf("") } // never into saved state: that can be written to disk in the clear
-    val go = { if (!s.connecting) on.connect(address, token) }
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
+    val go = { focus.clearFocus(); if (!s.connecting) on.connect(address, token) } // the keyboard would cover the answer
     Page {
         Spacer(Modifier.weight(1f).heightIn(min = 56.dp))
         CellMark(Stage.DECIDE, size = 44.dp)

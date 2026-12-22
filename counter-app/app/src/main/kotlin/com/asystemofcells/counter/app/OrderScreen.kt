@@ -132,7 +132,7 @@ fun label(a: OwnerAction) = when (a) {
 @Composable fun ActionScreen(a: OwnerAction, o: Order, busy: Boolean, go: (ActionForm) -> Unit, back: () -> Unit) {
     var total by rememberSaveable { mutableStateOf("") }; var note by rememberSaveable { mutableStateOf("") }
     var reason by rememberSaveable { mutableStateOf("") }; var carrier by rememberSaveable { mutableStateOf("") }; var tracking by rememberSaveable { mutableStateOf("") }
-    var tried by rememberSaveable { mutableStateOf(false) }
+    var tried by rememberSaveable { mutableStateOf(false) }; val focus = androidx.compose.ui.platform.LocalFocusManager.current
     when (a) {
         OwnerAction.Accept -> {
             val wrong = Forms.accept(o.quote, total, note); val shown = wrong.takeIf { tried || total.isNotBlank() }; val aboutNote = wrong?.contains("note") == true
@@ -153,7 +153,7 @@ fun label(a: OwnerAction) = when (a) {
             Ask("Sent to ${o.customer.name.substringBefore(' ')}", "They get the tracking number by email.", "Mark as sent", busy, { tried = true; if (wrong == null) go(ActionForm(carrier = carrier, tracking = tracking)) }, back) {
                 Field(carrier, { carrier = it }, "Carrier", needed = true, hint = "India Post", problem = wrong.takeIf { tried && carrier.isBlank() })
                 Spacer(Modifier.height(18.dp))
-                Field(tracking, { tracking = it }, "Tracking number", needed = true, last = true, problem = wrong.takeIf { tried && carrier.isNotBlank() })
+                Field(tracking, { tracking = it }, "Tracking number", needed = true, last = true, onDone = { focus.clearFocus() }, problem = wrong.takeIf { tried && carrier.isNotBlank() })
             }
         }
         OwnerAction.StartMaking -> Ask("Start making it", "The customer's order page will say so.", "Start", busy, { go(ActionForm()) }, back)
