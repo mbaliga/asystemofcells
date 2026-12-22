@@ -8,8 +8,10 @@
 .now{display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px;padding-left:14px!important}.now[hidden]{display:none}
 .now i{width:14px;height:14px;border-radius:50%;border:2px solid var(--a);border-right-color:transparent;animation:sp 1.8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 
-.hero{position:relative;background:#050505;height:min(100vh,calc(45.2vw + 330px));height:min(100svh,calc(45.2vw + 330px));min-height:540px;overflow:hidden}
-.hero .stage{position:absolute;inset:0}
+.hero{position:relative;background:#050505;height:min(100vh,calc(45.2vw + 434px));height:min(100svh,calc(45.2vw + 434px));min-height:600px;overflow:hidden}
+.hero .stage{position:absolute;inset:0 0 104px}
+.wave{position:absolute;left:clamp(20px,5vw,84px);right:clamp(20px,5vw,84px);bottom:12px;height:84px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.wave canvas{width:100%;height:76px;cursor:ew-resize;touch-action:pan-y}.wave canvas:focus-visible{outline:2px solid #fff;outline-offset:4px}.wave time{font:500 18px/1 var(--disp);font-variant-numeric:tabular-nums;min-width:2.3em}.wave time+canvas+time{text-align:right}
 .stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%}
 .stage svg{pointer-events:none}
 .plat{fill:transparent;pointer-events:all;cursor:grab;touch-action:pan-y}
@@ -37,6 +39,7 @@
  .hero .stage canvas{-webkit-mask-image:linear-gradient(#0000,#000 90px);mask-image:linear-gradient(#0000,#000 90px)}
  .hero .stage{background:linear-gradient(var(--g),#050505 90px)}
  .bar .go{padding:0 16px}
+ .hero{display:flex;flex-direction:column}.wave{position:relative;order:1;left:0;right:0;bottom:0;margin:0 20px 10px;gap:12px}.hero .stage{order:2}.wave time{font-size:16px}
 }
 
 .why{padding-block:clamp(110px,20vh,220px)}

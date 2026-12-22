@@ -1,5 +1,5 @@
 import { $, $$, clamp, lerp, sm, RM, through, inView, fitCanvas, chrome } from './lib.js';
-import { createDeck, sound, PEAKS, DUR } from './deck.js';
+import { createDeck, createScrub, sound, PEAKS, DUR } from './deck.js';
 import { Cassette } from '../runout/app/cassette/index.js';
 import { createReelDriver } from '../runout/app/cassette/reels-driver.js';
 import { LABEL_SVG } from '../runout/app/stage-svg.js';
@@ -9,6 +9,7 @@ chrome();
 /* ---------- turntable ---------- */
 const hero = $('.hero'), now = $('.now'), playB = $('.play');
 const deck = createDeck(hero, { onState(p) { hero.classList.toggle('live', p); now.hidden = !p; $('span', playB).textContent = p ? 'Stop' : 'Play the record'; if (p) radioOff(); } });
+const scrub = createScrub($('.wave'), deck);
 playB.addEventListener('click', () => { const was = deck.playing; deck.toggle(); if (!was && innerWidth < 700) $('.stage').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
 now.addEventListener('click', () => deck.stop());
 setTimeout(() => { if (scrollY < 80) deck.nudge(); }, 1100);
@@ -120,7 +121,7 @@ function snow(t) {
 let last = performance.now(), cKey = '';
 function frame(t) {
   requestAnimationFrame(frame); const dt = Math.min(.05, (t - last) / 1000); last = t; if (document.hidden) { deck.step(0, t); return; }
-  deck.step(dt, t);
+  deck.step(dt, t); scrub();
   if (inView(coil)) { coilT = through(coil); if (RM.matches) coilT = coilT < .3 ? 0 : coilT < .6 ? .4 : 1; const i = coilT < .16 ? 0 : coilT < .52 ? 1 : 2; if (i !== capI) only(caps, capI = i); const k = coilT.toFixed(4) + deck.pos.toFixed(3) + ccv.width + ccv.height + label.complete; if (k !== cKey) { cKey = k; drawCoil(); } }
   if (inView(phone)) { const i = Math.min(4, Math.floor(through(phone) * 5)); if (i !== step) { step = i; only(pics, i); only(sides, i); only(dots, i); hold.style.backgroundColor = GR[i]; } }
   if (inView(cass, 40)) tapeFrame(dt);
