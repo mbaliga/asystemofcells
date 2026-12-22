@@ -36,7 +36,7 @@ object Notify {
     fun alert(ctx: Context, a: Alert) = post(ctx, when (a.kind) { AlertKind.NEW_ORDER -> NEW; AlertKind.PAID -> PAID; AlertKind.GONE -> CLOSED }, a.orderId, a.title, a.text)
 
     fun refused(ctx: Context, queue: List<QueuedAction>) = queue.filter { it.refused != null }.forEach {
-        post(ctx, TROUBLE, it.orderId, "Not sent: ${Words.event(it.target).lowercase()}", it.refused.orEmpty())
+        post(ctx, TROUBLE, it.orderId, "Not sent: ${Words.step(it.target)}", it.refused.orEmpty())
     }
 
     private fun post(ctx: Context, channel: String, orderId: String, title: String, text: String) {

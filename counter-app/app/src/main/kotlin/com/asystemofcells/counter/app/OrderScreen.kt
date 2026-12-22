@@ -53,7 +53,7 @@ private fun Context.go(i: Intent) { try { startActivity(i) } catch (_: ActivityN
             }
             if (o.offline) Notice("No connection. This is the copy on this phone.")
             if (o.problem != null) Notice(o.problem)
-            held.forEach { q -> Row(verticalAlignment = Alignment.CenterVertically) { Box(Modifier.weight(1f)) { Notice("To send: ${Words.event(q.target).lowercase()}") }; if (!s.busy) Act("Undo") { on.undo(q.key) } } }
+            held.forEach { q -> Row(verticalAlignment = Alignment.CenterVertically) { Box(Modifier.weight(1f)) { Notice((if (s.busy) "Sending: " else "To send: ") + Words.step(q.target)) }; if (!s.busy) Act("Undo") { on.undo(q.key) } } }
             s.queue.filter { it.orderId == o.id && it.refused != null }.forEach { Refused(it, on) }
             Words.trouble(d.events).forEach { Notice(it) }
 

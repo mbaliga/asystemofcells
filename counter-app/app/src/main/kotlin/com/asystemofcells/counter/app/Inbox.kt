@@ -100,7 +100,7 @@ import com.asystemofcells.counter.core.*
 }
 
 @Composable fun Refused(q: QueuedAction, on: CounterActions) = Column(Modifier.padding(vertical = 8.dp)) {
-    Notice("Not sent: ${Words.event(q.target).lowercase()}. ${q.refused}")
+    Notice("Not sent: ${Words.step(q.target)}. ${q.refused}")
     Row(Modifier.padding(start = 22.dp)) { Act("Open order") { on.open(q.orderId) }; Spacer(Modifier.width(18.dp)); Act("Dismiss", color = Tok.muted) { on.undo(q.key) } }
 }
 

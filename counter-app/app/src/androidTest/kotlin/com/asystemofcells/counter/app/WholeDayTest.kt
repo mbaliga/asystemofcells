@@ -13,7 +13,6 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.asystemofcells.counter.data.Graph
 import com.asystemofcells.counter.data.Jobs
 import com.asystemofcells.counter.data.TokenStore
-import org.junit.Assume
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -23,7 +22,7 @@ import java.net.URL
 
 /**
  * The installed app on an Android emulator, against the shop's real server code on the machine that runs the emulator
- * (tools/dev-counter.mjs). It needs the emulator and that server, so it is skipped when the server is not there.
+ * (tools/dev-counter.mjs). It needs both.
  */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
@@ -33,6 +32,7 @@ class WholeDayTest {
     private val inst = InstrumentationRegistry.getInstrumentation(); private val ctx: Context = inst.targetContext
 
     private fun play(path: String): String = (URL("$base/dev/$path").openConnection() as HttpURLConnection).run { requestMethod = "POST"; connectTimeout = 5000; doOutput = true; outputStream.close(); inputStream.bufferedReader().readText() }
+    private fun online() = ctx.getSystemService(android.net.ConnectivityManager::class.java).activeNetwork != null
     private fun shell(cmd: String) = ParcelFileDescriptor.AutoCloseInputStream(inst.uiAutomation.executeShellCommand(cmd)).use { it.readBytes().decodeToString() }
     private fun see(text: String, ms: Long = 20_000) = rule.waitUntilAtLeastOneExists(hasText(text, substring = true), ms)
     private fun tap(text: String) { rule.waitUntilAtLeastOneExists(hasText(text) and hasClickAction() and isEnabled(), 20_000); rule.onAllNodes(hasText(text) and hasClickAction()).onFirst().performClick() }
@@ -40,7 +40,7 @@ class WholeDayTest {
     private fun snap(name: String) { rule.waitForIdle(); shell("screencap -p /sdcard/Download/counter-$name.png") }
 
     @Before fun up() {
-        Assume.assumeTrue("the dev counter is not running", runCatching { play("reset") }.isSuccess)
+        shell("cmd connectivity airplane-mode disable"); rule.waitUntil(60_000) { runCatching { play("reset") }.isSuccess }
         Graph.of(ctx).run { Jobs.stop(ctx); repo.wipe(); tokens.clear(); settings.clear() }
         shell("pm grant ${ctx.packageName} android.permission.POST_NOTIFICATIONS"); ctx.getSystemService(NotificationManager::class.java).cancelAll()
     }
@@ -65,11 +65,11 @@ class WholeDayTest {
     @Test fun offlineThenBack() {
         ActivityScenario.launch(MainActivity::class.java); type("Shop address", base); type("Owner token", "dev-token"); tap("Connect"); see("3 need you")
         tap("Meera, Chennai"); see("Hyle cell, brass"); see("Accept")
-        shell("cmd connectivity airplane-mode enable")
-        try { tap("Accept"); see("Accept for"); tap("Accept"); see("To send", 70_000); snap("7-offline") } finally { shell("cmd connectivity airplane-mode disable") }
+        shell("cmd connectivity airplane-mode enable"); rule.waitUntil(30_000) { !online() }
+        try { tap("Accept"); see("Accept for"); tap("Accept"); see("To send: accept", 70_000); see("Waiting for payment"); snap("7-offline") } finally { shell("cmd connectivity airplane-mode disable") }
         // WorkManager sends it by itself once there is a network again.
         rule.waitUntil(150_000) { Graph.of(ctx).repo.state.value.queue.isEmpty() }
-        rule.waitUntil(20_000) { "\"status\":\"accepted\"" in read("owner/orders") }
+        rule.waitUntil(20_000) { runCatching { "\"status\":\"accepted\"" in read("owner/orders") }.getOrDefault(false) }
     }
 
     @Test fun aPaymentRaisesAnAlertThatOpensTheOrder() {

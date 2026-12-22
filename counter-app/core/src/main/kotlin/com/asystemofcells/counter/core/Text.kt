@@ -52,6 +52,13 @@ object Words {
         else -> type
     }
 
+    /** What the owner asked for, while the server does not have it yet. */
+    fun step(target: String): String = when (Status.of(target)) {
+        Status.ACCEPTED -> "accept"; Status.REJECTED -> "reject"; Status.IN_PRODUCTION -> "start making"
+        Status.FINISHING -> "start finishing"; Status.DISPATCHED -> "mark as sent"; Status.DELIVERED -> "mark as delivered"
+        else -> target
+    }
+
     fun flag(f: String): String = when (f) {
         "client-estimate" -> "the estimate came from the customer's browser"
         "non-manifold" -> "the model has holes"; "long-print" -> "a long print"; "intl" -> "ships abroad"
