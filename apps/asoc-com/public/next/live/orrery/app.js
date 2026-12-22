@@ -1726,13 +1726,13 @@ window.TRACKER_SEED = {
  "schedule": [
   {
    "id": "s-oii",
-   "title": "Deadline 1",
+   "title": "Paper draft due",
    "lane": "research",
    "at": "2027-01-07T12:00:00Z",
    "hard": true,
    "committed": true,
    "p": "p30",
-   "where": "Somewhere",
+   "where": "Online",
    "ladder": [
     42,
     28,
@@ -1780,13 +1780,13 @@ window.TRACKER_SEED = {
   },
   {
    "id": "s-dis-a",
-   "title": "Deadline 2",
+   "title": "Studio open day",
    "lane": "research",
    "at": "2027-01-12T11:59:00Z",
    "hard": true,
    "committed": true,
    "p": "p30",
-   "where": "Somewhere",
+   "where": "Online",
    "ladder": [
     21,
     7,
@@ -1805,13 +1805,13 @@ window.TRACKER_SEED = {
   },
   {
    "id": "s-dis-f",
-   "title": "Deadline 3",
+   "title": "Grant form closes",
    "lane": "research",
    "at": "2027-01-19T11:59:00Z",
    "hard": true,
    "committed": true,
    "p": "p30",
-   "where": "Somewhere",
+   "where": "Online",
    "ladder": [
     7,
     2
@@ -1829,13 +1829,13 @@ window.TRACKER_SEED = {
   },
   {
    "id": "s-chi",
-   "title": "Deadline 4",
+   "title": "Poster to print",
    "lane": "research",
    "at": "2027-01-22T11:59:00Z",
    "hard": true,
    "committed": true,
    "p": "p30",
-   "where": "Somewhere",
+   "where": "Online",
    "ladder": [
     14,
     7,
@@ -1854,13 +1854,13 @@ window.TRACKER_SEED = {
   },
   {
    "id": "s-iui",
-   "title": "Deadline 5",
+   "title": "Talk proposal",
    "lane": "research",
    "at": "2026-11-10T11:59:00Z",
    "hard": true,
    "committed": false,
    "p": "p1",
-   "where": "Somewhere",
+   "where": "Online",
    "ladder": [
     7
    ],
@@ -1935,7 +1935,7 @@ window.TRACKER_SEED = {
     2
    ],
    "plan": true,
-   "where": "Somewhere",
+   "where": "Online",
    "send": [
     [
      "Full draft, about 3,500 words",
@@ -2324,58 +2324,58 @@ window.TRACKER_SEED = {
  "notes": [
   {
    "id": "n1",
-   "text": "A thought about , kept at the hour it came.",
+   "text": "Let a preference travel as one small file",
    "tag": "protocol",
    "pin": true,
    "at": "2026-09-28"
   },
   {
    "id": "n2",
-   "text": "A thought about , kept at the hour it came.",
-   "tag": "hyle",
+   "text": "Try the quiet green on the empty state",
+   "tag": "design",
    "pin": true,
    "at": "2026-10-05"
   },
   {
    "id": "n3",
-   "text": "A thought about , kept at the hour it came.",
-   "tag": "camera",
+   "text": "Sand the hinge before the next print",
+   "tag": "workshop",
    "pin": true,
    "at": "2026-09-24"
   },
   {
    "id": "n4",
-   "text": "A thought about , kept at the hour it came.",
-   "tag": "hyle",
+   "text": "Two weights are enough",
+   "tag": "design",
    "at": "2026-10-06"
   },
   {
    "id": "n5",
-   "text": "A thought about , kept at the hour it came.",
+   "text": "A clock that only shows the next thing",
    "tag": "idea",
    "at": "2026-09-21"
   },
   {
    "id": "n6",
-   "text": "A thought about , kept at the hour it came.",
-   "tag": "car",
+   "text": "Ask about the spare key",
+   "tag": "errand",
    "at": "2026-09-27"
   },
   {
    "id": "n7",
-   "text": "A thought about , kept at the hour it came.",
-   "tag": "runout",
+   "text": "The click is late by a frame",
+   "tag": "sound",
    "at": "2026-08-09"
   },
   {
    "id": "n8",
-   "text": "A thought about , kept at the hour it came.",
-   "tag": "wallpapers",
+   "text": "Dusk should arrive slowly",
+   "tag": "light",
    "at": "2026-09-06"
   },
   {
    "id": "n9",
-   "text": "A thought about , kept at the hour it came.",
+   "text": "Start with the smallest one",
    "tag": "idea",
    "at": "2026-07-02"
   }

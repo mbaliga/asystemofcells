@@ -39,6 +39,7 @@ ol{list-style:none;counter-reset:n;padding-top:14px}ol li{counter-increment:n;pa
 .app.full,.app.full:nth-child(even){grid-template-columns:minmax(0,1fr);padding-top:0;gap:0;min-height:0;align-items:start}.app.full .live{order:0;margin-inline:calc(-1*clamp(20px,5vw,84px));height:auto}.app.full .fr{height:clamp(480px,80vh,820px)}.app.full .opts{padding-inline:clamp(20px,5vw,84px)}
 .app.full .say{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 clamp(28px,6vw,110px);padding-top:clamp(28px,5vh,56px);align-items:start}.app.full .say>*{grid-column:1;justify-self:start}.app.full .say .more{grid-column:2;grid-row:1/9}.app.full .best{margin-top:0}
 .app.full .live.picture-this{height:clamp(480px,82vh,840px)}
+.app.full .live.orrery .fr{height:clamp(560px,96vh,1000px)}
 /* Clackpad */
 .app.full .live.clackpad{margin-inline:0;padding-top:clamp(48px,8vh,96px);height:auto}.app.full .live.clackpad .fr{height:165px;margin-inline:calc(-1*clamp(20px,5vw,84px))}.app.full .live.clackpad .opts{padding-inline:0}.one .top,.one .hub,.one .rules{display:none}
 .cp-out{font-size:clamp(28px,4.6vw,74px);line-height:1.08;font-weight:600;font-stretch:78%;min-height:2.3em;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 26px;max-width:14em}.cp-out i{display:inline-block;width:3px;height:.95em;background:var(--a);vertical-align:-.12em;margin:0 -1.5px;animation:bl 1.1s steps(2) infinite}.cp-out mark{background:color-mix(in srgb,var(--a) 34%,transparent);color:inherit}@keyframes bl{50%{opacity:0}}
