@@ -1,11 +1,12 @@
 import { $$ } from './lib.js';
 /* The app's own code runs in a frame of its own. It loads as you come near and is let go when you are far away. */
-export const FULL = ['runout', 'liftoff', 'odyssey', 'argonautica', 'picture-this', 'clackpad', 'clavis', 'bocal', 'crocodyl'];
+export const FULL = ['runout', 'liftoff', 'odyssey', 'argonautica', 'picture-this', 'clackpad', 'clavis', 'bocal', 'crocodyl', 'fylz', 'fotoz', 'brwzr', 'youve-got-mail', 'nooz', 'alloy', 'orrery', 'assay', 'ping', 'asom'];
 const HOUR = [['Dawn', 'dawn'], ['Noon', 'noon'], ['Golden', 'golden'], ['Dusk', 'dusk'], ['Night', 'night']];
 const SKY = ['Weather', 'wxRow', [['Clear', 'clear'], ['Rain', 'rain'], ['Storm', 'storm'], ['Fog', 'fog']], 0];
 const SOUND = ['Sound', 'sndRow', [['Off', '0'], ['On', '1']], 0];
 export const FRAMES = {
   runout: {}, liftoff: {}, crocodyl: {}, bocal: {},
+  'fylz': {}, 'fotoz': {}, 'brwzr': {}, 'youve-got-mail': {}, 'nooz': {}, 'alloy': {}, 'orrery': {}, 'assay': {}, 'ping': {}, 'asom': {},
   odyssey: { row: [['Place', 'modeRow', [['Open sea', 'sea'], ['Islands', 'islands'], ['The fleet', 'fleet'], ['Aiaia', 'aiaia'], ['The strait', 'strait']], 1], ['Hour', 'tmRow', HOUR, 2], SKY, SOUND] },
   argonautica: { row: [['Place', 'modeRow', [['Open sea', 'sea'], ['Islands', 'islands'], ['Clashing Rocks', 'symplegades']], 2], ['Hour', 'tmRow', HOUR, 3], SKY, SOUND] },
   clackpad: { text: 1, row: [
