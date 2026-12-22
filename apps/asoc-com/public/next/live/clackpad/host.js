@@ -25,5 +25,8 @@
   var cfg = { colorway: 'black', layoutGeometry: 'ortho', keySound: 'thock', vibrate: true, proUnlocked: true, autocap: false, keyStyle: 'soft', popup: true };
   window.onset = function (o) { if (o.sound !== undefined) { snd = o.sound; cfg.keySound = o.sound; } if (o.type !== undefined) { put(o.type); return; } if (o.back) { B.deleteBack(); return; } for (var k in o) if (k in cfg || k === 'keyLightEffect') cfg[k] = o[k]; window.applyConfig && window.applyConfig(cfg); size(); };
   function size() { var f = document.querySelector('.cpfit,.lport-fit'), k = f && f.querySelector('.cpkb,.lport-cv'); if (k && k.offsetWidth) window.tell({ h: Math.ceil(f.clientWidth * k.offsetHeight / k.offsetWidth) }); }
+  // a computer's own keys type too, and the matching key goes down
+  addEventListener('keydown', function (e) { if (e.metaKey || e.ctrlKey || e.altKey) return; var k = e.key, n = k === ' ' ? 'space' : k === 'Backspace' ? 'backspace' : k === 'Enter' ? 'return' : k.length === 1 ? k.toUpperCase() : 0; if (!n) { if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); B.moveCursor(k === 'ArrowRight' ? 1 : -1); } return; } e.preventDefault(); if (k === 'Backspace') B.deleteBack(); else if (k === 'Enter') B.pressEnter(); else put(k); if (!e.repeat) click(k === 'Backspace' ? 'del' : 'key');
+    [].forEach.call(document.querySelectorAll('button'), function (b) { if ((b.getAttribute('aria-label') || '').toLowerCase() !== n.toLowerCase()) return; b.classList.add('hit'); setTimeout(function () { b.classList.remove('hit'); }, 110); }); });
   addEventListener('load', function () { window.applyConfig(cfg); say(); setTimeout(size, 80); setTimeout(size, 500); addEventListener('resize', function () { setTimeout(size, 120); }); });
 })();
