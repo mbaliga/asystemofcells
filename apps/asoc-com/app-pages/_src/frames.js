@@ -1,6 +1,6 @@
 import { $$ } from './lib.js';
 /* The app's own code runs in a frame of its own. It loads as you come near and is let go when you are far away. */
-export const FULL = ['runout', 'liftoff', 'odyssey', 'argonautica', 'picture-this', 'clackpad'];
+export const FULL = ['runout', 'liftoff', 'odyssey', 'argonautica', 'picture-this', 'clackpad', 'clavis', 'bocal', 'crocodyl'];
 const HOUR = [['Dawn', 'dawn'], ['Noon', 'noon'], ['Golden', 'golden'], ['Dusk', 'dusk'], ['Night', 'night']];
 const SKY = ['Weather', 'wxRow', [['Clear', 'clear'], ['Rain', 'rain'], ['Storm', 'storm'], ['Fog', 'fog']], 0];
 const SOUND = ['Sound', 'sndRow', [['Off', '0'], ['On', '1']], 0];
