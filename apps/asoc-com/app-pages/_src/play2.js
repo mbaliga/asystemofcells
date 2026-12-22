@@ -25,7 +25,7 @@ P.ebbflow = (el, A) => {
       for (let i = 0; i < n; i++) { const cur = i === day; if (cur) continue; x.strokeStyle = al(A.k, .1 + .12 * (i / n)); x.lineWidth = 1; x.beginPath(); for (let j = 0; j <= 70; j++) x.lineTo(j / 70 * w, Y(f(i, j / 70) + .006 * Math.sin(t + i + j * .2))); x.stroke(); }
       let out = 0, ox = 0, oy = 0; x.lineWidth = 3.4; for (let j = 0; j < 70; j++) { const y0 = f(day, j / 70), y1 = f(day, (j + 1) / 70), e = Math.max(0, Math.abs(y0 - m[j]) - s[j]); if (e > out) { out = e; ox = j / 70 * w; oy = Y(y0); } x.strokeStyle = mix(A.k, '#FFB35C', e * 14); x.beginPath(); x.moveTo(j / 70 * w, Y(y0)); x.lineTo((j + 1) / 70 * w, Y(y1)); x.stroke(); }
       if (out > .03 && day > 5) { x.strokeStyle = '#FFB35C'; x.lineWidth = 2; x.beginPath(); x.arc(ox, oy, 18 + Math.sin(t * 2) * 2, 0, TAU); x.stroke(); }
-      for (let i = 0; i < 30; i++) { x.fillStyle = i === day ? A.a : al(A.k, i < n ? .6 : .2); x.beginPath(); x.arc((i + .5) / 30 * w, h - 44, i === day ? 7 : 2.6, 0, TAU); x.fill(); } txt(x, `Day ${day + 1}. ` + (day < 6 ? 'Too early to say much.' : out > .03 ? 'This one left your usual range.' : 'Inside your usual range.'), 2, h - 13, 17, A.k); } }; });
+      for (let i = 0; i < 30; i++) { x.fillStyle = i === day ? A.a : al(A.k, i < n ? .6 : .2); x.beginPath(); x.arc((i + .5) / 30 * w, h - 44, i === day ? 7 : 2.6, 0, TAU); x.fill(); } txt(x, `${w < 560 ? 'Day' : 'Heart rate, day'} ${day + 1} of 30. ` + (day < 6 ? 'Too early to say much.' : out > .03 ? 'This one left your usual range.' : 'Inside your usual range.'), 2, h - 13, 17, A.k); } }; });
 };
 
 const ship = (x, X, Y, k, o) => { x.save(); x.translate(X, Y); x.scale(k, k); x.rotate(o.tilt || 0); const H = o.hull, D = o.dark;

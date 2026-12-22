@@ -1,11 +1,13 @@
 import { $, $$, clamp } from './lib.js';
 import { APPS, HUB } from '../plan/data.js';
-import { P } from './play2.js';
+import { P } from './play3.js';
+import { FULL, FRAMES, frame } from './frames.js';
 const main = $('main'), list = $('.list');
 APPS.forEach((A, i) => {
   const s = document.createElement('section'); s.id = A.s; s.className = 'app' + (A.light ? ' li' : ''); s.style.cssText = `--g:${A.g};--k:${A.k};--a:${A.a}`;
-  s.innerHTML = `<div class="live ${A.s}"></div><div class="say"><p class="n"><img src="logos/${A.s}.webp" alt="" width="34" height="34" loading="lazy">${A.n}</p><h2>${A.h}</h2><p class="try">${A.try}</p>${A.done ? '<a class="go" href="#open">Open the finished page</a>' : ''}<p class="best"><b>Best page today: ${A.best[0]}.</b> ${A.best[1]}</p><details><summary>The page, section by section</summary><ol>${A.beats.map(([t, b]) => `<li><b>${t}:</b> ${b}</li>`).join('')}</ol></details></div>`;
-  main.append(s); const live = $('.live', s); if (A.done) live.innerHTML = '<a href="#open" aria-label="Open the Runout page"><img src="plan/runout.webp" alt="The Runout page, a record under a tonearm"></a>'; else { try { P[A.s](live, A); } catch (e) { console.error(A.s, e); } }
+  const touch = matchMedia('(pointer:coarse)').matches, hd = (touch && A.ht) || A.h, tr = (touch && A.tryt) || A.try; if (FULL.includes(A.s)) s.classList.add('full');
+  s.innerHTML = `<div class="live ${A.s}"></div><div class="say"><p class="n"><img src="logos/${A.s}.webp" alt="" width="34" height="34" loading="lazy">${A.n}</p><h2>${hd}</h2><p class="try">${tr}</p>${A.done ? '<a class="go" href="#open">Open the finished page</a>' : ''}<div class="more"><p class="best"><b>Best page today: ${A.best[0]}.</b> ${A.best[1]}</p><details><summary>The page, section by section</summary><ol>${A.beats.map(([t, b]) => `<li><b>${t}:</b> ${b}</li>`).join('')}</ol></details>${A.credit ? `<p class="cr">${A.credit}</p>` : ''}</div></div>`;
+  main.append(s); const live = $('.live', s); try { if (FRAMES[A.s]) frame(live, A); else P[A.s](live, A); } catch (e) { console.error(A.s, e); }
   const a = document.createElement('a'); a.href = '#' + A.s; a.innerHTML = `<img src="logos/${A.s}.webp" alt="" width="40" height="40">${A.n}`; list.append(a);
 });
 const hub = $('.hub'); HUB.forEach(([s, n, t]) => { hub.insertAdjacentHTML('beforeend', `<p><img src="logos/${s}.webp" alt="" width="44" height="44"><span><b>${n}</b> ${t}</span></p>`); });
