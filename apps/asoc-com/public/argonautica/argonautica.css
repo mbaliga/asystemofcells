@@ -14,7 +14,7 @@ picture{display:contents}
 .still{object-fit:cover;opacity:0;transition:opacity .7s}.still.on{opacity:1}
 .frame{z-index:2;opacity:0;transition:opacity .8s}.live .frame{opacity:1}
 .live .world .still{opacity:0;transition-delay:.9s}
-.t-still{display:none}.still .t-live{display:none}.still .t-still{display:inline}
+.t-still{display:none}.posters .t-live{display:none}.posters .t-still{display:inline}
 .touch{position:absolute;inset:0;touch-action:pan-y;cursor:grab}.touch.free{touch-action:none;cursor:grabbing}
 
 .paper{position:absolute;left:0;right:0;bottom:0;height:var(--cut);--p:inherit}

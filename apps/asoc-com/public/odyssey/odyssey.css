@@ -16,7 +16,7 @@ picture{display:contents}
 .still{object-fit:cover;opacity:0;transition:opacity .7s}.still.on{opacity:1}
 .frame{z-index:2;opacity:0;transition:opacity .8s}.live .frame{opacity:1}
 .live .still{opacity:0;transition-delay:.9s}
-.t-still,.live .t-live{display:none}.live .t-live,.t-live{display:inline}.still .t-live{display:none}.still .t-still{display:inline}
+.t-still,.live .t-live{display:none}.live .t-live,.t-live{display:inline}.posters .t-live{display:none}.posters .t-still{display:inline}
 .touch{position:absolute;inset:0;touch-action:pan-y;cursor:grab}.touch.free{touch-action:none;cursor:grabbing}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgb(10 26 36/.94) 0,rgb(10 26 36/.86) 22%,rgb(10 26 36/.5) 38%,rgb(10 26 36/0) 54%)}
 

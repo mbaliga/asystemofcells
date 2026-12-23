@@ -4,7 +4,7 @@ export function voyage({ S, state, slug, poster, X = {}, onScene = () => {}, onT
   chrome();
   const root = $('.voy'), hold = $('.hold', root), world = $('.world', root), box = $('.frame', root), caps = $$('.c', root), shade = $('.shade', root), touch = $('.touch', root), helm = $('.helm', root), body = $('.body', root), ui = $('.ui', root), marks = $$('.marks a', root), html = document.documentElement;
   const sum = S.reduce((a, s) => a + s.len, 0); let acc = 0; S.forEach((s) => { s.a = acc / sum; acc += s.len; s.b = acc / sum; }); root.style.height = `calc(${sum * 100}svh + 100svh)`;
-  let fr = null, live = false, gone = stills, wide = innerWidth > 860 || innerWidth / innerHeight > 1.15, now = -1, u = 0, inside = true, free = false, tau = 0, last = '', off = { az: 0, pitch: 0 }, pe = 0, raf = 0;
+  let fr = null, live = false, gone = stills || html.classList.contains('posters'), wide = innerWidth > 860 || innerWidth / innerHeight > 1.15, now = -1, u = 0, inside = true, free = false, tau = 0, last = '', off = { az: 0, pitch: 0 }, pe = 0, raf = 0;
   const send = (o) => { if (live) fr.contentWindow.postMessage({ set: o }, '*'); };
 
   /* ---------- posters: two sheets that change places ---------- */
@@ -23,7 +23,7 @@ export function voyage({ S, state, slug, poster, X = {}, onScene = () => {}, onT
     if (fr || gone || !inside) return; fr = document.createElement('iframe'); fr.title = `${slug === 'odyssey' ? 'Odyssey' : 'Argonautica'} wallpaper, running`; fr.tabIndex = -1; fr.setAttribute('allow', 'autoplay'); fr.src = `../live/${slug}/index.html`; box.append(fr);
     setTimeout(() => { if (!live) drop(); }, 12000);
   }
-  function drop() { gone = true; live = false; if (fr) { fr.remove(); fr = null; } html.classList.remove('live'); html.classList.add('still'); if (helm) helm.hidden = true; shown = pshown = ''; still(); }
+  function drop() { gone = true; live = false; if (fr) { fr.remove(); fr = null; } html.classList.remove('live'); html.classList.add('posters'); if (helm) helm.hidden = true; shown = pshown = ''; still(); }
   addEventListener('message', (e) => {
     if (!fr || e.source !== fr.contentWindow || !e.data || e.data.live !== slug) return; const d = e.data;
     if (d.shown) { if (!d.gl) { drop(); return; } if (live) return; live = true; last = ''; if (RM.matches) send({ still: 1 }); if (Object.keys(send0).length) send(send0); go(true); setTimeout(() => { html.classList.add('live'); if (helm) helm.hidden = false; }, 250); }
@@ -61,7 +61,7 @@ export function voyage({ S, state, slug, poster, X = {}, onScene = () => {}, onT
   const up = () => { if (!d0) return; if (!d0.m && performance.now() - d0.t < 350) { setFree(!free); last = ''; go(); } d0 = null; }; addEventListener('pointerup', up); addEventListener('pointercancel', () => { d0 = null; });
   if (helm) { helm.addEventListener('click', () => { setFree(!free); last = ''; go(); }); helm.addEventListener('keydown', (e) => { const k = { ArrowLeft: [-9, 0], ArrowRight: [9, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key]; if (!k) return; e.preventDefault(); if (!free) setFree(true); tau = .25; off.az += k[0]; off.pitch = clamp(off.pitch + k[1], -30, 45); last = ''; go(); }); }
 
-  if (stills) html.classList.add('still');
+  if (gone) html.classList.add('posters');
   const jump = (id, smooth, f = .4) => { const s = S.find((q) => '#' + q.id === id); if (!s) return false; scrollTo({ top: root.offsetTop + (s.a + (s.b - s.a) * (s.id === S[0].id ? 0 : f)) * (root.offsetHeight - innerHeight), behavior: smooth && !RM.matches ? 'smooth' : 'auto' }); return true; };
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a && jump(a.hash, a.dataset.smooth !== undefined)) { e.preventDefault(); history.replaceState(null, '', a.hash); } });
   addEventListener('hashchange', () => jump(location.hash));

@@ -32,6 +32,8 @@ img,svg,canvas{display:block}
 .i>span{position:absolute;z-index:20;left:50%;bottom:calc(100% + 12px);width:min(290px,76vw);translate:-50% 0;background:var(--k);color:var(--g);font:400 15px/1.45 var(--text);padding:14px 16px;border-radius:14px;opacity:0;visibility:hidden;transition:opacity .15s}
 .i>button[aria-expanded=true]+span{opacity:1;visibility:visible}
 
+/* said out loud where a piece shows something the app cannot do yet */
+.first{display:block;margin-top:.6em;font-size:.84em;line-height:1.4;opacity:.78}
 .pin{position:relative}
 .pin>.hold{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 
