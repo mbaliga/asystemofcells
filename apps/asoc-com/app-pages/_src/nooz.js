@@ -128,7 +128,7 @@ function tick() {
   let p, on; [p, on] = prog(lens); if (on) doLens(p); [p, on] = prog(fram); if (on) doFram(p); [p, on] = prog(ton); if (on) doTon(p);
   const r = loomSec.getBoundingClientRect(), h = innerHeight; band.hidden = r.top < h - bandH - 1; loomHold.style.opacity = sm(.35, .06, clamp(r.top / h));
   if (r.top <= 0 && r.bottom > h) { const q = clamp(-r.top / (r.height - h)), B = L.bands, ord = TOPICS.map(([k]) => k).filter((k) => B.some((b) => b.key === k)), st = q < .2 || q > .92 ? -1 : Math.min(ord.length - 1, Math.floor((q - .2) / .72 * ord.length)); if (st !== step) { step = st; const k = st < 0 ? null : ord[st]; if (k !== sel) choose(k || sel); } } else if (sel && r.top > 0) { step = -1; choose(sel); }
-  const f = $('.frame').getBoundingClientRect(); $('.bar').classList.toggle('off', lift.hidden && f.top < 60 && f.bottom > 60);
+  const f = $('.frame').getBoundingClientRect(); $('.bar').classList.toggle('down', scrollY > 24); $('.bar').classList.toggle('off', lift.hidden && f.top < 60 && f.bottom > 60);
 }
 addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { const s = e.target.closest && e.target.closest('.st'); hover = s ? items[+s.dataset.i] : null; hoverAt = performance.now(); } }, { passive: true });
 function clock() {
