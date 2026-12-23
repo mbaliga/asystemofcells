@@ -4,10 +4,11 @@ import ToolHead from '../components/ToolHead.astro'
 import PlaceLine from '../components/PlaceLine.astro'
 import { L } from '../lib/site.js'
 import '../styles/architects.css'
+import '../styles/sheet.css'
 const related = [{ label: 'All tools for architects', href: L('tools.architects') }, { label: 'Massing and heat', href: L('tools.massing') }, { label: 'Commission a project', href: L('work.commission') }]
 ---
 <ToolsLayout title="Sun path and shadows" description="Drag the sun and see the shadow move: a sun-path diagram and a shadow study for any site, day and hour, with the hours of sun each side gets. Free, in your browser." crumb={[{ label: 'For architects', href: L('tools.architects') }, { label: 'Sun path and shadows' }]} related={related} tool>
-  <div class="at" id="sn">
+  <div class="at sh" id="sn">
     <ToolHead title="Sun path and shadows">
       <p><b>The sun.</b> NOAA's solar position method, good to a few hundredths of a degree between 1950 and 2050. Times are clock times at the place. Sunrise and sunset allow for the bending of light near the horizon, as almanacs do.</p>
       <p><b>The diagram.</b> Stereographic, north up. The middle is straight overhead and the rim is the horizon. The tinted band is every part of the sky the sun reaches in a year.</p>
@@ -15,50 +16,60 @@ const related = [{ label: 'All tools for architects', href: L('tools.architects'
       <p><b>Hours of sun.</b> Counted every half hour on each small patch of a face, other blocks taken into account. Clouds are not.</p>
     </ToolHead>
 
-    <div class="mx-grid sn-grid">
-      <section class="mx-stage" aria-label="The site">
+    <div class="sh-bar">
+      <PlaceLine />
+      <div class="sh-when"><div id="months" aria-label="Month. Each bar is how high the noon sun climbs"></div><p class="sh-note">Bars: how high the noon sun climbs</p></div>
+      <div class="sh-clock">
+        <label class="cf"><span class="cf-l">Hour</span><input type="range" id="time" min="0" max="1430" step="10" value="930" data-cells data-format="time" /></label>
+        <label class="cf"><span class="cf-l">Day</span><input type="range" id="day" min="1" max="365" step="1" value="172" data-cells data-drag="1" /></label>
+      </div>
+    </div>
+
+    <div class="sh-lead sn-lead">
+      <figure class="sh-axo">
         <canvas id="view" tabindex="0" role="application" aria-label="The site, drawn in three dimensions" aria-describedby="keys"></canvas>
         <p id="keys" class="vh">Arrow keys move the chosen block, plus and minus change its height, square brackets turn it, N picks the next block, Delete removes it.</p>
-        <div class="mx-top">
-          <div class="cseg" id="show" role="group" aria-label="What the blocks show"><button type="button" data-v="plain">Plain</button><button type="button" data-v="hours">Hours of sun</button></div>
+        <figcaption><h2>Axonometric</h2><p>Drag the sun, a block or the ground.</p><div class="sh-key" id="key" hidden></div></figcaption>
+        <div class="sh-opts">
+          <div><div class="cseg" id="show" role="group" aria-label="What the blocks show"><button type="button" data-v="plain">Plain</button><button type="button" data-v="hours">Hours of sun</button></div></div>
           <label class="cf-tick"><input type="checkbox" id="range" /> Shadows from 9 to 15</label>
+          <div class="sh-acts" role="toolbar" aria-label="Blocks">
+            <button class="at-btn" id="addMass" type="button">Add block</button><button class="at-btn" id="copy" type="button">Copy</button><button class="at-btn" id="drop" type="button">Remove</button><button class="at-btn" id="undo" type="button">Undo</button><button class="at-btn" id="bring" type="button" hidden>Use my massing</button>
+          </div>
         </div>
-        <div class="mx-acts" role="toolbar" aria-label="Blocks">
-          <button class="at-btn" id="addMass" type="button">Add block</button><button class="at-btn" id="copy" type="button">Copy</button><button class="at-btn" id="drop" type="button">Remove</button><button class="at-btn" id="undo" type="button">Undo</button><button class="at-btn" id="bring" type="button" hidden>Use my massing</button>
-        </div>
-        <div class="mx-key" id="key" aria-hidden="true" hidden></div>
-      </section>
-      <section class="mx-read sn-read" aria-label="The sun">
-        <svg id="dome" viewBox="0 0 332 332" role="img" aria-label="Sun-path diagram, north up"></svg>
-        <div>
-          <p class="mx-big sn-now"><b id="alt">0</b>° up <span id="from"></span></p>
-          <p class="mx-line" id="nowSay" role="status"></p>
-        </div>
-        <dl class="mx-facts" id="day4"></dl>
+      </figure>
+      <div class="sh-side">
+        <section aria-label="The sun">
+          <h2>Sun above the horizon</h2>
+          <p class="sh-big"><b id="alt">0°</b><span id="from" class="u"></span></p>
+          <p class="sh-say" id="nowSay" role="status"></p>
+        </section>
+        <figure class="sn-dome"><svg id="dome" viewBox="0 0 460 460" role="img" aria-label="Sun-path diagram, north up"></svg><figcaption><h2>Sun path</h2><p>The middle is overhead, the rim is the horizon.</p></figcaption></figure>
+      </div>
+    </div>
+
+    <div id="section" class="sh-section"></div>
+
+    <section class="sh-moves"><div class="sh-head"><h2>Shadow plans</h2><p id="studySay" class="sh-tag"></p><div class="cseg" id="jump" role="group" aria-label="Go to a day"><button type="button" data-v="172">Longest</button><button type="button" data-v="80">Equinox</button><button type="button" data-v="355">Shortest</button><button type="button" data-v="now">Today</button></div></div><div id="study" class="sh-frames"></div></section>
+
+    <div class="sh-two">
+      <figure><div id="sides"></div><figcaption><h2 id="sidesHead">Sun on each side</h2><p id="sidesSay"></p></figcaption></figure>
+      <section>
+        <h2>The day</h2>
+        <dl class="sh-facts" id="day4"></dl>
+        <p class="mx-row"><button class="at-btn" id="csv" type="button">Save the day (CSV)</button><button class="at-btn" id="svgOut" type="button">Save the diagram (SVG)</button><button class="at-btn" id="png" type="button">Save the picture</button></p>
       </section>
     </div>
 
-    <div class="mx-time">
-      <label class="cf"><span class="cf-l">Time</span><input type="range" id="time" min="0" max="1430" step="10" value="930" data-cells data-format="time" /></label>
-      <label class="cf"><span class="cf-l">Day</span><input type="range" id="day" min="1" max="365" step="1" value="172" data-cells data-drag="1" /></label>
-      <div class="cseg" id="jump" role="group" aria-label="Go to a day"><button type="button" data-v="172">Longest</button><button type="button" data-v="80">Equinox</button><button type="button" data-v="355">Shortest</button><button type="button" data-v="now">Today</button></div>
-      <div><p class="cf-l at-lab" id="moLab">Month, filled by how high the noon sun climbs</p><div id="months" aria-labelledby="moLab"></div></div>
-    </div>
-
-    <div class="mx-two sn-two">
-      <section><h2 id="sidesHead">When each side gets the sun</h2><div id="sides"></div><p class="mx-line" id="sidesSay"></p></section>
-      <section class="sn-set">
-        <div class="pl"><h2>Place</h2><PlaceLine /></div>
-        <div>
-          <h2 id="blockName">Block</h2>
-          <label class="cf"><span class="cf-l">Width</span><input type="range" id="bw" min="2" max="100" step="0.5" value="12" data-cells data-unit="m" /></label>
-          <label class="cf"><span class="cf-l">Depth</span><input type="range" id="bd" min="2" max="100" step="0.5" value="10" data-cells data-unit="m" /></label>
-          <label class="cf"><span class="cf-l">Height</span><input type="range" id="bh" min="1" max="120" step="0.5" value="9" data-cells data-unit="m" /></label>
-          <label class="cf"><span class="cf-l">Width runs along</span><input type="range" id="rot" min="0" max="359" step="1" value="0" data-cells="dial" /></label>
-        </div>
-      </section>
-    </div>
-    <p class="mx-row"><button class="at-btn" id="csv" type="button">Save the day (CSV)</button><button class="at-btn" id="svgOut" type="button">Save the diagram (SVG)</button><button class="at-btn" id="png" type="button">Save the picture (PNG)</button></p>
+    <section class="sh-moves">
+      <h2 id="blockName">Block</h2>
+      <div class="sh-spec">
+        <label class="cf"><span class="cf-l">Width</span><input type="range" id="bw" min="2" max="100" step="0.5" value="12" data-cells data-unit="m" /></label>
+        <label class="cf"><span class="cf-l">Depth</span><input type="range" id="bd" min="2" max="100" step="0.5" value="10" data-cells data-unit="m" /></label>
+        <label class="cf"><span class="cf-l">Height</span><input type="range" id="bh" min="1" max="120" step="0.5" value="9" data-cells data-unit="m" /></label>
+        <label class="cf"><span class="cf-l">Width runs along</span><input type="range" id="rot" min="0" max="359" step="1" value="0" data-cells="dial" /></label>
+      </div>
+    </section>
   </div>
 </ToolsLayout>
 <script>import '../scripts/arch/sun-ui.js'</script>

@@ -4,15 +4,16 @@ import { L } from '../lib/site.js'
 import { GROUPS } from '../lib/tools.js'
 import { picture } from '../lib/arch-art.js'
 import '../styles/architects.css'
+import '../styles/sheet.css'
 const tools = GROUPS.find((g) => g.key === 'architects').tools
 const related = [{ label: 'Architecture work', href: L('work.home') }, { label: 'Commission a project', href: L('work.commission') }, { label: 'Hyle Deco, a hairline face for drawings', href: L('house.fonts') }]
 ---
 <ToolsLayout title="Tools for architects" description="Free tools for architects that run in your browser: massing with sun and heat, sun path and shadows, wind, tropical tables and the Vastu grid. Nothing you enter is sent anywhere." crumb={[{ label: 'For architects' }]} related={related} tool>
-  <div class="at">
-    <h1>Tools for architects</h1>
-    <p class="tp-lede">They run in your browser. Nothing you draw or type is sent anywhere.</p>
+  <div class="at sh">
+    <header class="hub-head"><h1>Tools for architects</h1><p class="sh-say">They run in your browser. Nothing you draw or type is sent anywhere.</p></header>
     <ul class="hub">
       {tools.map((t) => (<li><a href={L(t.id)}><Fragment set:html={picture(t.id)} /><div><b>{t.name}</b><span>{t.line}</span></div></a></li>))}
     </ul>
   </div>
 </ToolsLayout>
+<script>import '../scripts/arch/hub-ui.js'</script>

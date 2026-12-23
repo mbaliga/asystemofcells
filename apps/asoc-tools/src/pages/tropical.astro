@@ -4,46 +4,47 @@ import ToolHead from '../components/ToolHead.astro'
 import PlaceLine from '../components/PlaceLine.astro'
 import { L } from '../lib/site.js'
 import '../styles/architects.css'
+import '../styles/sheet.css'
 const related = [{ label: 'All tools for architects', href: L('tools.architects') }, { label: 'Wind through a plan', href: L('tools.wind') }, { label: 'Commission a project', href: L('work.commission') }]
 ---
 <ToolsLayout title="Tropical tables" description="A year of climate for twenty Indian cities, what it asks of a building by the Mahoney tables, and the overhang and fins a window needs. Free, in your browser." crumb={[{ label: 'For architects', href: L('tools.architects') }, { label: 'Tropical tables' }]} related={related} tool>
-  <div class="at" id="tr">
+  <div class="at sh" id="tr">
     <ToolHead title="Tropical tables">
       <p><b>The method.</b> Koenigsberger, Ingersoll, Mayhew and Szokolay, <i>Manual of Tropical Housing and Building, Part 1</i>, 1974. Humidity groups, comfort limits and the six indicators follow its Tables 1 to 3. The short notes under each indicator are ours. The book's last two tables, which turn the counts into a layout, are not here yet.</p>
       <p><b>Temperatures.</b> Monthly averages of each day's high and low from the city's weather station, 1991 to 2020 for most (1981 to 2010 for Bengaluru, Pune and Visakhapatnam; Goa is Dabolim airport, period not given; Warangal uses Hyderabad's station), as listed by climatestotravel.com, with Chandigarh from the India Meteorological Department. Humidity and rain come from NASA POWER.</p>
       <p><b>The window.</b> Sun on the 21st of each month under a clear sky, read in the middle of each hour. The overhang sits level with the window head and runs the length of the wall; the fins are as tall as the wall. An hour counts as hot when the average day is warmer than the comfort limit.</p>
     </ToolHead>
-    <div class="at-bar tr-bar"><PlaceLine /><p class="tr-amt" id="amt" role="status"></p><button class="at-btn" id="reset" type="button" hidden>Back to the station's figures</button></div>
+    <div class="sh-bar tr-bar"><PlaceLine /><section aria-label="Average"><h2>Average over the year</h2><p class="sh-big"><b id="amt" role="status">0</b><span class="u">°C</span></p></section><p class="mx-row"><button class="at-btn" id="reset" type="button" hidden>Back to the station's figures</button></p></div>
 
-    <section class="tr-year" aria-label="The year">
+    <figure class="tr-year" aria-label="The year">
       <div id="chart"></div>
       <div id="nums" class="tr-nums"></div>
-    </section>
+      <figcaption><h2>The year</h2><p>Each bar runs from the coolest hour to the warmest. Pull its top or foot, or type below it.</p><div class="wd-key"><span class="sh-tag"><svg viewBox="0 0 44 22" width="44" height="22" aria-hidden="true"><rect x=".8" y=".8" width="42.4" height="20.4" fill="url(#h-glass)" class="bit" /></svg><span>TOO HOT</span></span><span class="sh-tag"><svg viewBox="0 0 44 22" width="44" height="22" aria-hidden="true"><rect x=".8" y=".8" width="42.4" height="20.4" fill="url(#k-solid)" class="bit" /></svg><span>TOO COLD</span></span></div></figcaption>
+    </figure>
 
-    <section class="tr-ind">
-      <h2>What the year asks for</h2>
-      <div id="inds"></div>
-    </section>
+    <section class="sh-moves"><h2>What the year asks for</h2><ul id="inds" class="tr-six"></ul></section>
 
-    <section class="tr-win">
-      <h2>Shade for a window</h2>
-      <div class="tr-shade">
-        <svg id="sect" viewBox="0 0 440 400" role="img" aria-label="The window in section and in plan"></svg>
-        <div>
-          <p class="at-small">Hot sun kept off the glass</p>
-          <p class="mx-big"><b id="kept">0</b>%</p>
-          <p class="mx-line" id="winSay" role="status"></p>
+    <div class="sh-lead tr-lead">
+      <figure class="tr-shade"><div><svg id="sect" viewBox="0 0 800 430" role="img" aria-label="The window in section and from above"></svg></div><figcaption><h2>Shade for a window</h2><p>Pull the overhang or a fin.</p></figcaption></figure>
+      <div class="sh-side">
+        <section aria-label="What it comes to">
+          <h2>Hot sun kept off the glass</h2>
+          <p class="sh-big"><b id="kept">0</b></p>
+          <p class="sh-say" id="winSay" role="status"></p>
           <p class="mx-row"><button class="at-btn" id="use" type="button" hidden></button></p>
-          <div class="tr-ctl">
-            <label class="cf"><span class="cf-l">Wall looks to</span><input type="range" id="wall" min="0" max="359" step="1" value="180" data-cells="dial" /></label>
-            <label class="cf"><span class="cf-l">Overhang</span><input type="range" id="out" min="0" max="3" step="0.05" value="0.6" data-cells data-unit="m" /></label>
-            <label class="cf"><span class="cf-l">Side fins</span><input type="range" id="fin" min="0" max="2" step="0.05" value="0" data-cells data-unit="m" /></label>
-            <div class="tr-wh"><label class="cf-line"><span class="cf-l">Window height, m</span><input id="winh" type="number" min="0.3" max="6" step="0.05" value="1.2" data-scrub /></label><label class="cf-line"><span class="cf-l">Window width, m</span><input id="winw" type="number" min="0.3" max="12" step="0.05" value="1.5" data-scrub /></label></div>
-          </div>
-        </div>
+        </section>
+        <label class="cf"><span class="cf-l">Wall looks to</span><input type="range" id="wall" min="0" max="359" step="1" value="180" data-cells="dial" /></label>
       </div>
-      <div class="tr-mat"><div id="matrix"></div><p class="tr-key" id="mkey"></p></div>
+    </div>
+
+    <section class="sh-spec tr-ctl" aria-label="The window">
+      <label class="cf"><span class="cf-l">Overhang</span><input type="range" id="out" min="0" max="3" step="0.05" value="0.6" data-cells data-unit="m" /></label>
+      <label class="cf"><span class="cf-l">Side fins</span><input type="range" id="fin" min="0" max="2" step="0.05" value="0" data-cells data-unit="m" /></label>
+      <label class="cf"><span class="cf-l">Window height</span><input type="range" id="winh" min="0.3" max="4" step="0.05" value="1.2" data-cells data-unit="m" /></label>
+      <label class="cf"><span class="cf-l">Window width</span><input type="range" id="winw" min="0.3" max="6" step="0.05" value="1.5" data-cells data-unit="m" /></label>
     </section>
+
+    <figure class="tr-mat"><div id="matrix"></div><figcaption><h2>Sun on this window</h2><p>Press an hour to draw it above.</p><div class="wd-key" id="mkey"></div></figcaption></figure>
     <p class="mx-row"><button class="at-btn" id="csv" type="button">Save the year (CSV)</button><button class="at-btn" id="svgOut" type="button">Save the window (SVG)</button><button class="at-btn" id="print" type="button">Print</button></p>
   </div>
 </ToolsLayout>

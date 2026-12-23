@@ -4,40 +4,42 @@ import ToolHead from '../components/ToolHead.astro'
 import PlaceLine from '../components/PlaceLine.astro'
 import { L } from '../lib/site.js'
 import '../styles/architects.css'
+import '../styles/sheet.css'
 const related = [{ label: 'All tools for architects', href: L('tools.architects') }, { label: 'Tropical tables', href: L('tools.tropical') }, { label: 'Commission a project', href: L('work.commission') }]
 ---
 <ToolsLayout title="Wind through a plan" description="Ten years of wind for twenty Indian cities around your plan. Turn the plan, open its walls, and see how many hours the air can cross it. Free, in your browser." crumb={[{ label: 'For architects', href: L('tools.architects') }, { label: 'Wind through a plan' }]} related={related} tool>
-  <div class="at" id="wd">
+  <div class="at sh" id="wd">
     <ToolHead title="Wind through a plan">
       <p><b>The wind.</b> Hourly wind 10 m above open ground, 2015 to 2024, from NASA POWER. Each petal points to where the wind comes from, and its length is the share of hours. Petals start at 2 m/s; anything slower counts as calm.</p>
       <p><b>The site matters.</b> The figures describe a wide area. Trees, neighbours and hills near you will turn and slow the wind.</p>
       <p><b>Crossing.</b> A wall faces the wind when it looks within 67.5° of it, and faces away beyond 112.5°. Air crosses when one open wall faces the wind and another faces away. This is a reading of the rose, not a simulation of the flow.</p>
     </ToolHead>
-    <div class="mx-grid wd-grid">
-      <section class="wd-fig" aria-label="The wind around your plan">
-        <svg id="rose" viewBox="0 0 640 640" role="group" aria-label="Wind rose with your plan in the middle"></svg>
-        <div class="wd-key" id="bands" aria-label="Wind speed"></div>
-      </section>
-      <section class="mx-read" aria-label="What it comes to">
-        <div>
-          <p class="at-small">Air can cross the plan</p>
-          <p class="mx-big"><b id="share">0</b>% <span>of hours</span></p>
-          <p class="mx-line" id="say" role="status"></p>
+    <div class="sh-bar wd-bar">
+      <PlaceLine />
+      <div class="sh-when"><div id="months" aria-label="Month. Each bar is the average wind speed"></div><p class="sh-note">Bars: average wind speed</p></div>
+      <div><div class="cseg" id="season" role="group" aria-label="Season"><button type="button" data-v="year">Year</button><button type="button" data-v="summer">Summer</button><button type="button" data-v="monsoon">Monsoon</button><button type="button" data-v="after">After it</button><button type="button" data-v="winter">Winter</button></div></div>
+    </div>
+
+    <div class="sh-lead wd-lead">
+      <figure class="wd-rose">
+        <svg id="rose" viewBox="0 0 720 720" role="group" aria-label="Wind rose with your plan in the middle"></svg>
+        <figcaption><h2>Wind rose</h2><p>Turn the plan. Press a wall to open or shut it.</p><div class="wd-key" id="bands" aria-label="Wind speed"></div></figcaption>
+      </figure>
+      <div class="sh-side">
+        <section aria-label="What it comes to">
+          <h2>Air can cross the plan</h2>
+          <p class="sh-big"><b id="share">0</b><span class="u">OF HOURS</span></p>
+          <p class="sh-say" id="say" role="status"></p>
           <p class="mx-row"><button class="at-btn" id="turnBest" type="button">Turn it for the most wind</button></p>
-        </div>
-        <div><h2>Which way to turn it</h2><div id="turn"></div></div>
-        <div><h2>The walls</h2><ul id="walls" class="wd-walls"></ul></div>
-      </section>
+        </section>
+        <figure><div id="turn"></div><figcaption><h2>Every turn</h2><p>Share of hours, by where the front looks.</p></figcaption></figure>
+        <label class="cf"><span class="cf-l">Front looks to</span><input type="range" id="rot" min="0" max="359" step="1" value="180" data-cells="dial" /></label>
+      </div>
     </div>
-    <div class="mx-time wd-time">
-      <div><p class="cf-l at-lab">Season</p><div class="cseg" id="season" role="group" aria-label="Season"><button type="button" data-v="year">Whole year</button><button type="button" data-v="summer">Summer</button><button type="button" data-v="monsoon">Monsoon</button><button type="button" data-v="after">After it</button><button type="button" data-v="winter">Winter</button></div></div>
-      <div><p class="cf-l at-lab" id="moLab">Or one month, filled by its average wind speed</p><div id="months" aria-labelledby="moLab"></div></div>
-    </div>
-    <div class="mx-set wd-set">
-      <section><h2>Place</h2><PlaceLine /></section>
-      <section><h2>The plan</h2><label class="cf"><span class="cf-l">Front looks to</span><input type="range" id="rot" min="0" max="359" step="1" value="180" data-cells="dial" /></label></section>
-      <section><h2>The wind here</h2><dl id="facts" class="mx-facts"></dl><p class="mx-row"><button class="at-btn" id="svgOut" type="button">Save the rose (SVG)</button><button class="at-btn" id="csv" type="button">Save the figures (CSV)</button></p></section>
-    </div>
+
+    <section class="sh-moves"><h2>Hours each wall faces the wind</h2><ul id="walls" class="sh-four"></ul></section>
+
+    <section class="wd-here"><h2>The wind here</h2><dl id="facts" class="sh-facts"></dl><p class="mx-row"><button class="at-btn" id="svgOut" type="button">Save the rose (SVG)</button><button class="at-btn" id="csv" type="button">Save the figures (CSV)</button></p></section>
   </div>
 </ToolsLayout>
 <script>import '../scripts/arch/wind-ui.js'</script>

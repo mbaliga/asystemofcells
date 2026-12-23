@@ -45,6 +45,8 @@ export class SheetStage extends Stage {
     const g = this.g, k = this.k, o = this.o, bs = settle(o.blocks()), c = (this.k3 = this.cam()), sun = o.sun(), sel = o.selected(), plan = o.plan
     g.setTransform(this.r, 0, 0, this.r, 0, 0); g.clearRect(0, 0, this.W, this.Hh); g.lineJoin = 'round'; g.lineCap = 'butt'; this.hot = []
     const up = sun?.now && sun.now[2] > 0.02
+    // the shadows of a working day, laid over each other as outlines: where they gather, the ground is dark for longest
+    for (const dir of sun?.range || []) for (const b of bs) { const s = shadow(b, dir); if (s) { this.poly(s.map((q) => { const d = Math.hypot(q[0], q[1]), m = this.R * 2.4; return this.p([...(d > m ? [q[0] * m / d, q[1] * m / d] : q), 0]) }), true); g.fillStyle = k.ink; g.globalAlpha = 0.09; g.fill(); g.globalAlpha = 1; g.lineWidth = PEN.hair; g.strokeStyle = k.ink; g.stroke() } }
     if (up) {
       g.save(); g.beginPath(); const far = this.R * 2.4, cut = (q) => { const d = Math.hypot(q[0], q[1]); return d > far ? [q[0] * far / d, q[1] * far / d] : q }
       for (const b of bs) { const s = shadow(b, sun.now); if (s) { s.map((q) => this.p([...cut(q), 0])).forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath() } }
@@ -55,6 +57,7 @@ export class SheetStage extends Stage {
       if (!sun) return; let last = null; g.beginPath(); for (const s of sun.path) { if (s.dir[2] < 0) { last = null; continue } const q = sky(s.dir); if (last && front(s.dir) === want) { g.moveTo(...last); g.lineTo(...q) } last = q } g.strokeStyle = k.ink; g.lineWidth = PEN.line; g.stroke()
       this.letters(15); for (const s of sun.path) { if (s.min % 60 || s.dir[2] < 0.01 || front(s.dir) !== want) continue; const q = sky(s.dir), m = this.p([0, 0, 0]), L = Math.hypot(q[0] - m[0], q[1] - m[1]) || 1, u = [(q[0] - m[0]) / L, (q[1] - m[1]) / L], big = s.min % 180 === 0; this.stroke([[q[0] - u[0] * (big ? 5 : 2.5), q[1] - u[1] * (big ? 5 : 2.5)], [q[0] + u[0] * (big ? 5 : 2.5), q[1] + u[1] * (big ? 5 : 2.5)]], big ? PEN.edge : PEN.line); const t = [q[0] + u[0] * 16, q[1] + u[1] * 14]; if (big && !this.bySun(t, sun)) this.say(String(s.min / 60), ...t) }
     }
+    for (const q of sun?.others || []) { g.beginPath(); let last = null; for (const s of q.path) { if (s.dir[2] < 0) { last = null; continue } const e = sky(s.dir); if (last) { g.moveTo(...last); g.lineTo(...e) } last = e } g.setLineDash([7, 5]); g.lineWidth = PEN.hair; g.strokeStyle = k.ink; g.stroke(); g.setLineDash([]) }
     if (plan) arc(true); else { arc(false); this.north(this.p([0, this.R * 0.98, 0]), 17) }
     if (up && !front(sun.now)) this.sunMark(sky(sun.now), sun)
     for (const b of this.order(bs)) this.block(b, sun, sel === b.id)
@@ -94,7 +97,7 @@ export class SheetStage extends Stage {
       if (cells) this.tissue(f, P, cells); else if (f.az != null && lit <= 0.02) this.engrave(f, P, () => 0.17, k.ink, 5.5)
       if (f.az != null && mass) {
         const n = Math.round(b.h / st), D = this.o.shade?.() || 0
-        if (b.h / n * c.S * c.ct > 5) for (let i = 1; i < n; i++) this.stroke([P(0, i * b.h / n), P(f.la, i * b.h / n)], PEN.hair)
+        if (this.o.floors !== false && b.h / n * c.S * c.ct > 5) for (let i = 1; i < n; i++) this.stroke([P(0, i * b.h / n), P(f.la, i * b.h / n)], PEN.hair)
         if (D > 0.05 && b.h / n * c.S * c.ct > 7) for (let i = 1; i <= n; i++) { const t = i * b.h / n, O = (s) => this.p([f.o[0] + f.a[0] * s + f.n[0] * D, f.o[1] + f.a[1] * s + f.n[1] * D, f.o[2] + t]); this.poly([P(0, t), P(f.la, t), O(f.la), O(0)]); g.fillStyle = k.paper; g.fill(); g.lineWidth = PEN.line; g.strokeStyle = k.ink; g.stroke() }
       }
       this.stroke(q, PEN.edge, k.ink, true); this.hot.push({ kind: 'body', id: b.id, poly: q })
@@ -140,7 +143,7 @@ export class SheetStage extends Stage {
     this.stroke([[A[0] + e * 5, A[1]], [x + e * 6, A[1]]], PEN.hair); this.stroke([[B[0] + e * 5, B[1]], [x + e * 6, B[1]]], PEN.hair); this.stroke([[x, A[1] + 6], [x, B[1] - 6]], PEN.line)
     for (const q of [A[1], B[1]]) this.stroke([[x - 4, q + 4], [x + 4, q - 4]], PEN.outline - 0.4)
     this.letters(16); this.say(b.h.toFixed(1), x, (A[1] + B[1]) / 2, { turn: -Math.PI / 2 })
-    if (b.kind === 'mass') { const n = Math.round(b.h / (this.o.storey?.() || 3)); this.say(`${n} floor${n > 1 ? 's' : ''}`, x + e * 12, B[1] - 14, { at: e > 0 ? 'left' : 'right' }) }
+    if (b.kind === 'mass' && this.o.floors !== false) { const n = Math.round(b.h / (this.o.storey?.() || 3)); this.say(`${n} floor${n > 1 ? 's' : ''}`, x + e * 12, B[1] - 14, { at: e > 0 ? 'left' : 'right' }) }
   }
   handles(b) {
     const g = this.g, k = this.k, c = this.k3, plan = this.o.plan, z = b.z || 0

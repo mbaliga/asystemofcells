@@ -5,6 +5,7 @@ import * as H from './heat.js'
 import * as M from './mass.js'
 import { SheetStage } from './sheet-stage.js'
 import { patterns, letter, write } from './pen.js'
+import { year12 } from './sheet.js'
 import { section, inflow, buildup, sketch } from './massing-draw.js'
 
 patterns()
@@ -186,13 +187,6 @@ const change = () => { work(false); form(); after(); stage.fit() }
 function step(from, to) { if (!from.length) return; to.push(slim()); S = read(from.pop()); mark = slim(); work(false); form(); $('undo').disabled = !past.length; $('redo').disabled = !next.length; stage.fit(); keepSoon() }
 
 /** The year as twelve bars to pick from, each as tall as the cooling it needs. Same calls as the kit's months(). */
-function year12(id, fn) {
-  const box = $(id); box.classList.add('sh-year'); box.setAttribute('role', 'radiogroup'); let on = 0
-  const all = MON.map((m, i) => { const b = el('button', '', box); b.type = 'button'; b.setAttribute('role', 'radio'); const bar = el('i', '', b); el('span', '', b, m.toUpperCase()); b.addEventListener('click', () => pick(i, true)); return { b, bar } })
-  const pick = (i, tell) => { on = (i + 12) % 12; all.forEach(({ b }, k) => { b.setAttribute('aria-checked', String(k === on)); b.tabIndex = k === on ? 0 : -1 }); if (tell) { all[on].b.focus(); fn(on) } }
-  box.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); pick(on + d, true) } })
-  return (m, levels, words) => { pick(m, false); all.forEach(({ b, bar }, i) => { bar.style.height = `${Math.max(2, (levels ? levels[i] : 0) * 100)}%`; b.setAttribute('aria-label', MONTHS[i] + (words ? `, ${words[i]}` : '')); b.title = words ? `${MONTHS[i]}: ${words[i]}` : MONTHS[i] }) }
-}
 // ---- controls ---------------------------------------------------------------------------------------------------------------
 const setLayer = seg('layer', (v) => { S.layer = v; gauge(); colour(); after() }), setSpan = seg('span', (v) => { S.span = v; gauge(); colour(); after() })
 const setKind = seg('kind', (v) => { S.kind = v; S.hi = S.lo = null; work(false); form(); after() })

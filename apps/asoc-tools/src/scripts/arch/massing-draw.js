@@ -12,6 +12,7 @@ export function crossing(b, y) { const c = corners(b), x = []; c.forEach((p, i) 
 /**
  * Section A-A: cut east to west through the chosen block, looking north. What is cut is solid, what stands behind is
  * line only. o: { blocks, y, sel, storey, wwr(side) , shade, sun: dir, min, inside, outside }
+ * plain: solids only, for a site with nothing known about what is inside.
  * Returns { grip: [x, y] | null, px } so the page can let the hand pull the roof up and down.
  */
 export function section(box, W, Hh, o) {
@@ -34,10 +35,14 @@ export function section(box, W, Hh, o) {
     svg('path', { d, class: 'ray' }, g)
   }
   for (const { b, x } of back.sort((a, c) => c.b.y - a.b.y)) { const z = b.z || 0; svg('rect', { x: X(x[0]), y: Y(z + b.h), width: (x[1] - x[0]) * k, height: b.h * k, class: 'beyond' }, s); if (b.kind === 'mass') { const n = Math.round(b.h / o.storey); let d = ''; for (let i = 1; i < n; i++) d += `M${X(x[0])},${Y(z + i * b.h / n)}H${X(x[1])}`; svg('path', { d, class: 'hair' }, s) } }
-  let grip = null
+  let grip = null; const level = (e, t, v) => { const lx = e + 9; svg('path', { d: `M${e + 3},${t}H${e + 58}`, class: 'dm' }, s); svg('path', { d: `M${lx + 5},${t}l-5,-7h10Z`, class: 'ink' }, s); letter(s, lx + 14, t - 5, `+${v.toFixed(1)}`, { halo: true }) }
   for (const { b, x } of cut) {
     const z = b.z || 0, a = X(x[0]), e = X(x[1]), t = Y(z + b.h), g0 = Y(z)
-    if (b.kind !== 'mass') { svg('rect', { x: a, y: t, width: e - a, height: g0 - t, class: 'cut near' }, s); continue }
+    if (b.kind !== 'mass' || o.plain) {
+      svg('rect', { x: a, y: t, width: e - a, height: g0 - t, class: 'cut near' }, s); if (!o.plain) continue
+      if (b.id === o.sel) grip = [(a + e) / 2, t]
+      level(e, t, z + b.h); continue
+    }
     svg('rect', { x: a, y: t, width: e - a, height: g0 - t, class: 'room' }, s)
     const n = Math.max(1, Math.round(b.h / o.storey)), fh = b.h / n * k, w = Math.max(3.4, 0.25 * k), sl = Math.max(2.4, 0.18 * k), D = o.shade * k; let solid = '', glass = ''
     for (let i = 0; i <= n; i++) solid += `M${a.toFixed(1)},${(g0 - i * fh - (i ? 0 : sl)).toFixed(1)}h${(e - a).toFixed(1)}v${(i === n ? sl * 1.5 : sl).toFixed(1)}h${(a - e).toFixed(1)}Z`
@@ -50,8 +55,7 @@ export function section(box, W, Hh, o) {
       grip = [(a + e) / 2, t]
       if (fh > 17 && e - a > 96) { const i = Math.max(0, Math.floor(n / 2)); letter(s, (a + e) / 2, g0 - (i + 0.5) * fh + 5.5 + sl / 2, `${fmt(o.inside, o.inside % 1 ? 1 : 0)} °C inside`, { at: 'middle', c: 'm', halo: true }) }
     }
-    // the level of each roof
-    const lx = e + 9; svg('path', { d: `M${e + 3},${t}H${e + 58}`, class: 'dm' }, s); svg('path', { d: `M${lx + 5},${t}l-5,-7h10Z`, class: 'ink' }, s); letter(s, lx + 14, t - 5, `+${(z + b.h).toFixed(1)}`, { halo: true })
+    level(e, t, z + b.h)
   }
   // people, for the size of it: stood wherever the ground is clear
   { const free = [], taken = [...cut.map((q) => q.x)]; for (const [a, e] of taken) for (const x of [a - 3, a - 4.2, e + 3.4, e + 9]) if (!taken.some(([p, q]) => x > p - 0.8 && x < q + 0.8) && Math.abs(X(x) - W / 2) < W / 2 - 12 && !free.some((f) => Math.abs(f - x) < 1)) free.push(x)
@@ -62,7 +66,8 @@ export function section(box, W, Hh, o) {
   letter(s, 24, gy + 29, W < 600 ? 'Section A-A' : 'Section A-A, looking north', { halo: true, c: 'on m' }); if (W >= 480) letter(s, bx - 16, gy + 29, `Scale 1:${scale}`, { halo: true, c: 'on', at: 'end' })
   for (let i = 0; i < m; i++) svg('rect', { x: bx + i * step * k, y: gy + 27, width: step * k, height: 5, class: i % 2 ? 'bar0' : 'bar1' }, s)
   for (let i = 0; i <= m; i += 2) letter(s, bx + i * step * k, gy + 20, i === m ? `${i * step} m` : String(i * step), { halo: true, c: 'on s', at: i === m ? 'end' : 'middle' })
-  letter(s, 24, 30, `${fmt(o.outside, 1)} °C outside`, { c: 'm', halo: true }); letter(s, 24, 52, sun ? `Sun ${Math.round(Math.asin(sun[2]) * 180 / Math.PI)}° up at ${clock(o.min)}` : `Sun down at ${clock(o.min)}`, { halo: true })
+  const up = sun ? `Sun ${Math.round(Math.asin(sun[2]) * 180 / Math.PI)}° up at ${clock(o.min)}` : `Sun down at ${clock(o.min)}`
+  if (o.plain) letter(s, 24, 30, up, { c: 'm', halo: true }); else { letter(s, 24, 30, `${fmt(o.outside, 1)} °C outside`, { c: 'm', halo: true }); letter(s, 24, 52, up, { halo: true }) }
   return { grip, px: k, s }
 }
 

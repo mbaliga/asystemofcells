@@ -3,35 +3,35 @@ import ToolsLayout from '../layouts/ToolsLayout.astro'
 import ToolHead from '../components/ToolHead.astro'
 import { L } from '../lib/site.js'
 import '../styles/architects.css'
+import '../styles/sheet.css'
 const related = [{ label: 'All tools for architects', href: L('tools.architects') }, { label: 'Architecture work', href: L('work.home') }, { label: 'Commission a project', href: L('work.commission') }]
 ---
 <ToolsLayout title="Vastu grid" description="Paint your rooms onto the Vastu Purusha Mandala and see what the tradition places where. Your plan stays in your browser." crumb={[{ label: 'For architects', href: L('tools.architects') }, { label: 'Vastu grid' }]} related={related} tool>
-  <div class="at" id="vs">
+  <div class="at sh" id="vs">
     <ToolHead title="Vastu grid">
       <p id="disclaimer"></p>
       <p><b>The grid.</b> Nine by nine, 81 padas, with eight directions, a finer ring of sixteen, and the Brahmasthan in the middle. The 32 cells of the edge are the padas an entrance can stand on, named from the north-east corner clockwise.</p>
       <p><b>The tables.</b> A practising architect's working set. The tradition differs from region to region and from text to text. This page repeats what these tables say and passes no verdict on a plan.</p>
       <p><b>Your plan.</b> The picture is read in your browser and never sent.</p>
     </ToolHead>
-    <div class="mx-grid vs-grid">
-      <section class="vs-fig" aria-label="Your plan">
-        <svg id="grid" viewBox="0 0 700 700" tabindex="0" role="application" aria-label="Nine by nine grid. Arrow keys move, Space paints the chosen room." aria-describedby="here"></svg>
-        <p id="here" class="mx-line vs-here" role="status"></p>
-      </section>
-      <section class="mx-read vs-read">
-        <div>
-          <h2>Pick a room, then paint it on</h2>
-          <div id="rooms" class="vs-rooms" role="radiogroup" aria-label="Room"></div>
-          <p class="mx-row"><button class="at-btn" id="undo" type="button">Undo</button><button class="at-btn" id="clear" type="button">Clear the grid</button></p>
-        </div>
-        <div><h2>What the tradition says</h2><p class="mx-line vs-sum" id="sum"></p><ul id="report" class="vs-report"></ul></div>
-        <p class="mx-row vs-out"><a class="at-btn vs-ask" id="ask" href={L('work.commission')}>Ask Madhav about this plan</a><button class="at-btn" id="print" type="button">Print</button><button class="at-btn" id="svgOut" type="button">Save the grid (SVG)</button></p>
-      </section>
+    <div class="sh-bar vs-bar">
+      <label class="cf"><span class="cf-l">North on your plan</span><input type="range" id="north" min="0" max="359" step="1" value="0" data-cells="dial" /></label>
+      <div><label class="at-btn vs-file"><span id="fileSay">Lay a plan underneath</span><input type="file" id="planfile" accept="image/*" /></label><label class="cf" id="fadeRow" hidden><span class="cf-l">Strength of the plan</span><input type="range" id="fade" min="10" max="100" step="5" value="60" data-cells data-unit="%" /></label></div>
+      <p class="mx-row"><button class="at-btn" id="undo" type="button">Undo</button><button class="at-btn" id="clear" type="button">Clear the plan</button></p>
     </div>
-    <div class="mx-set vs-set">
-      <section><label class="cf"><span class="cf-l">North on your plan</span><input type="range" id="north" min="0" max="359" step="1" value="0" data-cells="dial" /></label><p class="at-small">Turn it if the top of your plan is not north.</p></section>
-      <section><label class="at-btn vs-file"><span id="fileSay">Lay a plan underneath</span><input type="file" id="planfile" accept="image/*" /></label><label class="cf" id="fadeRow" hidden><span class="cf-l">Strength of the plan</span><input type="range" id="fade" min="10" max="100" step="5" value="60" data-cells data-unit="%" /></label></section>
+
+    <div class="sh-lead vs-lead">
+      <figure class="vs-fig" aria-label="Your plan">
+        <div><svg id="grid" viewBox="0 0 800 800" tabindex="0" role="application" aria-label="Nine by nine grid. Arrow keys move, Space paints the chosen room." aria-describedby="here"></svg></div>
+        <figcaption><h2>Your plan</h2><p>Paint the room in hand. Press the outer wall for the entrance.</p></figcaption>
+        <p id="here" class="sh-say vs-here" role="status"></p>
+      </figure>
+      <div class="sh-side vs-side">
+        <section><h2>Room in hand</h2><div id="rooms" class="vs-rooms" role="radiogroup" aria-label="Room"></div></section>
+        <section><h2>What the tradition says</h2><p class="sh-say vs-sum" id="sum"></p><ul id="report" class="vs-report"></ul></section>
+      </div>
     </div>
+    <p class="mx-row vs-out"><a class="at-btn vs-ask" id="ask" href={L('work.commission')}>Ask Madhav about this plan</a><button class="at-btn" id="svgOut" type="button">Save the plan (SVG)</button><button class="at-btn" id="print" type="button">Print</button></p>
   </div>
 </ToolsLayout>
 <script>import '../scripts/arch/vastu-ui.js'</script>
