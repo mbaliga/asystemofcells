@@ -46,7 +46,7 @@ export async function openFile(name, bytes, origin = 'dropped') {
   let kind = kindForExt(ext)
   if (kind === 'hex' && looksLikeText(head)) kind = 'text'
   const lines = [humanSize(bytes.length)]
-  if (sn) lines.push(keepName && sn.ext !== byName && CONTAINERS[sn.ext] ? `.${byName} file (${sn.label.replace(/ \(.*\)$/, '')} inside)` : sn.label)
+  if (sn) lines.push(keepName && sn.ext !== byName && CONTAINERS[sn.ext] ? `${byName.toUpperCase()} file (stored as a ${sn.label.replace(/ \(.*\)$/, '')})` : sn.label)
   if (sn && byName && !keepName && sn.ext !== byName && kindForExt(byName) !== kindForExt(sn.ext)) lines.push(`The name says .${byName}; the contents say ${sn.label}. Opened as the contents say.`)
   meta.textContent = lines.join(' · ')
   drop.hidden = true
