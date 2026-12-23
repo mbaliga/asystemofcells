@@ -63,3 +63,8 @@
 }
 /* Nooz keeps its own paper inks for the labels */
 .nooz-seg{--cseg-ink:var(--paper-ink-dim,#55555E);--cseg-ink-on:var(--paper-ink,#07070A);margin-left:auto!important;margin-right:auto!important}
+:is(.seg,.nooz-seg,.cseg)>button:disabled{opacity:.45;cursor:default;transform:none}
+:is(.seg,.nooz-seg,.cseg)>button:disabled:hover{border-color:var(--cseg-line)!important;color:var(--cseg-ink)!important}
+/* How to use it on a new page: <link rel="stylesheet" href="/kit/cells-seg.css"> and <script src="/kit/cells-seg.js" defer>,
+   then <div class="cseg" aria-label="What it chooses"><button class="active">One</button><button>Two</button></div>.
+   Mark the chosen button with .active (or aria-pressed="true"); add .cseg-dark on a dark page. */
