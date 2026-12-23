@@ -173,7 +173,7 @@ section.now{position:relative;background:var(--g)}
  :root{--pw:min(calc(100vw - 20px),460px);--ph:calc(100svh - 296px)}
  .bar nav,.bar .dev{display:none}.bar .go{padding:0 16px}
  .c,.c.L,.c.R,.c.hero{margin:66px 20px 0;width:auto;align-self:start;justify-self:stretch}
- .c h1,.c h2{font-size:clamp(28px,8.2vw,40px);margin-bottom:8px;padding-right:17vw}.c h1{font-size:clamp(38px,11.4vw,54px);padding-right:0}
+ .c h1,.c h2{font-size:clamp(28px,8.2vw,40px);margin-bottom:8px;padding-right:17vw}.c h1{font-size:clamp(33px,9.7vw,50px);padding-right:0}
  .c p{font-size:15.5px;line-height:1.35;max-width:none}
  .c .when{margin-top:8px;font-size:12.5px}.acts{margin-top:9px;gap:6px 8px}.act{font-size:14px;min-height:42px;padding:0 13px;box-shadow:3px 4px 0 rgb(26 10 18/.34)}.act[data-code]{font-size:12.5px}
  .c .tests{display:none}.pays,.count{margin-top:4px;min-height:0}.pays b,.count b{font-size:23px}.c .tests{font-size:13px;min-height:0}
