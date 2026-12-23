@@ -20,7 +20,7 @@ export function rose(s, now, way) {
   else letter(s, C, C - R0 - 50, 'No wind on file for this place', { at: 'middle', c: 'm' })
   svg('circle', { cx: C, cy: C, r: R1, class: 'outl' }, s); svg('circle', { cx: C, cy: C, r: R0, class: 'edge' }, s)
   if (now) for (let v = step; v <= most; v += step) { const q = at(11.25, R0 + v * k - (v === most ? 12 : 0)); letter(s, q[0], q[1] + 5, `${v}%`, { at: 'middle', c: 's', halo: true }) }
-  for (const [t, a] of [['N', 0], ['E', 90], ['S', 180], ['W', 270]]) { const q = at(a, R1 + 32); letter(s, q[0], q[1] + 9, t, { at: 'middle', c: 'l' }) }
+  for (const [t, a] of [['N', 0], ['E', 90], ['S', 180], ['W', 270]]) { const q = at(a, R1 + (a ? 32 : 40)); letter(s, q[0], q[1] + 9, t, { at: 'middle', c: 'l' }) }
   svg('path', { d: `M${C},${C - R1 - 13}l-6,-1l6,-12l6,12Z`, class: 'ink' }, s)
   return svg('g', { class: 'wd-plan' }, s)
 }

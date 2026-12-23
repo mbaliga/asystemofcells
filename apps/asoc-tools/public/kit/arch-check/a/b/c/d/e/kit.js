@@ -78,10 +78,10 @@ export function cell(x, y, w, h, s = 1, seed = 1) {
 }
 /** A drawing on its own, with the page's colours written into it, as an SVG file. */
 export function saveSvg(node, name) {
-  const c = node.cloneNode(true), from = [node, ...node.querySelectorAll('*')], to = [c, ...c.querySelectorAll('*')], P = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'font-family', 'font-size', 'font-weight', 'text-anchor']
+  const c = node.cloneNode(true), from = [node, ...node.querySelectorAll('*')], to = [c, ...c.querySelectorAll('*')], P = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'font-family', 'font-size', 'font-weight', 'letter-spacing', 'text-transform', 'text-anchor']
   from.forEach((e, i) => { const s = getComputedStyle(e); to[i].removeAttribute('class'); for (const p of P) { const v = s.getPropertyValue(p); if (v) to[i].setAttribute(p, v) } })
-  const used = new Set([...c.outerHTML.matchAll(/url\(["']?[^)"']*#(p-[\w-]+)/g)].map((m) => m[1]))
-  if (used.size) { const d = svg('defs', {}); for (const id of used) { const q = document.getElementById(id); if (!q) continue; const n = q.cloneNode(true), a = [...q.querySelectorAll('*')]; [...n.querySelectorAll('*')].forEach((e, i) => { const s = getComputedStyle(a[i]); e.removeAttribute('class'); for (const p of P.slice(0, 8)) { const v = s.getPropertyValue(p); if (v) e.setAttribute(p, v) } }); d.append(n) } c.prepend(d) }
+  const used = new Set([...c.outerHTML.matchAll(/url\((?:&quot;|["'])?[^)"'&]*#([\w-]+)/g)].map((m) => m[1]))
+  if (used.size) { const d = svg('defs', {}); for (const id of used) { const q = document.getElementById(id); if (!q || node.contains(q)) continue; const n = q.cloneNode(true), a = [...q.querySelectorAll('*')]; [...n.querySelectorAll('*')].forEach((e, i) => { const s = getComputedStyle(a[i]); e.removeAttribute('class'); for (const p of P.slice(0, 8)) { const v = s.getPropertyValue(p); if (v) e.setAttribute(p, v) } }); d.append(n) } c.prepend(d) }
   c.setAttribute('xmlns', NS); const t = `<?xml version="1.0" encoding="UTF-8"?>\n${new XMLSerializer().serializeToString(c)}`; save(name, t, 'image/svg+xml')
 }
 

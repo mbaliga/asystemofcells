@@ -13,7 +13,7 @@ export const nib = (px) => Math.max(0, 1 - 0.044 * px)
 export const track = (px) => (px < 22 ? 0.04 : px < 60 ? 0.015 : 0)
 
 // Sheets are lettered in capitals. Units keep their own case, since kW and m mean something else in capitals.
-const UNIT = /^[(−+-]?[\d.,]*(?:[kM]?Wh?(?:\/m²K?)?|m[²³]?|mm|[kM]?Wh\/m²)[.,)]*$/
+const UNIT = /^[(−+-]?[\d.,]*(?:[kM]?Wh?(?:\/m²K?)?|m[²³]?|mm|[kM]?Wh\/m²|m\/s)[.,)]*$/
 export const caps = (t) => String(t).split(/(\s+)/).map((w) => (UNIT.test(w) ? w : w.toUpperCase())).join('')
 
 /** Drawing scales in use, and the px one metre takes at each when a CSS px is 1/96 inch. */
