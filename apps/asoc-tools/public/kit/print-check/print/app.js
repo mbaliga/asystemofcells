@@ -98,10 +98,13 @@ function drop(m) { const l = plate().models; l.splice(l.indexOf(m), 1); if (m.gp
 const reform = (m, f) => { m.base = f(m.base); shape(m, scaled(m.base, m.scale / 100)); place(m); refresh() }
 function stale() { const p = plate(); if (p.path) { p.path = null; p.gcode = null; if (stage) stage.setPath(null) } if (view === 'layers') setView('place'); paint() }
 
+const bytesOf = (f) => f.arrayBuffer ? f.arrayBuffer() : new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsArrayBuffer(f) }) // older iPads
 async function openFiles(files) {
+  if (!files.length) { say('No file came through. Choose it again.'); return }
   for (const f of files) {
     say(`Reading ${f.name}`)
-    try { const { pos } = await parseModel(await f.arrayBuffer(), f.name); if (plate().sample) { plate().sample = false; for (const m of [...plate().models]) drop(m) } add(f.name.replace(/\.[^.]+$/, ''), pos); if (stage) stage.frame(reduce) } catch (e) { say(e instanceof ParseError ? e.message : 'That file could not be read.'); return }
+    let data; try { data = await bytesOf(f) } catch { say(`${f.name} could not be read. If it is in iCloud or another cloud folder, download it to this device first.`); return }
+    try { const { pos } = await parseModel(data, f.name); if (plate().sample) { plate().sample = false; for (const m of [...plate().models]) drop(m) } add(f.name.replace(/\.[^.]+$/, ''), pos); if (stage) stage.frame(reduce) } catch (e) { say(e instanceof ParseError ? e.message : 'That file could not be read.'); return }
   }
 }
 
@@ -142,13 +145,13 @@ const STRIP = [
   { id: 'walls', glyph: () => G.walls(V('walls')), value: () => String(V('walls')), label: 'Walls' },
   { id: 'infill', glyph: () => G.infill(V('pattern'), V('infill')), value: () => `${V('infill')}%`, label: () => pattern(V('pattern'))[1] },
   { id: 'supports', glyph: () => G.supports(V('supports')), value: () => ({ none: 'None', auto: 'Where needed', tree: 'Tree' })[V('supports')], label: 'Supports' },
-  { id: 'brim', glyph: () => G.brim(V('brim') === 'auto' ? 3 : V('brim')), value: () => (V('brim') === 'auto' ? 'Where needed' : V('brim') ? `${V('brim')} mm` : 'None'), label: 'Brim' },
+  { id: 'brim', glyph: () => G.brim(V('brim') === 'auto' ? 3 : V('brim')), value: () => (V('brim') === 'auto' ? 'Auto' : V('brim') ? `${V('brim')} mm` : 'None'), label: 'Brim' },
 ]
 const call = (v) => typeof v === 'function' ? v() : v
 function drawStrip() {
   const n = $('prStrip'); n.hidden = view !== 'place'
   if (!n.children.length) for (const s of STRIP) n.append(el('button', { type: 'button', 'data-id': s.id, onclick: () => tray(open === s.id ? null : s.id) }))
-  STRIP.forEach((s, i) => { const b = n.children[i], h = `${s.glyph()}<b></b><span></span>`; b.innerHTML = h; b.querySelector('b').textContent = s.value(); b.querySelector('span').textContent = call(s.label); b.setAttribute('aria-label', `${call(s.label)}: ${s.value()}`); b.setAttribute('aria-expanded', String(open === s.id)) })
+  STRIP.forEach((s, i) => { const b = n.children[i], h = `${s.glyph()}<b></b><span></span>`; b.innerHTML = h; b.querySelector('b').textContent = s.value(); b.querySelector('span').textContent = call(s.label); b.setAttribute('aria-label', s.id === 'material' ? `Material: ${s.value()}, ${call(s.label)}` : s.id === 'printer' ? `Printer: ${s.value()}, ${call(s.label)}` : s.id === 'infill' ? `Infill: ${s.value()}, ${call(s.label)}` : `${call(s.label)}: ${s.value()}`); b.setAttribute('aria-expanded', String(open === s.id)) })
 }
 const change = (k, v) => {
   if (k === 'layer' && kit) { const q = nearest(kit.qualities, v), same = quality().layer === v; if (!same) S.quality = q.name; resume(); if (quality().layer === v) delete S.own.layer; else S.own.layer = v } else if (v === preset[k]) delete S.own[k]; else S.own[k] = v
@@ -169,6 +172,8 @@ const firstOf = (type) => { const l = kit.filaments.filter((f) => f.type === typ
 const types = () => { const t = [...new Set(kit.filaments.map((f) => f.type))]; return [...COMMON.filter((c) => t.includes(c)), ...t.filter((c) => !COMMON.includes(c)).sort()] }
 const surfaces = () => Object.entries(SURFACES).filter(([, k]) => +[].concat(filament().values[k])[0] > 0).map(([n]) => n)
 const layerRange = () => { const m = (k, d) => { const v = +[].concat(kit.machine[k] ?? 0)[0]; return v > 0 ? v : d }, z = +S.nozzle || 0.4; return [+m('min_layer_height', z * 0.2).toFixed(2), +m('max_layer_height', z * 0.75).toFixed(2)] }
+/** Each pattern as it would fill a cell at the chosen density. */
+const patterns = () => { const n = el('div', { className: 'pr-pats', role: 'group', 'aria-label': 'Pattern' }); for (const p of [...(PATTERNS.some((q) => q[0] === V('pattern')) ? [] : [pattern(V('pattern'))]), ...PATTERNS]) n.append(el('button', { type: 'button', html: `${G.infill(p[0], Math.max(12, Math.min(40, V('infill'))))}<span></span>`, 'aria-pressed': String(V('pattern') === p[0]), onclick: (e) => { for (const b of n.children) b.setAttribute('aria-pressed', 'false'); e.currentTarget.setAttribute('aria-pressed', 'true'); change('pattern', p[0]) } })), n.lastChild.querySelector('span').textContent = p[1]; return n }
 const TRAY = {
   material: { title: 'Material', say: () => ABOUT[filament().type.replace(/-.*/, '')] || filament().label, body: () => {
     const all = types(), f = filament(), few = all.filter((t) => COMMON.includes(t) || t === f.type), g = el('div', { className: 'cseg', 'aria-label': 'Material', role: 'group' }), to = (t) => { choose('filament', firstOf(t).name, ['temp', 'bed']); redraw() }
@@ -181,21 +186,21 @@ const TRAY = {
   } },
   layer: { title: 'Layer height', say: () => { const k = V('layer') / (+S.nozzle || 0.4); return k <= 0.31 ? 'Fine detail, and the longest print.' : k <= 0.52 ? 'A good balance for most things.' : 'Quick, with layers you can see.' }, body: () => { const [min, max] = layerRange(); return [slide('layer', { min, max, step: 0.01, unit: 'mm', label: 'Layer height' }), el('div', { className: 'fields' }, select('Preset', [['', kit.qualities.map((q) => [q.name, q.label])]], quality().name, (v) => { choose('quality', v, ['layer', 'walls', 'infill', 'pattern', 'supports', 'angle', 'brim']); redraw() }))] } },
   walls: { title: 'Walls', say: () => `${V('walls')} ${V('walls') === 1 ? 'line' : 'lines'} around every layer, about ${(V('walls') * S.nozzle * 1.08).toFixed(1)} mm thick.`, body: () => [slide('walls', { min: 1, max: 10, step: 1, unit: '', label: 'Lines around each layer', count: true })] },
-  infill: { title: 'Infill', say: () => pattern(V('pattern'))[2], body: () => [cells('Pattern', 'pattern', [...(PATTERNS.some((p) => p[0] === V('pattern')) ? [] : [pattern(V('pattern'))]), ...PATTERNS].map((p) => [p[0], p[1]])), slide('infill', { min: 0, max: 100, step: 1, unit: '%', label: 'How full the inside is' })] },
+  infill: { title: 'Infill', say: () => pattern(V('pattern'))[2], body: () => [patterns(), slide('infill', { min: 0, max: 100, step: 1, unit: '%', label: 'How full the inside is' })] },
   supports: { title: 'Supports', say: () => ({ none: 'Nothing holds up the overhangs.', auto: `Under anything flatter than ${V('angle')}°.`, tree: 'Branches that touch the part less.' })[V('supports')], body: () => [cells('Supports', 'supports', [['none', 'None'], ['auto', 'Where needed'], ['tree', 'Tree']]), el('div', { className: 'fields' }, num('Hold up below', 'angle', 5, 80, 1, '°'))] },
-  brim: { title: 'Brim', say: () => (V('brim') === 'auto' ? 'A thin skirt, only where a corner may lift.' : V('brim') ? 'A thin skirt joined to the part, to keep corners down.' : 'No brim.'), body: () => [cells('Brim', 'brim', [['auto', 'Where needed'], [0, 'None'], [3, '3 mm'], [5, '5 mm'], [8, '8 mm']])] },
+  brim: { title: 'Brim', say: () => (V('brim') === 'auto' ? 'A thin skirt, only where a corner may lift.' : V('brim') ? 'A thin skirt joined to the part, to keep corners down.' : 'No brim.'), body: () => [cells('Brim', 'brim', [['auto', 'Auto'], [0, 'None'], [3, '3 mm'], [5, '5 mm'], [8, '8 mm']])] },
 }
 function tray(id) {
   if (id === 'printer') { pick(); return }
   if (id && !kit) return
-  open = id; const n = $('prTray'), t = TRAY[id]; n.hidden = !t; n.replaceChildren()
+  open = id; root.toggleAttribute('data-tray', !!id); const n = $('prTray'), t = TRAY[id]; n.hidden = !t; n.replaceChildren()
   if (t) n.append(el('h2', { textContent: t.title }), el('p', { className: 'say', 'data-say': '', textContent: t.say() }), ...t.body())
   drawStrip()
 }
 function colour() { if (stage) { stage.colour = S.colour; stage.dirty = true } paint() }
 
 // ---- the printer list ----
-function nozzles() { const n = $('prNozzles'), g = el('div', { className: 'cseg', role: 'group', 'aria-label': 'Nozzle' }); for (const z of printer().nozzles) g.append(el('button', { type: 'button', textContent: `${z} mm`, className: z === S.nozzle ? 'active' : '', onclick: () => { S.nozzle = z; Object.assign(S, { quality: null, filament: null }); for (const k of ['layer', 'temp', 'bed']) delete S.own[k]; keep(); usePrinter(); nozzles() } })); n.replaceChildren(el('span', { textContent: `${printer().name}, nozzle` }), g) }
+function nozzles() { const n = $('prNozzles'), g = el('div', { className: 'cseg', role: 'group', 'aria-label': 'Nozzle' }); for (const z of printer().nozzles) g.append(el('button', { type: 'button', textContent: z, 'aria-label': `${z} mm nozzle`, className: z === S.nozzle ? 'active' : '', onclick: () => { S.nozzle = z; Object.assign(S, { quality: null, filament: null }); for (const k of ['layer', 'temp', 'bed']) delete S.own[k]; keep(); usePrinter(); nozzles() } })); n.replaceChildren(el('span', { textContent: `${printer().name}, nozzle in mm` }), g) }
 function pick() {
   const d = $('prPick'); $('prSearch').value = ''; nozzles(); list(); d.showModal(); if (matchMedia('(pointer:fine)').matches) $('prSearch').focus()
 }

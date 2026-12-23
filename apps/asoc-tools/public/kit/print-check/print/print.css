@@ -22,8 +22,9 @@ html.pr-dark body{--ground:#0a0b0d;--ink:#f0f2f4;--mute:#9aa3ae;--hair:#333941;-
 .pr-acts{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:6px;font-size:14.5px}
 .pr-acts>*{min-height:44px;display:inline-flex;align-items:center}
 .pr-acts button:hover,.pr-open:hover,.pr-text:hover{color:var(--v)}
-.pr-open{font-weight:500;cursor:pointer}
-.pr-open input{position:absolute;opacity:0;width:1px;height:1px}
+.pr-open{font-weight:500;cursor:pointer;position:relative}
+/* the file box fills the words, so that a tap lands on it: iPads don't always pass a label's tap on */
+.pr .pr-open input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:0;cursor:pointer}
 .pr-open:focus-within{outline:2px solid var(--v);outline-offset:-6px;border-radius:12px}
 .pr select{max-width:min(300px,64vw);border:0;border-bottom:1px solid var(--h);background:none;padding:4px 2px;border-radius:0;color:var(--i);text-overflow:ellipsis}
 .pr select option,.pr select optgroup{background:var(--g);color:var(--i)}
@@ -73,6 +74,13 @@ html.pr-dark body{--ground:#0a0b0d;--ink:#f0f2f4;--mute:#9aa3ae;--hair:#333941;-
 .pr-main span{position:relative}
 .pr-text{min-height:44px}
 
+.pr[data-tray] .pr-veil{height:min(560px,78%)}.pr[data-tray] .pr-plates{visibility:hidden}
+.pr-pats{display:flex;flex-wrap:wrap;gap:4px 6px;margin:4px 0 4px -8px}
+.pr-pats button{display:grid;justify-items:center;gap:2px;min-width:76px;padding:6px 4px;font-size:13px;color:var(--m)}
+.pr-pats svg{width:44px;height:44px}
+.pr-pats [aria-pressed=true]{color:var(--v);font-weight:500}
+.pr-pats [aria-pressed=false] .a{stroke:var(--m)}
+.pr-pats button:hover{color:var(--v)}
 .pr-tray{padding:4px 0 14px;max-width:760px}
 .pr-tray h2{font-weight:200;font-size:1.7rem;line-height:1.15;margin:0;letter-spacing:-.01em}
 .pr-tray .say{color:var(--m);font-size:14.5px;margin:2px 0 8px}
@@ -98,12 +106,12 @@ html.pr-dark body{--ground:#0a0b0d;--ink:#f0f2f4;--mute:#9aa3ae;--hair:#333941;-
 .pr.is-busy .pr-strip,.pr.is-busy .pr-acts,.pr.is-busy .pr-plates{opacity:.4;pointer-events:none}
 .pr-warn b{color:var(--i)}
 
-.pr-pick{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:22px 4%;background:rgb(var(--veil)/.97);color:var(--i);overflow:auto;overscroll-behavior:contain}
+.pr-pick{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:22px 4%;background:rgb(var(--veil));color:var(--i);overflow:auto;overscroll-behavior:contain}
 .pr-pick::backdrop{background:none}
 .pr-pick-head{display:flex;gap:16px;align-items:center;position:sticky;top:-22px;padding:12px 0 6px;background:linear-gradient(rgb(var(--veil)) 78%,rgb(var(--veil)/0));z-index:2}
 .pr-pick input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--h);background:none;font-weight:200!important;font-size:clamp(1.7rem,4.6vw,3rem)!important;padding:6px 0;border-radius:0}
 .pr-noz{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:14.5px;color:var(--m)}
-.pr-noz .cseg{max-width:100%}
+.pr-noz .cseg{max-width:100%;min-width:min(320px,100%)}
 .pr-pick-n{color:var(--m);font-size:14.5px;margin:6px 0 0}
 .pr-pick h3{font-weight:500;font-size:15px;margin:34px 0 6px}
 .pr-pick ul{list-style:none;margin:0 0 0 -10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px}

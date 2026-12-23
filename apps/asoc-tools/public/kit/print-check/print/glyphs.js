@@ -13,7 +13,7 @@ export function volume(p, { fit = 40, w = 46, h = 46, mm = null } = {}) {
   const b = [P(0, 0, 0), P(bw, 0, 0), P(bw, bd, 0), P(0, bd, 0)], t = [P(0, 0, H), P(bw, 0, H), P(bw, bd, H), P(0, bd, H)]
   return svg(`<path class="fa" opacity=".16" d="${poly(b)}"/><path class="q" d="${poly(t)}${b.map((q, i) => `M${q}L${t[i]}`).join('')}"/><path d="${poly(b)}"/>`, `0 0 ${w} ${h}`)
 }
-export const spool = (colour) => svg(`<path d="${CELL}" fill="${colour}" stroke="none"/><path class="q" d="M23 10C31 10 36 15 36 23S31 36 23 36S10 31 10 23S15 10 23 10Z" stroke="#0006"/><circle cx="23" cy="23" r="5.5" fill="var(--g)" stroke="none"/>`)
+export const spool = (colour) => svg(`<path d="${CELL}" fill="${colour}" stroke="currentColor" stroke-opacity=".35"/><path class="q" d="M23 10C31 10 36 15 36 23S31 36 23 36S10 31 10 23S15 10 23 10Z" stroke="#0006"/><circle cx="23" cy="23" r="5.5" fill="var(--g)" stroke="none"/>`)
 export function layers(h) { const gap = 4 + h * 24, o = []; let y = 41, w = 0; while (y > 5) { o.push(`<path d="M${6 + w} ${y}H${40 - w}" stroke-width="${(gap * 0.66).toFixed(1)}"${o.length % 2 ? ' class="q"' : ''}/>`); y -= gap; w = Math.min(9, w + 0.8) } return svg(o.join('')) }
 export function walls(n) { let o = ''; for (let i = 0; i < Math.min(n, 6); i++) { const s = 1 - i * 0.135; o += `<path d="${CELL}" transform="translate(${23 - 23 * s} ${23 - 23 * s}) scale(${s})"${i ? ' class="q"' : ''}/>` } return svg(o) }
 
@@ -24,7 +24,10 @@ export function infillPath(kind, pct, size = 46, mm = 20) {
   const lines = (a, gap, off = 0) => { const c = Math.cos(a), s = Math.sin(a), R = size; for (let d = -R + off; d < R; d += gap) o.push(`M${(size / 2 + c * d - s * R).toFixed(1)} ${(size / 2 + s * d + c * R).toFixed(1)}L${(size / 2 + c * d + s * R).toFixed(1)} ${(size / 2 + s * d - c * R).toFixed(1)}`) }
   if (kind === 'grid') for (const a of [Math.PI / 4, -Math.PI / 4]) lines(a, 2 * line / D)
   else if (kind === 'triangles') for (const a of [0, Math.PI / 3, -Math.PI / 3]) lines(a, 3 * line / D)
-  else if (kind === 'lines') lines(Math.PI / 4, line / D)
+  else if (kind === 'line' || kind === 'rectilinear') lines(Math.PI / 4, line / D)
+  else if (kind === 'crosshatch') for (const a of [0, Math.PI / 2]) lines(a, 2 * line / D)
+  else if (kind === 'cubic') { const g = 3 * line / D; for (const a of [0, Math.PI / 3, -Math.PI / 3]) lines(a, g, g / 2) }
+  else if (kind === 'lightning') o.push('M11 6L15 17L12 27L18 34M15 17L23 21L21 31M36 8L31 18L34 28L29 38M31 18L24 14')
   else if (kind === 'honeycomb') { const a = Math.max(2.4, 1.15 * line / D), H = a * Math.sqrt(3); for (let i = -1; i * 1.5 * a < size + 2 * a; i++) for (let j = -1; j * H < size + H; j++) { const x = i * 1.5 * a, y = j * H + (i & 1 ? H / 2 : 0), p = (k) => `${(x + a * Math.cos(k * Math.PI / 3)).toFixed(1)} ${(y + a * Math.sin(k * Math.PI / 3)).toFixed(1)}`; o.push(`M${p(0)}L${p(1)}L${p(2)}L${p(3)}`) } }
   else { const g = 1.6 * line / D, A = g * 0.36, L = g * 2; for (let y = -g, r = 0; y < size + g; y += g, r++) { let d = ''; for (let x = -2; x <= size + 2; x += Math.max(1, L / 14)) d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + (y + A * Math.sin(x / L * 2 * Math.PI + r * Math.PI)).toFixed(1); o.push(d) } }
   return o.join('')
