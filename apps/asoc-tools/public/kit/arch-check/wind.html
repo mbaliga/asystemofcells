@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" class="tone-auto"><head><meta charset="utf-8" /><meta name="robots" content="noindex, nofollow" /><base href="/kit/arch-check/" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Wind through a plan</title>
-<link rel="stylesheet" href="site.css" /><script src="kit/cells-seg.js" defer></script><script src="kit/cells-field.js" defer></script></head>
+<link rel="stylesheet" href="site.css" /><link rel="stylesheet" href="sheet.css" /><script src="kit/cells-seg.js" defer></script><script src="kit/cells-field.js" defer></script></head>
 <body>
 <header class="hb"><a class="hb-mark" href="index.html" aria-label="Tools for architects"><svg viewBox="0 0 60 56" aria-hidden="true"><path class="r" fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path class="n" d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg><span class="hb-name">asoc<b>.tools</b></span></a><nav class="hb-bar" aria-label="asystemofcells sites"><a href="https://www.asystemofcells.com/">Apps</a><a href="https://asoc.works/">Work</a><a href="/" aria-current="true">Tools</a></nav></header>
 <main class="tp">
 <p class="tp-crumb mono"><a href="index.html">For architects</a><i>&gt;</i><span>Wind through a plan</span></p>
-  <div class="at" id="wd">
+  <div class="at sh" id="wd">
     <div class="at-head">
   <h1>Wind through a plan</h1>
   <details class="at-info"><summary aria-label="About these numbers"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.6 4.1 21.6 3.3Q25.4 3.2 26.8 6.8L28.9 13.6Q29.8 17 28 20.2L24.4 26.2Q22.4 28.9 19 28.9L10.6 28.4Q7 28 5.6 24.8L3 17Q2.2 14 3.8 11L6.4 6.4Q7.6 4.3 9.6 4.1Z"/><path class="i" d="M16 14.4V22M16 10.2V10.3"/></svg></summary><div class="at-pop">
@@ -15,28 +15,8 @@
     </div></details>
 </div>
 
-    <div class="mx-grid wd-grid">
-      <section class="wd-fig" aria-label="The wind around your plan">
-        <svg id="rose" viewBox="0 0 640 640" role="group" aria-label="Wind rose with your plan in the middle"></svg>
-        <div class="wd-key" id="bands" aria-label="Wind speed"></div>
-      </section>
-      <section class="mx-read" aria-label="What it comes to">
-        <div>
-          <p class="at-small">Air can cross the plan</p>
-          <p class="mx-big"><b id="share">0</b>% <span>of hours</span></p>
-          <p class="mx-line" id="say" role="status"></p>
-          <p class="mx-row"><button class="at-btn" id="turnBest" type="button">Turn it for the most wind</button></p>
-        </div>
-        <div><h2>Which way to turn it</h2><div id="turn"></div></div>
-        <div><h2>The walls</h2><ul id="walls" class="wd-walls"></ul></div>
-      </section>
-    </div>
-    <div class="mx-time wd-time">
-      <div><p class="cf-l at-lab">Season</p><div class="cseg" id="season" role="group" aria-label="Season"><button type="button" data-v="year">Whole year</button><button type="button" data-v="summer">Summer</button><button type="button" data-v="monsoon">Monsoon</button><button type="button" data-v="after">After it</button><button type="button" data-v="winter">Winter</button></div></div>
-      <div><p class="cf-l at-lab" id="moLab">Or one month, filled by its average wind speed</p><div id="months" aria-labelledby="moLab"></div></div>
-    </div>
-    <div class="mx-set wd-set">
-      <section><h2>Place</h2><div class="pl">
+    <div class="sh-bar">
+      <div class="pl">
   <label class="cf-line pl-city"><span class="cf-l">Place</span><select id="siteSel"></select></label>
   <div id="own" class="pl-own" hidden>
     <label class="cf-line"><span class="cf-l">Latitude</span><input id="lat" type="number" step="0.001" min="-66" max="66" data-scrub="0.1" /></label>
@@ -46,9 +26,33 @@
   </div>
   <p id="placeNote" class="at-small" role="status"></p>
 </div>
-</section>
-      <section><h2>The plan</h2><label class="cf"><span class="cf-l">Front looks to</span><input type="range" id="rot" min="0" max="359" step="1" value="180" data-cells="dial" /></label></section>
-      <section><h2>The wind here</h2><dl id="facts" class="mx-facts"></dl><p class="mx-row"><button class="at-btn" id="svgOut" type="button">Save the rose (SVG)</button><button class="at-btn" id="csv" type="button">Save the figures (CSV)</button></p></section>
+
+      <div class="sh-when"><div id="months" aria-label="Month. Each bar is the average wind speed"></div><p class="sh-note">Bars: average wind speed</p></div>
+      <div><div class="cseg" id="season" role="group" aria-label="Season"><button type="button" data-v="year">Year</button><button type="button" data-v="summer">Summer</button><button type="button" data-v="monsoon">Monsoon</button><button type="button" data-v="after">After it</button><button type="button" data-v="winter">Winter</button></div></div>
+    </div>
+
+    <div class="sh-lead wd-lead">
+      <figure class="wd-rose">
+        <svg id="rose" viewBox="0 0 720 720" role="group" aria-label="Wind rose with your plan in the middle"></svg>
+        <figcaption><h2>Wind rose</h2><p>Turn the plan. Press a wall to open or shut it.</p><div class="wd-key" id="bands" aria-label="Wind speed"></div></figcaption>
+      </figure>
+      <div class="sh-side">
+        <section aria-label="What it comes to">
+          <h2>Air can cross the plan</h2>
+          <p class="sh-big"><b id="share">0</b><span class="u">of hours</span></p>
+          <p class="sh-say" id="say" role="status"></p>
+          <p class="mx-row"><button class="at-btn" id="turnBest" type="button">Turn it for the most wind</button></p>
+        </section>
+        <figure><div id="turn"></div><figcaption><h2>Every turn</h2><p>Share of hours, by where the front looks.</p></figcaption></figure>
+        <label class="cf"><span class="cf-l">Front looks to</span><input type="range" id="rot" min="0" max="359" step="1" value="180" data-cells="dial" /></label>
+      </div>
+    </div>
+
+    <section class="sh-moves"><h2>Hours each wall faces the wind</h2><ul id="walls" class="sh-four"></ul></section>
+
+    <div class="sh-two">
+      <section><h2>The wind here</h2><dl id="facts" class="sh-facts"></dl></section>
+      <section><p class="mx-row"><button class="at-btn" id="svgOut" type="button">Save the rose (SVG)</button><button class="at-btn" id="csv" type="button">Save the figures (CSV)</button></p></section>
     </div>
   </div>
 <p class="at-small" style="margin:64px 0 40px">A private preview. Saving files, printing and finding your location work only on the site itself.</p></main>

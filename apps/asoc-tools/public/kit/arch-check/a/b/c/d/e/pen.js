@@ -43,6 +43,8 @@ export function patterns() {
   svg('path', { d: 'M2 5 8 3M13 11 19 9M6 16 11 17M17 2 21 4', class: 'k-l' }, p('k-phuska', 22, 20))
   dots(p('k-screed', 24, 24), specks(24, 16, 5))
   svg('path', { d: 'M0 .6H20M10 0V20', class: 'k-l' }, p('k-tile', 20, 20)); dots(p('k-aac', 26, 26), specks(26, 14, 9).map(([x, y]) => [x, y, 1.5]), 'k-o')
+  // wind: the faster, the darker
+  dots(p('w-1', 26, 26), specks(26, 13, 31).map(([x, y]) => [x, y, 0.95])); svg('path', { d: 'M0 3.5H7', class: 'k-l' }, p('w-2', 7, 7, -45)); svg('path', { d: 'M0 2H4', class: 'k-l', 'stroke-width': 1.9 }, p('w-3', 4, 4, -45))
   // heat: glass in the heaviest strokes, then the roof, walls, air and what is inside
   svg('path', { d: 'M0 3H6', class: 'k-e', 'stroke-width': 3.6 }, p('h-glass', 6, 6, -45)); svg('path', { d: 'M0 3H6', class: 'k-e', 'stroke-width': 1.6 }, p('h-roof', 6, 6))
   svg('path', { d: 'M0 .6H14M0 5.6H14M4 .6V5.6M11 5.6V10', class: 'k-l' }, p('h-wall', 14, 10)); svg('path', { d: 'M0 4Q4 0 8 4T16 4', class: 'k-l' }, p('h-air', 16, 8)); dots(p('h-inside', 30, 30), specks(30, 34, 21).map(([x, y, r]) => [x, y, r + 0.45]))
