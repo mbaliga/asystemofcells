@@ -71,7 +71,7 @@ function place() {
   const r = rig.getBoundingClientRect(), n = says.length, pos = clamp(-r.top / (r.height - innerHeight)) * n * .99999, i = Math.min(n - 1, Math.floor(pos)), f = pos - i, w = i < n - 1 ? clamp((f - .74) / .26) : 0; level = f; under = i; edge = w > 0 ? sheet(w, i % 3) : null;
   hold.classList.toggle('going', w > .1 && w < .5); scene(w >= .5 ? i + 1 : i);
   const big = stage.narrow && !stage.still && now !== 0 && !handled && (w >= .5 || f < .2); if (big !== !!stage.big) { stage.big = big; hold.classList.toggle('big', big); } if (stage.narrow) stage.gap = [stage.H - box.h - 34, stage.H - box.h + 8 + low()];
-  const y = r.bottom > innerHeight * .9, b = benchEl.getBoundingClientRect(), o = r.bottom > 30 ? 0 : b.top < 30 && b.bottom > 30 ? 1 : 2; if (o !== over) { over = o; bar(); } $('.bar').classList.toggle('past', !y); stage.awake = true;
+  const y = r.bottom > innerHeight * .9, b = benchEl.getBoundingClientRect(), o = r.bottom > 30 ? (stage.narrow && r.bottom - box.h < 20 ? 1 : 0) : b.top < 30 && b.bottom > 30 ? 1 : 2; if (o !== over) { over = o; bar(); } $('.bar').classList.toggle('past', !y); stage.awake = true;
 }
 /* the next ground comes in as a sheet with a thick edge, never quite straight */
 function sheet(w, way) {
