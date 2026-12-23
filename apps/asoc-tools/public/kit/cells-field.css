@@ -1,19 +1,15 @@
 /* asoc cell fields: the slider, dial, number, choice and tick used by every tool on asoc.tools.
-   The slider is Hyle's own plain one, the hairline slider of its Tactile Kit: a thin rail, an accent fill, a round
-   thumb. The number beside the label is the exact value and can be typed or dragged. Usage notes are at the end. */
+   A slider's track is a strip of living tissue: rounded, slightly irregular cells that fill as the value grows. The
+   number beside the label is the exact value and can be typed or dragged. Usage notes are at the end of this file. */
 :root{
   --cf-ink:var(--ink,#07070A);--cf-mute:var(--mute,#55555E);--cf-ground:var(--ground,#FFFFFF);--cf-hair:var(--hair,#DADADF);
   --cf-wall:rgb(120 103 230/.34);--cf-cell:rgb(120 103 230/.07);
   --cf-fill:#7867E6;--cf-focus:var(--vio,#8E7BFF);
-  /* the kit's white theme */
-  --cf-groove:#C6C8CC;--cf-lip:rgb(255 255 255/.85);--cf-drk:rgb(0 0 0/.16);--cf-drk2:rgb(0 0 0/.08);--cf-rim:#FFF;--cf-rim2:rgb(7 7 10/.1);--cf-body:#F1F3F8;--cf-face:linear-gradient(158deg,#FFF,#F1F3F8 55%,#E4E6EC);
   --cf-sans:var(--sans,'Poppins',system-ui,sans-serif);--cf-mono:var(--mono,'JetBrains Mono',ui-monospace,Menlo,monospace);
 }
 .cf-dark{
   --cf-ink:#F1F1F6;--cf-mute:#A3A3B2;--cf-ground:#0E0E14;--cf-hair:#33333F;
   --cf-wall:rgb(162 155 254/.38);--cf-cell:rgb(162 155 254/.08);--cf-fill:#A29BFE;--cf-focus:#B9B2FF;
-  /* the kit's own dark */
-  --cf-groove:#33333D;--cf-lip:rgb(255 255 255/.12);--cf-drk:rgb(0 0 0/.88);--cf-drk2:rgb(0 0 0/.55);--cf-rim:rgb(255 255 255/.16);--cf-rim2:rgb(255 255 255/.12);--cf-body:#212128;--cf-face:linear-gradient(158deg,#2C2C34,#212128 55%,#16161A);
 }
 
 .cf{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 12px;margin:0;font:400 14px/1.35 var(--cf-sans);color:var(--cf-ink);min-width:0}
@@ -27,15 +23,15 @@
 /* the track */
 .cf-track{grid-column:1/-1;position:relative;display:block;height:44px;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .cf-track>input,.cf-ring>input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
-.cf-rail,.cf-fill{position:absolute;left:0;top:50%;height:3px;margin-top:-1.5px;border-radius:1.5px;pointer-events:none}
-.cf-rail{right:0;background:var(--cf-groove);box-shadow:0 1px 2px var(--cf-drk) inset,0 1px 0 var(--cf-lip)}
-.cf-fill{background:var(--cf-fill);box-shadow:0 0 4px color-mix(in srgb,var(--cf-fill) 40%,transparent)}
-.cf-thumb{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;pointer-events:none;background:var(--cf-body) var(--cf-face);box-shadow:0 0 0 1px var(--cf-rim2),0 1.5px 0 var(--cf-rim) inset,0 -1.5px 3px var(--cf-drk2) inset,0 3px 8px var(--cf-drk),0 1px 3px var(--cf-drk2)}
-.cf-held .cf-thumb{box-shadow:0 0 0 2px var(--cf-fill),0 1.5px 0 var(--cf-rim) inset,0 3px 8px var(--cf-drk)}
-.cf input[type=range]:focus-visible~.cf-thumb{box-shadow:0 0 0 3px var(--cf-focus),0 3px 8px var(--cf-drk)}
+.cf-track>svg{position:absolute;left:0;top:5px;display:block;overflow:visible;pointer-events:none}
+.cf-c path{fill:var(--cf-cell);stroke:var(--cf-wall);stroke-width:1}
+.cf-on path{fill:var(--cf-fill);stroke:none}
+.cf-t{fill:var(--cf-ground);stroke:var(--cf-ink);stroke-width:1.5;filter:drop-shadow(0 2px 5px rgb(7 7 10/.18))}
+.cf-held .cf-t{stroke:var(--cf-fill);stroke-width:2.5}
+.cf input[type=range]:focus-visible~svg .cf-t{stroke:var(--cf-focus);stroke-width:3.5}
 .cf:has(input[type=range]:disabled){opacity:.45}
 /* the usual range, under the track */
-.cf-has-band .cf-track{height:58px}.cf-has-band :is(.cf-rail,.cf-fill,.cf-thumb){top:22px}
+.cf-has-band .cf-track{height:58px}
 .cf-band{position:absolute;top:39px;height:6px;border:1px solid var(--cf-mute);border-top:0;border-radius:0 0 4px 4px;opacity:.75;pointer-events:none}
 .cf-band span{position:absolute;left:50%;top:7px;transform:translateX(-50%);font:400 11px/1 var(--cf-mono);color:var(--cf-mute);white-space:nowrap}
 /* the dial */
@@ -46,9 +42,10 @@
 .cf-dial .cf-v{grid-column:2;grid-row:2;justify-self:start;align-self:start}
 .cf-dial .cf-v input{text-align:left;font-size:22px}
 .cf-ring>svg{width:100%;height:100%;overflow:visible;pointer-events:none}
-.cf-rl{fill:none;stroke:var(--cf-groove);stroke-width:3}.cf-tk{stroke:var(--cf-mute);stroke-width:.8;opacity:.7}
+.cf-ring .cf-c path{transition:fill .12s}
+.cf-ring .cf-c path.on{fill:var(--cf-fill)}
 .cf-p{font:400 9px var(--cf-mono);fill:var(--cf-mute)}
-.cf-h{fill:none;stroke:var(--cf-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cf-h{fill:var(--cf-ink)}
 
 /* a plain field on a hairline: a number or a word with no useful range, and a choice from a list */
 .cf-line{display:grid;gap:2px;font:400 14px/1.35 var(--cf-sans);color:var(--cf-mute);min-width:0}
@@ -80,7 +77,7 @@ input.cf-scrub.cf-held{color:var(--cf-fill)}
 
    A slider        <label class="cf"><span class="cf-l">Width</span>
                      <input type="range" id="w" min="4" max="60" step="0.1" value="12" data-cells data-unit="m" /></label>
-   A small count   data-cells="count" is still accepted; it draws the same slider. Use step="1".
+   A small count   data-cells="count": one cell for each, so 5 storeys is 5 filled cells. Whole numbers up to about 24.
    A direction     data-cells="dial" with min="0" max="359": drag around the ring. Snaps to 5 degrees; Shift is free.
    A time of day   data-format="time", in minutes: 750 reads 12:30, and "12:30" or "3pm" can be typed.
    A usual range   data-band="20,40" data-band-label="usual": a bracket under the track.

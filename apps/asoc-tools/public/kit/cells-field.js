@@ -93,9 +93,10 @@
 
   function enhance(input) {
     if (input.cf) return input.cf
-    const D = input.dataset, dial = D.cells === 'dial'
+    const D = input.dataset, kind = D.cells || 'slide', dial = kind === 'dial', count = kind === 'count'
     const fmt = FORMATS[D.format || (dial ? 'compass' : 'num')] || FORMATS.num
     const min = () => Number(input.min || 0), max = () => Number(input.max || 100), step = () => (input.step === 'any' ? 0 : Number(input.step || 1))
+    const seed = seedOf(input.id || input.name || D.label || 'cell')
     const label = input.closest('label') || input.parentElement, box = input.closest('.cf') || label
     box.classList.add('cf')
     box.classList.toggle('cf-dial', dial)
@@ -111,28 +112,35 @@
 
     const track = h('span', dial ? 'cf-ring' : 'cf-track')
     input.replaceWith(track); track.append(input)
-    const svg = dial ? el('svg', { 'aria-hidden': 'true' }, track) : null
+    const svg = el('svg', { 'aria-hidden': 'true' }, track)
     if (box.querySelector('.cf-l')) box.querySelector('.cf-l').after(field); else track.before(field)
     let W = 0, paint = () => {}
 
-    // The slider is Hyle's own plain one: the hairline slider of the Tactile Kit (`.hsh`), a 3 px rail with an accent
-    // fill and a round thumb. Here the thumb stops at the ends of the rail instead of hanging over them.
     function drawStrip() {
-      const R = 13
-      if (!track.cfThumb) { h('i', 'cf-rail', track); track.cfFill = h('i', 'cf-fill', track); track.cfThumb = h('i', 'cf-thumb', track) }
-      const xOf = (v) => R + (max() === min() ? 0 : clamp((v - min()) / (max() - min()), 0, 1)) * (W - 2 * R)
-      paint = (v) => { const x = xOf(v).toFixed(2); track.cfFill.style.width = `${x}px`; track.cfThumb.style.left = `${x}px`; if (band) place(xOf) }
-      track.cfAt = (px) => min() + clamp((px - R) / (W - 2 * R), 0, 1) * (max() - min())
+      const H = 22, T = 34; svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${T}`); svg.setAttribute('width', W); svg.setAttribute('height', T)
+      const n = count ? max() : Math.max(6, Math.round(W / 24)), cells = tissue(W, H, n, seed, count), y = (T - H) / 2, id = `cf${seed.toString(36)}`
+      const base = el('g', { class: 'cf-c', transform: `translate(0 ${y})` }, svg)
+      const clip = el('clipPath', { id }, svg), cut = el('rect', { x: 0, y: 0, height: H, width: 0 }, clip)
+      const wrap = el('g', { class: 'cf-on', transform: `translate(0 ${y})` }, svg), fill = el('g', { 'clip-path': `url(#${id})` }, wrap)
+      for (const d of cells) { el('path', { d }, base); el('path', { d }, fill) }
+      const thumb = el('path', { class: 'cf-t', d: roundPoly([[-7.5, -15], [9.5, -15], [7.5, 15], [-9.5, 15]], 6.5) }, svg)
+      const R = 11
+      const xOf = (v) => (count ? clamp(v / max(), 0, 1) * W : R + (max() === min() ? 0 : (v - min()) / (max() - min())) * (W - 2 * R))
+      paint = (v) => { const x = xOf(v), tx = clamp(x, R, W - R); cut.setAttribute('width', count ? x : tx); thumb.setAttribute('transform', `translate(${tx.toFixed(2)} ${T / 2})`); if (band) place(xOf) }
+      track.cfAt = (px) => (count ? Math.round(px / W * max()) : min() + clamp((px - R) / (W - 2 * R), 0, 1) * (max() - min()))
     }
-    // The dial is the same slider bent into a ring, with the compass inside it.
     function drawRing() {
-      const S = 104, c = S / 2, r = 42, at = (a, q) => [c + Math.sin(a) * q, c - Math.cos(a) * q]; svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${S} ${S}`)
-      el('circle', { class: 'cf-rl', cx: c, cy: c, r }, svg)
-      for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, p = at(a, 35.5), q = at(a, i % 6 ? 33 : 30.5); el('path', { class: 'cf-tk', d: `M${p[0].toFixed(2)},${p[1].toFixed(2)}L${q[0].toFixed(2)},${q[1].toFixed(2)}` }, svg) }
-      for (const [t, a] of [['N', 0], ['E', 90], ['S', 180], ['W', 270]]) { const p = at(a * Math.PI / 180, 23), e = el('text', { x: p[0], y: p[1] + 3.6, 'text-anchor': 'middle', class: 'cf-p' }, svg); e.textContent = t }
-      const hand = el('path', { class: 'cf-h', d: `M${c},${c + 12}V${c - 13}M${c - 3.4},${c - 8}L${c},${c - 14}L${c + 3.4},${c - 8}` }, svg)
-      const thumb = h('i', 'cf-thumb', track); track.querySelectorAll('.cf-thumb').forEach((t) => t !== thumb && t.remove())
-      paint = (v) => { const p = at(v * Math.PI / 180, r); thumb.style.left = `${p[0] / S * 100}%`; thumb.style.top = `${p[1] / S * 100}%`; hand.setAttribute('transform', `rotate(${v} ${c} ${c})`) }
+      const S = 104, c = S / 2, n = 24, r1 = 49, r0 = 37, r = rng(seed); svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${S} ${S}`)
+      const ring = el('g', { class: 'cf-c' }, svg), at = (a, q) => [c + Math.sin(a) * q, c - Math.cos(a) * q], cells = []
+      const wall = Array.from({ length: n }, () => (r() - 0.5) * 0.05), kink = Array.from({ length: n }, (_, i) => (i % 2 ? 1 : -1) * 0.028)
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n, a0 = (i - 0.5) / n * 2 * Math.PI + 0.02, a1 = (i + 0.5) / n * 2 * Math.PI - 0.02
+        cells.push(el('path', { d: roundPoly([at(a0 + wall[i], r1), at((a0 + a1) / 2, r1 + 0.8), at(a1 + wall[j], r1), at(a1 + kink[j], (r0 + r1) / 2), at(a1 - wall[j], r0), at(a0 - wall[i], r0), at(a0 + kink[i], (r0 + r1) / 2)], 3.4) }, ring))
+      }
+      for (const [t, a] of [['N', 0], ['E', 90], ['S', 180], ['W', 270]]) { const p = at(a * Math.PI / 180, 27), e = el('text', { x: p[0], y: p[1] + 3.4, 'text-anchor': 'middle', class: 'cf-p' }, svg); e.textContent = t }
+      const hand = el('path', { class: 'cf-h', d: `M${c},${c + 5}L${c - 3.6},${c + 1.5}L${c},${c - 20}L${c + 3.6},${c + 1.5}Z` }, svg)
+      const thumb = el('path', { class: 'cf-t', d: roundPoly([[-7.5, -10], [9, -10], [7.5, 10], [-9, 10]], 5.5) }, svg)
+      paint = (v) => { const a = v * Math.PI / 180, p = at(a, (r0 + r1) / 2); thumb.setAttribute('transform', `translate(${p[0].toFixed(2)} ${p[1].toFixed(2)}) rotate(${v})`); hand.setAttribute('transform', `rotate(${v} ${c} ${c})`); const k = Math.round(v / 360 * n) % n; cells.forEach((e, i) => e.classList.toggle('on', i === k)) }
     }
 
     // a usual range, marked under the track, and named ends
@@ -172,7 +180,7 @@
     // a dial turns up and down as well as sideways, so a finger that lands on its knob keeps the page still; anywhere
     // else on the ring the page can scroll, and a tap still turns it there
     if (dial) track.addEventListener('touchstart', (e) => {
-      const b = track.getBoundingClientRect(), a = Number(input.value) * Math.PI / 180, r = b.width * 42 / 104, t = e.touches[0]
+      const b = track.getBoundingClientRect(), a = Number(input.value) * Math.PI / 180, r = b.width * 43 / 104, t = e.touches[0]
       spot = e.touches.length === 1 && !input.disabled && Math.hypot(t.clientX - (b.left + b.width / 2 + Math.sin(a) * r), t.clientY - (b.top + b.height / 2 - Math.cos(a) * r)) < 28
       if (spot) e.preventDefault()
     }, { passive: false })
