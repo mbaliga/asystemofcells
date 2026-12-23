@@ -81,7 +81,7 @@
   function base() { var h = null, seek = function (rx) { return rows.some(function (q) { if (!rx.test(q[1])) return 0; var m = q[2].match(/#[0-9a-f]{3,8}/i); if (!m) return 0; var c = hex2(m[0]); c = lch(c[0], c[1], c[2]); if (c[1] < .05 || c[0] < .36) return 0; h = c[2]; return 1; }); }; if (!rows.length) return h; var first = rows.filter(function (q) { return q[1] === '--g'; })[0], keep = rows; if (first) { rows = [first]; seek(/^--g$/); rows = keep; } if (h === null) seek(/^--(a|vio|pri|accent|acc|vi)$/); return h; }
   function paint() {
     if (MODE === 'none') return; if (!rows) { if (!T) return; rows = sheetRows(); var h = base(); ref = h === null ? 1.2 : h; memo = {}; } else if (T && D.readyState !== 'complete') rows = rows.concat(sheetRows().filter(function (q) { return !rows.some(function (w) { return w[0] === q[0]; }); }));
-    rows.forEach(function (q) { if (MODE === 'accent' && !/^--(a|on-a)$/.test(q[1])) return; q[0].setProperty(q[1], T ? tint(q[2]) : q[2], q[3]); });
+    rows.forEach(function (q) { if (MODE === 'accent' && !/^--(a|on-a)$/.test(q[1])) return; rawSet(q[0], q[1], T ? tint(q[2]) : q[2], q[3]); });
     extra.forEach(function (q) { q[0].textContent = !T ? '' : MODE === 'accent' ? (q[1].match(/:root\{[^}]*\}/g) || []).join('').replace(/(--(?!a\b|on-a\b)[\w-]+|color-scheme)\s*:[^;}]*;?/g, '').replace(RX, one) : tint(q[1]); });
   }
   // colours a page's script draws with, on canvas or by setting a variable, go the same way
