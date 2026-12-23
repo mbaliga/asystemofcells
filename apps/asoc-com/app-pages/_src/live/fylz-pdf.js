@@ -3,7 +3,7 @@
 import { unzlib } from './fylz-inflate.js';
 const lat = (b) => { let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return s; };
 const WS = /[\0\t\n\f\r ]/, DL = /[()<>[\]{}/%]/;
-function lexer(s, p = 0) {
+export function lexer(s, p = 0) {
   const next = () => {
     for (;;) { while (p < s.length && WS.test(s[p])) p++; if (s[p] === '%') { while (p < s.length && !/[\r\n]/.test(s[p])) p++; } else break; }
     if (p >= s.length) return null; const c = s[p];
@@ -28,7 +28,7 @@ export function openPdf(b) {
   const pages = [], walk = (n, inh) => { const v = get(n); if (!v || pages.length > 2000) return; const i = { MediaBox: v.MediaBox || inh.MediaBox, Resources: v.Resources || inh.Resources, Rotate: v.Rotate ?? inh.Rotate }; if (v.Kids) for (const k of get(v.Kids)) walk(k, i); else pages.push({ ...i, Contents: v.Contents }); }; walk(cat.Pages, {});
   if (!pages.length) throw Error('This PDF has no pages.');
   const box = (i) => get(pages[i].MediaBox).map((x) => get(x));
-  return { count: pages.length, size: (i) => { const r = box(i); return [r[2] - r[0], r[3] - r[1]]; }, draw(i, g, w, h) {
+  return { raw: { get, stream, pages, box }, count: pages.length, size: (i) => { const r = box(i); return [r[2] - r[0], r[3] - r[1]]; }, draw(i, g, w, h) {
     const P = pages[i], r = box(i), res = get(P.Resources) || {}, fonts = get(res.Font) || {}; if (P.Rotate) throw Error('rotated'); const src = [].concat(get(P.Contents) && get(P.Contents).length ? get(P.Contents) : P.Contents || []).map((c) => lat(stream(c))).join('\n');
     g.save(); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.transform(w / (r[2] - r[0]), 0, 0, -h / (r[3] - r[1]), -r[0] * w / (r[2] - r[0]), h + r[1] * h / (r[3] - r[1])); run(src, g, (n) => { const f = get(fonts[n]); if (!f || !f.BaseFont || f.FontDescriptor || f.ToUnicode) throw Error('font'); return f.BaseFont.name; }); g.restore();
   } };

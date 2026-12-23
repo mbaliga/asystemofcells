@@ -3,15 +3,15 @@ headline: Fonebrew runs models on the phone and commits only the repo changes yo
 lede: Fonebrew is an Android app for working with language models on the device. This page is the short version.
 features: []
 neverHappens:
-  - It has no analytics or telemetry. The project rules forbid it.
+  - Fonebrew has no server and no analytics of its own. The sideload build still includes Google's ML Kit, which Google says sends usage data to Google. It's being removed.
   - On-device models are the default. Cloud providers are opt-in per use and each one is marked as watched.
   - Crash reports are shared only when you press Share report. Nothing is sent automatically.
   - If you point it at your own AI endpoint, your text goes there and nowhere else.
 openSource:
-  isOpen: false
-  licence: Apache-2.0
+  isOpen: true
+  licence: GPL-3.0-or-later
   repo: mbaliga/android-ide-core
-  note: The repo marks the licence decision as pending. A change to PolyForm Noncommercial 1.0.0 is proposed on a branch and not merged. The paid Studio layer and the Aarso lens are in separate private repos.
+  note: The app is under GPL-3.0-or-later and its open formats are under Apache-2.0. The Studio layer and the Aarso lens are in separate private repos.
 faq:
   - q: Can I install it?
     a: There are no releases or tags yet. Debug-signed APKs sit on the apk-dist branch of the repo, and device behaviour is verified by the maker only.
@@ -20,11 +20,10 @@ faq:
 hub: true
 statusProposal: Roster status "beta" is not contradicted, but no release, tag, store listing or fastlane metadata exists. Only debug-signed APKs on apk-dist. Consider "building" if "beta" implies a release channel.
 ownerNotes:
-  - Licence is unsettled. Default branch main has an Apache-2.0 LICENSE but its own docs/non_ratified/LICENSE_PENDING.md says undecided. The local redesign branch has PolyForm Noncommercial 1.0.0 and about.astro says source-available, not open. isOpen is false until you decide. Update licence, isOpen and the note when you do.
+  - Licence settled on 22 December 2026 (Android-IDE-core PR 56). The app is GPL-3.0-or-later and the open formats are Apache-2.0. Earlier published copies keep Apache-2.0.
   - The brief's "core Apache-2.0" and "Studio going open" are not evidenced in the repo and are left out. Confirm before any "open" claim about Studio.
   - The brief's "the tool this house was built with" is not evidenced in the repo and is left out.
-  - fonebrew.app appears in the roster as hubUrl but no repo file mentions it. Confirm it is live.
-  - Manifest lists INTERNET, ACCESS_NETWORK_STATE, RECORD_AUDIO, FOREGROUND_SERVICE and FOREGROUND_SERVICE_DATA_SYNC in both builds. The sideload build adds more. The "no telemetry" line rests on the repo rules and data-safety doc, not a dependency scan.
+  - Manifest lists INTERNET, ACCESS_NETWORK_STATE, RECORD_AUDIO, FOREGROUND_SERVICE and FOREGROUND_SERVICE_DATA_SYNC in both builds. The sideload build adds more. The sideload build also links ML Kit, so "no telemetry" isn't claimed.
   - The watch module has no network permission but depends on Google Play services for pairing. Not claimed on this page.
   - No fonebrew imagery exists in screenshots/manifest.json, so no image is used. Brand PNGs in the repo are under TRADEMARKS.md, not the code licence.
   - Local clone is 160 commits behind main; facts came from main via gh.

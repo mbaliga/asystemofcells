@@ -26,7 +26,7 @@ export function classify(name, mime) {
 /* ---------- a folder tree held in memory; an item's address is its path, as in Android's own storage */
 export class Node {
   constructor(name, o = {}) { this.name = name; this.dir = !!o.dir; this.kids = o.dir ? [] : null; this.blob = o.blob || null; this.mtime = o.mtime || now(); this.parent = null; this.rev = 0; this.key = ++ids; }
-  get size() { return this.dir ? null : this.blob.size; }
+  get size() { return this.dir ? null : this.wait ?? this.blob.size; }
   get mime() { return this.dir ? 'vnd.android.document/directory' : this.given || mimeOf(this.name); }
   get kind() { return this.dir ? 'DIRECTORY' : classify(this.name, this.mime); }
   get ext() { const e = afterLast(this.name); return e.length >= 1 && e.length <= 12 ? e : ''; }
@@ -36,7 +36,7 @@ export class Node {
   find(n) { return this.kids.find((k) => k.name === n) || null; }
   drop() { if (this.parent) this.parent.kids = this.parent.kids.filter((k) => k !== this); this.parent = null; }
   *walk(base = '') { for (const k of this.kids) { yield [k, base]; if (k.dir) yield* k.walk(base ? base + '/' + k.name : k.name); } }
-  copy(name = this.name) { const c = new Node(name, { dir: this.dir, blob: this.blob, mtime: this.mtime }); c.given = this.given; if (this.dir) for (const k of this.kids) c.add(k.copy()); return c; }
+  copy(name = this.name) { const c = new Node(name, { dir: this.dir, blob: this.blob, mtime: this.mtime }); c.given = this.given; c.alt = this.alt; c.poster = this.poster; if (this.dir) for (const k of this.kids) c.add(k.copy()); return c; }
 }
 export const at = (root, uri) => { let n = root; for (const p of uri.split('/').slice(1)) { n = n && n.dir ? n.find(p) : null; } return n; };
 

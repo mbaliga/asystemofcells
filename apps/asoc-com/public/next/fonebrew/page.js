@@ -1,5 +1,6 @@
 import { Brew, adds } from './brew.js';
 import { Phone, esc } from './phone.js';
+import { SHIPPED } from './engine/theme.js';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)'), clamp = (v) => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t;
@@ -66,10 +67,17 @@ const air = $('[data-act=air]'); air.addEventListener('click', () => { const on 
 const weighed = () => { const [a, b] = phone.words; $('.count').innerHTML = `<b>${a}</b><span>words, or</span><b>${b}</b><span>when it has to fit</span>`; };
 scr.addEventListener('weighed', weighed);
 
+/* ---- one theme for the whole site: a theme tapped on the phone goes to the site, and the site's theme comes to the phone and the tea ---- */
+const T = window.siteTheme;
+if (T) {
+  scr.addEventListener('themed', (e) => { if (e.detail === 'Fonebrew') T.clear(); else T.pick(T.derive(SHIPPED[e.detail].accent, e.detail), { from: 'Fonebrew' }); });
+  document.addEventListener('sitetheme', (e) => { phone.wear(e.detail); size(); }); if (T.current) phone.wear(T.current);
+}
+
 /* ---- the tea ---- */
 const cv = $('.tea'), x = cv.getContext('2d'); let W = 0, H = 0, tea = null, y = 0, tick = 0, seen = true;
 const ICE = [[.09, 78, 0], [.3, 104, 1.1], [.415, 70, 2.1], [.79, 118, .5], [.93, 88, 2.8], [.62, 62, 4]].map(([u, s, p], i) => ({ u, s, p, i, r: [.46, .54, .48, .52].map((v, k) => .3 + ((i * 7 + k * 5) % 5) * .035), y: 0, a: 0, v: 0 }));
-function size() { const d = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); tea = x.createLinearGradient(0, H * .2, 0, H); tea.addColorStop(0, '#FD9A48'); tea.addColorStop(.55, '#F8812C'); tea.addColorStop(1, '#EC6C16'); if (RM.matches) paint(0); }
+function size() { const d = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); tea = x.createLinearGradient(0, H * .2, 0, H); ['#FD9A48', '#F8812C', '#EC6C16'].forEach((c, i) => tea.addColorStop([0, .55, 1][i], T ? T.tint(c) : c)); if (RM.matches) paint(0); }
 const surface = (u, t) => Math.sin(u * 5 + t * .9) * 5 + Math.sin(u * 11 - t * 1.4) * 2.4 + Math.sin(u * 3.1 + t * 2.2) * push;
 function paint(t) {
   x.clearRect(0, 0, W, H); const top = lerp(H * .3, H * 1.12, level); y = y ? lerp(y, top, .12) : top; if (RM.matches) y = top;

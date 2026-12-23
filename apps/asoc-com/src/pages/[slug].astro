@@ -2,14 +2,16 @@
 import { getEntry } from 'astro:content'
 import ProductLayout from '../layouts/ProductLayout.astro'
 import { getRoster } from '@asoc/roster'
+import { OWN_PAGES } from '../lib/own-pages.js'
 
 // One page per roster cell. Hub cells (Animalcules, Fonebrew) live on their
 // own sites and have never had a page here, so they stay out. A hidden cell
 // still gets its page. A cell with its own `path` (the Alloy family, under
 // /alloy/) is built by that page file instead.
+// An app with a page of its own in public/<slug>/ (built from app-pages/) is served from there, so it stays out too.
 export function getStaticPaths() {
   return getRoster()
-    .filter(cell => !cell.isHub && !cell.path)
+    .filter(cell => !cell.isHub && !cell.path && !OWN_PAGES.includes(cell.slug))
     .map(cell => ({ params: { slug: cell.slug }, props: { cell } }))
 }
 

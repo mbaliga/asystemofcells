@@ -44,7 +44,7 @@ export async function zipDirectory(f) {
   }
   return { entries: out, cd: off };
 }
-async function unpack(f, e, cap) {
+export async function unpack(f, e, cap) {
   if (e.csize > cap || e.size > cap) return null;
   const h = dv(await read(f, e.at, e.at + 30)); if (h.byteLength < 30 || h.getUint32(0, true) !== 0x04034b50) fail();
   const a = e.at + 30 + h.getUint16(26, true) + h.getUint16(28, true), raw = await read(f, a, a + e.csize); if (e.method === 0) return raw; if (e.method !== 8) fail();
@@ -107,7 +107,7 @@ export function parseArsc(u) {
   const score = (q) => { const c = q + 20, n = v.getUint32(c, true), sdk = n >= 26 ? v.getUint16(c + 24, true) : 0; if (sdk > SDK) return -1; for (let k = 4; k < n; k++) if (k !== 24 && k !== 25 && v.getUint8(c + k)) return 0; return 1 + sdk; };
   return (id) => { let best = null, bs = -1; for (const q of types.get((id >>> 24) << 8 | (id >>> 16 & 255)) || []) { const s = score(q); if (s <= bs) continue; const e = entry(q, id & 0xffff); if (e) { best = e; bs = s; } } return best; };
 }
-const reader = (look) => {
+export const reader = (look) => {
   const real = (a) => { for (let i = 0; a && a.type === 1 && i < 12; i++) a = look(a.data); return a && a.type !== 1 ? a : null; };
   return {
     text: (n, k) => { const a = real(n.at[k]); if (!a) return n.at[k] && n.at[k].type !== 1 ? n.at[k].raw : null; if (a.type === 3) return a.raw ?? a.str(a.data); if (a.type === 0x12) return a.data ? 'true' : 'false'; if (a.type >= 0x10 && a.type <= 0x1f) return String(a.data | 0); return a.raw ?? null; },

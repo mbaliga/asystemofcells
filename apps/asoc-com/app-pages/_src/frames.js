@@ -12,8 +12,7 @@ export const FRAMES = {
   clackpad: { text: 1, row: [
     ['Keys', 'keyStyle', [['Soft', 'soft'], ['Sharp', 'sharp'], ['Jelly', 'jelly'], ['Stone', 'stone']], 0],
     ['Color', 'colorway', [['Black', 'black'], ['Silver', 'silver'], ['Violet', 'violet'], ['Forest', 'forest'], ['Red', 'red']], 0],
-    ['Sound', 'sound', [['Thock', 'thock'], ['Clack', 'clack'], ['Click', 'click'], ['Soft', 'soft']], 0],
-    ['Columns', 'layoutGeometry', [['Straight', 'ortho'], ['Staggered', 'staggered']], 0]] },
+    ['Sound', 'sound', [['Thock', 'thock'], ['Clack', 'clack'], ['Click', 'click'], ['Soft', 'soft']], 0]] },
   clavis: { row: [['', '_', [['Cosmos', { view: 'cosmos', mode: 'depth' }], ['Read a comic', { read: 1 }], ['Letters', { view: 'letters' }], ['Paths', { view: 'paths' }]], 0]] }
 };
 const make = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
@@ -35,7 +34,7 @@ export function frame(el, A) {
     });
     el.append(r);
   }
-  const open = () => { if (f) return; f = make('iframe'); f.src = `live/${A.s}/index.html` + (A.s === 'clackpad' && box.clientWidth > 700 ? '?mode=landport' : ''); f.title = `${A.n}, running`; f.allow = 'autoplay; vibrate'; box.append(f); };
+  const open = () => { if (f) return; f = make('iframe'); f.src = `live/${A.s}/index.html`; f.title = `${A.n}, running`; f.allow = 'autoplay; vibrate'; box.append(f); };
   const shut = () => { if (!f) return; f.remove(); f = null; box.classList.remove('on'); };
   addEventListener('message', (e) => {
     if (!f || e.source !== f.contentWindow || !e.data || e.data.live !== A.s) return; const d = e.data;
