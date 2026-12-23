@@ -206,14 +206,40 @@ function hex({ name, bytes }) {
 }
 
 // ---- intake ---------------------------------------------------------------
+// A file that can't be read is said so in words, above the drop area, and never fails silently.
+let errBox = null
+function fail(msg) {
+  if (!errBox) { errBox = el('p', { class: 'v-err', role: 'alert' }); drop.before(errBox) }
+  errBox.textContent = msg; errBox.hidden = false
+  stage.replaceChildren(); drop.hidden = false; crumbs.hidden = true
+}
+function readBytes(file) {
+  // Older iPadOS Safari has no Blob.arrayBuffer(); FileReader works everywhere.
+  if (typeof file.arrayBuffer === 'function') return file.arrayBuffer()
+  return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsArrayBuffer(file) })
+}
 async function take(file) {
-  if (!file) return
+  if (errBox) errBox.hidden = true
+  if (!file) { fail('No file came through. Choose the file again, or drop it on the box.'); return }
   stack.length = 0
   stage.replaceChildren(note('Reading…'))
-  await openFile(file.name, new Uint8Array(await file.arrayBuffer()))
+  let buf
+  try { buf = await readBytes(file) } catch (e) {
+    fail(`Could not read ${file.name || 'this file'}${e && e.message ? ` (${e.message})` : ''}. If it is in iCloud or another cloud folder, download it to the device first, then choose it again.`)
+    return
+  }
+  try { await openFile(file.name || 'file', new Uint8Array(buf)) } catch (e) {
+    fail(`Could not open ${file.name || 'this file'}: ${(e && e.message) || e}`)
+  }
 }
 const input = $('v-input')
-input.addEventListener('change', () => take(input.files[0]))
+input.addEventListener('change', () => { const f = input.files && input.files[0]; take(f); input.value = '' })
 for (const t of ['dragenter', 'dragover']) window.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('is-over') })
 for (const t of ['dragleave', 'drop']) window.addEventListener(t, (e) => { if (t === 'drop' || e.target === document.documentElement) drop.classList.remove('is-over') })
-window.addEventListener('drop', (e) => { e.preventDefault(); take(e.dataTransfer.files[0]) })
+window.addEventListener('drop', (e) => {
+  e.preventDefault()
+  const dt = e.dataTransfer
+  let f = dt && dt.files && dt.files[0]
+  if (!f && dt && dt.items) for (const it of dt.items) { if (it.kind === 'file') { f = it.getAsFile(); if (f) break } }
+  take(f)
+})
