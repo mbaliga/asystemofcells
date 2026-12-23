@@ -66,9 +66,11 @@ export class Stage {
   size() { const d = Math.min(2, devicePixelRatio || 1), r = this.cv[0].getBoundingClientRect(); this.W = r.width || 1; this.H = r.height || 1; for (let i = 0; i < 2; i++) { this.cv[i].width = this.W * d; this.cv[i].height = this.H * d; this.x[i].setTransform(d, 0, 0, d, 0, 0); } grains = null; this.awake = true; }
   get narrow() { return this.W < 900; }
   get unit() { return this.narrow ? Math.min(this.W / 390, 1.5) : Math.min(this.H / 800, this.W / 1300); }
+  /** On a narrow screen a part opens on its picture: the thing stands between the words and a lowered phone. y runs from 0 at the words to 1 at the phone. */
+  strip(p) { const [a, z] = this.gap ?? [250, 520], tall = z - a; return { ...p, y: (a + p.y * tall) / this.H, s: p.s * Math.max(.6, tall / 268) / this.unit }; }
   /** Where a thing wants to be: its place in this scene, or out of sight past the nearest edge. */
   want(s, scene = this.scene) {
-    let p = s.poses[scene]; if (typeof p === 'function') p = p(s); p = p && (this.narrow ? p.n && { ...p, ...p.n } : p); if (p) return { yaw: 0, pitch: 0, roll: 0, front: false, ...p, here: true };
+    let p = s.poses[scene]; if (typeof p === 'function') p = p(s); p = p && (this.narrow ? this.big && p.b ? this.strip({ ...p, front: false, ...p.b }) : p.n && { ...p, ...p.n } : p); if (p) return { yaw: 0, pitch: 0, roll: 0, front: false, ...p, here: true };
     const l = s.last ?? { x: .5, y: 1.2, s: 1, yaw: 0, pitch: 0, roll: 0 }, out = l.out ?? [l.x < .5 ? -.7 : .7, l.y < .5 ? -.8 : .9]; return { ...l, x: l.x + out[0], y: l.y + out[1], roll: l.roll + out[0] * 60, here: false };
   }
   step(dt) {
@@ -92,3 +94,11 @@ export class Stage {
 }
 /** A cable from one place to another, hanging a little. */
 export function cable(x, a, b, w, color, sag = 60, bend = 0) { const p = () => { x.beginPath(); x.moveTo(a[0], a[1]); x.bezierCurveTo(a[0] + (a[2] ?? 0), a[1] + (a[3] ?? sag), b[0] + (b[2] ?? 0), b[1] + (b[3] ?? sag), b[0], b[1]); }; x.lineCap = 'butt'; x.lineJoin = 'round'; x.save(); x.translate(w * .32, w * .42); x.strokeStyle = mix(color, DEEP, .5); x.lineWidth = w; p(); x.stroke(); x.restore(); x.strokeStyle = plain(color); x.lineWidth = w; p(); x.stroke(); x.strokeStyle = mix(color, '#FFFFFF', .22); x.lineWidth = w * .2; x.setLineDash([w * .9, w * .7]); p(); x.stroke(); x.setLineDash([]); }
+/** A thing on a shelf: one picture that stands still in the page and turns a little as it goes by. */
+export function shelf(cv, solid, [x, y, s, yaw, pitch, roll], tall = 230) {
+  const c = cv.getContext('2d'); solid.p = { x, y, s, yaw, pitch, roll };
+  return () => {
+    const r = cv.getBoundingClientRect(); if (!r.width || r.bottom < -60 || r.top > innerHeight + 60) return; const d = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(r.width * d) || cv.height !== Math.round(r.height * d)) { cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
+    c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, r.width, r.height); solid.eye = [((r.top + r.height / 2) / innerHeight - .5) * -34, 0]; const k = r.height / tall; solid.place(x * r.width, y * r.height, k); c.fillStyle = 'rgb(26 10 18/.24)'; solid.shadow(c, 26 * k, 35 * k); solid.draw(c);
+  };
+}
