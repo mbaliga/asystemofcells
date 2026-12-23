@@ -44,8 +44,8 @@ html.pr-dark body{--ground:#0e0e14;--ink:#f1f1f6;--mute:#a3a3b2;--hair:#33333f;-
 .pr-round svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
 .pr-round svg path:first-child:nth-last-child(2){fill:currentColor;stroke:none}
 .pr-round:hover{color:var(--v)}
-.pr-about{position:absolute;top:78px;right:4%;width:min(380px,92%);padding:14px 0 18px 22px;background:var(--g);border-top:3.4px solid var(--i);font-size:16px;z-index:3;box-shadow:0 0 0 14px var(--g)}
-.pr-about p{margin:0 0 10px}.pr-about p:last-child{margin:0}.pr-about p:empty{display:none}
+.pr-about{position:absolute;top:78px;right:4%;width:min(380px,92%);padding:14px 0 18px;background:var(--g);border-top:3.4px solid var(--i);font-size:16px;z-index:3;box-shadow:0 0 0 14px var(--g)}
+.pr-about a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}.pr-about p{margin:0 0 10px}.pr-about p:last-child{margin:0}.pr-about p:empty{display:none}
 
 /* the layer rail: how much is printed in each layer, bottom to top; drag anywhere on it */
 .pr-rail{position:absolute;right:max(6px,calc(4% - 12px));top:92px;bottom:236px;width:130px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}
@@ -90,7 +90,7 @@ html.pr-dark body{--ground:#0e0e14;--ink:#f1f1f6;--mute:#a3a3b2;--hair:#33333f;-
 .pr-tray{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;padding:0 0 22px;margin-bottom:14px;border-bottom:.8px solid var(--i)}
 .pr-tray h2{font-weight:500;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1;letter-spacing:-.04em;margin:0}
 .pr-tray .say{font-size:16px;margin:0 0 4px;max-width:60ch}
-.pr-set{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.pr-set{display:grid;align-content:start;grid-template-columns:minmax(0,1fr);gap:8px}
 @media (min-width:1000px){.pr-tray{grid-template-columns:minmax(230px,1fr) minmax(0,3.4fr);grid-template-rows:auto 1fr;column-gap:4vw}.pr-set{grid-column:2;grid-row:1/3}}
 .pr-tray .fields{display:flex;flex-wrap:wrap;gap:6px 36px}
 .pr-tray .fields label{display:inline-flex;align-items:center;gap:10px;min-height:44px}
@@ -169,7 +169,7 @@ html.pr-dark body{--ground:#0e0e14;--ink:#f1f1f6;--mute:#a3a3b2;--hair:#33333f;-
 }
 /* a phone on its side: the settings beside the plate would be lost, so everything gets closer */
 @media (max-height:520px){
-  .pr{min-height:320px}.pr-top{top:6px}.pr h1{font-size:1.8rem}#prFacts{display:none}.pr-acts{margin-top:0;font-size:16px}
+  .pr{min-height:320px}.pr-top{top:6px}.pr h1{font-size:1.8rem}#prFacts{display:none}.pr-acts{max-width:26.5rem;margin-top:0;font-size:16px}
   .pr-strip svg{display:none}.pr-strip button{padding-bottom:6px}.pr-dock::before{margin-bottom:6px}.pr-dock{padding-bottom:8px}
   .pr-plates{bottom:84px}.pr-main{font-size:2rem!important;min-width:130px}.pr.is-busy .pr-main{min-width:200px}
   .pr-tray{max-height:calc(100svh - 190px);overflow:auto;margin-bottom:6px;padding-bottom:10px}

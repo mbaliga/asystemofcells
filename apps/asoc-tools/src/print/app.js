@@ -66,9 +66,9 @@ function measure() {
 }
 /** What the words and controls leave free for the plate seen from above: px at the top, at the bottom, and for the layer rail. */
 function clear() {
-  const w = root.clientWidth, h = root.clientHeight, L = view === 'layers', r = root.getBoundingClientRect(), under = document.querySelector('.pr-title').getBoundingClientRect().bottom - r.top + 16
+  const w = root.clientWidth, h = root.clientHeight, L = view === 'layers', r = root.getBoundingClientRect(), T = document.querySelector('.pr-title'), under = T.getBoundingClientRect().bottom - r.top + 16, side = Math.max(...[...$('prActs').children].map((e) => e.getBoundingClientRect().right)) - r.left, beside = side + 16 < (w - Math.min(w - 40, h - 380)) / 2
   if (h < 420) return [16, 112, -300]
-  return [w < 1400 ? Math.max(under, L && w <= 760 ? 172 : 96) : 150, w <= 760 ? 290 : 230, L && w <= 760 ? 64 : 0]
+  return [!beside ? Math.max(under, L && w <= 760 ? 172 : 96) : 150, w <= 760 ? 290 : 230, L && w <= 760 ? 64 : 0]
 }
 function drawFlat() {
   const dark = isDark(), p = plate()
