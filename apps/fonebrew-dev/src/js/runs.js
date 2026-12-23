@@ -12,8 +12,8 @@ async function open(text, at) { const j = ++job; tell('Reading it', true); try {
 async function take(f) { if (f.size > 200e6) return tell('That file is over 200 MB, which is more than a page can hold.'); open(await f.text()); }
 intake(take);
 $('#other').addEventListener('click', () => $('#file').click());
-const sample = async (at) => open(await (await fetch(new URL('samples/export-limit.run.jsonl', root))).text(), at);
-$('#sample').addEventListener('click', () => sample());
+const sample = async (at, name = 'export-limit') => open(await (await fetch(new URL(`samples/${name}.run.jsonl`, root))).text(), at);
+$$('[data-sample]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); sample(undefined, a.dataset.sample); }));
 $('#paste').addEventListener('click', () => $('#paster').showModal()); $('#usetext').addEventListener('click', () => { $('#paster').close(); open($('#text').value); });
 document.addEventListener('paste', (e) => { if (e.target.closest?.('input,textarea')) return; const f = e.clipboardData.files[0], t = e.clipboardData.getData('text'); if (f) take(f); else if (t.trim().startsWith('{')) open(t); });
 

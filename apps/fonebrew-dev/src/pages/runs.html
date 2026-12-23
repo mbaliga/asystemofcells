@@ -1,9 +1,13 @@
 <div id="drop" class="drop">
   <h1>Check a run</h1>
-  <p class="big">Drop a file here.<span class="i"><button type="button" aria-expanded="false" aria-label="Where to find one">i</button><span>Claude Code keeps sessions in <code>~/.claude/projects</code>, and Codex in <code>~/.codex/sessions</code>, as files ending in .jsonl. In Fonebrew, open a run and choose Save as a file.</span></span></p>
-  <p class="do"><button type="button" class="go" id="pick">Open a file</button><button type="button" class="act" id="paste">Paste it</button><button type="button" class="act" id="sample">Try a made-up run</button></p>
+  <p class="big">Drop a file here, from Fonebrew, Claude Code or Codex.</p>
+  <p class="do"><button type="button" class="go" id="pick">Open a file</button><button type="button" class="act" id="paste">Paste it</button></p>
   <input type="file" id="file" hidden accept=".jsonl,.json,.txt,.log,application/x-ndjson">
   <p class="says" id="says" role="status"></p>
+  <h2>Where yours are</h2>
+  <dl class="where"><div><dt>Claude Code</dt><dd>~/.claude/projects/</dd></div><div><dt>Codex</dt><dd>~/.codex/sessions/</dd></div><div><dt>Fonebrew</dt><dd>open a run > Save as a file</dd></div></dl>
+  <h2>Made-up ones to try</h2>
+  <ul class="list"><li><a href="{{up}}runs/index.html#sample" data-sample="export-limit"><b>export-limit.run.jsonl</b><span>22 steps, one stretch on the device, two bad signs</span></a></li><li><a href="{{up}}runs/index.html#sample" data-sample="example"><b>example.run.jsonl</b><span>The short one from the format's own page</span></a></li></ul>
 </div>
 <div id="found" hidden>
   <header class="lead run"><p class="src" id="src"></p><h1 id="title"></h1><p class="asked" id="asked"></p><p class="do"><button type="button" class="act" id="other">Open another</button><button type="button" class="act" id="save">Save as a run record</button></p></header>
