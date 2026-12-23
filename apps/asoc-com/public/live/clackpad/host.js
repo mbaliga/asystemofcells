@@ -31,7 +31,7 @@
   addEventListener('load', function () { window.applyConfig(cfg); if (PAGE) window.pageReady(); say(); setTimeout(size, 80); setTimeout(size, 500); addEventListener('resize', function () { setTimeout(size, 120); }); });
 
   // the app's full word list sits beside this file, so gliding knows the same words here
-  var net = window.fetch; window.fetch = function (u, o) { if (/full_en\.txt$/.test(String(u))) return net.call(window, 'words.txt', o); if (/clackpad\.local/.test(String(u))) return Promise.reject(new Error('not on this page')); return net.call(window, u, o); };
+  var net = window.fetch; window.fetch = function (u, o) { if (/full_en\.txt$/.test(String(u))) return net.call(window, 'words.txt', o); return new Promise(function () {}); };
   addEventListener('load', function () { setTimeout(function () { try { loadFullDict().then(function () { applyDict(); }).catch(function () {}); } catch (e) {} }, 400); });
   // each word drawn in one stroke is told to the page, shape and all
   var shape = null, before = '';
@@ -94,6 +94,7 @@
   async function wipe() { while (T.length) { a = c = T.length; a = Math.max(0, c - Math.max(1, Math.ceil(T.length / 7))); put(''); await wait(22); } }
   async function glide(words) {
     for (var w = 0; w < words.length; w++) {
+      if (words[w].length === 1) { put(words[w] + ' '); dip(keyEl(words[w]), 90); await wait(160); continue; }
       var at = {}; letters().forEach(function (k) { var r = k.el.getBoundingClientRect(); at[k.p.toLowerCase()] = [r.left + r.width / 2, r.top + r.height / 2, k.el]; });
       var P = words[w].split('').map(function (l) { return at[l]; }), first = P[0][2], n = Math.max(12, P.length * 9), was = T.length; finger('touchstart', first, P[0][0], P[0][1]);
       for (var i = 1; i <= n; i++) { var u = i / n * (P.length - 1), j = Math.min(P.length - 2, Math.floor(u)), f = u - j, s = f * f * (3 - 2 * f); finger('touchmove', first, P[j][0] + (P[j + 1][0] - P[j][0]) * s, P[j][1] + (P[j + 1][1] - P[j][1]) * s); await wait(15); }

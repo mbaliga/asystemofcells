@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Horizkeeb</title>
-<script>window.LIVE='clackpad'</script><script src="../shim.js"></script><script src="sounds.js"></script><script src="host.js"></script><style>html,body{background:transparent!important}button.hit{filter:brightness(1.9);translate:0 4px}</style><style>
+<script>window.LIVE='clackpad';window.KEEP_FETCH=1</script><script src="../shim.js"></script><script src="sounds.js"></script><script src="host.js"></script><style>html,body{background:transparent!important}button.hit{filter:brightness(1.9);translate:0 4px}</style><style>
 /* ── TOKENS ─────────────────────────────────────── */
 :root{
   --ink:#ECEAF6;--dim:#8E89A8;--v:#8E7BFF;--vs:rgba(142,123,255,.22);
@@ -14734,6 +14734,8 @@ function pathLength(pts){
   let d=0; for(let i=1;i<pts.length;i++) d+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);
   return d;
 }
+let PLACE=null, PLACE_OF=null;
+function wordPlace(w){ if(PLACE_OF!==ACTIVE_WORDS){ PLACE_OF=ACTIVE_WORDS; PLACE=new Map(); ACTIVE_WORDS.forEach((x,i)=>{ if(!PLACE.has(x)) PLACE.set(x,i); }); } return PLACE.has(w)?PLACE.get(w):-1; }
 function decodeGlide(visited){
   if(visited.length<2||glidePath.length<2) return [];   // 2 points is enough; resamplePoly handles sparse fast flicks
   const centers=glideLetterCenters();
@@ -14769,7 +14771,7 @@ function decodeGlide(visited){
     // letter coverage: fraction of the word found, in order, among crossed keys
     let vi=0,m=0;
     for(let k=0;k<w.length;k++){
-      const c=w[k];
+      const c=w[k]; if(k&&c===w[k-1]){ m++; continue; }   // PAGE CHANGE: a doubled letter is one place for a finger
       while(vi<seq.length&&seq[vi]!==c) vi++;
       if(vi<seq.length){m++;vi++;}
     }
@@ -14796,7 +14798,7 @@ function decodeGlide(visited){
     for(let k=0;k<N;k++) cost+=Math.hypot(gp[k].x-ip[k].x,gp[k].y-ip[k].y);
     cost/=(N*KEY_W_CUR);
     if(cost>2.2) return;                       // shape nothing like the word
-    const freq=FREQ_RANK.has(w)?FREQ_RANK.get(w)/FREQ_RANK.size:0.5;   // real prior; neutral for unlisted
+    const rk=wordPlace(w), freq=rk<0?0.9:Math.log10(rk+10)/5*1.7;   // PAGE CHANGE: the list is in order of use, so its place is the prior (the app's native decoder ranks by use too)
     // Strongly prefer words whose first/last letter EXACTLY match where the stroke
     // began/ended over ones that merely start/end on an adjacent key — otherwise a
     // common word ("get") steals a stroke the user clearly aimed elsewhere ("hey").
