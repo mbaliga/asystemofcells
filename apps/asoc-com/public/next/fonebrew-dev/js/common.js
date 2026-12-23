@@ -24,3 +24,6 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.i>button[aria-expanded=true]').forEach((o) => o.setAttribute('aria-expanded', 'false')); });
 if (self !== top) $$('a[href^=https]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
+
+/* a ring shows where the keyboard is, and not where a finger or a mouse went */
+addEventListener('keydown', () => document.body.classList.add('keys')); addEventListener('pointerdown', () => document.body.classList.remove('keys'), true);
