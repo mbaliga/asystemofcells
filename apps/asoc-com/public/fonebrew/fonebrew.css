@@ -21,13 +21,13 @@ body{font-size:17px}
 .pays b,.count b{font-size:34px;font-weight:700;line-height:1.1}.pays span,.count span{font-size:15px;font-weight:600}
 .pays[data-ok=true] b:last-of-type::after{content:" \2713";font-size:.7em}
 
-/* The colors that mean something (on this phone, in the cloud, a warning, a mistake, done) are written as hsl, which the site's theme leaves alone.
+/* The colors that mean something (on this phone, in the cloud, a warning, a mistake, done) sit in variables written as hsl, which the site's theme leaves alone.
    The app doesn't let a theme change them either, and the words beside them say green and blue. */
 
 /* the phone: a plain slab with a camera under the glass, as on the RedMagic */
-.phone{position:absolute;left:46.5vw;top:calc(50% + 22px);width:var(--pw);height:var(--ph);translate:0 -50%;border-radius:calc(var(--pw)*.085);background:#0B0A0C;padding:7px;box-shadow:0 0 0 1.5px #5D4A40,0 0 0 4px #1C1412,0 40px 60px -18px rgb(60 20 0/.55)}
+.phone{position:absolute;left:46.5vw;top:calc(50% + 22px);width:var(--pw);height:var(--ph);translate:0 -50%;border-radius:calc(var(--pw)*.085);background:#0B0A0C;padding:7px;--key:hsl(0.00 65.00% 47.06%);box-shadow:0 0 0 1.5px #5D4A40,0 0 0 4px #1C1412,0 40px 60px -18px rgb(60 20 0/.55)}
 .phone::before,.phone::after{content:"";position:absolute;right:-7px;width:4px;border-radius:0 3px 3px 0;background:#1C1412}
-.phone::before{top:21%;height:11%}.phone::after{top:36%;height:6%;background:hsl(0.00 65.00% 47.06%)}
+.phone::before{top:21%;height:11%}.phone::after{top:36%;height:6%;background:var(--key)}
 .scr{--bg:#0E0F12;--sf:#16181D;--fd:#20242B;--ol:#2D2E31;--tx:#ECEDEF;--qt:#9CA3AF;--acc:#8E7BFF;--here:hsl(76.13 75.80% 69.22%);--cloud:hsl(193.37 100.00% 62.16%);--warn:hsl(36.59 85.85% 58.43%);--bad:hsl(4.62 81.25% 68.63%);--good:hsl(139.29 48.84% 66.27%);--on:#0E0F12;--on-acc:#0E0B1C;position:relative;width:100%;height:100%;overflow:hidden;border-radius:calc(var(--pw)*.07);background:var(--bg);color:var(--tx);font:400 14px/1.45 var(--text);touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:background .3s,color .3s}
 .scr.light{--bg:#F9F9F9;--sf:#FFF;--fd:#EAECF0;--ol:#D5D7DB;--tx:#1A1C1F;--qt:#5A5E66;--here:hsl(91.85 72.97% 21.76%);--cloud:hsl(173.00 100.00% 23.53%);--warn:hsl(39.36 100.00% 24.51%);--bad:hsl(3.22 71.29% 40.98%);--good:hsl(138.46 62.90% 24.31%);--on:#fff}
 .scr h3{font-size:19px;font-weight:500;line-height:1.2}.scr h4{font-size:14.5px;font-weight:700;line-height:1.3}
