@@ -26,7 +26,15 @@ export class SheetStage extends Stage {
     if (this.k.dark) { g.strokeStyle = this.k.mute; g.lineWidth = 1; for (let i = -T; i < T; i += 5) { g.beginPath(); g.moveTo(i, T); g.lineTo(i + T, 0); g.stroke() } } else { g.fillStyle = this.k.ink; g.fillRect(0, 0, T, T); g.fillStyle = this.k.paper; for (const [x, y, r] of specks(T, 300)) { g.globalAlpha = 0.85; g.beginPath(); g.arc(x, y, r * 0.9, 0, 7); g.fill() } }
     return (this.tile = this.g.createPattern(c, 'repeat'))
   }
-  cam() { const c = super.cam(); if (this.o.plan) { this.scale = scaleFor(c.S * 1.14); c.S = pxAt(this.scale) } else { c.S *= 1.1; c.oy += c.S * this.R * 0.02 } return c }
+  cam() {
+    const c = super.cam()
+    if (!this.o.plan) { c.S *= 1.1; c.oy += c.S * this.R * 0.02; return c }
+    // a plan sits in the middle of its paper, at the largest scale in use that holds the blocks and the sun's path
+    const i = this.o.inset(), w = this.W - i.left - i.right, h = this.Hh - i.top - i.bottom, q = [...this.o.blocks().flatMap((b) => corners(b)), ...(this.o.sun()?.path || []).filter((s) => s.dir[2] > 0).map((s) => [s.dir[0] * this.R * 0.98, s.dir[1] * this.R * 0.98])]
+    if (this.act && this.held) Object.assign(c, this.held)
+    else if (q.length) { const f = (k) => [Math.min(...q.map((p) => p[k])), Math.max(...q.map((p) => p[k]))], [x0, x1] = f(0), [y0, y1] = f(1); this.scale = scaleFor(Math.min((w - 46) / (x1 - x0), (h - 56) / (y1 - y0))); c.S = pxAt(this.scale); c.ox = i.left + w / 2 - (x0 + x1) / 2 * c.S; c.oy = i.top + h / 2 + (y0 + y1) / 2 * c.S; this.held = { S: c.S, ox: c.ox, oy: c.oy } }
+    return c
+  }
   stroke(pts, w, col = this.k.ink, close = false) { this.poly(pts, close); this.g.lineWidth = w; this.g.strokeStyle = col; this.g.stroke() }
 
   paint() {
@@ -42,16 +50,22 @@ export class SheetStage extends Stage {
     const Rs = this.R * 0.98, sky = (d) => this.p([d[0] * Rs, d[1] * Rs, d[2] * Rs]), front = (d) => plan || d[0] * c.cx + d[1] * c.cy > 0
     const arc = (want) => {
       if (!sun) return; let last = null; g.beginPath(); for (const s of sun.path) { if (s.dir[2] < 0) { last = null; continue } const q = sky(s.dir); if (last && front(s.dir) === want) { g.moveTo(...last); g.lineTo(...q) } last = q } g.strokeStyle = k.ink; g.lineWidth = PEN.line; g.stroke()
-      this.letters(13, 0.3); for (const s of sun.path) { if (s.min % 60 || s.dir[2] < 0.01 || front(s.dir) !== want) continue; const q = sky(s.dir), m = this.p([0, 0, 0]), L = Math.hypot(q[0] - m[0], q[1] - m[1]) || 1, u = [(q[0] - m[0]) / L, (q[1] - m[1]) / L], big = s.min % 180 === 0; this.stroke([[q[0] - u[0] * (big ? 5 : 2.5), q[1] - u[1] * (big ? 5 : 2.5)], [q[0] + u[0] * (big ? 5 : 2.5), q[1] + u[1] * (big ? 5 : 2.5)]], big ? PEN.edge : PEN.line); if (big && Math.abs(s.min - sun.min) > 45) this.say(String(s.min / 60), q[0] + u[0] * 16, q[1] + u[1] * 14) }
+      this.letters(13, 0.3); for (const s of sun.path) { if (s.min % 60 || s.dir[2] < 0.01 || front(s.dir) !== want) continue; const q = sky(s.dir), m = this.p([0, 0, 0]), L = Math.hypot(q[0] - m[0], q[1] - m[1]) || 1, u = [(q[0] - m[0]) / L, (q[1] - m[1]) / L], big = s.min % 180 === 0; this.stroke([[q[0] - u[0] * (big ? 5 : 2.5), q[1] - u[1] * (big ? 5 : 2.5)], [q[0] + u[0] * (big ? 5 : 2.5), q[1] + u[1] * (big ? 5 : 2.5)]], big ? PEN.edge : PEN.line); const t = [q[0] + u[0] * 16, q[1] + u[1] * 14]; if (big && !this.bySun(t, sun)) this.say(String(s.min / 60), ...t) }
     }
-    if (!plan) { arc(false); this.north(this.p([0, this.R * 0.98, 0]), 17) }
+    if (plan) arc(true); else { arc(false); this.north(this.p([0, this.R * 0.98, 0]), 17) }
     if (up && !front(sun.now)) this.sunMark(sky(sun.now), sun)
     for (const b of this.order(bs)) this.block(b, sun, sel === b.id)
-    arc(true)
+    if (!plan) arc(true)
     const s = bs.find((b) => b.id === sel)
     if (plan) { this.marks(bs, s, c); if (up && s) { const q = sky(sun.now), e = this.p([s.x, s.y, 0]); g.setLineDash([9, 4, 2, 4]); this.stroke([q, e], PEN.line); g.setLineDash([]) } }
     if (s) { this.strings(s); if (!o.locked) this.handles(s) }
     if (up && front(sun.now)) this.sunMark(sky(sun.now), sun)
+  }
+  /** Is a point under the sun, or under the hour lettered beside it? */
+  bySun(t, sun) {
+    if (!sun || sun.now[2] <= 0) return false
+    const R = this.R * 0.98, q = this.p(sun.now.map((v) => v * R)), dx = t[0] - q[0], dy = t[1] - q[1], w = this.o.plan || !sun.label ? 0 : 84
+    return Math.abs(dy) < 25 && (q[0] > this.W - 100 ? dx < 26 && dx > -26 - w : dx > -26 && dx < 26 + w)
   }
   sunMark(q, sun) {
     const g = this.g, k = this.k, r = this.act?.kind === 'sun' ? 17 : this.o.plan ? 11 : 15
@@ -147,7 +161,7 @@ export class SheetStage extends Stage {
   /** What a plan carries besides the plan: roof levels, the section line, north, and a bar to measure by. */
   marks(bs, s, c) {
     const g = this.g, k = this.k; this.letters(14, 0.4)
-    for (const b of bs) { if (Math.min(b.w, b.d) * c.S < 34 || bs.some((x) => x !== b && (x.z || 0) > (b.z || 0) && Math.abs(x.x - b.x) < x.w / 2 && Math.abs(x.y - b.y) < x.d / 2)) continue; const q = this.p([b.x, b.y, 0]); this.say(`+${((b.z || 0) + b.h).toFixed(1)}`, q[0], q[1]) }
+    for (const b of bs) { if (Math.min(b.w, b.d) * c.S < (b === s ? 76 : 34) || (s && b !== s && Math.abs(s.x - b.x) < s.w / 2 + 7 && Math.abs(s.y - b.y) < s.d / 2 + 4) || bs.some((x) => x !== b && (x.z || 0) > (b.z || 0) && Math.abs(x.x - b.x) < x.w / 2 && Math.abs(x.y - b.y) < x.d / 2)) continue; const q = this.p([b.x, b.y, 0]); if (this.bySun(q, this.o.sun?.())) q[1] += 24; this.say(`+${((b.z || 0) + b.h).toFixed(1)}`, q[0], q[1]) }
     const y = this.o.cut?.(); if (y == null) return
     const a = this.p([0, y, 0]), x0 = 16, x1 = this.W - 16; g.setLineDash([22, 5, 4, 5]); this.stroke([[x0 + 10, a[1]], [x1 - 10, a[1]]], PEN.line); g.setLineDash([])
     for (const [x, e] of [[x0, 1], [x1, -1]]) { this.stroke([[x, a[1]], [x + e * 20, a[1]]], PEN.cut); this.stroke([[x, a[1] + 1.6], [x, a[1] - 15]], PEN.edge); this.poly([[x, a[1] - 22], [x - 4.5, a[1] - 13], [x + 4.5, a[1] - 13]]); g.fillStyle = k.ink; g.fill(); this.letters(17, 0.6); this.say('A', x + e * 14, a[1] - 14) }
