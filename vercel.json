@@ -2,6 +2,12 @@
   "installCommand": "pnpm install",
   "buildCommand": "pnpm run build",
   "outputDirectory": "apps/asoc-com/dist",
+  "git": {
+    "deploymentEnabled": {
+      "claude/asoc-tools": false,
+      "claude/asoc-works-site": false
+    }
+  },
   "cleanUrls": true,
   "trailingSlash": true,
   "redirects": [
