@@ -1,0 +1,21 @@
+/* The shared Apps / Work / Tools bar for asoc.tools pages that are not built by ToolsLayout (the generators, Nooz).
+   The same look as @asoc/kit's HouseBar; the markup is added by scripts/sync-static.mjs. */
+@font-face{font-family:'Poppins';font-weight:200;font-display:swap;src:url(/fonts/Poppins-200-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:300;font-display:swap;src:url(/fonts/Poppins-300-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:500;font-display:swap;src:url(/fonts/Poppins-500-latin.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(/fonts/JetBrainsMono-400-latin.woff2) format('woff2')}
+.hb,.hb *{box-sizing:border-box}
+.hb{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 4% 12px;pointer-events:none;background:linear-gradient(#fff 60%,rgb(255 255 255/0))}
+.hb>*{pointer-events:auto}
+.hb-mark{justify-self:start;display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#07070A;min-height:44px}
+.hb-mark svg{width:26px;height:24px}.hb-mark .r{fill:currentColor}.hb-mark .n{fill:#8E7BFF}
+.hb-name{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.02em;color:#55555E}.hb-name b{font-weight:400;color:#07070A}
+.hb-bar{display:flex;align-items:center;gap:clamp(14px,4vw,26px);height:50px;padding:0 clamp(16px,4vw,26px);border-radius:999px;border:1px solid #DADADF;background:rgb(255 255 255/.72);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 10px 28px -14px rgb(7 7 10/.35),0 1px 2px rgb(7 7 10/.06)}
+.hb-bar a{position:relative;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:300;color:#55555E;text-decoration:none}
+.hb-bar a:hover{color:#07070A}
+.hb-bar a[aria-current]{color:#07070A;font-weight:500}
+.hb-bar a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:1px;background:currentColor}
+
+@media (max-width:620px){.hb{grid-template-columns:auto 1fr}.hb-name{display:none}.hb-bar{justify-self:center}}
+/* Nooz is a full app of its own: its bar sits at the top of the page and scrolls away */
+.hb.hb-static{position:relative;background:none}
