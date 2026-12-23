@@ -52,7 +52,7 @@ for (const pre of $$('.doc pre')) {
 }
 
 /* ---------------------------------------------------------------- where you are in the page */
-const heads = $$('.doc h2[id]'), marks = $$('.sh-tree .heads a'), where = $('.sh-where')
+const heads = $$('.doc h2[id]:not(.vh)'), marks = $$('.sh-tree .heads a'), where = $('.sh-where')
 let at = -1
 function spy() {
   let i = -1
