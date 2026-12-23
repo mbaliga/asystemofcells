@@ -50,10 +50,10 @@ html body .row label{font-size:14px;color:var(--ink)}
 html body .val{font-family:var(--mono);font-size:12px;color:var(--mute)}
 html body .seg{margin:0 0 6px}
 html body .hint-inline{font-size:12.5px;color:var(--mute)}
-html body input[type=range]{height:2px;background:var(--hair);margin:14px 0 6px;accent-color:var(--vio)}
-html body input[type=range]::-webkit-slider-thumb{width:18px;height:18px;background:#fff;border:1.5px solid var(--vio);box-shadow:0 1px 3px rgb(7 7 10/.18)}
-html body input[type=range]::-moz-range-thumb{width:18px;height:18px;background:#fff;border:1.5px solid var(--vio);box-shadow:0 1px 3px rgb(7 7 10/.18)}
-html body input[type=range]:disabled{opacity:.4}
+html body input[type=range]:not([data-cells]){height:2px;background:var(--hair);margin:14px 0 6px;accent-color:var(--vio)}
+html body input[type=range]:not([data-cells])::-webkit-slider-thumb{width:18px;height:18px;background:#fff;border:1.5px solid var(--vio);box-shadow:0 1px 3px rgb(7 7 10/.18)}
+html body input[type=range]:not([data-cells])::-moz-range-thumb{width:18px;height:18px;background:#fff;border:1.5px solid var(--vio);box-shadow:0 1px 3px rgb(7 7 10/.18)}
+html body input[type=range]:not([data-cells]):disabled{opacity:.4}
 html body .colors{gap:0}
 html body .color-item{background:none;border:0;border-bottom:1px solid var(--hair);border-radius:0;padding:8px 0}
 html body .color-item input[type=color]{width:32px;height:32px;border-radius:50%}

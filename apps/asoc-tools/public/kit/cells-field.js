@@ -81,7 +81,7 @@
       if (Number(v) === Number(input.value) && input.value !== '') return
       input.value = v; input.dispatchEvent(new Event('input', { bubbles: true }))
     }
-    const o = { get: () => Number(input.value) || 0, set: put, per: () => Number(D.scrub) || st(), fine: st, off: () => input.disabled || input.readOnly, tap: () => { input.focus(); input.select() }, held: (on) => input.classList.toggle('cf-held', on), done: () => input.dispatchEvent(new Event('change', { bubbles: true })) }
+    const o = { get: () => Number(input.value) || 0, set: put, per: () => Number(D.scrub) || Math.max(st(), input.min !== '' && input.max !== '' ? (Number(input.max) - Number(input.min)) / 3600 : 0), fine: st, off: () => input.disabled || input.readOnly, tap: () => { input.focus(); input.select() }, held: (on) => input.classList.toggle('cf-held', on), done: () => input.dispatchEvent(new Event('change', { bubbles: true })) }
     scrub(input, input, o)
     const lab = input.closest('label'), words = lab && lab.querySelector('.cf-l'); if (words) scrub(words, input, o)
     input.addEventListener('keydown', (e) => {
@@ -168,12 +168,23 @@
     input.form && input.form.addEventListener('reset', () => setTimeout(api.refresh))
 
     // pressing and dragging the drawing
-    let held = false
+    // Mouse and pen set the value where they press. A finger waits: it sets the value on a tap, or once it has moved
+    // sideways, so a page scroll that happens to start on a slider changes nothing.
+    let held = false, wait = null, spot = null
     const from = (e) => { const b = track.getBoundingClientRect(); if (dial) { const a = Math.atan2(e.clientX - b.left - b.width / 2, -(e.clientY - b.top - b.height / 2)) * 180 / Math.PI; api.set(e.shiftKey ? a : Math.round(a / 5) * 5) } else api.set(track.cfAt((e.clientX - b.left) * (W / b.width))) }
-    track.addEventListener('pointerdown', (e) => { if (e.button || input.disabled) return; held = true; track.setPointerCapture(e.pointerId); box.classList.add('cf-held'); input.focus({ preventScroll: true }); from(e); e.preventDefault() })
-    track.addEventListener('pointermove', (e) => { if (held) from(e) })
-    const drop = () => { if (!held) return; held = false; box.classList.remove('cf-held'); input.dispatchEvent(new Event('change', { bubbles: true })) }
+    const grab = (e) => { held = true; wait = null; try { track.setPointerCapture(e.pointerId) } catch { /* the press is already over */ } box.classList.add('cf-held'); input.focus({ preventScroll: true }); from(e) }
+    track.addEventListener('pointerdown', (e) => { if (e.button || input.disabled || !e.isPrimary) return; if (e.pointerType === 'touch') { wait = { x: e.clientX, y: e.clientY }; if (spot) grab(e); return } grab(e); e.preventDefault() })
+    track.addEventListener('pointermove', (e) => { if (held) from(e); else if (wait && Math.abs(e.clientX - wait.x) > 4 && Math.abs(e.clientX - wait.x) > Math.abs(e.clientY - wait.y)) grab(e) })
+    const drop = (e) => { const tap = wait; wait = null; if (!held && tap && e.type === 'pointerup') grab(e); if (!held) return; held = false; box.classList.remove('cf-held'); input.dispatchEvent(new Event('change', { bubbles: true })) }
     track.addEventListener('pointerup', drop); track.addEventListener('pointercancel', drop); track.addEventListener('lostpointercapture', drop)
+    // a dial turns up and down as well as sideways, so a finger that lands on its knob keeps the page still; anywhere
+    // else on the ring the page can scroll, and a tap still turns it there
+    if (dial) track.addEventListener('touchstart', (e) => {
+      const b = track.getBoundingClientRect(), a = Number(input.value) * Math.PI / 180, r = b.width * 43 / 104, t = e.touches[0]
+      spot = e.touches.length === 1 && !input.disabled && Math.hypot(t.clientX - (b.left + b.width / 2 + Math.sin(a) * r), t.clientY - (b.top + b.height / 2 - Math.cos(a) * r)) < 28
+      if (spot) e.preventDefault()
+    }, { passive: false })
+    track.addEventListener('touchend', () => { spot = null })
     track.addEventListener('dblclick', () => { api.set(Number(D.default ?? start)); input.dispatchEvent(new Event('change', { bubbles: true })) })
     track.addEventListener('click', (e) => e.preventDefault())
 
