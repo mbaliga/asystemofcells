@@ -199,7 +199,7 @@ function tray(id) {
   if (id === 'printer') { pick(); return }
   if (id && !kit) return
   open = id; root.toggleAttribute('data-tray', !!id); const n = $('prTray'), t = TRAY[id]; n.hidden = !t; n.replaceChildren()
-  if (t) n.append(el('h2', { textContent: t.title }), el('p', { className: 'say', 'data-say': '', textContent: t.say() }), ...t.body())
+  if (t) n.append(el('h2', { textContent: t.title }), el('p', { className: 'say', 'data-say': '', textContent: t.say() }), el('div', { className: 'pr-set' }, ...t.body()))
   drawStrip(); paint()
 }
 function colour() { if (stage) { stage.colour = S.colour; stage.dirty = true } paint() }
