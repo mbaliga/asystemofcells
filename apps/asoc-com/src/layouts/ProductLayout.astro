@@ -184,7 +184,7 @@ const hasBody = Astro.slots.has('default')
       <p class="product-headline">{copy.headline}</p>
       {copy.lede && <p class="product-lede">{copy.lede}</p>}
       <div class="product-cta">
-        {copy.extensionWall && <a class="btn btn--ghost" href="/tools/viewer/">Open a file you can't open</a>}
+        {copy.extensionWall && <a class="btn btn--ghost" href="https://asoc.tools/viewer/" target="_blank" rel="noopener">Open a file you can't open</a>}
         {readerUrl && <a class="btn btn--primary" href={readerUrl}>{readerLabel}</a>}
         {primaryCta && (
           <a

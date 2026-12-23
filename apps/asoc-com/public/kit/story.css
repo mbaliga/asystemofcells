@@ -1,5 +1,6 @@
 /* Shared frame for the asystemofcells app pages. Each page sets its own ground, ink, accent and display type. */
 @font-face{font-family:Archivo;src:url(Archivo.woff2) format('woff2');font-weight:300 900;font-stretch:62% 125%;font-display:swap}
+[hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--g);color:var(--k);font:400 18px/1.5 var(--text);letter-spacing:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
