@@ -131,5 +131,5 @@
 @media (max-width:1180px){.wd-bar{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.wd-bar .pl{grid-column:auto}}
 @media (max-width:620px){.wd-bar,.wd-here .sh-facts{grid-template-columns:minmax(0,1fr)}.wd-here .sh-facts{grid-template-rows:none;grid-auto-flow:row}.wd-here .sh-facts dd{margin-bottom:16px}}
 @media (max-width:900px){.vs-lead{grid-template-columns:minmax(0,1fr)}.vs-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media (max-width:620px){.vs-bar{grid-template-columns:minmax(0,1fr)}.vs-fig>div{margin-inline:-14px}.sh .vs-rooms{gap:0 16px}.sh .vs-room{font-size:17px;grid-template-columns:28px minmax(0,1fr) auto}.tr-bar{grid-template-columns:minmax(0,1fr)}.tr-six{gap:44px 22px}.sh .tr-six b{font-size:1.7rem}.sh .tr-name .sh-tag{font-size:17px}}
+@media (max-width:620px){.vs-bar{grid-template-columns:minmax(0,1fr)}.vs-fig>div{margin-inline:-14px}.sh .vs-rooms{gap:0 16px}.sh .vs-room{font-size:17px;grid-template-columns:28px minmax(0,1fr) auto}.tr-bar{grid-template-columns:minmax(0,1fr)}.tr-six{gap:44px 22px}.tr-six .lt.s{font-size:21px;letter-spacing:0}.sh .tr-six b{font-size:1.7rem}.sh .tr-name .sh-tag{font-size:17px}}
 @media print{.hb,.tp-crumb,.tp-rel,footer,.sh-opts,.sh .at-info{display:none!important}}

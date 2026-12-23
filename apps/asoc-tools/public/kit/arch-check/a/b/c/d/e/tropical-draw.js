@@ -36,7 +36,7 @@ const ART = {
   // a window that can be swung to meet a breeze
   H2(s) { svg('path', { d: `M50,34H190V46H50ZM56,46H66V58H56ZM56,100H66V${G}H56ZM174,46H184V${G}H174ZM116,46H122V${G}H116Z`, class: 'ground' }, s); svg('path', { d: 'M58,59L28,82', class: 'cutl' }, s); wind(s, [[4, 104], [40, 100], [66, 70], [100, 84]]); wind(s, [[4, 116], [44, 116], [74, 88], [98, 106]]); svg('path', { d: man(150), class: 'ink' }, s) },
   // eaves deep enough to leave the window open in the rain
-  H3(s) { let d = ''; for (let i = -1; i < 15; i++) for (let j = 0; j < 7; j++) { const x = i * 17 + (j % 2) * 8 + 8, y = j * 19 + 2 + (i % 3) * 3; d += `M${x},${y}l-4,12` } svg('path', { d, class: 'edge' }, s); svg('path', { d: `M12,60L120,12L228,60L216,69V${G}H24V69Z`, class: 'room' }, s); svg('path', { d: `M120,12L228,60L223,69L120,24L17,69L12,60ZM78,62H88V74H78ZM78,106H88V${G}H78ZM152,62H162V74H152ZM152,106H162V${G}H152ZM88,56H152V64H88Z`, class: 'ground' }, s); svg('path', { d: man(120), class: 'ink' }, s) },
+  H3(s) { let d = ''; for (let i = -1; i < 15; i++) for (let j = 0; j < 7; j++) { const x = i * 17 + (j % 2) * 8 + 8, y = j * 19 + 2 + (i % 3) * 3; d += `M${x},${y}l-4,12` } svg('path', { d, class: 'edge' }, s); svg('path', { d: `M12,60L120,12L228,60L216,69V${G}H24V69Z`, class: 'room' }, s); svg('path', { d: `M120,12L228,60L223,69L120,24L17,69L12,60ZM78,40L88,36V74H78ZM78,106H88V${G}H78ZM152,36L162,40V74H152ZM152,106H162V${G}H152Z`, class: 'ground' }, s); svg('path', { d: man(120), class: 'ink' }, s) },
   // heavy walls and roof, that hold the day's heat until night
   A1(s) { svg('path', { d: `M52,24H188V52H52ZM52,52H84V${G}H52ZM156,52H188V72H156ZM156,96H188V${G}H156Z`, fill: 'url(#k-brick)', class: 'cut' }, s); svg('path', { d: `M52,52H60V${G}H52Z`, fill: 'url(#h-glass)' }, s); svg('path', { d: `M52,24V${G}M84,52V${G}`, class: 'cutl' }, s); svg('circle', { cx: 18, cy: 38, r: 10, class: 'sun' }, s); for (const y of [0, 18, 36]) svg('path', { d: `M14,${62 + y}L46,${76 + y}`, class: 'ray' }, s); svg('path', { d: man(120), class: 'ink' }, s) },
   // a bed on the roof, under the sky
@@ -54,7 +54,7 @@ const WALL = 0.23, SC = [10, 20, 25, 50, 100, 200], pick = (most) => SC.find((v)
 export function windowScale(W, w) { const [a, b, h] = W > 640 ? [W * 0.52 - 70, W * 0.44 - 60, 330] : [W - 84, W - 90, 300]; return pick(Math.min(a / Math.max(1.4, w.out + WALL + 0.5), b / (w.w + 0.7), h / (w.h + 1.1), (h - 40) / Math.max(1, w.fin + WALL + 0.5))) }
 /** The window cut through, and the same window from above, with the chosen hour's sun. c: that hour. */
 export function windowCut(s, W, w, c, now, scale) {
-  const side = W > 640, k = pxAt(scale), H = side ? 430 : 770, X = side ? W * 0.52 : W - 20 - WALL * k, wall = WALL * k, top = 96, foot = top + w.h * k, base = 392, lit = c.lit, t = 0.1 * k, tip = X - w.out * k, end = X + wall; s.replaceChildren()
+  const side = W > 640, k = pxAt(scale), X = side ? W * 0.52 : W - 20 - WALL * k, wall = WALL * k, top = 96, foot = top + w.h * k, base = side ? 392 : Math.max(foot + 64, 250), P = side ? 150 : base + 104, H = side ? 430 : P + Math.max(w.fin, w.out) * k + 150, lit = c.lit, t = 0.1 * k, tip = X - w.out * k, end = X + wall; s.replaceChildren()
   for (const [q, v] of Object.entries({ viewBox: `0 0 ${W} ${H}`, width: W, height: H })) s.setAttribute(q, v)
   const defs = svg('defs', {}, s), clip = (id, a) => svg('rect', a, svg('clipPath', { id }, defs)); clip('wc-a', { x: 0, y: 44, width: X, height: base - 44 })
   // the sun's rays, all that reach the wall below the overhang
@@ -70,9 +70,9 @@ export function windowCut(s, W, w, c, now, scale) {
   svg('path', { d: `M${X - 7},${foot}H${F1(end)}`, class: 'outl' }, s)
   if (w.out > 0.02) dimension(s, [tip, top - t], [X, top - t], 24, fmt(w.out, 2)); dimension(s, side ? [end, top] : [X, top], side ? [end, foot] : [X, foot], side ? 26 : -22, fmt(w.h, 2))
   letter(s, 0, 15, `${MON[now.m]}, ${clock(now.h * 60 + 30)}`, { c: 'm' }); letter(s, 0, 36, c.el <= 0 ? 'Sun down' : !lit ? 'Sun behind the wall' : c.share <= 0.02 ? 'Glass in shade' : `${fmt(c.share * 100)}% of the glass in sun`)
-  letter(s, 0, H - (side ? 6 : 372), `Section, 1:${scale}`, { c: 's' })
+  letter(s, 0, side ? H - 6 : base + 24, `Section, 1:${scale}`, { c: 's' })
   // from above: the outside is at the foot, as in the section it is at the left
-  const cx = side ? W * 0.79 : W / 2, P = side ? 150 : 490, a0 = cx - w.w * k / 2, b0 = cx + w.w * k / 2, far = Math.min(0.42 * k, a0 - (side ? X + wall + 66 : 4)), h2 = c.hsa * D, run = 230, fin = 0.08 * k
+  const cx = side ? W * 0.79 : W / 2, a0 = cx - w.w * k / 2, b0 = cx + w.w * k / 2, far = Math.min(0.42 * k, a0 - (side ? X + wall + 66 : 4)), h2 = c.hsa * D, run = 230, fin = 0.08 * k
   if (lit) {
     clip('wc-b', { x: side ? X + wall + 62 : 0, y: P, width: W, height: run }); const g = svg('g', { 'clip-path': 'url(#wc-b)' }, s), cut = Math.min(w.w, w.fin * Math.abs(Math.tan(h2))) * k, from = c.hsa > 0 ? [a0, b0 - cut] : [a0 + cut, b0], u = [Math.sin(h2), Math.cos(h2)]; let d = ''
     if (c.share > 0.02) { for (let x = from[0] + 6; x < from[1] - 2; x += 15 / Math.max(0.2, u[1])) d += `M${F1(x)},${P}l${F1(u[0] * 400)},${F1(u[1] * 400)}`; svg('path', { d, class: 'ray' }, g); if (from[1] - from[0] > 1) svg('path', { d: `M${F1(from[0])},${F1(P - wall / 2)}H${F1(from[1])}`, class: 'today' }, s) }
@@ -85,7 +85,7 @@ export function windowCut(s, W, w, c, now, scale) {
   // what a hand can move: arrows along the way they go
   const grip = (x, y, turn) => { const g = svg('g', { transform: `translate(${F1(x)} ${F1(y)}) rotate(${turn})`, class: 'grip grab' }, s); svg('circle', { r: 20, class: 'hit' }, g); svg('path', { d: 'M-5,-5H5V5H-5ZM-15,0L-8,-5V5ZM15,0L8,-5V5Z' }, g) }
   const o = [tip - (w.out < 0.1 ? 16 : 0), top - t / 2], f = [b0 + fin / 2, P + w.fin * k + (w.fin < 0.1 ? 18 : 0)]; grip(...o, 0); grip(...f, 90)
-  return { o, f, X, P, k, split: side ? null : 420, sx: side ? X + wall + 50 : null }
+  return { o, f, X, P, k, split: side ? null : base + 20, sx: side ? X + wall + 50 : null }
 }
 
 /** Hours across, months down. Every cell is the window at that hour: solid from the top as far as the shade comes down,
