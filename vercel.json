@@ -2,6 +2,11 @@
   "installCommand": "pnpm install",
   "buildCommand": "pnpm run build",
   "outputDirectory": "apps/asoc-com/dist",
+  "git": {
+    "deploymentEnabled": {
+      "claude/cloudflare-hosting": false
+    }
+  },
   "cleanUrls": true,
   "trailingSlash": true,
   "redirects": [
