@@ -4,7 +4,7 @@ title: Themes
 description: One set of colours, and the file each app needs. The shared colour file, the rules that keep a theme readable, and where to import it.
 ---
 
-Eight colours for light and eight for dark describe a theme for every app. Fotoz and Runout read that file as it is. The others have richer formats, and the [theme maker](/themes/maker/) writes those from the same colours.
+Eight colours for light and eight for dark describe a theme for every app. Fotoz and Runout read that file as it is, and Fylz, Brwzr and You've got Mail will from their next releases. The others have richer formats, and the [theme maker](/themes/maker/) writes those from the same colours.
 
 ## The shared colour file
 

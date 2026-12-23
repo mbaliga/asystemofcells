@@ -18,7 +18,7 @@ const none = APPS.filter((a) => a.none)
   </dl>
 
   <h2 id="planned">Planned</h2>
-  <p>There is nothing to use in these yet.</p>
+  <p>Nothing to use here yet.</p>
   <dl class="rows">
     {planned.map((a) => <div><dt>{a.name}<span>{a.what}</span></dt><dd>{a.takes!.map((t) => <span><span class="st"><i class={t.state} title={STATE[t.state].label}></i></span>{t.kind}</span>)}</dd></div>)}
   </dl>
