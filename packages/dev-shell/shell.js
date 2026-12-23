@@ -60,9 +60,10 @@ function spy() {
   if (heads.length && scrollY + innerHeight >= root.scrollHeight - 4) i = heads.length - 1
   if (i === at) return
   at = i; marks.forEach((a, n) => a.classList.toggle('on', n === i))
-  if (where) where.textContent = i < 0 ? '' : `${i + 1}/${heads.length} ${heads[i].textContent}`
+  if (where) where.textContent = i < 0 ? '' : `${i + 1}/${heads.length} ${heads[i].textContent.replace(/^\d+\. /, '')}`
 }
 let tick = 0
+const cur = $('.sh-tree [aria-current]'); if (cur) { const t = $('.sh-tree'), d = cur.getBoundingClientRect().bottom - t.getBoundingClientRect().bottom; if (d > -120) t.scrollTop += d + t.clientHeight / 2 }
 if (heads.length) { addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(spy) }, { passive: true }); spy() }
 
 /* ---------------------------------------------------------------- the command line */
@@ -106,7 +107,7 @@ async function grep(q) {
   q = q.trim().toLowerCase(); if (q.length < 2) return []
   words ??= await load(cfg.grep ?? 'grep.json')
   const hits = []
-  for (const [p, lines] of Object.entries(words)) { let slug = ''; for (const [n, text, id] of lines) { if (id) slug = id; const i = text.toLowerCase().indexOf(q); if (i >= 0) hits.push({ label: `${p}:${n}`, note: (i > 40 ? '...' : '') + text.slice(Math.max(0, i - 40), i + 120), run: () => go(pages().find((x) => x.p === p).u + (slug ? '#' + slug : '')) }) } }
+  for (const [p, lines] of Object.entries(words)) { let slug = ''; for (const [n, raw, id] of lines) { const text = raw.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, ''); if (id) slug = id; const i = text.toLowerCase().indexOf(q); if (i >= 0) hits.push({ label: `${p}:${n}`, note: (i > 40 ? '...' : '') + text.slice(Math.max(0, i - 40), i + 120), run: () => go(pages().find((x) => x.p === p).u + (slug ? '#' + slug : '')) }) } }
   return hits.slice(0, 60)
 }
 function suggest(text) {

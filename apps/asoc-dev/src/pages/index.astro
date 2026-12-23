@@ -37,7 +37,7 @@ const WAYS = [
       <h2 class="cmd" id="apps-h"><span class="vh">What each app takes</span><span aria-hidden="true">ls -l apps</span></h2>
       <ul class="ll">
         {taking.map((a) => (
-          <li><a href={a.page}><b>{a.name}</b><span>{a.what}</span><span class="takes">{a.takes!.map((t) => <span class="st"><i class={t.state} title={STATE[t.state].label}></i>{t.kind}<span class="vh"> ({STATE[t.state].label})</span></span>)}</span></a></li>
+          <li><a href={a.page}><b>{a.name}</b><span>{a.what}</span><span class="takes">{a.takes!.map((t) => <span class="st"><i class={t.state} aria-hidden="true"></i>{t.kind}<span class="vh"> ({STATE[t.state].label})</span></span>)}</span></a></li>
         ))}
       </ul>
       <p class="key">{Object.values(STATE).map((s) => <span class="st"><i class={s.key}></i>{s.label.toLowerCase()}</span>)}</p>

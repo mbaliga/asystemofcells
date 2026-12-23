@@ -37,7 +37,7 @@ const LABEL: Record<string, string> = { primary: 'accent', secondary: 'second', 
 
       <section class="outs" aria-labelledby="save-h">
         <h2 id="save-h" class="vh">Files to save</h2>
-        <ul id="files"></ul>
+        <ul id="outs"></ul>
         <div id="view" aria-live="off"></div>
       </section>
     </div>
@@ -59,7 +59,7 @@ const LABEL: Record<string, string> = { primary: 'accent', secondary: 'second', 
   try { const kept = readHouse(localStorage.getItem(KEY) ?? ''); if (kept.theme) Object.assign(theme, kept.theme) } catch {}
 
   const name = $<HTMLInputElement>('name'), author = $<HTMLInputElement>('author'), license = $<HTMLInputElement>('license')
-  const inputs = [...document.querySelectorAll<HTMLInputElement>('#colours [data-k]')], box = $('sketches'), list = $('files'), view = $('view')
+  const inputs = [...document.querySelectorAll<HTMLInputElement>('#colours [data-k]')], box = $('sketches'), list = $('outs'), view = $('view')
   const make = (tag: string, props: any = {}, ...kids: any[]) => { const n: any = Object.assign(document.createElement(tag), props); n.append(...kids); return n }
 
   function fields() { for (const i of inputs) { i.value = theme.colors[mode][i.dataset.k!]; i.removeAttribute('aria-invalid') } name.value = theme.name; $('half').textContent = mode }
@@ -82,7 +82,7 @@ const LABEL: Record<string, string> = { primary: 'accent', secondary: 'second', 
     const o = outs.find((x) => x.id === open)!, notes: string[] = o.problem ? [o.problem] : o.notes
     const b = make('button', { type: 'button', textContent: 'copy' }); b.onclick = () => copy(o.text, b)
     view.replaceChildren(
-      make('div', { className: 'snip-h' }, make('span', { textContent: `import it in ${o.app.where}` }), ...(o.problem ? [] : [b])),
+      make('div', { className: 'snip-h' }, make('span', { textContent: o.app.where }), ...(o.problem ? [] : [b])),
       ...notes.map((n) => make('p', { className: 'warn', textContent: n })), ...(o.problem ? [] : [numbered(o.text)]))
     if (had) document.getElementById(had)?.focus()
   }
@@ -131,22 +131,22 @@ const LABEL: Record<string, string> = { primary: 'accent', secondary: 'second', 
   .ed .in1 { padding-left: 7ch; } .ed .in2 { padding-left: 9ch; }
   .ed s { text-decoration: none; color: var(--key); } .ed u { text-decoration: none; color: var(--num); }
   .ed q { quotes: '"' '"'; color: var(--go); } .ed em { font-style: normal; color: var(--dim); margin-left: auto; padding-left: 2ch; } .ed em::before { content: '// '; }
-  .ed input[type='text'], .ed #name { background: none; border: 0; padding: 0; height: 2rem; width: 7.2ch; color: var(--go); border-radius: 0; } .ed #name { width: 18ch; }
+  .ed input[type='text'], .ed #name { background: none; border: 0; padding: 0; height: 2rem; width: 7ch; color: var(--go); border-radius: 0; } .ed #name { width: 18ch; } @supports (field-sizing: content) { .ed #name { field-sizing: content; width: auto; min-width: 4ch; max-width: 26ch; } }
   .ed input[aria-invalid] { text-decoration: underline wavy var(--bad); color: var(--bad); }
   .ed input[type='color'] { appearance: none; -webkit-appearance: none; width: 1.35rem; height: 1.35rem; margin-right: 1.4ch; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; flex: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent); }
   .ed input::-webkit-color-swatch-wrapper { padding: 0; } .ed input::-webkit-color-swatch { border: 0; border-radius: 50%; } .ed input::-moz-color-swatch { border: 0; border-radius: 50%; }
   .msg { min-height: 1.75em; margin: 0.6rem 0 !important; color: var(--num); } .warn { color: var(--num); margin: 0 0 0.6rem !important; } .msg:not(:empty)::before, .warn::before { content: 'warning: '; }
   .who { display: grid; color: var(--dim); font-size: 0.875rem; margin-bottom: 1rem; } .who input { background: none; border: 0; height: 2.75rem; color: var(--ink); width: 22ch; padding: 0 0 0 1ch; } .who input::placeholder { color: var(--dim); opacity: 1; }
   .mk button.cmd { display: inline-flex; min-height: 44px; align-items: center; margin-right: 2ch; }
-  #files { padding: 0; margin: 0 0 1.4rem; font-size: 0.875rem; } #files li { display: flex; align-items: center; gap: 2ch; margin: 0; } #files li::before { content: none; }
-  #files .pick { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 32ch) minmax(0, 1fr); gap: 0 2ch; text-align: left; min-height: 2.1rem; align-items: center; color: var(--dim); }
-  #files .pick b { font-weight: 400; color: var(--mute); overflow-wrap: anywhere; } #files .pick[aria-pressed='true'] b { color: var(--go); } #files .pick:hover b { color: var(--ink); }
-  #files .get { color: var(--ink); min-height: 2.1rem; min-width: 44px; text-decoration: underline; text-decoration-color: var(--go); text-underline-offset: 0.28em; } #files .get:hover { color: var(--go); } #files .no { min-width: 44px; color: var(--dim); }
+  #outs { padding: 0; margin: 0 0 1.4rem; font-size: 0.875rem; } #outs li { display: flex; align-items: center; gap: 2ch; margin: 0; } #outs li::before { content: none; }
+  #outs .pick { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 32ch) minmax(0, 1fr); gap: 0 2ch; text-align: left; min-height: 2.1rem; align-items: center; color: var(--dim); }
+  #outs .pick b { font-weight: 400; color: var(--mute); overflow-wrap: anywhere; } #outs .pick[aria-pressed='true'] b { color: var(--go); } #outs .pick:hover b { color: var(--ink); }
+  #outs .get { color: var(--ink); min-height: 2.1rem; min-width: 44px; text-decoration: underline; text-decoration-color: var(--go); text-underline-offset: 0.28em; } #outs .get:hover { color: var(--go); } #outs .no { min-width: 44px; color: var(--dim); }
   #view pre { max-height: 30rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--lift) transparent; }
   @media (max-width: 1240px) { .desk { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
     .ed > div { padding-left: 4ch; min-height: 2.75rem; } .ed .in1 { padding-left: 5ch; } .ed .in2 { padding-left: 5ch; } .ed em { display: none; } .ed input[type='color'] { width: 1.8rem; height: 1.8rem; }
-    .ed input[type='text'], .ed #name, .who input { font-size: 16px; height: 2.75rem; } .ed input[type='text'] { width: 7.4ch; }
-    #files .pick { grid-template-columns: 1fr; padding: 0.35rem 0; min-height: 44px; } #files .get { min-height: 44px; }
+    .ed input[type='text'], .ed #name, .who input { font-size: 16px; height: 2.75rem; }
+    #outs .pick { grid-template-columns: 1fr; padding: 0.35rem 0; min-height: 44px; } #outs .get { min-height: 44px; }
   }
 </style>

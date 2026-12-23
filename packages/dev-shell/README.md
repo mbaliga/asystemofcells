@@ -17,8 +17,7 @@ It is not a workspace package on purpose, so using it never touches the lockfile
     <nav class="sh-path" aria-label="Path"><a href="/" data-home>fonebrew.dev</a><i>/</i><a href="/loops/">loops</a><i>/</i><b aria-current="page">format.md</b></nav>
     <div class="sh-acts"><a href="/loops/format.md">raw</a><button type="button" data-mode-switch>light/dark</button></div>
   </header>
-  <nav class="sh-tree" id="files" aria-label="Files">
-    <a class="root" href="/">fonebrew<b>.dev</b></a>
+  <nav class="sh-tree" id="sh-files" aria-label="Files">
     <p>guides</p>
     <ul><li><a href="/start/">start.md</a></li>
         <li><a href="/loops/" aria-current="page">loops/</a><ul class="heads"><li><a href="#run">Run one</a></li></ul></li></ul>
@@ -27,7 +26,7 @@ It is not a workspace package on purpose, so using it never touches the lockfile
   <footer class="sh-foot">...</footer>
   <div class="sh-out" id="sh-out" hidden></div>
   <div class="sh-line" role="search">
-    <button class="sh-ls" type="button" aria-expanded="false" aria-controls="files">ls</button>
+    <button class="sh-ls" type="button" aria-expanded="false" aria-controls="sh-files">ls</button>
     <label for="sh-in" aria-hidden="true">&gt;</label>
     <input id="sh-in" type="text" role="combobox" aria-expanded="false" aria-controls="sh-list" aria-autocomplete="list" aria-label="Find a page, a file or a command" placeholder="find a page or a file" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" />
     <span class="sh-where"></span>

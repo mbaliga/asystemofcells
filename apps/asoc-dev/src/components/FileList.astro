@@ -4,7 +4,6 @@ import { FILES } from '../lib/nav.js'
 import Files from './Files.astro'
 const { here, headings } = Astro.props
 ---
-<nav class="sh-tree" id="files" aria-label="Files">
-  <a class="root" href="/">asystemofcells<b>.dev</b></a>
+<nav class="sh-tree" id="sh-files" aria-label="Files">
   {FILES.map((g) => <Fragment><p>{g.name}</p><Files files={g.files} here={here} headings={headings} /></Fragment>)}
 </nav>

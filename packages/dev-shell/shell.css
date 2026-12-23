@@ -48,14 +48,14 @@ body.sh { margin: 0; background: var(--bg); color: var(--ink); font: 0.9375rem/1
 .sh-acts a:hover, .sh-acts button:hover { color: var(--ink); }
 
 /* --------------------------------------------------------- the files */
-.sh-tree { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: 0; max-height: calc(100dvh - var(--line-h)); overflow-y: auto; overscroll-behavior: contain; padding: 1.1rem 0 2rem; font-size: 0.8125rem; line-height: 1.5; color: var(--dim); scrollbar-width: thin; scrollbar-color: var(--lift) transparent; }
+.sh-tree { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: 0; max-height: calc(100dvh - var(--line-h)); overflow-y: auto; overscroll-behavior: contain; padding: 1.1rem 0 2rem; font-size: 0.8125rem; line-height: 1.5; color: var(--dim); scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.sh-tree:is(:hover, :focus-within) { scrollbar-color: var(--lift) transparent; }
 .sh-tree ul { list-style: none; margin: 0; padding: 0; } .sh-tree ul ul { padding-left: 2ch; }
 .sh-tree a { text-decoration: none; display: flex; align-items: center; min-height: 1.75rem; color: var(--mute); }
 .sh-tree a:hover { color: var(--go); }
 .sh-tree a[aria-current] { color: var(--go); }
-.sh-tree .root { color: var(--ink); min-height: 44px; margin-bottom: 0.5rem; font-size: 0.875rem; } .sh-tree .root b { color: var(--go); font-weight: 400; }
-.sh-tree p { margin: 1.3rem 0 0.2rem; color: var(--dim); } .sh-tree p::before { content: '# '; }
-.sh-tree .heads a { color: var(--dim); min-height: 1.6rem; padding: 0.15rem 0; } .sh-tree .heads a::before { content: '#'; flex: none; margin-right: 1ch; opacity: 0.55; } .sh-tree .heads a.on { color: var(--ink); } .sh-tree .heads a.on::before { color: var(--go); opacity: 1; }
+.sh-tree p { margin: 1.3rem 0 0.2rem; color: var(--dim); } .sh-tree p:first-child { margin-top: 0.65rem; } .sh-tree p::before { content: '# '; content: '# ' / ''; }
+.sh-tree .heads a { color: var(--dim); min-height: 1.6rem; padding: 0.15rem 0; } .sh-tree .heads a::before { content: '#'; content: '#' / ''; flex: none; margin-right: 1ch; opacity: 0.55; } .sh-tree .heads a.on { color: var(--ink); } .sh-tree .heads a.on::before { color: var(--go); opacity: 1; }
 .sh-tree .heads a:hover { color: var(--go); }
 
 /* ----------------------------------------------------------- the page */
@@ -92,10 +92,12 @@ body.sh { margin: 0; background: var(--bg); color: var(--ink); font: 0.9375rem/1
 /* ------------------------------------------------------------- code */
 .snip { margin: 0 0 1.7rem; }
 .snip-h { display: flex; align-items: center; gap: 1.6rem; font: 0.8125rem/1.5 var(--mono); color: var(--dim); }
+@media (min-width: 921px) { .snip-h :is(a, button) { min-height: 1.9rem !important; } }
 .snip-h span { margin-right: auto; } .snip-h :is(a, button) { min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; color: var(--dim) !important; } .snip-h :is(a, button):hover { color: var(--go) !important; } .snip-h a::after { content: none !important; }
-.sh pre { background: none !important; margin: 0; font: 0.875rem/1.7 var(--mono); color: var(--mute); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+.sh pre { background: none !important; margin: 0; font: 0.875rem/1.7 var(--mono); color: var(--mute); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; font-variant-ligatures: none; }
 .sh pre code { display: grid; font: inherit; color: inherit; counter-reset: l; }
 .sh pre .line { display: block; position: relative; padding-left: 5ch; min-height: 1.7em; counter-increment: l; }
+.sh pre .line:last-child:empty:not(:only-child) { display: none; }
 .sh pre .line::before { content: counter(l); content: counter(l) / ''; position: absolute; left: 0; width: 3ch; text-align: right; color: var(--dim); opacity: 0.75; }
 .sh pre:is([data-language='sh'], [data-language='bash']) .line { padding-left: 2ch; } .sh pre:is([data-language='sh'], [data-language='bash']) .line::before { content: '$'; content: '$' / ''; width: auto; color: var(--go); opacity: 1; }
 .sh pre.tall { max-height: 36rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--lift) transparent; }
@@ -108,6 +110,10 @@ body.sh { margin: 0; background: var(--bg); color: var(--ink); font: 0.9375rem/1
 /* -------------------------------------------------- the command line */
 .sh-line { position: fixed; inset: auto 0 0 0; z-index: 20; min-height: var(--line-h); display: flex; align-items: center; gap: 1ch; padding: 0 var(--pad) env(safe-area-inset-bottom); background: var(--sunk); font-size: 0.875rem; }
 .sh-line label { color: var(--go); }
+.sh-line label::after { content: ''; display: inline-block; width: 1ch; height: 1.15em; margin-left: 1ch; vertical-align: -0.2em; background: var(--go); animation: sh-blink 1.1s steps(1) 8; }
+.sh-line:focus-within label::after, .sh-line:has(input:not(:placeholder-shown)) label::after { display: none; }
+@keyframes sh-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sh-line label::after { animation: none; } }
 .sh-line input { flex: 1; min-width: 0; height: var(--line-h); background: none; border: 0; outline: 0; caret-color: var(--go); }
 .sh-line input::placeholder { color: var(--dim); opacity: 1; }
 .sh-line:focus-within { background: var(--lift); }
@@ -130,7 +136,7 @@ body.sh { margin: 0; background: var(--bg); color: var(--ink); font: 0.9375rem/1
   .sh-tree { position: fixed; inset: auto 0 var(--line-h) 0; z-index: 18; max-height: 76dvh; background: var(--sunk); padding: 1rem var(--pad) 1.5rem; font-size: 0.9375rem; display: none; margin-bottom: env(safe-area-inset-bottom); }
   .sh-tree.open { display: block; } .sh-tree a { min-height: 44px; } .sh-tree .heads a { min-height: 40px; }
   .sh-out [role='option'] { grid-template-columns: minmax(0, 1fr); padding-block: 0.6rem; }
-  .doc h1 { font-size: 1.35rem; }
+  .doc h1 { font-size: 1.35rem; } .doc :is(th, td) { padding-right: 2ch; }
 }
 @media (scripting: none) { .sh-line { display: none; } .sh-tree { display: block !important; position: static !important; max-height: none; background: none; } }
 @media print { .sh-line, .sh-tree, .sh-acts { display: none !important; } body.sh { display: block; } }
