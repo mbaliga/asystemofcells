@@ -13,7 +13,7 @@ export function volume(p, { fit = 40, w = 46, h = 46, mm = null } = {}) {
   const b = [P(0, 0, 0), P(bw, 0, 0), P(bw, bd, 0), P(0, bd, 0)], t = [P(0, 0, H), P(bw, 0, H), P(bw, bd, H), P(0, bd, H)]
   return svg(`<path class="fa" opacity=".16" d="${poly(b)}"/><path class="q" d="${poly(t)}${b.map((q, i) => `M${q}L${t[i]}`).join('')}"/><path d="${poly(b)}"/>`, `0 0 ${w} ${h}`)
 }
-export const spool = (colour) => svg(`<path d="${CELL}" fill="${colour}" stroke="currentColor" stroke-opacity=".35"/><path class="q" d="M23 10C31 10 36 15 36 23S31 36 23 36S10 31 10 23S15 10 23 10Z" stroke="#0006"/><circle cx="23" cy="23" r="5.5" fill="var(--g)" stroke="none"/>`)
+export const spool = (colour) => svg(`<path d="${CELL}" fill="${colour}" stroke="currentColor"/><path class="q" d="M23 10C31 10 36 15 36 23S31 36 23 36S10 31 10 23S15 10 23 10Z"/><circle cx="23" cy="23" r="5.5" fill="var(--g)" stroke="none"/>`)
 export function layers(h) { const gap = 4 + h * 24, o = []; let y = 41, w = 0; while (y > 5) { o.push(`<path d="M${6 + w} ${y}H${40 - w}" stroke-width="${(gap * 0.66).toFixed(1)}"${o.length % 2 ? ' class="q"' : ''}/>`); y -= gap; w = Math.min(9, w + 0.8) } return svg(o.join('')) }
 export function walls(n) { let o = ''; for (let i = 0; i < Math.min(n, 6); i++) { const s = 1 - i * 0.135; o += `<path d="${CELL}" transform="translate(${23 - 23 * s} ${23 - 23 * s}) scale(${s})"${i ? ' class="q"' : ''}/>` } return svg(o) }
 

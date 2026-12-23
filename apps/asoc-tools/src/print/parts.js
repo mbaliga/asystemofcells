@@ -24,9 +24,9 @@ export function rail(canvas, onInput) {
       const z1 = (h - 14 - y) / (h - 28) * top, z0 = z1 - 2 / (h - 28) * top; let s = 0, c = 0
       for (let i = lower(path.layers, z0); i < n && path.layers[i].z <= z1 + 1e-6; i++) { s += len[i]; c++ }
       if (!c) { const i = Math.min(n - 1, lower(path.layers, z1)); s = len[i]; c = 1 }
-      const bw = 5 + (w - 46) * Math.sqrt(s / c / max), done = z1 <= zc; x.globalAlpha = done ? 1 : 0.5; x.fillStyle = ink; x.fillRect(w - 26 - bw, y, bw, done ? 1.2 : 0.55)
+      const bw = 5 + (w - 52) * Math.sqrt(s / c / max), done = z1 <= zc; x.globalAlpha = done ? 1 : 0.5; x.fillStyle = ink; x.fillRect(w - 32 - bw, y, bw, done ? 1.2 : 0.55)
     }
-    x.globalAlpha = 1; const y = Y(zc); x.fillStyle = vio; x.fillRect(0, y - 1.5, w - 14, 3); thumb(x, w - 14, y, css(canvas, '--thumb'), css(canvas, '--rim'))
+    x.globalAlpha = 1; const y = Y(zc); x.fillStyle = vio; x.fillRect(0, y - 1.5, w - 20, 3); thumb(x, w - 20, y, css(canvas, '--thumb'), css(canvas, '--rim'))
     canvas.setAttribute('aria-valuemin', 1); canvas.setAttribute('aria-valuemax', n); canvas.setAttribute('aria-valuenow', cur + 1); canvas.setAttribute('aria-valuetext', `Layer ${cur + 1} of ${n}, ${zc.toFixed(2)} mm`)
   }
   const set = (i, quiet) => { i = clamp(i, 0, path.layers.length - 1); cur = i; draw(); if (!quiet) onInput(i) }
@@ -81,7 +81,7 @@ export function dims(canvas, { to, model, near = [-1, -1], up = true, ink, paper
 /** The plate from above, in 2D: footprints before slicing, one layer after. */
 export function flat(canvas, s) {
   const [x, w, h] = fit(canvas), B = s.bed, xs = B.map((p) => p[0]), ys = B.map((p) => p[1]), lo = [Math.min(...xs), Math.min(...ys)], hi = [Math.max(...xs), Math.max(...ys)]
-  const [top, bot] = s.pad || [150, 230], k = Math.min((w - 40) / (hi[0] - lo[0]), (h - top - bot) / (hi[1] - lo[1])), ox = (w - (hi[0] - lo[0]) * k) / 2 - lo[0] * k, oy = top + (h - top - bot + (hi[1] - lo[1]) * k) / 2 + lo[1] * k
+  const [top, bot, side = 0] = s.pad || [150, 230], k = Math.min((w - 40 - side) / (hi[0] - lo[0]), (h - top - bot) / (hi[1] - lo[1])), ox = (w - side - (hi[0] - lo[0]) * k) / 2 - lo[0] * k, oy = top + (h - top - bot + (hi[1] - lo[1]) * k) / 2 + lo[1] * k
   const P = (a, b) => [ox + a * k, oy - b * k], ring = (pts) => { x.beginPath(); pts.forEach((p, i) => x[i ? 'lineTo' : 'moveTo'](...P(p[0], p[1]))); x.closePath() }
   x.lineJoin = x.lineCap = 'round'; ring(B); x.fillStyle = s.look.bed; x.fill(); x.strokeStyle = s.look.ink; x.lineWidth = 2.4; x.stroke()
   x.save(); ring(B); x.clip(); x.strokeStyle = s.look.grid; x.lineWidth = 0.8; const st = Math.max(hi[0] - lo[0], hi[1] - lo[1]) > 260 ? 50 : 20

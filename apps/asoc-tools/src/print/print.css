@@ -22,7 +22,7 @@ html.pr-dark body{--ground:#0e0e14;--ink:#f1f1f6;--mute:#a3a3b2;--hair:#33333f;-
 .pr-title{min-width:0;max-width:min(820px,80%);pointer-events:none}.pr-title>*{pointer-events:auto}
 .pr h1{font-weight:500;font-size:clamp(2.3rem,min(7vw,96vw/var(--n,8)),6rem);line-height:.98;letter-spacing:-.045em;margin:0 0 0 -.04em;overflow-wrap:anywhere;text-wrap:balance;pointer-events:none}
 #prFacts{margin:10px 0 0;font-size:16px}
-.pr-acts{display:flex;flex-wrap:wrap;gap:2px 24px;margin-top:4px;font-size:17px}
+.pr-acts{max-width:27rem;display:flex;flex-wrap:wrap;gap:2px 24px;margin-top:4px;font-size:17px}
 .pr-acts>*{min-height:44px;display:inline-flex;align-items:center}
 .pr-acts button:hover,.pr-open:hover,.pr-text:hover{color:var(--v)}
 .pr-acts button,.pr-open span,.pr-play button,.pr-text,.pr-plates button{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-skip-ink:none}
@@ -34,10 +34,9 @@ html.pr-dark body{--ground:#0e0e14;--ink:#f1f1f6;--mute:#a3a3b2;--hair:#33333f;-
 .pr select option,.pr select optgroup{background:var(--g);color:var(--i)}
 .pr-num{gap:8px}
 /* the figure itself is the field: press and drag it sideways, or type */
-.pr input[type=number]{width:3.1em;border:0;background:none;padding:0;text-align:right;color:var(--i);font-size:25px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.02em;appearance:textfield;-moz-appearance:textfield;border-radius:0}
+.pr input[type=number]{width:2.4em;field-sizing:content;min-width:1.2em;max-width:4em;border:0;background:none;padding:0;text-align:right;color:var(--i);font-size:25px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.02em;appearance:textfield;-moz-appearance:textfield;border-radius:0}
 .pr input[type=number]::-webkit-inner-spin-button{display:none}
 .pr input[type=number]:hover,.pr input[type=number]:focus{color:var(--v);outline:0}
-#prScale{width:2.5em}
 .pr .cf-l{color:var(--i);font-size:17px}
 .pr-num i{font-style:normal}
 .pr-side{display:flex;gap:4px}
@@ -88,16 +87,18 @@ html.pr-dark body{--ground:#0e0e14;--ink:#f1f1f6;--mute:#a3a3b2;--hair:#33333f;-
 
 /* one setting, opened above the strip */
 .pr[data-tray] .pr-plates{visibility:hidden}
-.pr-tray{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:0 0 22px;margin-bottom:14px;border-bottom:.8px solid var(--i)}
+.pr-tray{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;padding:0 0 22px;margin-bottom:14px;border-bottom:.8px solid var(--i)}
 .pr-tray h2{font-weight:500;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1;letter-spacing:-.04em;margin:0}
 .pr-tray .say{font-size:16px;margin:0 0 4px;max-width:60ch}
+.pr-set{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media (min-width:1000px){.pr-tray{grid-template-columns:minmax(230px,1fr) minmax(0,3.4fr);grid-template-rows:auto 1fr;column-gap:4vw}.pr-set{grid-column:2;grid-row:1/3}}
 .pr-tray .fields{display:flex;flex-wrap:wrap;gap:6px 36px}
 .pr-tray .fields label{display:inline-flex;align-items:center;gap:10px;min-height:44px}
 .pr-tray .cf{max-width:680px}
 .pr-tray .cf-v input{font-size:25px;letter-spacing:-.02em;color:var(--i)}.pr-tray .cf-v i{font:300 16px/1 var(--sans);color:var(--i)}
 .pr .cseg{max-width:680px}.pr .cseg>button{font-size:16px;min-height:44px;font-weight:500}
 .pr-pats{display:flex;flex-wrap:wrap;gap:6px 14px}
-.pr-pats button{display:grid;justify-items:start;gap:4px;min-width:84px;padding:4px 0;font-size:15px}
+.pr-pats button{display:grid;justify-items:start;gap:4px;width:92px;padding:4px 0;font-size:15px}
 .pr-pats svg{width:52px;height:52px}
 .pr-pats [aria-pressed=true]{color:var(--v);font-weight:500;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .pr-pats button:hover{color:var(--v)}
@@ -153,9 +154,15 @@ html.pr-dark body{--ground:#0e0e14;--ink:#f1f1f6;--mute:#a3a3b2;--hair:#33333f;-
   .pr-row{flex-direction:column;align-items:stretch;gap:8px}
   .pr-strip{margin-right:-18px}.pr-strip button{min-width:92px}.pr-strip svg{width:50px;height:50px;margin-bottom:6px}
   .pr-go{padding:0}.pr-main{flex:1}
+  /* with a setting open the plate stays in sight: long rows slide sideways, and the rest scrolls */
+  .pr-tray{max-height:min(46svh,390px);overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:14px;margin-bottom:10px}.pr-tray::-webkit-scrollbar{display:none}
+  .pr-pats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px}.pr-pats button{flex:none}
+  .pr[data-tray] :is(#prFacts,.pr-acts){visibility:hidden}
+  .pr-tray .fields{gap:6px 24px}
   .pr.is-busy .pr-main{min-width:0;font-size:19px!important}
   .pr-plates{left:18px;bottom:242px}
-  .pr[data-view=layers] .pr-rail{top:140px;bottom:350px}
+  .pr[data-view=layers] .pr-rail{top:148px;bottom:318px}.pr-rail output b{font-size:2.7rem}
+  .pr[data-view=layers] .pr-title{max-width:calc(100% - 60px)}
   .pr-read{gap:4px}.pr-read dl{gap:2px 26px}.pr-play{gap:16px}.pr-play button{font-size:16px}
   .pr-pick{padding-inline:18px}.pr-pick ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
