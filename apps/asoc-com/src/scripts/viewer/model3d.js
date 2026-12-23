@@ -17,6 +17,74 @@ const gltf = async (b) => {
   return new Promise((res, rej) => new GLTFLoader().parse(buf(b), '', (g) => res(g.scene), (e) => rej(new Error(e && e.message ? e.message : 'This glTF could not be read. A .gltf that points to separate .bin or texture files needs those files too; a .glb carries everything.'))))
 }
 
+// STEP, IGES and BREP hold exact CAD shapes, not triangles. Open CASCADE (occt-import-js, LGPL-2.1) turns them
+// into triangles inside a worker, so the page stays responsive. Its 3 MB reader is fetched only for these files.
+let cadReader = null
+/** Swap how CAD files are read (tests use occt-import-js in node; the page uses a worker). */
+export function setCadReader(fn) { cadReader = fn }
+function workerCadReader(bytes, format) {
+  return new Promise((resolve, reject) => {
+    const w = new Worker('/vendor/occt/occt-import-js-worker.js')
+    w.onmessage = (e) => { w.terminate(); resolve(e.data) }
+    w.onerror = (e) => { w.terminate(); reject(new Error(`The CAD reader could not start${e && e.message ? ` (${e.message})` : ''}.`)) }
+    const copy = bytes.slice()
+    w.postMessage({ format, buffer: copy, params: null }, [copy.buffer])
+  })
+}
+// a colour so dark it would vanish against the dark stage (some CAD programs save every part black) counts as none
+const cadColour = (c) => (c && Math.max(c[0], c[1], c[2]) > 0.12 ? new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace) : null)
+/** occt-import-js's result (a node tree over a list of meshes) as a three.js group, in millimetres. */
+export function cadToObject(r) {
+  if (!r || !r.success) throw new Error('This file could not be read as a CAD model.')
+  const meshes = (r.meshes || []).map((m) => {
+    const g = new THREE.BufferGeometry()
+    g.setAttribute('position', new THREE.Float32BufferAttribute(m.attributes.position.array, 3))
+    if (m.attributes.normal) g.setAttribute('normal', new THREE.Float32BufferAttribute(m.attributes.normal.array, 3))
+    g.setIndex(m.index.array)
+    if (!m.attributes.normal) g.computeVertexNormals()
+    const own = cadColour(m.color)
+    const base = own ? new THREE.MeshStandardMaterial({ color: own, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide }) : solid()
+    const faces = m.brep_faces || []
+    let material = base
+    // faces that carry their own colour become groups with their own material
+    if (faces.some((f) => cadColour(f.color))) {
+      const mats = [base], byKey = new Map()
+      for (const f of faces) {
+        let mi = 0
+        const fc = cadColour(f.color)
+        if (fc) {
+          const key = fc.getHexString()
+          if (!byKey.has(key)) { byKey.set(key, mats.length); mats.push(new THREE.MeshStandardMaterial({ color: fc, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide })) }
+          mi = byKey.get(key)
+        }
+        g.addGroup(f.first * 3, (f.last - f.first + 1) * 3, mi)
+      }
+      material = mats
+    }
+    const mesh = new THREE.Mesh(g, material)
+    mesh.name = m.name || ''
+    return mesh
+  })
+  const used = new Set()
+  const build = (node) => {
+    const group = new THREE.Group()
+    group.name = node.name || ''
+    for (const i of node.meshes || []) { const m = meshes[i]; if (!m) continue; group.add(used.has(i) ? m.clone() : m); used.add(i) }
+    for (const c of node.children || []) group.add(build(c))
+    return group
+  }
+  const root = r.root ? build(r.root) : new THREE.Group()
+  meshes.forEach((m, i) => { if (!used.has(i)) root.add(m) })
+  // CAD files are Z-up; three.js is Y-up
+  root.rotation.x = -Math.PI / 2
+  return root
+}
+const cad = (format) => async (b) => {
+  const o = cadToObject(await (cadReader || workerCadReader)(b, format))
+  if (format !== 'brep') o.userData.unit = 'mm' // STEP and IGES come out in millimetres; BREP keeps its own units
+  return o
+}
+
 /** Each loader turns the file's bytes into a three.js object. */
 const LOAD = {
   stl: async (b) => { const { STLLoader } = await import('three/examples/jsm/loaders/STLLoader.js'); const g = new STLLoader().parse(buf(b)); g.computeVertexNormals(); return asMesh(g) },
@@ -40,11 +108,16 @@ const LOAD = {
   xyz: async (b) => { const { XYZLoader } = await import('three/examples/jsm/loaders/XYZLoader.js'); const g = new XYZLoader().parse(txt(b)); g.userData.points = true; return asMesh(g) },
   gcode: async (b) => { const { GCodeLoader } = await import('three/examples/jsm/loaders/GCodeLoader.js'); const l = new GCodeLoader(); l.splitLayer = false; return l.parse(txt(b)) },
   lwo: async (b) => { const { LWOLoader } = await import('three/examples/jsm/loaders/LWOLoader.js'); const r = new LWOLoader().parse(buf(b), '', 'model'); const g = new THREE.Group(); r.meshes.forEach((m) => g.add(m)); return g },
+  step: cad('step'),
+  iges: cad('iges'),
+  brep: cad('brep'),
   kmz: async (b) => { const { KMZLoader } = await import('three/examples/jsm/loaders/KMZLoader.js'); return new KMZLoader().parse(buf(b)).scene },
 }
 LOAD.vrml = LOAD.wrl
 LOAD.vtp = LOAD.vtk
 LOAD.gco = LOAD.gcode
+LOAD.stp = LOAD.step
+LOAD.igs = LOAD.iges
 
 export const MODEL_EXTS = Object.keys(LOAD)
 
@@ -98,7 +171,8 @@ export async function showModel(host, { name, bytes, ext }) {
     renderer.setClearColor(new THREE.Color(0x282828))
     simple = true
     // the SVG renderer shades Lambert materials only, and slows down past some tens of thousands of faces
-    object.traverse((o) => { if (o.isMesh) o.material = new THREE.MeshLambertMaterial({ color: 0xc9c6cf, side: THREE.DoubleSide }) })
+    const flat = (m) => new THREE.MeshLambertMaterial({ color: m && m.color && !m.vertexColors ? m.color : 0xc9c6cf, side: THREE.DoubleSide })
+    object.traverse((o) => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(flat) : flat(o.material) })
   }
   const scene = new THREE.Scene()
   scene.background = new THREE.Color(0x282828)
@@ -150,7 +224,7 @@ export async function showModel(host, { name, bytes, ext }) {
     dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); object.traverse((o) => { o.geometry && o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => m.dispose()) }); if (renderer.dispose) renderer.dispose() },
   }
   const fmt = (v) => (v >= 100 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toPrecision(2))
-  return { simple, facts: { meshes, triangles, vertices, size: `${fmt(size.x)} × ${fmt(size.y)} × ${fmt(size.z)}` }, tools }
+  return { simple, facts: { meshes, triangles, vertices, size: `${fmt(size.x)} × ${fmt(size.y)} × ${fmt(size.z)}`, unit: object.userData.unit || '' }, tools }
 }
 
 /** A three.js data texture (HDR, EXR, TGA) as 8-bit RGBA, tone-mapped where it holds light values. */

@@ -17,7 +17,7 @@
 //   font    drawn with the font itself
 //   model   3D, drawn with three.js (loaded only when a 3D file is opened): turn, zoom, save as STL or GLB
 //   dxf     2D drawing, drawn as lines; dwg shows the preview picture AutoCAD saved inside
-//   step    STEP and IGES: the header and the text; not drawn
+//   step    STEP, IGES and BREP: drawn by Open CASCADE (loaded on demand); header and text if that fails
 //   tiff / psd / raw / heic / hdr   decoded here when the browser cannot (raw: its built-in preview)
 //   strings old Office files and other binaries: the readable text inside, then the bytes
 //   hex     anything else: identified, readable text, then a hex dump. Never executed.
@@ -42,7 +42,7 @@ export const FORMATS = Object.fromEntries([
   ...row('model', 'stl obj ply glb gltf 3mf fbx dae 3ds amf wrl vrml vtk vtp usdz pcd xyz gcode gco lwo kmz'),
   ...row('dxf', 'dxf'),
   ...row('dwg', 'dwg'),
-  ...row('step', 'step stp iges igs'),
+  ...row('step', 'step stp iges igs brep'),
   ...row('tiff', 'tif tiff'),
   ...row('psd', 'psd psb'),
   ...row('raw', 'dng cr2 cr3 crw nef nrw arw srf sr2 raf orf rw2 pef srw x3f erf kdc dcr mrw 3fr iiq rwl'),
@@ -55,7 +55,7 @@ export const FORMATS = Object.fromEntries([
 export const IDENTIFIED_ONLY = 'ai eps indd zst dmg exe dll so bin dat skp blend max c4d'.split(' ')
 
 /** How fully each kind opens, for the page's own list and for honest notes. */
-export const PARTIAL = new Set(['dwg', 'step', 'raw', 'strings', 'heic'])
+export const PARTIAL = new Set(['dwg', 'raw', 'strings', 'heic'])
 
 export function extOf(name) {
   const m = /\.([A-Za-z0-9]+)$/.exec(String(name))

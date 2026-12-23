@@ -47,6 +47,9 @@ importers:
       libarchive.js:
         specifier: 2.0.2
         version: 2.0.2
+      occt-import-js:
+        specifier: 0.0.23
+        version: 0.0.23
       sql.js:
         specifier: 1.17.0
         version: 1.17.0
@@ -92,6 +95,9 @@ importers:
       libarchive.js:
         specifier: 2.0.2
         version: 2.0.2
+      occt-import-js:
+        specifier: 0.0.23
+        version: 0.0.23
       sql.js:
         specifier: 1.17.0
         version: 1.17.0
@@ -1448,6 +1454,9 @@ packages:
   nth-check@3.0.1:
     resolution: {integrity: sha512-GX0gsdbGVCgnRgbeGaubfjpBXyYRWOOCVeYh08bSQvDZqxz5ndXs1OTfAt/h36G1xvI94YIspsI0sVFqAV9+RQ==}
     engines: {node: '>=20.19.0'}
+
+  occt-import-js@0.0.23:
+    resolution: {integrity: sha512-RFfYQXYFX5C1mB1Aywm0ShcUKzXOr/VzTnlzhBSDJOR6YCAPt1HYCzeXWg1vwwjn/cUxwqRNhhtf1dlewoZYCQ==}
 
   onetime@7.0.0:
     resolution: {integrity: sha512-VXJjc87FScF88uafS3JllDgvAm+c/Slfz06lorj2uAY34rlUu0Nt+v8wreiImcrgAjjIHp1rXpTDlLOGw29WwQ==}
@@ -3335,6 +3344,8 @@ snapshots:
   nth-check@3.0.1:
     dependencies:
       boolbase: 2.0.0
+
+  occt-import-js@0.0.23: {}
 
   onetime@7.0.0:
     dependencies:

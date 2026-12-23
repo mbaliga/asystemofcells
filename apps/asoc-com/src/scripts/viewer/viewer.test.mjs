@@ -279,3 +279,31 @@ test('7z, ISO and SQLite are known kinds', () => {
   assert.equal(sniff(enc('SQLite format 3\0')).ext, 'sqlite')
   assert.equal(sniff(Uint8Array.from([0x37, 0x7a, 0xbc, 0xaf, 0x27, 0x1c, 0, 4])).ext, '7z')
 })
+
+test('STEP, IGES and BREP draw through Open CASCADE, in millimetres, Z up', async () => {
+  const { createRequire } = await import('node:module')
+  const fs = await import('node:fs')
+  const path = await import('node:path')
+  const require = createRequire(import.meta.url)
+  const dir = path.join(path.dirname(require.resolve('occt-import-js/package.json')), 'test', 'testfiles')
+  const { loadModel, describeModel, setCadReader } = await import('./model3d.js')
+  const occt = await require('occt-import-js')()
+  setCadReader(async (b, f) => occt.ReadFile(f, b, null))
+  for (const [file, ext] of [['cube-10x10mm/Cube 10x10.stp', 'stp'], ['cube-10x10mm/Cube 10x10.igs', 'igs']]) {
+    const o = await loadModel(new Uint8Array(fs.readFileSync(path.join(dir, file))), ext)
+    const d = describeModel(o)
+    assert.equal(d.triangles, 12)
+    assert.deepEqual(d.size.toArray().map((v) => +v.toFixed(3)), [10, 10, 10])
+    assert.equal(o.userData.unit, 'mm')
+  }
+  // an assembly keeps its parts and the colours the file gives them
+  const as1 = await loadModel(new Uint8Array(fs.readFileSync(path.join(dir, 'cax-if/as1-oc-214.stp'))), 'step')
+  const d = describeModel(as1)
+  assert.equal(d.meshes, 18)
+  const colours = new Set(); as1.traverse((x) => { if (x.material) [].concat(x.material).forEach((m) => colours.add(m.color.getHexString())) })
+  assert.ok(colours.size >= 4)
+  // a file the kernel cannot read is refused, so the page falls back to its text
+  await assert.rejects(loadModel(new TextEncoder().encode('ISO-10303-21;\nnot really'), 'step'))
+  assert.equal(kindForExt('brep'), 'step')
+  assert.equal(opens('step'), true)
+})

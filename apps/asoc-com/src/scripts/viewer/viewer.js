@@ -360,7 +360,7 @@ async function model({ name, bytes, ext }) {
   const { facts, tools, simple } = shown
   if (simple) stage.append(note(facts.triangles > 30000 ? `Your browser has no 3D graphics (WebGL) available here, so this is drawn in a simpler way. With ${facts.triangles.toLocaleString()} triangles it can be slow to turn.` : 'Your browser has no 3D graphics (WebGL) available here, so this is drawn in a simpler, flat-shaded way.'))
   cleanups.push(() => tools.dispose())
-  stage.append(note(`${facts.triangles.toLocaleString()} triangles · ${facts.vertices.toLocaleString()} points · ${facts.meshes} part${facts.meshes === 1 ? '' : 's'} · ${facts.size} (file units)`), note('Drag to turn, pinch or scroll to zoom. Drawn on this device; the file is not uploaded.'))
+  stage.append(note(`${facts.triangles.toLocaleString()} triangles · ${facts.vertices.toLocaleString()} points · ${facts.meshes} part${facts.meshes === 1 ? '' : 's'} · ${facts.size} ${facts.unit || '(file units)'}`), note('Drag to turn, pinch or scroll to zoom. Drawn on this device; the file is not uploaded.'))
   bar.append(btn('Wireframe', () => tools.wireframe()), btn('Reset view', () => tools.reset()),
     btn('Save as STL', async () => save(`${stem(name)}.stl`, await tools.stl(), 'model/stl')),
     btn('Save as GLB', async () => save(`${stem(name)}.glb`, await tools.glb(), 'model/gltf-binary')),
@@ -387,13 +387,24 @@ function dwg({ name, bytes }) {
   stage.append(note('DWG is a closed format and no open reader for it can be used here, so the drawing itself is not drawn. Saved as DXF from your CAD program, it opens fully on this page.'))
   details({ name, bytes }, 'quiet')
 }
-function step({ name, bytes, ext }) {
+async function step({ name, bytes, ext }) {
+  // drawn by Open CASCADE (occt-import-js), fetched only now; if it cannot draw the file, show its header and text
+  try {
+    stage.append(note('Loading the CAD reader (about 3 MB, only the first time)…'))
+    await model({ name, bytes, ext })
+    stage.firstChild?.remove()
+    return
+  } catch (e) {
+    for (const c of cleanups.splice(0)) { try { c() } catch {} }
+    bar.replaceChildren()
+    stage.replaceChildren(note(`This ${ext.toUpperCase()} could not be drawn: ${e.message} Here is what the file says.`))
+  }
   const text = new TextDecoder().decode(bytes)
   if (ext === 'step' || ext === 'stp') {
     const h = stepHeader(text)
     stage.append(el('dl', { class: 'v-dl' }, ...[['Name', h.name], ['Description', h.description], ['Schema', h.schema], ['Entities', h.entities?.toLocaleString()]].filter(([, v]) => v).flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, String(v))])))
   }
-  stage.append(note('STEP and IGES are not drawn here yet: drawing them needs a CAD kernel too heavy for this page. Here is the text of the file.'), el('pre', { class: 'v-pre' }, text.slice(0, 60000)))
+  if (ext !== 'brep') stage.append(el('pre', { class: 'v-pre' }, text.slice(0, 60000)))
   bar.append(btn('Save a copy', () => save(name, bytes, 'application/octet-stream')))
 }
 

@@ -16,3 +16,4 @@ apps/asoc-com/public/alloy/forge/
 
 # The file viewer's libarchive worker, copied from node_modules at build time (scripts/vendor-viewer.mjs)
 apps/*/public/vendor/libarchive/
+apps/*/public/vendor/occt/

@@ -14,6 +14,7 @@
     "@astrojs/sitemap": "3.2.1",
     "astro": "^4.16.0",
     "libarchive.js": "2.0.2",
+    "occt-import-js": "0.0.23",
     "sql.js": "1.17.0",
     "three": "0.170.0"
   }
