@@ -30,7 +30,7 @@ const S = [
   { id: 'talk', w: 1.4, act: ['talk', ['slang', SLANG]], done: SLANG, engine: 1 },
   { id: 'learn', w: 1.5, act: ['teach', FIRST], done: [FIRST, FIRST, FIRST].join(' '), engine: 1 },
   { id: 'bao', w: 2, text: 'What a day', g: '#C3D8D0' },
-  { id: 'gifs', w: 1.5, act: ['gifs', 'Who is out tonight?'], done: 'Who is out tonight?', panel: 'gif', g: '#E5D3C1' },
+  { id: 'gifs', w: 1.5, act: ['gifs', 'You coming?'], done: 'You coming?', panel: 'gif', g: '#E5D3C1' },
   { id: 'layers', w: 1.4, text: 'One key changes all the others.' },
   { id: 'code', w: 1.7, text: PAIRS, done: PAIRED, how: 'code', ms: 62, dark: 1 },
   { id: 'land', w: 1.2, text: 'Turn the phone and it opens out.' },
