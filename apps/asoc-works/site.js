@@ -80,7 +80,19 @@ function appCard(cell, house) {
 // A project made with Tulika Pandey carries her credit, linked to her portfolio, and says what Madhav's part was.
 const PD_SLOTS = 5
 
-export function site({ house, tools, apps, self = "", fonts = "self" }) {
+// Credit lines for work made with Tulika Pandey, drafted from what Madhav has said (he can correct them). Her name
+// always links to her portfolio in one click. Not shown until he picks the projects.
+export const TULIKA = { name: 'Tulika Pandey', url: 'https://www.atomof.me', site: 'atomof.me' }
+export const PD_CREDITS = {
+  // projects where he managed the work and did a share of the design himself
+  led: ['pi', 'izak', 'recruitment'],
+  ledLine: 'Designed with <a href="https://www.atomof.me">Tulika Pandey</a>. Madhav led the project and did part of the design himself.',
+  // projects named only in passing, as work he managed
+  passing: ['Agent Experience Pattern', 'MO TV Super App', 'Advise', 'Organisation View'],
+  passingLine: 'Madhav also managed Agent Experience Pattern, the MO TV super app, Advise and Organisation View, all designed with <a href="https://www.atomof.me">Tulika Pandey</a>.',
+}
+
+export function site({ house, tools, apps, self = "", fonts = "self", noindex = false }) {
   const shown = apps.filter((c) => !c.hidden)
   const tissues = TISSUES.map(([id, name]) => {
     const list = shown.filter((c) => c.tissue === id)
@@ -101,7 +113,14 @@ export function site({ house, tools, apps, self = "", fonts = "self" }) {
   const pd = Array.from({ length: PD_SLOTS }, (_, i) => `<li class="case ph"><div class="pic"><svg viewBox="0 0 300 200" aria-hidden="true"><path d="${cellPath(7000 + i, 300, 200, 26)}"/></svg></div>
 <b>Project ${i + 1}</b><span>Placeholder. Madhav picks this from mdhv.xyz.${i === 1 ? ' Work made with Tulika Pandey shows her credit here, linked to <a href="https://www.atomof.me">atomof.me</a>, with Madhav&rsquo;s part stated.' : ''}</span></li>`).join('')
 
-  const fontCss = fonts === 'google'
+  const fontCss = fonts === 'tools'
+    ? `<style>
+@font-face{font-family:'Poppins';font-weight:200;font-display:swap;src:url(/fonts/Poppins-200-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:300;font-display:swap;src:url(/fonts/Poppins-300-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:500;font-display:swap;src:url(/fonts/Poppins-500-latin.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(/fonts/JetBrainsMono-400-latin.woff2) format('woff2')}
+</style>`
+    : fonts === 'google'
     ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Poppins:wght@200;300;500&display=swap">`
     : `<style>
 @font-face{font-family:'Poppins';font-weight:200;font-display:swap;src:url(/fonts/home/Poppins-200-latin.woff2) format('woff2')}
@@ -118,7 +137,7 @@ export function site({ house, tools, apps, self = "", fonts = "self" }) {
 <title>asoc.works · building up to something great</title>
 <meta name="claude:search" content="Draft of a studio website in three parts, architecture, apps and product design, under a drawing of a building made of cells that rises storey by storey as you scroll. Light page, thin type, violet and lime accents. Some project slots are marked as placeholders." />
 <meta name="description" content="Architecture, apps and product design from A System of Cells, the studio of Madhav Baliga in Hyderabad." />
-<link rel="canonical" href="https://asoc.works/" />
+<link rel="canonical" href="https://asoc.works/" />${noindex ? '\n<meta name="robots" content="noindex, nofollow" />' : ''}
 ${fontCss}
 <style>
 :root{--sans:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
