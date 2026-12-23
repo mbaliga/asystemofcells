@@ -42,12 +42,12 @@ function draw() {
 }
 /** The wall round the plan in 32 padas: solid, dotted where the tradition favours a door, opened where the door is. */
 function doors() {
-  layer.doors.replaceChildren(); const S9 = C * 9; svg('path', { d: [[X - T, X - T], [X + S9, X - T], [X - T, X + S9], [X + S9, X + S9]].map(([x, y]) => `M${x},${y}h${T}v${T}h${-T}Z`).join(''), class: 'ground' }, layer.doors)
+  layer.doors.replaceChildren(); const S9 = C * 9; svg('path', { d: `M${X - T},${X - T}h${S9 + 2 * T}v${S9 + 2 * T}h${-S9 - 2 * T}ZM${X},${X}v${S9}h${S9}v${-S9}Z`, class: 'ground' }, layer.doors) // a corner pada has a wall on two sides and is a door on one
   for (const e of EDGE) {
     const { row, col, face } = edgeCell(e.side, e.index, north), v = [[0, -1], [1, 0], [0, 1], [-1, 0]][face], n = [-v[1], v[0]], q = entrance(e.side, e.index), on = S.ent && S.ent.side === e.side && S.ent.index === e.index, o = [at(col) + v[0] * C / 2, at(row) + v[1] * C / 2], P = (out, along) => `${(o[0] + v[0] * out + n[0] * along).toFixed(1)},${(o[1] + v[1] * out + n[1] * along).toFixed(1)}`, h = C / 2, box = (a, b, w = h) => `M${P(a, -w)}L${P(b, -w)}L${P(b, w)}L${P(a, w)}Z`
     const g = svg('g', { class: `vs-door${on ? ' on' : ''}${q.favoured ? ' good' : ''}`, 'data-door': `${e.side}${e.index}` }, layer.doors)
-    if (on) { const w = h * 0.72, L = 2 * w; svg('path', { d: `M${P(0, -h)}L${P(T, -h)}L${P(T, -w)}L${P(0, -w)}ZM${P(0, h)}L${P(T, h)}L${P(T, w)}L${P(0, w)}Z`, class: 'ground' }, g); svg('path', { d: `M${P(0, -w)}L${P(-L, -w)}A${L},${L} 0 0 1 ${P(0, w)}`, class: 'edge' }, g); svg('path', { d: `M${P(0, -w)}L${P(-L, -w)}`, class: 'violet3' }, g); svg('path', { d: `M${P(T + 3, 0)}L${P(T + 15, -8)}L${P(T + 15, 8)}Z`, class: 'violet' }, g) } else svg('path', { d: box(0, T), class: 'd' }, g)
-    svg('path', { d: box(-2, T + 14), class: 'hit' }, g); svg('title', {}, g, `Entrance on ${q.pada}, ${e.side}${e.index}`)
+    if (on) { const w = h * 0.72, L = 2 * w; svg('path', { d: box(-1, T + 1), class: 'room' }, g); svg('path', { d: `M${P(0, -h)}L${P(T, -h)}L${P(T, -w)}L${P(0, -w)}ZM${P(0, h)}L${P(T, h)}L${P(T, w)}L${P(0, w)}Z`, class: 'ground' }, g); svg('path', { d: `M${P(0, -w)}L${P(-L, -w)}A${L},${L} 0 0 1 ${P(0, w)}`, class: 'edge' }, g); svg('path', { d: `M${P(0, -w)}L${P(-L, -w)}`, class: 'violet3' }, g); svg('path', { d: `M${P(T + 3, 0)}L${P(T + 15, -8)}L${P(T + 15, 8)}Z`, class: 'violet' }, g) } else svg('path', { d: box(0, T), class: 'd' }, g)
+    svg('path', { d: box(-2, T + (W < 560 ? 26 : 16)), class: 'hit' }, g); svg('title', {}, g, `Entrance on ${q.pada}, ${e.side}${e.index}`)
   }
 }
 /** Each run of touching cells with the same room carries its name once, in the middle. */

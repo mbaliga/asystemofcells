@@ -58,7 +58,7 @@ function matrix() {
   const host = $('matrix'), g = Draw.hours(host, Math.max(300, host.clientWidth || 900), grid, Q.HOURS), clampH = (h) => Math.min(Q.HOURS.at(-1), Math.max(Q.HOURS[0], h)); g.s.setAttribute('tabindex', 0); g.s.setAttribute('role', 'application'); g.move(now)
   drag(g.s, (x, y) => { now = { m: Math.min(11, Math.max(0, Math.floor(y / g.R))), h: clampH(Q.HOURS[0] + Math.floor((x - g.L) / g.cw)) }; g.move(now); section() })
   g.s.addEventListener('keydown', (e) => { const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!d) return; e.preventDefault(); now = { m: (now.m + d[0] + 12) % 12, h: clampH(now.h + d[1]) }; g.move(now); section() })
-  const k = $('mkey'); if (!k.childElementCount) for (const [c, t] of Draw.KEY) { const p = el('span', 'sh-tag', k), q = svg('svg', { viewBox: '0 0 44 22', width: 44, height: 22, 'aria-hidden': 'true' }, p); if (c === 'dot') svg('circle', { cx: 22, cy: 11, r: 2, class: 'ink' }, q); else svg('rect', { x: 0.8, y: 0.8, width: 42.4, height: 20.4, fill: c === 'sun' ? 'var(--sun)' : `url(#${c})`, class: 'bit' }, q); el('span', '', p, t) }
+  const k = $('mkey'); if (!k.childElementCount) for (const [c, t] of Draw.KEY) { const p = el('span', 'sh-tag', k), q = svg('svg', { viewBox: '0 0 44 22', width: 44, height: 22, 'aria-hidden': 'true' }, p); if (c === 'dot') svg('circle', { cx: 22, cy: 11, r: 2, class: 'ink' }, q); else svg('rect', { x: 0.8, y: 0.8, width: 42.4, height: 20.4, fill: c === 'sun' ? 'var(--sun)' : `url(#${c})`, class: 'bit' }, q); write(el('span', '', p), t) }
 }
 /** The window cut through, and seen from above, with the chosen hour's sun. The overhang and the fins can be pulled. */
 let pull = null, scale = 0, held = null

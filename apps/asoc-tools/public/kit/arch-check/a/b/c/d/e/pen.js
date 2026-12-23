@@ -27,6 +27,9 @@ const rng = (a) => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>
 /** Specks for a T by T tile that repeats without a seam: [x, y, r]. */
 export function specks(T, n, seed = 7) { const r = rng(seed); return Array.from({ length: n }, () => [1.4 + r() * (T - 2.8), 1.4 + r() * (T - 2.8), 0.35 + r() * r() * 0.85]) }
 
+/** The same, but no two closer than `d`, across the seam too: an even tone with no clumps. */
+export function spread(T, n, d, seed = 7) { const r = rng(seed), out = [], off = (a, b) => { const q = Math.abs(a - b); return Math.min(q, T - q) }; for (let i = 0; i < n * 60 && out.length < n; i++) { const x = 1.6 + r() * (T - 3.2), y = 1.6 + r() * (T - 3.2); if (out.every((p) => Math.hypot(off(p[0], x), off(p[1], y)) >= d)) out.push([x, y, 0.35 + r() * r() * 0.85]) } return out }
+
 /** The patterns every sheet's SVG drawings are filled with. Materials follow drafting practice: brick in diagonals,
  *  concrete in stones and dots, plaster in fine dots, insulation in crosses, earth in short strokes. */
 export function patterns() {
@@ -37,17 +40,17 @@ export function patterns() {
   dots(p('k-solid', 90, 90, 0, 'k-f'), specks(90, 210), 'k-g')
   svg('path', { d: 'M0 2.5H5', class: 'k-l' }, p('k-hatch', 5, 5, -45))
   svg('path', { d: 'M0 4H8', class: 'k-l' }, p('k-brick', 8, 8, -45)); svg('path', { d: 'M0 1.6H8', class: 'k-l' }, document.getElementById('k-brick'))
-  dots(p('k-plaster', 30, 30), specks(30, 46, 3))
+  dots(p('k-plaster', 60, 60), spread(60, 170, 3.4, 3))
   { const q = p('k-rcc', 46, 46); dots(q, specks(46, 40, 11)); svg('path', { d: 'M7 9 13 7 11 13ZM28 5 35 8 29 11ZM18 24 25 22 22 29ZM36 27 42 31 35 33ZM6 35 12 38 6 42ZM26 38 32 37 30 43Z', class: 'k-l' }, q) }
   svg('path', { d: 'M0 0 9 9M9 0 0 9', class: 'k-l' }, p('k-xps', 9, 9))
   svg('path', { d: 'M2 5 8 3M13 11 19 9M6 16 11 17M17 2 21 4', class: 'k-l' }, p('k-phuska', 22, 20))
   dots(p('k-screed', 24, 24), specks(24, 16, 5))
   svg('path', { d: 'M0 .6H20M10 0V20', class: 'k-l' }, p('k-tile', 20, 20)); dots(p('k-aac', 26, 26), specks(26, 14, 9).map(([x, y]) => [x, y, 1.5]), 'k-o')
   // wind: the faster, the darker
-  dots(p('w-1', 26, 26), specks(26, 13, 31).map(([x, y]) => [x, y, 0.95])); svg('path', { d: 'M0 3.5H7', class: 'k-l' }, p('w-2', 7, 7, -45)); svg('path', { d: 'M0 2H4', class: 'k-l', 'stroke-width': 1.9 }, p('w-3', 4, 4, -45))
+  dots(p('w-1', 60, 60), spread(60, 64, 6, 31).map(([x, y]) => [x, y, 1])); svg('path', { d: 'M0 3.5H7', class: 'k-l' }, p('w-2', 7, 7, -45)); svg('path', { d: 'M0 2H4', class: 'k-l', 'stroke-width': 1.9 }, p('w-3', 4, 4, -45))
   // heat: glass in the heaviest strokes, then the roof, walls, air and what is inside
   svg('path', { d: 'M0 3H6', class: 'k-e', 'stroke-width': 3.6 }, p('h-glass', 6, 6, -45)); svg('path', { d: 'M0 3H6', class: 'k-e', 'stroke-width': 1.6 }, p('h-roof', 6, 6))
-  svg('path', { d: 'M0 .6H14M0 5.6H14M4 .6V5.6M11 5.6V10', class: 'k-l' }, p('h-wall', 14, 10)); svg('path', { d: 'M0 4Q4 0 8 4T16 4', class: 'k-l' }, p('h-air', 16, 8)); dots(p('h-inside', 30, 30), specks(30, 34, 21).map(([x, y, r]) => [x, y, r + 0.45]))
+  svg('path', { d: 'M0 .6H14M0 5.6H14M4 .6V5.6M11 5.6V10', class: 'k-l' }, p('h-wall', 14, 10)); svg('path', { d: 'M0 4Q4 0 8 4T16 4', class: 'k-l' }, p('h-air', 16, 8)); dots(p('h-inside', 60, 60), spread(60, 120, 4, 21).map(([x, y, r]) => [x, y, r + 0.45]))
 }
 
 /** An arrow whose width is the amount, as points: from a to b, w px wide, with a head. */
