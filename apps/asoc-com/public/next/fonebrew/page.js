@@ -32,7 +32,7 @@ function scene(i) {
   tape.classList.toggle('on', i <= 4 && !!brew.writer); if (i !== 4) unbend();
 }
 let lastY = scrollY, push = 0;
-function place() { const r = rig.getBoundingClientRect(), run = r.height - innerHeight; const t = clamp(-r.top / run); level = t; scene(Math.min(says.length - 1, Math.floor(t * says.length * .9999))); push += (scrollY - lastY) * .02; push = Math.max(-26, Math.min(26, push)); lastY = scrollY; }
+function place() { const r = rig.getBoundingClientRect(), run = r.height - innerHeight; const t = clamp(-r.top / run); level = t; scene(Math.min(says.length - 1, Math.floor(t * says.length * .9999))); push += (scrollY - lastY) * .02; push = Math.max(-26, Math.min(26, push)); lastY = scrollY; $('.bar').classList.toggle('past', r.bottom < innerHeight * .9); }
 let level = 0;
 
 /* ---- what the code pays, and the file as it is written ---- */
@@ -41,7 +41,8 @@ function figures() {
   $$('.pays').forEach((p) => { p.dataset.ok = ok; p.innerHTML = `<span>A bill of</span><b>1000</b><span>${ok ? 'is paid as' : 'comes to'}</span><b>${sum}</b>`; });
 }
 let drawn = 0, bent = null;
-function hashed(l) { const i = l.lastIndexOf('"prev":'); return `${esc(l.slice(0, i))}<span class="hash">${esc(l.slice(i))}</span>`; }
+/* each line as it stands in the file, from its type on: the number and the time before it are the same on every line */
+function hashed(l) { const i = l.lastIndexOf('"prev":'), t = l.indexOf('"type":'), k = l.indexOf('"', t + 8) + 1; return `<b>${esc(l.slice(t, k))}</b>${esc(l.slice(k, i))}<span class="hash">${esc(l.slice(i))}</span>`; }
 function write() {
   const ls = (bent ?? brew.record).split('\n').filter(Boolean); if (ls.length < drawn || bent !== null || write.bent) { list.textContent = ''; drawn = 0; } write.bent = bent !== null;
   const from = Math.max(drawn, ls.length - 24);

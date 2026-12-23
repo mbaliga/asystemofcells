@@ -58,7 +58,8 @@ export function runTests(code, test) {
   const bad = out.filter((t) => !t.ok);
   return { ok: !bad.length, bad, total: out.length, text: out.map((t) => `${t.ok ? 'ok' : 'FAILED'}  ${t.name}${t.ok ? '' : `\n        ${t.says}`}`).join('\n') };
 }
-export const adds = (code) => CODE[code](1000, 3).reduce((a, b) => a + b, 0);
+export const pays = (code) => CODE[code](1000, 3);
+export const adds = (code) => pays(code).reduce((a, b) => a + b, 0);
 
 /** What went out and what came in, line by line, with two lines around it. */
 export function diff(a, b) {

@@ -3,7 +3,7 @@
 import { readRecord, facts, describe } from './engine/record.js';
 import { walk, nameOf, outgoing, sayWay, isStep } from './engine/loop.js';
 import { SHIPPED } from './engine/theme.js';
-import { runTests, JOB } from './brew.js';
+import { runTests, JOB, PATHS, text, pays } from './brew.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const I = (d, w = 24) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -93,6 +93,8 @@ export class Phone {
     const ids = new Set(b.log.map((l) => l.id));
     [...log.children].forEach((c) => { if (!ids.has(c.dataset.id)) { c.remove(); this.seen.delete(c.dataset.id); } });
     for (const l of b.log) if (!this.seen.has(l.id)) { this.seen.add(l.id); const d = document.createElement('div'); d.dataset.id = l.id; d.className = `l ${l.kind}${l.ok === false ? ' bad' : l.ok ? ' ok' : ''}${l.small ? ' small' : ''}`; d.innerHTML = l.kind === 'think' ? '<i class="blob" role="img" aria-label="Thinking"></i>' : l.kind === 'edit' ? `<p>Changed ${esc(l.path)}</p><pre>${diffHtml(l.diff)}</pre>` : `<p>${esc(l.text)}</p>${l.more ? `<small>${esc(l.more)}</small>` : ''}`; log.append(d); }
+    /* before the run: the file it is about, and what that code pays when it is called right here */
+    if (b.stage === 'idle' && !b.busy && !log.children.length) { const s = pays(0); log.innerHTML = `<div class="l first"><p>${PATHS.code}</p><pre>${esc(text.code[0])}</pre><p class="sum"><span>shares(1000, 3)</span><b>${s.join(' + ')} = ${s.reduce((x, y) => x + y, 0)}</b></p></div>`; }
     const p = this.$('.panel'), f = this.$('.ask'); let html = '', draft = 'Ask for something else';
     if (v === 'agent') {
       if (b.ask) html = `<h4>${b.ask.what}</h4><pre>${b.ask.detail.includes('\n') ? `<span class="f">${esc(b.ask.detail.split('\n')[0])}</span>${diffHtml(b.ask.detail.split('\n').slice(1).join('\n'))}` : esc(b.ask.detail)}</pre><p class="two">${pill('Refuse', 'no', 'bare')}${pill('Allow', 'yes', 'main')}</p>`;
@@ -145,9 +147,9 @@ export class Phone {
 
   /* ---- a loop ---- */
   drawLoop() {
-    const { graph: g } = this.loop; if (this.view === 'loop') this.title(g.name, 'Gemma 3 4B, on this phone', 'here');
+    const { graph: g, values } = this.loop; if (this.view === 'loop') this.title(g.name, 'Gemma 3 4B, on this phone', 'here');
     const at = this.playing ?? {}, order = g.nodes;
-    this.$('.loop').innerHTML = `<p class="tabs"><span>Purpose</span><b>Steps</b><span>Map</span><button type="button" class="pill main run" data-do="loop" ${at.on ? 'disabled' : ''}>${ICON.play}Run</button></p><ol>${order.map((n) => {
+    this.$('.loop').innerHTML = `<p class="tabs"><span>Purpose</span><b>Steps</b><span>Map</span><button type="button" class="pill main run" data-do="loop" ${at.on ? 'disabled' : ''}>${ICON.play}Run</button></p><p class="about">To answer: ${esc(values.message)}</p><ol>${order.map((n) => {
       const ways = outgoing(g, n.id), told = at.told?.[n.id]; return `<li class="${n.kind.endsWith('EVENT') ? 'end' : isStep(n.kind) ? 'step' : 'gate'}${at.id === n.id ? ' now' : ''}${at.past?.has(n.id) ? ' past' : ''}"><button type="button" data-do="step:${n.id}" ${told ? '' : 'disabled'} aria-expanded="${this.open === n.id}"><b>${esc(nameOf(n))}</b>${told ? `<span>${told.times > 1 ? `Ran ${told.times} times. ` : ''}${esc(told.answer.split('\n')[0].slice(0, 90))}</span>` : isStep(n.kind) ? `<span>${esc(n.ext.role ?? '')}</span>` : ways.length > 1 ? ways.map((w) => `<span>${esc(w.name)}: ${esc(nameOf(g.nodes.find((x) => x.id === w.targetId)))}, ${esc(sayWay(w))}</span>`).join('') : ''}</button>${this.open === n.id && told ? `<pre>${esc(told.given)}</pre>` : ''}</li>`; }).join('')}</ol>${at.ended ? `<p class="soft">${esc(at.ended)} in ${at.steps} steps. Tap a step to read what it was given.</p>` : ''}`;
   }
   async play() {
