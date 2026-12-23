@@ -7,6 +7,9 @@
   try { Object.defineProperty(navigator, 'geolocation', { configurable: true, value: undefined }); } catch (e) {}
   document.head.insertAdjacentHTML('beforeend', '<style>*{scrollbar-width:thin;scrollbar-color:#8887 transparent}</style>');
   window.tell = function (o) { try { parent.postMessage(Object.assign({ live: window.LIVE }, o), '*'); } catch (e) {} };
-  addEventListener('message', function (e) { if (e.source === parent && e.data && e.data.set && window.onset) window.onset(e.data.set); });
+  // the theme picked for the whole site reaches the app's own colours too. Pictures, color pickers and real materials keep theirs.
+  var bits = { fylz: 'all', fotoz: 'all', brwzr: 'all', 'youve-got-mail': 'all', nooz: 'all', alloy: 'all', orrery: 'all', assay: 'all', ping: 'all', asom: 'canvas' }[window.LIVE], worn = null;
+  function wear(t) { worn = t; if (!bits) return; if (window.siteTheme) { window.siteTheme.use(t); return; } if (!t) return; window.SITE_THEME_FRAME = 1; window.SITE_THEME_MODE = bits; var s = document.createElement('script'); s.src = '../../kit/theme.js'; s.onload = function () { window.siteTheme.use(worn); }; document.head.appendChild(s); }
+  addEventListener('message', function (e) { if (e.source !== parent || !e.data || !e.data.set) return; if (e.data.set.siteTheme !== undefined) wear(e.data.set.siteTheme); else if (window.onset) window.onset(e.data.set); });
   addEventListener('load', function () { setTimeout(function () { window.tell({ ready: 1 }); }, 60); });
 })();

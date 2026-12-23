@@ -26,7 +26,7 @@ async function start3d() {
 function stills() {
   const sx = glc.isConnected && S === null && !glc._2d ? glc.cloneNode() : glc; if (sx !== glc) { glc.replaceWith(sx); } still = { cv: sx, set: '', im: {} }; film.classList.add('live'); dirty = true; still.ctx = sx.getContext('2d');
 }
-const pic = (kind, set, i) => { const k = kind + set + i; if (!still.im[k]) { const im = new Image(); im.decoding = 'async'; im.onload = () => { im.ok = true; dirty = true; }; im.src = `img/${kind === 'b' ? 'b' : ''}${set}${String(i).padStart(2, '0')}.webp`; still.im[k] = im; } return still.im[k]; };
+const pic = (kind, set, i) => { const k = kind + set + i; if (!still.im[k]) { const im = new Image(); im.decoding = 'async'; im.onload = () => { im.ok = true; dirty = true; }; { const u = `img/${kind === 'b' ? 'b' : ''}${set}${String(i).padStart(2, '0')}.webp`; im.src = (window.FRAMES_IMG && window.FRAMES_IMG[u]) || u; }; still.im[k] = im; } return still.im[k]; };
 /** draws the nearest still that has arrived and says which moment it shows */
 function showStill(kind, u) {
   const list = kind === 'b' ? BSTOPS : STOPS, set = NAR() ? 't' : 'w', fw = FRAME[set][0], fh = FRAME[set][1]; let n = 0; list.forEach((v, i) => { if (Math.abs(v - u) < Math.abs(list[n] - u)) n = i; }); [n, n + 1, n - 1, n + 2].forEach((i) => { if (i >= 0 && i < list.length) pic(kind, set, i); });

@@ -3,6 +3,7 @@ import { $, $$, clamp, lerp, sm, chrome } from './lib.js';
 import { mount, blank, W, H } from './live/liftoff-rig.js';
 import { acts, seg } from './live/liftoff-acts.js';
 import { A } from './live/liftoff-data.js';
+import { LOOKS } from './live/liftoff-screen.js';
 chrome();
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), pin = $('.pin'), hold = $('.hold'), stage = $('.stage'), num = $('.tele b'), unit = $('.tele i'), lab = $('.tele span');
 /* id, length in screens, where a link to it lands */
@@ -48,7 +49,10 @@ function after(F) {
   if (word !== now) { now = word; for (const k in caps) { const on = k === word; caps[k].classList.toggle('on', on); caps[k].inert = !on; } $$('.i>button[aria-expanded=true]', hold).forEach((b) => b.setAttribute('aria-expanded', 'false')); stage.classList.toggle('up', id === 'apps' || id === 'launch'); stage.classList.toggle('desk', id === 'dock'); }
   const n = pos < S0.launch[0] + S0.launch[1] * .16, v = n ? Math.max(0, Math.ceil(10 * (1 - pos / (S0.launch[0] + S0.launch[1] * .05)))) : F.alt < 10 ? F.alt.toFixed(1) : Math.round(F.alt), tx = `${n}|${v}`; if (tx !== shown) { shown = tx; lab.textContent = n ? 'T minus' : 'Altitude'; num.textContent = v; unit.textContent = n ? '' : 'km'; }
 }
-const rig = mount(stage, { logos: '../logos/', plan, after, calm });
+/* a look tapped on the phone colors the site; the site's theme gives the phone its accent back */
+const FIRST = LOOKS[0].a, onlook = (i) => { const T = window.siteTheme, l = LOOKS[i]; if (T && l) T.pick(T.derive(i ? l.a : FIRST, l.id), { from: 'Liftoff' }); };
+const rig = mount(stage, { logos: '../logos/', plan, after, calm, onlook });
+{ const wear = (t) => { LOOKS[0].a = t && !LOOKS.some((l) => l.id === t.name) ? t.colors.dark.primary : FIRST; if (rig.kick) rig.kick(); }; document.addEventListener('sitetheme', (e) => wear(e.detail)); if (window.siteTheme) wear(siteTheme.current); }
 addEventListener('scroll', () => { read(); rig.kick(); }, { passive: true }); addEventListener('resize', read);
 $$('[data-q]').forEach((b) => b.addEventListener('click', () => rig.setQ(b.dataset.q))); $('[data-type]').addEventListener('click', () => { rig.setQ(''); rig.focus(); });
 new IntersectionObserver((l) => { if (!l.some((e) => e.isIntersecting)) return; for (const f of ['Inter Look', 'JetBrains Look', 'Manrope Look', 'DM Look']) document.fonts && document.fonts.load && document.fonts.load(`500 16px "${f}"`).catch(() => {}); }).observe(pin);

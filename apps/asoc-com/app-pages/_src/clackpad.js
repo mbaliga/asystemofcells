@@ -34,6 +34,10 @@ rig.style.height = `${100 + total * 88}vh`;
 $('.dots').innerHTML = S.map(() => '<li></li>').join('');
 const dots = $$('.dots li'), caps = S.map((s) => $(`.c[data-s=${s.id}]`));
 
+/* ---------- a key color picked here colors the site, and the site's theme picks the keys ---------- */
+const WEAR = { violet: 'radium', forest: 'pond', red: 'clay', black: 'ink', silver: 'ink', grey: 'ink' };
+const keysFor = (t) => { if (!t) return 'black'; const n = String(t.name).toLowerCase(); if (WEAR[n]) return n; const w = { radium: 'violet', pond: 'forest', clay: 'red', ink: 'black' }[t.id]; if (w) return w;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(t.colors.light.primary.slice(i, i + 2), 16)), M = Math.max(r, g, b), m = Math.min(r, g, b); if (M - m < 24) return 'grey'; return M === g ? 'forest' : M === b ? 'violet' : b > g + 20 ? 'violet' : 'red'; };
 /* ---------- what the visitor picks stays picked ---------- */
 const GROUND = { black: '#CDD1D5', silver: '#B4BAC0', violet: '#C9C1F0', forest: '#BBD0BD', red: '#EAC0B7', grey: '#DAD9D5' };
 const look = { keyStyle: 'soft', colorway: 'black', keyLightEffect: 'none', sound: 'thock' }; let picked = false;
@@ -48,7 +52,7 @@ const LOOKS = {
   keyLightEffect: [['Dark', 'none'], ['Breathing', 'breathing'], ['Splash', 'splash'], ['Gradient', 'gradient'], ['Swirl', 'swirl']],
   sound: [['Thock', 'thock'], ['Clack', 'clack'], ['Tick', 'tick']]
 };
-Object.keys(LOOKS).forEach((k) => { OPTS[k] = [LOOKS[k], () => look[k], (v) => { picked = true; setLook({ [k]: v }); }]; });
+Object.keys(LOOKS).forEach((k) => { OPTS[k] = [LOOKS[k], () => look[k], (v) => { picked = true; setLook({ [k]: v }); const T = window.siteTheme; if (k === 'colorway' && T) T.pick({ ...T.presets.find((p) => p.id === WEAR[v]), name: v[0].toUpperCase() + v.slice(1) }, { from: 'Clackpad' }); }]; });
 $$('.opts p').forEach((p) => {
   const [list, get, set] = OPTS[p.dataset.o];
   list.forEach(([t, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.dataset.v = v; b.setAttribute('aria-pressed', v === get()); b.addEventListener('click', () => { press(p, v); set(v); }); p.append(b); });
@@ -140,6 +144,8 @@ function draw(t) {
   }
   x.globalAlpha = 1; raf = R.length ? requestAnimationFrame(draw) : 0;
 }
+
+if (window.siteTheme) { const worn = (t) => { const c = keysFor(t); if (t) picked = true; if (look.colorway !== c) setLook({ colorway: c }); else ground(); }; document.addEventListener('sitetheme', (e) => worn(e.detail)); if (siteTheme.current) worn(siteTheme.current); }
 
 /* clackpad/#look opens the story at that scene */
 const jump = () => { const s = S.find((q) => '#' + q.id === location.hash); if (s) scrollTo(0, rig.offsetTop + (s.a + (s.b - s.a) * .45) * (rig.offsetHeight - innerHeight)); };
