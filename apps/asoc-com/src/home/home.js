@@ -28,12 +28,12 @@ const fixVars=(root)=>root.querySelectorAll('[stroke^="var"],[fill^="var"]').for
 
 /* ---------- content ---------- */
 /* apps with a page of their own (public/<slug>/): cards, search and old #/slug links go straight there */
-const OWN='/',PAGE='/',OWNED=new Set('runout clackpad liftoff fylz fotoz brwzr youve-got-mail nooz typewright alloy orrery assay ping asom hafx crocodyl bocal clavis ebbflow picture-this odyssey argonautica'.split(' '));
+const OWN='/',PAGE='/',OWNED=new Set('runout clackpad liftoff fylz fotoz brwzr youve-got-mail nooz typewright alloy orrery assay ping asom hafx crocodyl bocal clavis ebbflow picture-this odyssey argonautica fonebrew'.split(' '));
 const A=(slug,name,status,line,extra={})=>Object.assign({slug,name,status,line,href:OWNED.has(slug)?OWN+slug+PAGE:`#/${slug}`,img:LOGO[slug]},extra);
 const ROWS=[
  {key:'apps',label:'Apps',k:'#7867E6',site:'asystemofcells.com',siteHref:SITE+'/',items:[
   A('animalcules','Animalcules','live','Real microscopic life, drawn live on your lock screen and never the same twice.',{href:'https://animalcules.app/'}),
-  A('fonebrew','Fonebrew™','beta','A coding agent for your phone that you can check.',{href:'https://fonebrew.app/'}),
+  A('fonebrew','Fonebrew™','beta','A coding agent for your phone that you can check.'),
   A('clackpad','Clackpad','beta','A keyboard you can make entirely your own, with a trackpad under your thumbs.'),
   A('nooz','Nooz','beta','News from only the sources you chose, and an honest view of what you read.',{web:['Read on the web',`${SITE}/nooz/read`]}),
   A('odyssey','Odyssey','beta','Homer’s Odyssey crosses your home screen, rowed by your own footsteps.'),
@@ -58,18 +58,18 @@ const ROWS=[
   A('picture-this','Picture This','soon','A camera and scene editor, with AI in the loop.')
  ]},
  {key:'work',label:'Work',k:'var(--nuc2)',site:'asoc.works',siteHref:'https://asoc.works/',items:[
-  {name:'Sun path',status:'free',line:'Sun and shadow for any site, any hour.',art:'sun',href:`${SITE}/architecture/tools/sun/`},
-  {name:'Wind rose',status:'free',line:'Prevailing winds, read for ventilation.',art:'wind',href:`${SITE}/architecture/tools/wind/`},
-  {name:'Vaastu grid',status:'free',line:'The 9 by 9 grid, laid over your plan.',art:'vaastu',href:`${SITE}/architecture/tools/vaastu/`},
-  {name:'Tropical design',status:'free',line:'Mahoney tables for warm, humid climates.',art:'mahoney',href:`${SITE}/architecture/tools/tropical/`},
-  {name:'Built work',status:'soon',line:'Past projects, as explorables.',art:'built',href:`${SITE}/architecture/`},
-  {name:'Commission',status:'open',line:'Bring a site, a plan or a question.',art:'commission',href:`${SITE}/architecture/commission/`}
+  {name:'Sun path',status:'free',line:'Sun and shadow for any site, any hour.',art:'sun',href:`https://asoc.tools/sun/`},
+  {name:'Wind rose',status:'free',line:'Prevailing winds, read for ventilation.',art:'wind',href:`https://asoc.tools/wind/`},
+  {name:'Vaastu grid',status:'free',line:'The 9 by 9 grid, laid over your plan.',art:'vaastu',href:`https://asoc.tools/vaastu/`},
+  {name:'Tropical design',status:'free',line:'Mahoney tables for warm, humid climates.',art:'mahoney',href:`https://asoc.tools/tropical/`},
+  {name:'Built work',status:'soon',line:'Past projects, as explorables.',art:'built',href:`https://asoc.works/`},
+  {name:'Commission',status:'open',line:'Bring a site, a plan or a question.',art:'commission',href:`https://asoc.works/commission/`}
  ]},
  {key:'tools',label:'Tools',k:'#9BB359',site:'asoc.tools',siteHref:'https://asoc.tools/',items:[
-  {name:'File viewer',status:'free',line:'Open any file. Nothing is uploaded.',art:'viewer',href:`${SITE}/tools/viewer/`},
-  {name:'Texture generator',status:'free',line:'Grainy gradient backdrops, at full size.',art:'texture',href:`${SITE}/tools/texture-background.html`},
-  {name:'Cell generator',status:'free',line:'A new cell mark, every time.',art:'cells',href:`${SITE}/tools/cells-logo.html`},
-  {name:'Make a font',status:'free',line:'Draw your letters. Download a font.',art:'font',href:`${SITE}/tools/typewright/`},
+  {name:'File viewer',status:'free',line:'Open any file. Nothing is uploaded.',art:'viewer',href:`https://asoc.tools/viewer/`},
+  {name:'Texture generator',status:'free',line:'Grainy gradient backdrops, at full size.',art:'texture',href:`https://asoc.tools/texture/`},
+  {name:'Cell generator',status:'free',line:'A new cell mark, every time.',art:'cells',href:`https://asoc.tools/cells/`},
+  {name:'Make a font',status:'free',line:'Draw your letters. Download a font.',art:'font',href:`https://asoc.tools/typewright/`},
   {name:'Alloy Forge',status:'free',line:'CAD for enclosures, in the browser.',art:'forge',href:'https://forge.asystemofcells.com'}
  ]}
 ];
@@ -206,8 +206,9 @@ function syncNav(){const j=curJ();
  tabs.querySelectorAll('button').forEach(b=>{const on=+b.dataset.s===j;b.setAttribute('aria-selected',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
 const goSec=(j)=>{camT=Math.round(camT)+wrapd(j-curJ());wake();syncNav()};
 const stepSec=(n)=>{camT=Math.round(camT)+n;wake();syncNav()};
-sec.addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(!a)return;e.preventDefault();goSec(+a.dataset.s)});
-tabs.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)goSec(+b.dataset.s)});
+sec.addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(!a||+a.dataset.s)return;e.preventDefault();goSec(0)}); /* Work and Tools have sites of their own, and open beside this one */
+tabs.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const j=+b.dataset.s;if(j)open(ROWS[j].siteHref,'_blank','noopener');else goSec(0)});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&/^asoc\.(tools|works)$/.test(a.hostname)){a.target='_blank';a.rel='noopener'}},true);
 
 /* wordmark on the phone sits in the header */
 const wm=document.getElementById('wm'),brand=document.getElementById('brand'),wslot=document.querySelector('#top .wmslot'),lede=document.getElementById('lede');

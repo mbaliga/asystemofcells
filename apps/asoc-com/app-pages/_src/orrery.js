@@ -19,7 +19,7 @@ const S = [
   { id: 'back', w: 1.3, geo: 'lean', set: () => ({ sky: 1, scale: NAR() ? 1.25 : 1.4 }) }
 ];
 const sc = () => (NAR() ? 1.6 : 1.5), REM = () => 16 * (S[at].set().scale || 1);
-const PAD = { sky: () => (NAR() ? [1.9, .9, 13.2] : [2.2, 0, 7.6]), ring: () => (NAR() ? [0, 0, 9.6] : [0, 0, 11.6]), list: () => [0, 0, 0], road: () => (NAR() ? [0, 0, 0] : [0, 0, 4.6]), year: () => [NAR() ? 3 : 2.2, 0, 0], lean: () => [NAR() ? 1.8 : 2, 0, 0] };
+const PAD = { sky: () => (NAR() ? [1.9, .2, 13.2] : [2.2, 0, 7.6]), ring: () => (NAR() ? [0, 0, 9.6] : [0, 0, 11.6]), list: () => [0, 0, 0], road: () => (NAR() ? [0, 0, 0] : [0, 0, 4.6]), year: () => [NAR() ? 3 : 2.2, 0, 0], lean: () => [NAR() ? 1.8 : 2, 0, 0] };
 const total = S.reduce((a, s) => a + s.w, 0); { let a = 0; for (const s of S) { s.a = a / total; a += s.w; s.b = a / total; s.el = $(`.c[data-s=${s.id}]`); } }
 rig.style.height = `${100 + total * 90}vh`;
 

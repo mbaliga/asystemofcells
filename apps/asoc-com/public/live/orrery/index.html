@@ -313,7 +313,7 @@
     <h3>The graph, the kit, the colours</h3>
     <ul class="bul">
       <li><strong>The graph</strong> in the Year runs on the shared engine (<code>ASOC.Graph</code>): drag the ground to turn it in depth or pan it flat, wheel to zoom about the pointer, drag a node to move and pin it, shift-drag a note onto a project to tie them, click or shift-click or shift-drag a brush or alt-drag a lasso to select (a hull gathers the selection), double-click to focus, right-click for the lens, pins, folding a group, fit, reset, minimap, fisheye, the edge lens, the grid and undo. <kbd>V</kbd> flattens it to 2D and back; <kbd>M</kbd> shows the minimap; arrows walk the selection. The same set that AntV G6 offers, mapped item by item in the kit’s README.</li>
-      <li><strong>The kit</strong>: cells, tones, the rose, brands, the graph engine and the gantt live in <code>Shared-Libraries-asoc/web/orrery-kit</code>, so no app in the constellation draws them twice. This page builds from that checkout and keeps a vendored copy.</li>
+      <li><strong>The kit</strong>: cells, tones, the rose, brands, the graph engine and the gantt live in <code>orrery-kit</code>, so no app in the constellation draws them twice. This page builds from that checkout and keeps a vendored copy.</li>
       <li><strong>Colour</strong>: Brands by default — a language, library or platform wears its own colour and mark (simple-icons, CC0 paths; each mark belongs to its owner, which is why they are a setting and never ornament); By kind gives each band a hue; Ink only is the monochrome field. Projects and agents keep their colours throughout.</li>
       <li><strong>Scale</strong>: <kbd>+</kbd> and <kbd>−</kbd> scale the whole interface; Settings → Display also sets text size on its own.</li>
       <li><strong>Where work repeats</strong>, in Resume: the same stack with no shared module, the same task in two projects, overlapping purposes, notes tying projects together, stalled repos — read by words and shared libraries. In the build the on-device or cloud model, with your own key, reads the repos themselves and writes the plan of action from these findings.</li>
@@ -406,13 +406,13 @@
       <li><strong>It holds no data.</strong> Each person points it at their own private repo and gives it a token that stays on their device. No backend and no telemetry.</li>
       <li><strong>Token.</strong> A Project owned by a personal account still needs a classic token with project and repo scope; fine-grained tokens reach organisation Projects only. Blocked-by links work with a fine-grained token.</li>
       <li><strong>A widget is one file.</strong> An id, the sizes it supports, the channels it reads such as <code>eeg.bands</code> or <code>schedule.nudges</code>, and a render function. Signal and Focus are written that way.</li>
-      <li><strong>Where it lives.</strong> Personal-Tracker first: <code>app/</code>, <code>index/</code> for the scanner, <code>data/</code> for what it writes, <code>notes/</code> with each note’s place in space in its front matter. Then Shared-Libraries-asoc takes <code>:tracker-schema</code> and the graph and dependency engines once a second app needs them.</li>
+      <li><strong>Where it lives.</strong> One repository first: <code>app/</code>, <code>index/</code> for the scanner, <code>data/</code> for what it writes, <code>notes/</code> with each note’s place in space in its front matter. Then a shared library takes <code>:tracker-schema</code> and the graph and dependency engines once a second app needs them.</li>
     </ul>
 
     <h3>Build order</h3>
     <ol class="steps">
       <li><b>A board today</b>One GitHub Project with Status, Product, Track, Gate and Due fields. That is a working board before any code.</li>
-      <li><b>The indexer</b>The scanner behind this page as a nightly Action in Personal-Tracker, writing constellation.json and a dated snapshot.</li>
+      <li><b>The indexer</b>The scanner behind this page as a nightly Action, writing constellation.json and a dated snapshot.</li>
       <li><b>This page, live</b>Read those files and the Project through the API. Dragging a card writes Status back.</li>
       <li><b>Time</b>The schedule file, the ladders, the ntfy Action and the calendar feed.</li>
       <li><b>The ledger</b>A Claude Code hook appends each session; chat and research work is logged by hand.</li>

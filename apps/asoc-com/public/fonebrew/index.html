@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Fonebrew: a complete IDE on your phone</title>
+<link rel="canonical" href="https://www.asystemofcells.com/fonebrew/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Fonebrew: a complete IDE on your phone">
+<meta property="og:description" content="Edit, run, commit and build on your phone, then plug in an Arduino, a Raspberry Pi or a Flipper. Try all of it on this page.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Edit, run, commit and build on your phone, then plug in an Arduino, a Raspberry Pi or a Flipper. Try all of it on this page.">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#FD923D">
 <link rel="preload" href="jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kit/story.css">
@@ -15,7 +20,7 @@
 <body>
 <a class="skip" href="#after">Skip the phone</a>
 <header class="bar pad">
-  <a class="home" href="../"><img src="../logos/fonebrew.webp" alt=""><span>Fonebrew</span></a>
+  <a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/fonebrew.webp" alt=""><span>Fonebrew</span></a>
   <span class="sp"></span>
   <nav aria-label="On this page"><button type="button" data-to="edit">Editor</button><button type="button" data-to="term">Terminal</button><button type="button" data-to="git">Git</button><button type="button" data-to="usb">Boards</button><button type="button" data-to="asks">Agent</button></nav>
   <a class="txt dev" href="/next/fonebrew-dev/">For developers</a>
@@ -86,14 +91,14 @@
 <section class="why pad">
   <div><canvas class="shelf tall" data-put="bag .27 .53 .84 26 -14 -16" aria-hidden="true"></canvas><h2>The phone was only for reading and typing</h2></div>
   <div>
-    <p>Fonebrew began as a tool for the founder of my last company, who did nearly all of his work from a phone. Back then I couldn’t find an Android app with a proper agent loop, so the phone stayed a place for reading and typing, never for making.</p>
+    <p>Fonebrew began as a tool for the founder of my last company, who worked almost entirely from a phone. Back then I couldn’t find an Android app with a proper agent loop, so the phone stayed a place for reading and typing, never for making.</p>
     <p>An editor, a shell, Git and a cable to a board make it whole. And where an agent helps, I want to see, question and undo what it did.</p>
   </div>
 </section>
 
 <section class="have pad">
   <div><h2>Take it apart</h2>
-    <p>The app is free software under the GPL. Its file formats are open for any tool to use, and there is a bench for them on the web.</p>
+    <p>The app is free software under the GPL. Its file formats are open for any tool to use<span class="ondev">, and there is a bench for them on the web</span>.</p>
     <p class="acts"><a class="act" href="/next/fonebrew-dev/runs/">Check a run</a><a class="act" href="/next/fonebrew-dev/loops/">Draw a loop</a><a class="act" href="/next/fonebrew-dev/themes/">Make a theme</a><a class="act" href="https://github.com/mbaliga/android-ide-core">Read the code</a></p>
     <canvas class="shelf" data-put="pi .36 .46 1 26 -34 6" aria-hidden="true"></canvas>
   </div>
@@ -109,13 +114,13 @@
 <section class="next pad">
   <h2>If you like this one</h2>
   <div class="near">
-    <a href="https://www.asystemofcells.com/#/clackpad"><img src="../logos/clackpad.webp" alt=""><span><b>Clackpad</b><span>A keyboard with brackets that close themselves</span></span></a>
-    <a href="https://www.asystemofcells.com/#/assay"><img src="../logos/assay.webp" alt=""><span><b>Assay</b><span>A security check for AI-written apps</span></span></a>
-    <a href="https://www.asystemofcells.com/#/orrery"><img src="../logos/orrery.webp" alt=""><span><b>Orrery</b><span>Every project you run, from your own git</span></span></a>
+    <a href="../clackpad/"><img src="../logos/clackpad.webp" alt=""><span><b>Clackpad</b><span>A keyboard with brackets that close themselves</span></span></a>
+    <a href="../assay/"><img src="../logos/assay.webp" alt=""><span><b>Assay</b><span>A security check for AI-written apps</span></span></a>
+    <a href="../orrery/"><img src="../logos/orrery.webp" alt=""><span><b>Orrery</b><span>Every project you run, from your own git</span></span></a>
   </div>
 </section>
 </main>
-<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="/next/fonebrew-dev/">developers</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
+<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="/next/fonebrew-dev/">developers</a><span class="ondev">/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
 
 <dialog class="get" aria-labelledby="gt"><div class="in">
   <h2 id="gt">Get Fonebrew</h2><p>A test build, 0.4.1, for Android 12 and later. It holds everything listed under Today.</p>

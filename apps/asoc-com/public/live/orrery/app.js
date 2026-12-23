@@ -11313,7 +11313,7 @@ window.TRACKER_SEED = {
       var a = ps[i], b = ps[j], common = a.tech.filter(function (t) { return b.tech.indexOf(t) >= 0; });
       var sharedBoth = a.shared.filter(function (s) { return b.shared.indexOf(s) >= 0; });
       if (common.length >= 4 && sharedBoth.length === 0) out.push({ kind: 'stack', strength: common.length / 4, ps: [a.id, b.id], title: a.name + ' and ' + b.name + ' build on the same ' + common.length + ' libraries and share no module',
-        evidence: common.join(', '), move: 'Carve the common layer into Shared-Libraries-asoc, or record why the two stay apart.' });
+        evidence: common.join(', '), move: 'Carve the common layer into one shared library, or record why the two stay apart.' });
     }
     // 2. a shared module that only its home uses while others carry the same libraries
     (G.shared || []).forEach(function (s) {
