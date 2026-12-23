@@ -14,7 +14,7 @@
 .sh .at-head{margin:0;align-items:flex-end;gap:20px}
 .sh .at-info>summary{width:44px;height:44px;margin-bottom:.4vw}
 .sh .at-pop{font-family:var(--sans);text-transform:none;letter-spacing:0;-webkit-text-stroke:0;border-radius:0;box-shadow:12px 12px 0 var(--ink);border:2px solid var(--ink);line-height:1.6}
-.sh .u{text-transform:none}
+.sh :is(.u,.sh-say,.sh-key p,#keySay,#inflowAt,#planScale,#freeSay,#wallSay,#roofSay,.sh-move b,.sh-move span){text-transform:none}
 .sh-note,.sh figcaption p{font-size:15px;color:var(--ink)}.sh-note:empty{display:none}
 .sh .at-btn{font:400 16px/1.2 var(--hand);letter-spacing:.045em;text-transform:uppercase;-webkit-text-stroke:.35px currentColor;border-bottom:2px solid var(--ink);min-height:44px;color:var(--ink)}.sh .at-btn:hover{color:var(--cf-fill);border-color:var(--cf-fill)}.sh .at-btn:disabled{border-color:transparent;color:var(--mute)}
 .sh .cseg>button{font:400 15.5px/1.2 var(--hand);letter-spacing:.045em;text-transform:uppercase;-webkit-text-stroke:.35px currentColor;min-height:44px;padding:6px 16px!important}
@@ -51,7 +51,7 @@
 .sh-big{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;font-size:30px;-webkit-text-stroke:1.2px currentColor;line-height:1}
 .sh-big b{font-weight:400;font-size:clamp(5.4rem,10.4vw,10rem);line-height:1.02;letter-spacing:-.005em;-webkit-text-stroke:.042em currentColor}
 .sh-big #tr{margin-left:auto}
-.sh-say{font-size:17px;max-width:34ch}#delta{color:var(--cf-fill)}
+.sh-say{font-size:18px;max-width:34ch}#delta{color:var(--cf-fill)}
 #plan{height:clamp(300px,31vw,460px)}
 .sh-plan{display:grid;gap:10px}
 
@@ -70,7 +70,7 @@
 
 /* drawing classes */
 .lt{font:400 15px var(--hand);letter-spacing:.045em;fill:var(--ink);stroke:var(--ink);stroke-width:.35px;text-transform:none}
-.lt.s{font-size:13.5px}.lt.m{font-size:20px;stroke-width:.6px}.lt.l{font-size:25px;stroke-width:.9px}.lt.xl{font-size:44px;stroke-width:1.6px}.lt.on{fill:var(--paper);stroke:var(--paper)}
+.lt.s{font-size:13.5px}.lt.m{font-size:20px;stroke-width:.6px}.lt.l{font-size:25px;stroke-width:.9px}.lt.xl{font-size:44px;stroke-width:1.6px}.lt.on{fill:var(--paper);stroke:var(--ink);stroke-width:8px;paint-order:stroke;stroke-linejoin:round}
 .lt.halo{paint-order:stroke;stroke:var(--paper);stroke-width:7px;stroke-linejoin:round}
 .dm{fill:none;stroke:var(--ink);stroke-width:.8}.dt{fill:none;stroke:var(--ink);stroke-width:2}.hair{fill:none;stroke:var(--ink);stroke-width:.5}.edge{fill:none;stroke:var(--ink);stroke-width:1.2}.outl{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}.cutl{fill:none;stroke:var(--ink);stroke-width:3.4}.hid{fill:none;stroke:var(--ink);stroke-width:.9;stroke-dasharray:5 4}
 .ink,.solid{fill:var(--ink)}.ground{fill:url(#k-solid)}.room{fill:var(--paper)}.floor{fill:var(--paper)}.beyond{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
@@ -80,7 +80,7 @@
 .violet{fill:var(--cf-fill)}.violet2{fill:none;stroke:var(--cf-fill);stroke-width:5}.violet3{fill:none;stroke:var(--cf-fill);stroke-width:3}.vline{fill:none;stroke:var(--cf-fill);stroke-width:3}.grip path{fill:var(--cf-fill);stroke:var(--paper);stroke-width:2;paint-order:stroke}
 .flow{stroke:var(--ink);stroke-width:1.2;stroke-linejoin:miter}.flow.glass{fill:url(#h-glass)}.flow.roof{fill:url(#h-roof)}.flow.wall{fill:url(#h-wall)}.flow.air{fill:url(#h-air)}.flow.inside{fill:url(#h-inside)}
 .k-g{fill:var(--paper)}.k-f{fill:var(--ink)}.k-l{fill:none;stroke:var(--ink);stroke-width:1}.k-o{fill:none;stroke:var(--ink);stroke-width:.9}.k-e{fill:none;stroke:var(--ember)}.k-e0{fill:var(--ember)}.k-sun{fill:var(--sun)}
-.ease{fill:url(#h-inside);opacity:.55}
+.ease{fill:url(#k-hatch);opacity:.32}
 .sh .layer{stroke:var(--ink);stroke-width:.8}.sh .sum{stroke-width:3.4}.sh .ghost{stroke-width:2.6;stroke-dasharray:7 5;stroke-linecap:butt}.sh .out{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:8 4 2 4}.sh .in{stroke-width:4}.sh .hand{stroke:var(--sun);stroke-width:4;stroke-linecap:butt}
 
 @media (max-width:1180px){.sh-spec{grid-template-columns:repeat(2,minmax(0,1fr))}#help{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-bar{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.sh-bar .pl{grid-column:1/-1}}
