@@ -58,7 +58,9 @@ In the Cloudflare dashboard add the site to Web Analytics with **Enable with JS 
 
 ## Build
 
-Workers Builds: build command `pnpm install --frozen-lockfile && pnpm run build`, deploy command `npx wrangler deploy`, Node 22 (build variable `NODE_VERSION=22`). The build clones `mbaliga/Alloy` (public) at the commit in `forge.ref`. A build of `main` counts as production (placeholders hidden) via `WORKERS_CI_BRANCH`; set `ASOC_PRODUCTION=1` or `0` to force it.
+Workers Builds: build command `pnpm install --frozen-lockfile && pnpm run build`, deploy command `npx wrangler@4 deploy --config wrangler.jsonc && sleep 10 && node scripts/check-live.mjs https://www.asystemofcells.com`, Node 22 (build variable `NODE_VERSION=22`). The build clones `mbaliga/Alloy` (public) at the commit in `forge.ref`. A build of `main` counts as production (placeholders hidden) via `WORKERS_CI_BRANCH`; set `ASOC_PRODUCTION=1` or `0` to force it.
+
+`scripts/check-live.mjs` asks the served site for every built file, every redirect, the 404 page and the `/api/` helpers. A build marked failed at that last step has already been published: read the lines that start with `WRONG:`.
 
 ## Local
 
