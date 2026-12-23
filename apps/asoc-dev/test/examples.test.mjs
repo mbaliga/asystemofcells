@@ -70,7 +70,7 @@ test('the app list matches the roster', () => {
 
 test('every page in the file list has a source, and every source is in the list', async () => {
   const { PAGES, sourceOf } = await import('../src/lib/nav.js')
-  const pages = at('../src/pages')
+  const pages = at('../src/pages'), walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]))
   for (const p of PAGES) assert.ok(fs.existsSync(`${pages}/${sourceOf(p)}`), `${p.path}: ${sourceOf(p)}`)
   const listed = new Set(PAGES.map(sourceOf)), other = new Set(['index.astro', '404.astro', 'roster/[slug].astro'])
   for (const f of walk(pages).map((f) => f.slice(pages.length).replace(/^\//, '')).filter((f) => /\.(md|astro)$/.test(f))) assert.ok(listed.has(f) || other.has(f), `${f} is not in src/lib/nav.js`)
