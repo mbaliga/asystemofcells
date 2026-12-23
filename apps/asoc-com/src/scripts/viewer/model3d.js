@@ -82,39 +82,68 @@ export async function showModel(host, { name, bytes, ext }) {
   object.position.sub(centre)
   const radius = Math.max(size.x, size.y, size.z) / 2 || 1
 
-  // scene
-  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1))
-  renderer.outputColorSpace = THREE.SRGBColorSpace
+  // scene: WebGL where the browser has it; otherwise three's SVG renderer, which needs no graphics chip
+  // (some phones, locked-down or privacy browsers, and machines with graphics acceleration turned off)
+  let renderer, simple = false
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+    renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1))
+    renderer.outputColorSpace = THREE.SRGBColorSpace
+  } catch {
+    const { SVGRenderer } = await import('three/examples/jsm/renderers/SVGRenderer.js')
+    renderer = new SVGRenderer()
+    renderer.setQuality('low')
+    simple = true
+    // the SVG renderer shades Lambert materials only, and slows down past some tens of thousands of faces
+    object.traverse((o) => { if (o.isMesh) o.material = new THREE.MeshLambertMaterial({ color: 0xc9c6cf, side: THREE.DoubleSide }) })
+  }
   const scene = new THREE.Scene()
   scene.background = new THREE.Color(0x282828)
   scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3a40, 1.6))
   const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(1, 2, 1.5); scene.add(sun)
-  const grid = new THREE.GridHelper(radius * 4, 20, 0x555555, 0x3a3a3a); grid.position.y = -size.y / 2; scene.add(grid)
+  if (!simple) { const grid = new THREE.GridHelper(radius * 4, 20, 0x555555, 0x3a3a3a); grid.position.y = -size.y / 2; scene.add(grid) }
+  else scene.add(new THREE.AmbientLight(0xffffff, 0.6))
   scene.add(object)
   const camera = new THREE.PerspectiveCamera(40, 1, radius / 100, radius * 100)
   camera.position.set(radius * 1.6, radius * 1.2, radius * 2.2)
   const controls = new OrbitControls(camera, renderer.domElement)
-  controls.enableDamping = true
+  controls.enableDamping = !simple
   host.replaceChildren(renderer.domElement)
   renderer.domElement.setAttribute('aria-label', `3D view of ${name}. Drag to turn, pinch or scroll to zoom.`)
-  const fit = () => { const w = host.clientWidth || 640, h = host.clientHeight || 420; renderer.setSize(w, h, false); renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%'; camera.aspect = w / h; camera.updateProjectionMatrix() }
+  renderer.domElement.style.touchAction = 'none'
+  const draw = () => renderer.render(scene, camera)
+  const fit = () => { const w = host.clientWidth || 640, h = host.clientHeight || 420; renderer.setSize(w, h, false); renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%'; camera.aspect = w / h; camera.updateProjectionMatrix(); if (simple) draw() }
   const ro = new ResizeObserver(fit); ro.observe(host); fit()
   let raf = 0, alive = true
-  const tick = () => { if (!alive) return; controls.update(); renderer.render(scene, camera); raf = requestAnimationFrame(tick) }
-  tick()
+  // WebGL redraws every frame; the SVG fallback redraws only when the view moves
+  const tick = () => { if (!alive) return; controls.update(); draw(); raf = requestAnimationFrame(tick) }
+  let pending = false
+  const later = () => { if (pending || !alive) return; pending = true; raf = requestAnimationFrame(() => { pending = false; draw() }) }
+  if (simple) { controls.addEventListener('change', later); draw() } else tick()
 
   let wire = false
   const tools = {
-    wireframe() { wire = !wire; object.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { if ('wireframe' in m) m.wireframe = wire }) }) },
-    reset() { camera.position.set(radius * 1.6, radius * 1.2, radius * 2.2); controls.target.set(0, 0, 0); controls.update() },
+    wireframe() { wire = !wire; object.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { if ('wireframe' in m) m.wireframe = wire }) }); if (simple) draw() },
+    reset() { camera.position.set(radius * 1.6, radius * 1.2, radius * 2.2); controls.target.set(0, 0, 0); controls.update(); if (simple) draw() },
     async stl() { const { STLExporter } = await import('three/examples/jsm/exporters/STLExporter.js'); return new STLExporter().parse(object, { binary: true }) },
     async glb() { const { GLTFExporter } = await import('three/examples/jsm/exporters/GLTFExporter.js'); return new GLTFExporter().parseAsync(object, { binary: true }) },
-    png() { renderer.render(scene, camera); return new Promise((r) => renderer.domElement.toBlob(r, 'image/png')) },
-    dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); object.traverse((o) => { o.geometry && o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => m.dispose()) }); renderer.dispose() },
+    png() {
+      draw()
+      if (!simple) return new Promise((r) => renderer.domElement.toBlob(r, 'image/png'))
+      // the SVG view, painted onto a canvas
+      const svg = renderer.domElement, w = svg.clientWidth || 640, h = svg.clientHeight || 420
+      const xml = new XMLSerializer().serializeToString(svg)
+      return new Promise((resolve) => {
+        const img = new Image()
+        img.onload = () => { const c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2; const x = c.getContext('2d'); x.fillStyle = '#282828'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); c.toBlob(resolve, 'image/png') }
+        img.onerror = () => resolve(null)
+        img.src = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml' }))
+      })
+    },
+    dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); object.traverse((o) => { o.geometry && o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => m.dispose()) }); if (renderer.dispose) renderer.dispose() },
   }
   const fmt = (v) => (v >= 100 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toPrecision(2))
-  return { facts: { meshes, triangles, vertices, size: `${fmt(size.x)} × ${fmt(size.y)} × ${fmt(size.z)}` }, tools }
+  return { simple, facts: { meshes, triangles, vertices, size: `${fmt(size.x)} × ${fmt(size.y)} × ${fmt(size.z)}` }, tools }
 }
 
 /** A three.js data texture (HDR, EXR, TGA) as 8-bit RGBA, tone-mapped where it holds light values. */

@@ -59,13 +59,14 @@ export async function openFile(name, bytes, origin = 'dropped') {
     await fn(base, kind)
   } catch (e) {
     reset(); meta.textContent = lines.join(' · ')
-    stage.append(note(`Could not draw this as ${kind}: ${e.message || e} Here is what is in it instead.`))
-    details(base)
+    stage.append(note(`Could not show this as ${KIND_WORD[kind] || kind}: ${e.message || e} Here is what the file holds instead.`))
+    details(base, 'fallback')
   }
   bar.append(btn('Open another file', () => { stack.length = 0; reset(); crumbs.hidden = true; drop.hidden = false }, 'v-ghost'))
 }
 function back(i) { const t = stack[i]; stack.length = i; openFile(t.name, t.bytes) }
 
+const KIND_WORD = { model: 'a 3D model', image: 'a picture', tiff: 'a TIFF picture', psd: 'a Photoshop picture', raw: 'a camera raw picture', hdr: 'a light-value picture', heic: 'a HEIC picture', dxf: 'a drawing', dwg: 'a drawing', archive: 'an archive', sqlite: 'a database', zip: 'an archive', tar: 'an archive', gz: 'a compressed file', video: 'a video', audio: 'audio', font: 'a font', csv: 'a table' }
 const MIME = { mkv: 'video/x-matroska', avi: 'video/x-msvideo', wmv: 'video/x-ms-wmv', asf: 'video/x-ms-asf', flv: 'video/x-flv', f4v: 'video/mp4', '3gp': 'video/3gpp', '3g2': 'video/3gpp2', mts: 'video/mp2t', m2ts: 'video/mp2t', mpg: 'video/mpeg', mpeg: 'video/mpeg', vob: 'video/mpeg', ogm: 'video/ogg', aif: 'audio/aiff', aiff: 'audio/aiff', aifc: 'audio/aiff', wma: 'audio/x-ms-wma', amr: 'audio/amr', caf: 'audio/x-caf', mka: 'audio/x-matroska', jxl: 'image/jxl', jfif: 'image/jpeg', cur: 'image/x-icon', jpg: 'image/jpeg', jpeg: 'image/jpeg', jpe: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', bmp: 'image/bmp', ico: 'image/x-icon', apng: 'image/apng', svg: 'image/svg+xml', mp4: 'video/mp4', m4v: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime', ogv: 'video/ogg', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac', weba: 'audio/webm', pdf: 'application/pdf' }
 const mime = (ext) => MIME[ext] || 'application/octet-stream'
 const stem = (n) => n.replace(/\.[^.]+$/, '')
@@ -354,7 +355,8 @@ async function model({ name, bytes, ext }) {
     await zip({ name, bytes, ext: 'zip' })
     return
   }
-  const { facts, tools } = shown
+  const { facts, tools, simple } = shown
+  if (simple) stage.append(note(facts.triangles > 30000 ? `Your browser has no 3D graphics (WebGL) available here, so this is drawn in a simpler way. With ${facts.triangles.toLocaleString()} triangles it can be slow to turn.` : 'Your browser has no 3D graphics (WebGL) available here, so this is drawn in a simpler, flat-shaded way.'))
   cleanups.push(() => tools.dispose())
   stage.append(note(`${facts.triangles.toLocaleString()} triangles · ${facts.vertices.toLocaleString()} points · ${facts.meshes} part${facts.meshes === 1 ? '' : 's'} · ${facts.size} (file units)`), note('Drag to turn, pinch or scroll to zoom. Drawn on this device; the file is not uploaded.'))
   bar.append(btn('Wireframe', () => tools.wireframe()), btn('Reset view', () => tools.reset()),
@@ -423,7 +425,7 @@ async function hdr({ name, bytes, ext }) {
 let hexAt = 0
 function details({ name, bytes }, mode) {
   const words = extractStrings(bytes.subarray(0, 32 * 1024 * 1024), { min: 5, limit: 600 })
-  if (mode !== 'quiet' && mode !== 'media') stage.append(note('This format is not one the viewer can draw. Here is what it holds: the readable text inside it, then the bytes. Nothing in it is run.'))
+  if (mode !== 'quiet' && mode !== 'media' && mode !== 'fallback') stage.append(note('This format is not one the viewer can draw. Here is what it holds: the readable text inside it, then the bytes. Nothing in it is run.'))
   if (words.length) stage.append(el('details', { class: 'v-ext', open: mode !== 'media' }, el('summary', {}, `Readable text inside (${words.length}${words.length >= 600 ? '+' : ''} pieces)`), el('pre', { class: 'v-pre' }, words.join('\n'))))
   const pre = el('pre', { class: 'v-pre v-hex' })
   const more = btn('Show more', () => { hexAt += 4096; render() })
