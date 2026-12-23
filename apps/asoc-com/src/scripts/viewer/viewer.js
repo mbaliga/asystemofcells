@@ -46,7 +46,7 @@ export async function openFile(name, bytes, origin = 'dropped') {
   let kind = kindForExt(ext)
   if (kind === 'hex' && looksLikeText(head)) kind = 'text'
   const lines = [humanSize(bytes.length)]
-  if (sn) lines.push(sn.label)
+  if (sn) lines.push(keepName && sn.ext !== byName && CONTAINERS[sn.ext] ? `.${byName} file (${sn.label.replace(/ \(.*\)$/, '')} inside)` : sn.label)
   if (sn && byName && !keepName && sn.ext !== byName && kindForExt(byName) !== kindForExt(sn.ext)) lines.push(`The name says .${byName}; the contents say ${sn.label}. Opened as the contents say.`)
   meta.textContent = lines.join(' · ')
   drop.hidden = true
@@ -235,7 +235,7 @@ async function zip({ name, bytes, ext }) {
   } else if (/^od[spg]$/.test(ext) && part('content.xml')) {
     stage.append(el('h3', { class: 'v-h' }, 'Text'), el('pre', { class: 'v-pre' }, odfText(await read(part('content.xml'))) || '(no text found)'), note('Text only.'))
   }
-  stage.append(el('h3', { class: 'v-h' }, `${entries.length} items inside`), el('div', { class: 'v-tablewrap' }, el('table', { class: 'v-grid v-list' }, tbody)))
+  stage.append(el('h3', { class: 'v-h' }, `${entries.length} ${entries.length === 1 ? 'item' : 'items'} inside`), el('div', { class: 'v-tablewrap' }, el('table', { class: 'v-grid v-list' }, tbody)))
   if (ext === 'apk' || ext === 'aab' || ext === 'jar') stage.append(note('Opening an archive never runs anything inside it.'))
 }
 
@@ -253,7 +253,7 @@ function listing(name, bytes, entries, opener, extra) {
     tbody.append(el('tr', {}, el('td', {}, e.name), el('td', { class: 'v-num' }, e.dir ? '' : humanSize(e.size)),
       el('td', {}, e.dir || !opener ? '' : el('span', {}, btn('Open', async () => { stack.push({ name, bytes }); await openFile(e.name.split('/').pop(), opener(e)) }), ' ', btn('Save', () => save(e.name.split('/').pop(), opener(e), 'application/octet-stream'))))))
   }
-  stage.append(el('h3', { class: 'v-h' }, `${entries.length} items inside`), el('div', { class: 'v-tablewrap' }, el('table', { class: 'v-grid v-list' }, tbody)))
+  stage.append(el('h3', { class: 'v-h' }, `${entries.length} ${entries.length === 1 ? 'item' : 'items'} inside`), el('div', { class: 'v-tablewrap' }, el('table', { class: 'v-grid v-list' }, tbody)))
   if (extra) stage.append(note(extra))
 }
 function tar({ name, bytes }) { listing(name, bytes, listTar(bytes), (e) => bytes.slice(e.offset, e.offset + e.size), 'Opening an archive never runs anything inside it.') }
@@ -290,7 +290,7 @@ async function archive({ name, bytes, ext }) {
         btn('Open', async () => { try { const b = await take(e); stack.push({ name, bytes }); await openFile(leaf, b) } catch (err) { alert(err.message) } }), ' ',
         btn('Save', async () => { try { save(leaf, await take(e), 'application/octet-stream') } catch (err) { alert(err.message) } })))))
   }
-  stage.append(el('h3', { class: 'v-h' }, `${list.length} items inside`), el('div', { class: 'v-tablewrap' }, el('table', { class: 'v-grid v-list' }, tbody)),
+  stage.append(el('h3', { class: 'v-h' }, `${list.length} ${list.length === 1 ? 'item' : 'items'} inside`), el('div', { class: 'v-tablewrap' }, el('table', { class: 'v-grid v-list' }, tbody)),
     note(locked ? 'This archive is password-protected. The names show, but its contents cannot be opened here.' : 'Unpacked in this tab with libarchive. Opening an archive never runs anything inside it.'))
 }
 
