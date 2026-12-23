@@ -4,7 +4,7 @@ import { $, el, svg, seg, place, put, clock, fmt, save, MONTHS, MON } from './ki
 import * as H from './heat.js'
 import * as M from './mass.js'
 import { SheetStage } from './sheet-stage.js'
-import { patterns, caps, letter } from './pen.js'
+import { patterns, letter, write } from './pen.js'
 import { section, inflow, buildup, sketch } from './massing-draw.js'
 
 patterns()
@@ -79,13 +79,13 @@ function help() {
   if (best.a) out.push({ say: `Turn it ${Math.abs(best.a)}° ${best.a > 0 ? 'clockwise' : 'anticlockwise'}`, pic: 'turn', gain: (flat - best.p) / flat * base, go: () => { S.blocks = turned(best.a) } })
   const top = out.filter((x) => x.gain > base * 0.008).sort((a, b) => b.gain - a.gain).slice(0, 4)
   if (!top.length) { el('li', 'sh-note', box, 'Nothing on this list would change it by even one per cent.'); return }
-  for (const x of top) { const b = el('button', 'sh-move', el('li', '', box)); b.type = 'button'; sketch(el('span', 'pic', b), x.pic, x.say); el('b', '', b, caps(`−${fmt(x.gain / 1000, 1)} kW`)); el('span', '', b, caps(x.say)); b.title = 'Try it'; b.addEventListener('click', () => { x.go(); change() }) }
+  for (const x of top) { const b = el('button', 'sh-move', el('li', '', box)); b.type = 'button'; sketch(el('span', 'pic', b), x.pic, x.say); write(el('b', '', b), `−${fmt(x.gain / 1000, 1)} kW`); el('span', '', b, x.say); b.title = 'Try it'; b.addEventListener('click', () => { x.go(); change() }) }
 }
 
 // ---- saying it -----------------------------------------------------------------------------------------------------------
 const NAMES = { inside: 'People and equipment', air: 'Fresh air', wall: 'Walls', roof: 'Roof', glass: 'Glass' }
 const kinds = () => { const o = {}; for (const k of Object.keys(NAMES)) o[k] = new Float64Array(H.N); for (const g of res.list) g.heat.forEach((v, i) => { o[g.kind][i] += v }); return o }
-const note = (id, t) => { $(id).textContent = caps(t) }
+const note = (id, t) => { $(id).textContent = t }
 function say() {
   if (!res) { $('kw').textContent = '0'; $('tr').textContent = ''; note('when', 'Add a block to begin.'); for (const id of ['inflow', 'load', 'free', 'facts']) $(id).replaceChildren(); $('freeSay').textContent = ''; return }
   const c = res.cool, m = res.measures
@@ -106,7 +106,7 @@ function loadChart() {
   for (const n of Object.keys(NAMES)) { const v = [...k[n], k[n][0]].map((q) => Math.max(0, q)), up = base.map((b, i) => b + v[i]); svg('path', { d: `${pathOf(x, y, up)}${[...base].map((q, i) => `L${x(H.N - i).toFixed(1)},${y(base[H.N - i]).toFixed(1)}`).join('')}Z`, fill: `url(#h-${n})`, class: 'layer' }, s); up.forEach((q, i) => { base[i] = q }) }
   if (kept) svg('path', { d: pathOf(x, y, [...kept.total, kept.total[0]]), class: 'ghost' }, s)
   svg('path', { d: pathOf(x, y, [...t, t[0]]), class: 'sum' }, s); axis(s, W, Hh, x); hand(s, box, W, B)
-  const i = Math.round(res.cool.peakAt * 2); svg('text', { x: Math.min(W - 4, Math.max(40, x(i))), y: y(t[i]) - 11, class: 'lt m halo', 'text-anchor': x(i) > W - 60 ? 'end' : 'middle' }, s, caps(`${fmt(t[i] / 1000, 1)} kW`))
+  const i = Math.round(res.cool.peakAt * 2); letter(s, Math.min(W - 4, Math.max(40, x(i))), y(t[i]) - 11, `${fmt(t[i] / 1000, 1)} kW`, { c: 'm', halo: true, at: x(i) > W - 60 ? 'end' : 'middle' })
   // each band says its own name, where it is thickest
   { let under = new Array(H.N).fill(0); for (const n of Object.keys(NAMES)) { const v = [...k[n]].map((q) => Math.max(0, q)), at = v.reduce((m, q, i) => (i > 3 && i < H.N - 4 && q > v[m] ? i : m), 4), thick = y(0) - y(v[at]), mid = under[at] + v[at] / 2; if (thick > 19) letter(s, Math.min(W - 70, Math.max(70, x(at + 0.5))), y(mid) + 5, NAMES[n], { at: 'middle', halo: true }); under = under.map((q, i) => q + v[i]) } }
 }
@@ -133,13 +133,13 @@ function facts(m) {
   const cap = M.settle(S.blocks) && S.blocks.filter((b) => b.kind === 'mass').reduce((s, b) => s + b.w * b.d, 0) - S.blocks.filter((b) => b.kind === 'mass' && b.z > 0).reduce((s, b) => s + b.w * b.d, 0)
   const rows = [['Floor area', `${fmt(m.floor)} m²`], ['Height', `${fmt(m.height, 1)} m`], ['Walls', `${fmt(res.wallArea)} m²`], ['Roof', `${fmt(res.roofArea)} m²`], ['Skin for each m³', `${fmt(skinA / m.volume, 2)} m²`]]
   if (rain) rows.push(['Rain off the roofs', `${fmt(Math.round(cap * rain * 0.85 / 1000))} m³ a year`]); if (year) rows.push(['Cooling over the year', `${fmt(year.reduce((s, v, i) => s + v * [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][i], 0) / 1000)} MWh of heat`])
-  for (const [a, b] of rows) { el('dt', '', f, caps(a)); el('dd', '', f, caps(b)) }
+  for (const [a, b] of rows) { write(el('dt', '', f), a); write(el('dd', '', f), b) }
 }
 function key() {
   const box = $('key'); box.replaceChildren(); if (!scale) return
   const s = svg('svg', { viewBox: '0 0 168 26', width: 168, height: 26, 'aria-hidden': 'true' }, box); let d = ''
   for (let x = 2; x < 168; x += 4) { const w = (x / 168) * 3.7; d += `M${(x - w / 2).toFixed(2)},0h${w.toFixed(2)}v26h${(-w).toFixed(2)}Z` } svg('path', { d, class: S.layer === 'sun' ? 'k-sun' : 'k-e0' }, s)
-  const p = el('p', '', box); el('span', '', p, caps(fmt(scale.lo))); el('span', '', p, caps(`${fmt(scale.hi, scale.hi < 10 && scale.hi % 1 ? 1 : 0)} ${scale.unit.replace(' a day', '')}`))
+  const p = el('p', '', box); write(el('span', '', p), fmt(scale.lo)); write(el('span', '', p), `${fmt(scale.hi, scale.hi < 10 && scale.hi % 1 ? 1 : 0)} ${scale.unit.replace(' a day', '')}`)
   note('keySay', { heat: 'Strokes are heat coming through the skin.', sun: S.span === 'day' ? 'Strokes are the sun of the whole day.' : 'Strokes are sun landing on the skin.', skin: 'Strokes are how hot the skin is. Violet is cooler than the scale.' }[S.layer])
 }
 /** The chosen block's own section, cut through its middle and looking north. */

@@ -6,6 +6,11 @@ const svg = (t, a = {}, p, text) => { const e = document.createElementNS(NS, t);
 /** Line weights in px, heaviest where the drawing cuts, lightest on a surface. The order is what carries the depth. */
 export const PEN = { cut: 3.4, outline: 2.4, edge: 1.2, line: 0.8, hair: 0.55 }
 export const HAND = '"Hyle Deco",Poppins,system-ui,sans-serif'
+/** Hyle Deco is drawn with one 44-unit stroke. Large, it is left exactly as drawn; small, the pen makes the stroke up to
+ *  1 px and no more, the way a lettering pen doesn't get finer with the letter. */
+export const nib = (px) => Math.max(0, 1 - 0.044 * px)
+/** Space between letters, in em: open when small, as drawn when large. */
+export const track = (px) => (px < 22 ? 0.04 : px < 60 ? 0.015 : 0)
 
 // Sheets are lettered in capitals. Units keep their own case, since kW and m mean something else in capitals.
 const UNIT = /^[(−+-]?[\d.,]*(?:[kM]?Wh?(?:\/m²K?)?|m[²³]?|mm|[kM]?Wh\/m²)[.,)]*$/
@@ -50,8 +55,22 @@ export function arrow(a, b, w) {
 }
 export const dOf = (pts, close = true) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('') + (close ? 'Z' : '')
 
-/** Lettering in an SVG drawing. o: { at: 'start|middle|end', c: extra classes, halo } */
-export const letter = (p, x, y, t, o = {}) => svg('text', { x: x.toFixed(1), y: y.toFixed(1), class: `lt ${o.c || ''}${o.halo ? ' halo' : ''}`.trim(), 'text-anchor': o.at || 'start', transform: o.turn ? `rotate(${o.turn} ${x.toFixed(1)} ${y.toFixed(1)})` : null }, p, caps(t))
+// Hyle Deco has no raised 2 or 3 yet, so they are its own figures, set small and high.
+const parts = (t) => caps(t).split(/([²³])/).filter(Boolean).map((q) => (q === '²' ? [1, '2'] : q === '³' ? [1, '3'] : [0, q]))
+/** Lettering in the page itself: capitals, units in their own case, raised figures. */
+export function write(e, t) { e.replaceChildren(...parts(t).map(([up, q]) => { if (!up) return q; const s = document.createElement('sup'); s.className = 'up'; s.textContent = q; return s })); return e }
+
+/** Lettering in an SVG drawing. o: { at: 'start|middle|end', c: extra classes, halo }. A halo is a clearing of paper laid
+ *  under the letters, so the letters themselves keep the same pen everywhere. */
+export function letter(p, x, y, t, o = {}) {
+  if (o.halo) { const h = raise(lettering(p, x, y, t, o), t); h.setAttribute('aria-hidden', 'true') }
+  return raise(lettering(p, x, y, t, { ...o, halo: false }), t)
+}
+function raise(e, t) {
+  if (!/[²³]/.test(t)) return e
+  e.textContent = ''; let was = 0; for (const [up, q] of parts(t)) { svg('tspan', { class: up ? 'up' : null, dy: up === was ? null : up ? '-.42em' : '.273em' }, e, q); was = up } return e
+}
+const lettering = (p, x, y, t, o) => svg('text', { x: x.toFixed(1), y: y.toFixed(1), class: `lt ${o.c || ''}${o.halo ? ' halo' : ''}`.trim(), 'text-anchor': o.at || 'start', transform: o.turn ? `rotate(${o.turn} ${x.toFixed(1)} ${y.toFixed(1)})` : null }, p, caps(t))
 
 /** A dimension string between two points, set off by `off` px to the left of the way from a to b: extension lines, the
  *  line, a slash at each end, and the figure sitting on it. */
