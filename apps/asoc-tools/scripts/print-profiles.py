@@ -16,7 +16,7 @@ slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 os.makedirs(out, exist_ok=True)
 listing, notes = [], []
 
-for vf in sorted(f for f in os.listdir(src) if f.endswith('.json')):
+for vf in sorted(f for f in os.listdir(src) if f.endswith('.json') and f != 'blacklist.json'):
     vid, V = vf[:-5], load(f'{src}/{vf}')
     B = {'maker': vid, 'machine': {}, 'process': {}, 'filament': {}}
     for kind, key in (('machine', 'machine_list'), ('process', 'process_list'), ('filament', 'filament_list')):

@@ -5,7 +5,7 @@
 import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ROUTES } from '../../../packages/sites/index.js'
+import { ROUTES, SITES, bar } from '../../../packages/sites/index.js'
 
 const app = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const repo = resolve(app, '../..')
@@ -25,31 +25,69 @@ for (const [from, to] of copies) {
 // The reader's own package.json, vercel.json and api/ belong to the old standalone deploy; they are not served here.
 for (const f of ['package.json', 'vercel.json', 'api']) rmSync(join(pub, 'nooz', f), { recursive: true, force: true })
 
-// The two generators become /texture/ and /cells/. Each gets the house's way home in a small corner link, added
-// here rather than in the source so the copies on the house stay byte-identical to what they are today.
-const back = (name) => `\n<a href="/" style="position:fixed;left:14px;bottom:12px;z-index:9999;font:12px/1 ui-monospace,Menlo,monospace;color:#55555e;background:rgb(255 255 255/.8);padding:8px 10px;border-radius:999px;text-decoration:none;border:1px solid #dadadf" aria-label="All tools">asoc.tools / ${name}</a>\n`
-// asoc cell segments (public/kit/cells-seg.*): every segmented control on this site drawn as neighbouring cells.
-// Added to the copies here, so the house's own files stay as they are. The generators are dark, so they take the
-// dark set.
-function cellSegs(html, dark) {
-  const tags = '<link rel="stylesheet" href="/kit/cells-seg.css" />\n<script src="/kit/cells-seg.js" defer></script>\n'
+// The two generators become /texture/ and /cells/, with the site's bar and title added (see head() below).
+// The generators and Nooz in the site's look: the cell-wall segmented buttons (public/kit/cells-seg.*), and for the
+// generators also public/kit/generator.css and the shared Apps / Work / Tools bar with a title, drawn here because
+// they are plain pages. Added to the copies, so the house's own files stay as they are.
+const LINKS = { ...SITES, work: { ...SITES.work, mode: 'split' } } // as in src/lib/site.js
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+const MARK = '<svg viewBox="0 0 60 56" aria-hidden="true"><path class="r" fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path class="n" d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg>'
+function hb(cls = 'hb') {
+  const items = bar('tools', LINKS).map((b) => `<a href="${esc(b.href)}"${b.current ? ' aria-current="true"' : ''}>${esc(b.label)}</a>`).join('')
+  return `<header class="${cls}"><a class="hb-mark" href="${esc(LINKS.house.origin)}/" aria-label="asystemofcells, home">${MARK}<span class="hb-name">asoc<b>.tools</b></span></a><nav class="hb-bar" aria-label="asystemofcells sites">${items}</nav></header>\n`
+}
+function head({ title, lede, crumb }) {
+  return hb() + `<div class="gen-head"><p class="gen-crumb"><a href="/">asoc.tools</a><i>&gt;</i>${esc(crumb)}</p><h1>${esc(title)}</h1><p>${esc(lede)}</p></div>\n`
+}
+function cellSegs(html, gen) {
+  const tags = '<link rel="stylesheet" href="/kit/bar.css" />\n' + (gen ? '<link rel="stylesheet" href="/kit/generator.css" />\n' : '') + '<link rel="stylesheet" href="/kit/cells-seg.css" />\n<script src="/kit/cells-seg.js" defer></script>\n' +
+    (gen ? '<link rel="stylesheet" href="/kit/cells-field.css" />\n<script src="/kit/cells-field.js" defer></script>\n<script src="/kit/scrub-all.js" defer></script>\n' : '')
   const h = html.indexOf('</head>')
   if (h < 0) throw new Error('cell segments: no </head>')
   html = html.slice(0, h) + tags + html.slice(h)
-  if (dark) html = html.replace(/<body([^>]*)>/, (m, a) => (/class=/.test(a) ? `<body${a.replace(/class="/, 'class="cseg-dark ')}>` : `<body${a} class="cseg-dark">`))
+  {
+    const b = html.search(/<body[^>]*>/)
+    if (b < 0) throw new Error('site bar: no <body>')
+    const end = html.indexOf('>', b) + 1
+    html = html.slice(0, end) + '\n' + (gen ? head(gen) : hb('hb hb-static')) + html.slice(end)
+    if (gen) html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(gen.crumb)} · asoc.tools</title>`)
+  }
   return html
 }
+const GEN = {
+  texture: { crumb: 'Texture', title: 'Texture backgrounds.', lede: 'Grainy gradient backdrops, made and exported in your browser.' },
+  cells: { crumb: 'Cells', title: 'Cell patterns.', lede: 'Cells over a grainy gradient, made and exported in your browser.' },
+}
+// Cells' preview closed almost every gap between cells: its roundness step blurred the gap mask far wider than the
+// gaps (about 22 px against 9 at the defaults) and cut at half, so only the joins stayed open and the picture read as
+// one big cell, in every browser. Here the cells are rounded by an opening instead (shrink, then grow back by the same
+// amount), which rounds their corners and keeps every gap. The house's own copy still has the old step.
+const CELLS_ROUND_OLD = `  const blurred = document.createElement('canvas');
+  blurred.width = gridW; blurred.height = gridH;
+  const bctx = blurred.getContext('2d');
+  bctx.filter = \`blur(\${roundBlurPx}px)\`;
+  bctx.drawImage(cleaned, 0, 0);
+  bctx.filter = 'none';
+
+  const data = bctx.getImageData(0, 0, gridW, gridH).data;`
+const CELLS_ROUND_NEW = `  // asoc.tools: round the cells by an opening (shrink, then grow back), which keeps every gap open
+  const roundPx = 0.5 + (roundVal_ / 100) * ref * 0.025;
+  const rounded = blurThreshold(blurThreshold(cleaned, gridW, gridH, roundPx, 250), gridW, gridH, roundPx, 5);
+  const data = rounded.getContext('2d').getImageData(0, 0, gridW, gridH).data;`
+function fixCells(html) {
+  if (!html.includes(CELLS_ROUND_OLD)) { console.warn('asoc-tools: the Cells roundness fix no longer matches the source; left as it is'); return html }
+  return html.replace(CELLS_ROUND_OLD, CELLS_ROUND_NEW)
+}
 for (const [src, dir, name] of [['tools/texture-background.html', 'texture', 'texture'], ['tools/cells-logo.html', 'cells', 'cells']]) {
-  const html = readFileSync(join(com, src), 'utf8')
-  const i = html.lastIndexOf('</body>')
-  if (i < 0) throw new Error(`${src}: no </body>`)
+  let html = readFileSync(join(com, src), 'utf8')
+  if (dir === 'cells') html = fixCells(html)
   mkdirSync(join(pub, dir), { recursive: true })
-  writeFileSync(join(pub, dir, 'index.html'), cellSegs(html.slice(0, i) + back(name) + html.slice(i), true))
+  writeFileSync(join(pub, dir, 'index.html'), cellSegs(html, GEN[dir]))
 }
 // Nooz's grouping control gets the same cells.
 {
   const f = join(pub, 'nooz', 'index.html')
-  writeFileSync(f, cellSegs(readFileSync(f, 'utf8'), false))
+  writeFileSync(f, cellSegs(readFileSync(f, 'utf8'), null))
 }
 // _redirects: the house's old tool addresses, arriving here (the short domain forwarded /tools/... while it was a
 // redirect rule), land on the tool's own address. From the registry, so no address is typed twice.
