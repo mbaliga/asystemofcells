@@ -41,7 +41,7 @@ function head({ title, lede, crumb }) {
 }
 function cellSegs(html, gen) {
   const tags = '<link rel="stylesheet" href="/kit/bar.css" />\n' + (gen ? '<link rel="stylesheet" href="/kit/generator.css" />\n' : '') + '<link rel="stylesheet" href="/kit/cells-seg.css" />\n<script src="/kit/cells-seg.js" defer></script>\n' +
-    (gen ? '<link rel="stylesheet" href="/kit/cells-field.css" />\n<script src="/kit/cells-field.js" defer></script>\n<script src="/kit/scrub-all.js" defer></script>\n<script src="/kit/cells-adapt.js" defer></script>\n' : '')
+    (gen ? '<link rel="stylesheet" href="/kit/cells-field.css" />\n<script src="/kit/cells-field.js" defer></script>\n<script src="/kit/scrub-all.js" defer></script>\n' : '')
   const h = html.indexOf('</head>')
   if (h < 0) throw new Error('cell segments: no </head>')
   html = html.slice(0, h) + tags + html.slice(h)
@@ -74,13 +74,6 @@ const CELLS_ROUND_NEW = `  // asoc.tools: round the cells by an opening (shrink,
   const roundPx = 0.5 + (roundVal_ / 100) * ref * 0.025;
   const rounded = blurThreshold(blurThreshold(cleaned, gridW, gridH, roundPx, 250), gridW, gridH, roundPx, 5);
   const data = rounded.getContext('2d').getImageData(0, 0, gridW, gridH).data;`
-// a generator's "label + read-out" row and the range under it become one cell slider: the row's own attributes (an
-// id the generator dims, say) move to the new label, and the read-out stays, hidden, for cells-adapt.js to read
-function cellSliders(html) {
-  return html.replace(/<div class="row"([^>]*)>\s*<label>([^<]+)<\/label>\s*<span class="val" id="(\w+)">([^<]*)<\/span>\s*<\/div>\s*<input type="range" ([^>]*)>/g,
-    (_, attrs, name, id, shown, rest) => `<label class="cf"${attrs}><span class="cf-l">${name}</span><span class="val" id="${id}" hidden>${shown}</span><input type="range" data-cells ${rest}></label>`)
-}
-
 function fixCells(html) {
   if (!html.includes(CELLS_ROUND_OLD)) { console.warn('asoc-tools: the Cells roundness fix no longer matches the source; left as it is'); return html }
   return html.replace(CELLS_ROUND_OLD, CELLS_ROUND_NEW)
@@ -89,7 +82,7 @@ for (const [src, dir, name] of [['tools/texture-background.html', 'texture', 'te
   let html = readFileSync(join(com, src), 'utf8')
   if (dir === 'cells') html = fixCells(html)
   mkdirSync(join(pub, dir), { recursive: true })
-  writeFileSync(join(pub, dir, 'index.html'), cellSegs(GEN[dir] ? cellSliders(html) : html, GEN[dir]))
+  writeFileSync(join(pub, dir, 'index.html'), cellSegs(html, GEN[dir]))
 }
 // Nooz's grouping control gets the same cells.
 {
