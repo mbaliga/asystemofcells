@@ -18,7 +18,9 @@ import { HOUSE, PRESETS } from '../lib/theme-maker.js'
 const { title, description, canonical, jsonLd, headings = [] } = Astro.props
 const here = Astro.url.pathname.replace(/([^/])$/, '$1/')
 const page = pageAt(here), raw = rawOf(page), { prev, next } = around(here)
-const source = page ? `${LINKS.repo}/blob/main/apps/asoc-dev/src/pages/${sourceOf(page)}` : null
+// The branch the site is published from. Change it to main once this work is merged there.
+const BRANCH = 'claude/asoc-dev'
+const source = page ? `${LINKS.repo}/blob/${BRANCH}/apps/asoc-dev/src/pages/${sourceOf(page)}` : null
 // the path: every folder on the way is a link when it is a page
 const parts = here.split('/').filter(Boolean)
 const crumbs = parts.map((part, i) => { const href = `/${parts.slice(0, i + 1).join('/')}/`, last = i === parts.length - 1; return { part: last && page ? page.name.replace(/\/$/, '') : part, href: !last && pageAt(href) ? href : null, last } })
