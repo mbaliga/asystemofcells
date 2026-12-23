@@ -64,10 +64,12 @@
     if (s[0] === '#') { if ([4, 5, 7, 9].indexOf(s.length) < 0) return s; var q = hex2(s), o = hx(shift(q[0], q[1], q[2])); return s.length === 9 || s.length === 5 ? o + hx([q[3]]).slice(1) : o; }
     var n = s.match(/[\d.]+%?/g); if (!n || n.length < 3 || /%/.test(n[0] + n[1] + n[2])) return s; var w = shift(+n[0] | 0, +n[1] | 0, +n[2] | 0); return 'rgb(' + w.join(' ') + (n[3] ? ' / ' + n[3] : '') + ')';
   }
-  // a colour that means something (an error, a warning) keeps its own hue: name its variable --warn, --err, --bad, --danger, --alert or --keep-…, or its class the same
-  var KEEPV = /^--(warn|err|bad|danger|alert|keep)(ing|or|c)?(-|$)/, KEEPS = /\.(warn|err|bad|danger|alert|keep)(ing|or)?(?![\w-])/;
-  var KEEPT = /--(?:warn|err|bad|danger|alert|keep)(?:ing|or|c)?(?:-[\w-]*)?\s*:[^;}]*|[^{}]*\.(?:warn|err|bad|danger|alert|keep)(?:ing|or)?(?![\w-])[^{}]*\{[^{}]*\}|#[0-9a-f]{3,8}\b|rgba?\([^()]*\)/gi;
-  function tintCss(t) { return !T ? t : t.replace(KEEPT, function (m) { return /^(#|rgb)/i.test(m) && m.indexOf('{') < 0 ? one(m) : m; }); }
+  // a colour that means something (an error, a warning) keeps its own hue: name its variable --warn, --err, --bad, --danger, --alert or --keep-…, or its class .warn, .err, .bad, .danger or .alert
+  var KEEPV = /^--(warn|err|bad|danger|alert|keep)(ing|or|c)?(-|$)/, KEEPS = /\.(warn|err|bad|danger|alert)(ing|or)?(?![\w-])/;
+  var KEEPT = /--(?:warn|err|bad|danger|alert|keep)(?:ing|or|c)?(?:-[\w-]*)?\s*:[^;]*|#[0-9a-f]{3,8}\b|rgba?\([^()]*\)/gi;
+  function tintCss(t) { // rule by rule, so a long file stays quick
+    return !T ? t : t.split('}').map(function (r) { var i = r.lastIndexOf('{'); if (i < 0 || KEEPS.test(r.slice(r.lastIndexOf('{', i - 1) + 1, i))) return r; return r.slice(0, i + 1) + r.slice(i + 1).replace(KEEPT, function (m) { return m[0] === '-' ? m : one(m); }); }).join('}');
+  }
   function tint(v) { return !T || typeof v !== 'string' ? v : v.replace(RX, one); }
 
   /* ---------- the page's own stylesheets ---------- */
@@ -121,7 +123,7 @@
   addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) use(read()); });
 
   var ui = { sync: function () {} }, api = window.siteTheme = {
-    presets: PRESETS, tint: tint, derive: derive, get current() { return T; },
+    _css: tintCss,     presets: PRESETS, tint: tint, derive: derive, get current() { return T; },
     pick: function (t, o) { var was = T, n = get(t); if (!n) return; o = o || {}; write(n); use(n); if (flag() < 3) flag(2); if (o.silent) return; ui.say(o.from ? n.name + ' from ' + o.from + ' now colors the whole site.' : n.name + ' now colors the whole site.', 'Change it any time from the cell at the top.', [['Tweak it', ui.open], ['Undo', function () { write(was); use(was); }]]); },
     offer: function (t, line) { ui.say(line, 'You can change it any time from the cell at the top.', [['Yes, do it', function () { api.pick(t); }], ['No, thanks', null]]); },
     clear: function () { write(null); use(null); }, open: function () { ui.open(); }
