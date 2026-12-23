@@ -19,7 +19,7 @@ const PLAIN = { colorway: 'black', keyStyle: 'soft', layoutGeometry: 'staggered'
 const CLIPS = [
   { id: 1, text: 'Platform 4, 6:15 AM, coach B2', at: 5 }, { id: 2, text: 'https://www.asystemofcells.com', at: 4 }, { id: 3, text: '482 913', at: 3, sensitive: true },
   { id: 4, text: 'npm run build', at: 2 }, { id: 5, text: 'Two coconuts, curry leaves, a lemon', at: 1, pinned: true }];
-const SLANG = 'ngl tmrw is gonna be a vibe, iykyk', FIRST = 'jugaad', PAIRS = 'const board = [\n"qwerty",\n"asdfgh"]', PAIRED = 'const board = [\n  "qwerty",\n  "asdfgh"]';
+const SLANG = 'ngl tmrw is gonna be a vibe iykyk', FIRST = 'jugaad', PAIRS = 'const board = [\n"qwerty",\n"asdfgh"]', PAIRED = 'const board = [\n  "qwerty",\n  "asdfgh"]';
 const S = [
   { id: 'hero', w: 1, text: 'Type on it before you install it.', how: 'glide' },
   { id: 'why', w: 1, text: 'Built for want of a better one.' },
@@ -56,7 +56,7 @@ const OPTS = {
   combo: [[['Select all', 'a'], ['Copy', 'c'], ['Cut', 'x'], ['Paste', 'v'], ['Undo', 'z'], ['Redo', 'y']], () => '', (v) => send({ combo: v })],
   talk: [[['Slang', 'slang'], ['Hindi', 'hi'], ['Spanish', 'es'], ['French', 'fr'], ['German', 'de']], () => 'slang', (v) => send({ act: ['talk', [v, TONGUE[v]]] })],
   learn: [['jugaad', 'timepass', 'wahala', 'dreich'].map((w) => [w, w]), () => FIRST, (v) => { taught(v); send({ act: ['teach', v] }); }],
-  mood: [['so tired', 'chai?', 'on it', 'ugh', 'high five', 'happy holi'].map((w) => [w, w]), () => '', (v) => { moods++; speak(v); }],
+  mood: [['so tired', 'chai?', 'on it', 'ugh', 'high five', 'happy holi'].map((w) => [w, w]), () => '', (v) => { moods++; press($('.opts p[data-o=stick]'), 'shut'); speak(v); }],
   stick: [[['All of Bao', 'originals'], ['Bugs and birds', 'fauna'], ['Draw on one', 'draw'], ['Keys', 'shut']], () => 'shut', (v) => { moods++; send(v === 'draw' ? { draw: `../../clackpad/bao/${onStage}.webp` } : v === 'shut' ? { shut: 1 } : { sticker: v }); }],
   dev: [[['Brackets', 'pairs'], ['Snippets', 'snip'], ['Macros', 'macro'], ['Sums', 'sums']], () => 'pairs', (v) => { say('code', DEV[v]); send({ act: [v, PAIRS] }); }]
 };
