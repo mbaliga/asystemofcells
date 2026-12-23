@@ -1122,7 +1122,7 @@ window.ORRERY_BUILD = {sample: true};
 });
 
 // Sample scan, derived from a real workspace with every name replaced (scan/sample.js). Shapes and numbers are real.
-window.TRACKER_GRAPH = {"scanned_at":"2026-10-06T17:45:18Z","since":"2026-05-01","clusters":[["g1","Group A"],["g2","Group B"],["g3","Group C"],["g4","Group D"],["g5","Group E"],["g6","Group F"],["g7","Group G"],["g8","Group H"]],"projects":[{"id":"p1","name":"Alder","repo":"alder","cluster":"g1","state":"active","vis":"public","src":"scan","branch":"main","branches":23,"files":1427,"commits":339,"last":"2026-10-06","source_files":818,"hours":{"you":[1,1,52,0,2,0,0,0,0,2,1,0,1,0,2,1,1,0,2,0,1,2,2,2],"ag":[14,22,19,16,35,10,5,6,2,1,3,8,12,10,12,10,14,18,4,12,3,13,4,13]},"wdays":{"you":[2,0,8,49,5,4,5],"ag":[37,35,32,24,75,29,34]},"weeks":{"2026-06-29":{"claude":32,"person":1},"2026-07-06":{"claude":9,"person":4},"2026-07-13":{"claude":21,"person":1},"2026-07-20":{"claude":17,"person":1},"2026-07-27":{"claude":54,"person":2},"2026-08-03":{"claude":31,"person":2},"2026-08-10":{"claude":14},"2026-08-17":{"claude":18},"2026-08-24":{"claude":32,"codex":3},"2026-08-31":{"claude":17,"person":2},"2026-09-07":{"person":2},"2026-09-14":{"person":3,"claude":16},"2026-09-21":{"person":55},"2026-10-05":{"claude":2}},"prs":22,"prs_open":8,"prs_merged":9,"langs":{"Kotlin":0.987},"tech":["Jetpack Compose","ML Kit","OkHttp","Room","SQLDelight","llama.cpp","sshj and smbj","stable-diffusion.cpp"],"shared":["mod-1","mod-4","mod-8","mod-11","mod-13"],"agents":{"claude-other":82,"you":73,"claude-fable":70,"claude-sonnet":58,"claude-opus":53,"codex":3}},{"id":"p2","name":"Birch","repo":"birch","cluster":"g1","state":"stalled","vis":"private","src":"notes","commits":22,"last":"2026-09-16","source_files":0,"langs":{"Kotlin":1},"tech":["Jetpack Compose","OkHttp","Room","llama.cpp"],"shared":["mod-4","mod-6","mod-8"],"agents":{},"branch":"main"},{"id":"p3","name":"Cedar","repo":"cedar","cluster":"g1","state":"active","vis":"public","src":"scan","branch":"main","branches":6,"files":1119,"commits":75,"last":"2026-10-06","source_files":706,"hours":{"you":[0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,3,0,1],"ag":[1,2,6,0,0,0,0,0,1,0,0,1,2,5,3,0,0,6,6,1,4,11,17,2]},"wdays":{"you":[3,0,2,0,0,2,0],"ag":[0,9,56,1,0,1,1]},"weeks":{"2026-07-06":{"claude":10},"2026-07-13":{"person":1},"2026-08-24":{"claude":1},"2026-08-31":{"person":3},"2026-09-07":{"person":2,"claude":1},"2026-09-14":{"person":1,"claude":8},"2026-09-28":{"claude":36,"named":11},"2026-10-05":{"claude":1}},"prs":5,"prs_open":3,"prs_merged":0,"langs":{"Kotlin":0.7,"Swift":0.112,"Python":0.072,"Shell":0.068},"tech":["JNA","Jetpack Compose","Ktor","OkHttp","Room","WorkManager"],"shared":[],"agents":{"claude-sonnet":35,"claude-opus":19,"you":7,"named":11,"claude-fable":2,"claude-other":1}},{"id":"p4","name":"Damson","repo":"damson","cluster":"g1","state":"active","vis":"public","src":"scan","branch":"main","branches":8,"files":91,"commits":176,"last":"2026-10-06","source_files":45,"hours":{"you":[0,2,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1],"ag":[58,6,16,7,0,6,0,0,0,0,0,0,0,0,1,0,0,0,0,0,27,15,1,26]},"wdays":{"you":[2,0,4,4,0,2,1],"ag":[64,96,0,1,0,2,0]},"weeks":{"2026-07-27":{"person":1},"2026-08-03":{"claude":7,"codex":150},"2026-08-24":{"claude":2},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-09-14":{"claude":3},"2026-09-21":{"person":8},"2026-10-05":{"claude":1}},"prs":6,"prs_open":5,"prs_merged":1,"langs":{"Kotlin":0.956,"Shell":0.044},"tech":[],"shared":[],"agents":{"codex":150,"you":13,"claude-other":6,"claude-fable":5,"claude-sonnet":1,"claude-opus":1}},{"id":"p5","name":"Elder","repo":"elder","cluster":"g1","state":"active","vis":"public","src":"scan","branch":"main","branches":11,"files":91,"commits":127,"last":"2026-10-06","source_files":70,"hours":{"you":[0,2,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,2,0,1],"ag":[26,12,1,0,0,19,0,0,4,0,0,0,3,0,1,0,0,0,0,0,0,0,11,42]},"wdays":{"you":[3,1,1,0,0,2,1],"ag":[26,49,1,1,0,1,41]},"weeks":{"2026-07-27":{"codex":58,"person":1},"2026-08-03":{"person":2,"claude":9,"codex":45},"2026-08-24":{"claude":2},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-09-14":{"person":1,"claude":4},"2026-10-05":{"claude":1}},"prs":10,"prs_open":3,"prs_merged":3,"langs":{"Kotlin":1},"tech":["Jetpack Compose","OkHttp","Room","WorkManager"],"shared":["mod-4","mod-6"],"agents":{"codex":103,"you":8,"claude-other":8,"claude-fable":5,"claude-opus":2,"claude-sonnet":1}},{"id":"p6","name":"Fig","repo":"fig","cluster":"g1","state":"seeded","vis":"public","src":"scan","branch":"main","branches":3,"files":3,"commits":6,"last":"2026-10-06","source_files":0,"hours":{"you":[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,2,0,1],"ag":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]},"wdays":{"you":[2,0,0,0,0,3,0],"ag":[0,1,0,0,0,0,0]},"weeks":{"2026-07-13":{"person":1},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-10-05":{"claude":1}},"prs":2,"prs_open":1,"prs_merged":1,"langs":{},"tech":[],"shared":["mod-6"],"agents":{"you":5,"claude-sonnet":1}},{"id":"p7","name":"Ginkgo","repo":"ginkgo","cluster":"g1","state":"parked","vis":"private","src":"notes","commits":4,"last":"2026-09-12","source_files":0,"langs":{"Kotlin":1},"tech":[],"shared":[],"agents":{},"branch":"main"},{"id":"p8","name":"Hazel","repo":"hazel","cluster":"g2","state":"active","vis":"public","src":"scan","branch":"main","branches":15,"files":680,"commits":607,"last":"2026-10-06","source_files":376,"hours":{"you":[0,1,7,1,0,0,0,0,0,0,0,0,0,0,0,0,0,7,1,3,0,2,2,1],"ag":[45,18,145,14,15,23,7,10,50,8,10,7,9,2,15,4,2,3,9,6,17,41,68,52]},"wdays":{"you":[3,1,6,2,4,2,7],"ag":[131,212,51,22,51,24,89]},"weeks":{"2026-07-27":{"codex":115,"bot":2,"person":7},"2026-08-03":{"claude":29,"person":3,"codex":251},"2026-08-10":{"claude":10},"2026-08-17":{"claude":36},"2026-08-24":{"claude":3,"person":2},"2026-08-31":{"claude":12,"person":2},"2026-09-07":{"person":2,"claude":4},"2026-09-14":{"claude":14},"2026-09-21":{"claude":99,"person":9},"2026-09-28":{"claude":5},"2026-10-05":{"claude":2}},"prs":18,"prs_open":7,"prs_merged":4,"langs":{"Kotlin":1},"tech":["Coil","Jetpack Compose","ML Kit","Media3","OkHttp","Robolectric","WorkManager","sshj and smbj","zip4j"],"shared":["mod-3","mod-4","mod-8","mod-13"],"agents":{"codex":366,"claude-sonnet":96,"claude-other":39,"claude-fable":49,"claude-opus":30,"you":25}},{"id":"p9","name":"Ilex","repo":"ilex","cluster":"g2","state":"active","vis":"public","src":"scan","branch":"main","branches":43,"files":512,"commits":430,"last":"2026-10-06","source_files":442,"hours":{"you":[0,1,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,1,1,1,4,0,1],"ag":[24,18,18,81,21,45,10,2,2,6,6,5,5,6,11,30,16,8,2,6,16,27,27,26]},"wdays":{"you":[3,2,1,1,1,2,2],"ag":[141,131,61,49,15,17,4]},"weeks":{"2026-07-27":{"codex":50,"person":2},"2026-08-03":{"claude":21,"person":3,"codex":186},"2026-08-10":{"claude":30},"2026-08-17":{"claude":30,"named":7},"2026-08-24":{"claude":6},"2026-08-31":{"claude":8,"person":2},"2026-09-07":{"person":3,"claude":3},"2026-09-14":{"claude":25,"person":1},"2026-09-21":{"claude":48,"person":1},"2026-09-28":{"claude":3},"2026-10-05":{"claude":1}},"prs":15,"prs_open":3,"prs_merged":6,"langs":{"Kotlin":0.991},"tech":["Coil","Jetpack Compose","ML Kit","MapLibre","MediaPipe","OkHttp","Robolectric","Roborazzi","Room"],"shared":["mod-3","mod-4","mod-8","mod-13"],"agents":{"codex":236,"claude-sonnet":76,"claude-other":47,"claude-opus":26,"claude-fable":26,"you":12,"named":7}},{"id":"p10","name":"Juniper","repo":"juniper","cluster":"g2","state":"shipping","vis":"private","src":"notes","commits":46,"last":"2026-09-30","source_files":0,"langs":{"Kotlin":0.55,"JavaScript":0.3,"HTML and CSS":0.15},"tech":["ML Kit","MediaPipe","Play Billing","WebView bridge"],"shared":["mod-1","mod-4","mod-5"],"agents":{},"branch":"main"},{"id":"p11","name":"Katsura","repo":"katsura","cluster":"g2","state":"shipping","vis":"public","src":"scan","branch":"main","branches":6,"files":451,"commits":139,"last":"2026-10-06","source_files":254,"hours":{"you":[1,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,3,2,1],"ag":[7,3,6,0,3,7,8,2,0,3,10,4,17,10,7,6,1,7,9,1,0,3,2,12]},"wdays":{"you":[4,0,0,0,3,4,0],"ag":[7,37,43,5,4,27,5]},"weeks":{"2026-07-06":{"claude":36,"named":29},"2026-07-20":{"named":2,"claude":4,"person":6},"2026-07-27":{"named":8},"2026-08-03":{"named":5},"2026-08-10":{"claude":2},"2026-08-17":{"claude":4},"2026-08-24":{"claude":1},"2026-08-31":{"claude":31,"person":3},"2026-09-07":{"person":2},"2026-09-14":{"claude":4},"2026-10-05":{"claude":2}},"prs":14,"prs_open":2,"prs_merged":9,"langs":{"Kotlin":0.827,"JavaScript":0.142},"tech":["Coil","Jetpack Compose","ONNX Runtime","Playwright","Readability","Robolectric","Room","WorkManager"],"shared":["mod-1"],"agents":{"named":44,"claude-opus":66,"you":11,"claude-sonnet":11,"claude-other":6,"claude-fable":1}},{"id":"p12","name":"Larch","repo":"larch","cluster":"g2","state":"stalled","vis":"public","src":"scan","branch":"main","branches":5,"files":65,"commits":19,"last":"2026-10-06","source_files":38,"hours":{"you":[0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1],"ag":[4,1,0,1,0,0,0,0,0,0,0,0,0,1,0,1,3,1,0,0,0,0,0,2]},"wdays":{"you":[2,0,0,0,0,2,1],"ag":[3,7,1,1,0,0,2]},"weeks":{"2026-06-22":{"claude":2},"2026-06-29":{"claude":9,"person":1},"2026-08-24":{"claude":1},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-09-14":{"claude":1},"2026-10-05":{"claude":1}},"prs":6,"prs_open":3,"prs_merged":2,"langs":{"Kotlin":0.974},"tech":["Jetpack Compose"],"shared":["mod-4"],"agents":{"claude-opus":8,"you":5,"claude-other":5,"claude-sonnet":1}},{"id":"p13","name":"Maple","repo":"maple","cluster":"g2","state":"parked","vis":"public","src":"scan","branch":"main","branches":5,"files":13,"commits":16,"last":"2026-10-06","source_files":8,"hours":{"you":[0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1],"ag":[3,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,3,0,0,1,0]},"wdays":{"you":[2,0,0,0,0,2,1],"ag":[6,1,0,1,0,0,3]},"weeks":{"2026-06-15":{"claude":4},"2026-06-29":{"person":1,"claude":1},"2026-07-20":{"claude":5},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-10-05":{"claude":1}},"prs":5,"prs_open":2,"prs_merged":2,"langs":{"Shell":1},"tech":[],"shared":[],"agents":{"claude-other":6,"you":5,"claude-opus":4,"claude-sonnet":1}},{"id":"p14","name":"Nutmeg","repo":"nutmeg","cluster":"g3","state":"active","vis":"public","src":"scan","branch":"main","branches":12,"files":52722,"commits":274,"last":"2026-10-06","source_files":28900,"hours":{"you":[42,1,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,2],"ag":[13,4,27,9,0,14,24,19,10,8,0,1,0,0,5,7,20,9,2,11,1,17,16,0]},"wdays":{"you":[44,2,0,0,0,2,9],"ag":[47,81,37,29,13,10,0]},"weeks":{"2026-08-17":{"person":51},"2026-08-24":{"codex":1,"person":2},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-09-21":{"codex":157},"2026-09-28":{"codex":58},"2026-10-05":{"claude":1}},"prs":8,"prs_open":6,"prs_merged":1,"langs":{"C and C++":0.994},"tech":["OrcaSlicer"],"shared":[],"agents":{"codex":216,"you":57,"claude-sonnet":1}},{"id":"p15","name":"Olive","repo":"olive","cluster":"g3","state":"active","vis":"public","src":"scan","branch":"main","branches":3,"files":727,"commits":69,"last":"2026-10-06","source_files":581,"hours":{"you":[0,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0],"ag":[4,8,5,3,1,1,0,0,0,0,7,2,2,3,1,2,2,2,3,4,4,3,6,2]},"wdays":{"you":[0,0,1,0,2,1,0],"ag":[0,1,1,35,21,7,0]},"weeks":{"2026-09-21":{"person":4,"claude":64},"2026-10-05":{"claude":1}},"prs":4,"prs_open":1,"prs_merged":3,"langs":{"Kotlin":0.976},"tech":["Compose Multiplatform","Skiko","fontTools"],"shared":["mod-9"],"agents":{"claude-sonnet":55,"claude-opus":9,"you":4,"claude-fable":1}},{"id":"p16","name":"Pine","repo":"pine","cluster":"g3","state":"active","vis":"public","src":"scan","branch":"main","branches":7,"files":113,"commits":48,"last":"2026-10-06","source_files":86,"hours":{"you":[0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0],"ag":[4,4,3,3,3,2,2,0,1,0,1,2,0,5,0,2,2,6,2,0,0,0,1,1]},"wdays":{"you":[2,0,0,0,0,1,1],"ag":[5,10,20,5,0,1,3]},"weeks":{"2026-06-22":{"claude":24},"2026-06-29":{"claude":4,"person":1},"2026-07-06":{"claude":12},"2026-07-27":{"claude":2},"2026-08-24":{"claude":1},"2026-08-31":{"person":2},"2026-09-07":{"person":1},"2026-10-05":{"claude":1}},"prs":8,"prs_open":5,"prs_merged":2,"langs":{"Kotlin":1},"tech":[],"shared":["mod-4"],"agents":{"claude-opus":20,"claude-sonnet":20,"you":4,"claude-other":4}},{"id":"p17","name":"Quince","repo":"quince","cluster":"g3","state":"seeded","vis":"private","src":"notes","commits":6,"last":"2026-09-12","source_files":0,"langs":{"TypeScript":1},"tech":["Figma Plugin API"],"shared":["mod-8","mod-14"],"agents":{},"branch":"main"},{"id":"p18","name":"Rowan","repo":"rowan","cluster":"g4","state":"parked","vis":"private","src":"notes","commits":6,"last":"2026-09-16","source_files":0,"langs":{"Kotlin":1},"tech":[],"shared":["mod-7","mod-12"],"agents":{},"branch":"main"},{"id":"p19","name":"Sorbus","repo":"sorbus","cluster":"g4","state":"active","vis":"public","src":"scan","branch":"main","branches":6,"files":62,"commits":21,"last":"2026-10-06","source_files":25,"hours":{"you":[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,3,0,1],"ag":[1,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,2,0,1,3,4,1]},"wdays":{"you":[2,1,1,0,0,2,0],"ag":[3,2,6,1,0,0,3]},"weeks":{"2026-05-18":{"claude":2},"2026-05-25":{"claude":2},"2026-06-01":{"claude":5,"person":1},"2026-07-06":{"claude":1},"2026-08-24":{"claude":1},"2026-08-31":{"claude":1,"person":3,"codex":1},"2026-09-07":{"person":2},"2026-09-14":{"claude":1},"2026-10-05":{"claude":1}},"prs":4,"prs_open":2,"prs_merged":2,"langs":{"Kotlin":1},"tech":["Jetpack Compose","Room"],"shared":["mod-2","mod-7","mod-12"],"agents":{"claude-other":10,"you":6,"claude-opus":3,"claude-sonnet":1,"codex":1}},{"id":"p20","name":"Tamarind","repo":"tamarind","cluster":"g4","state":"parked","vis":"public","src":"scan","branch":"main","branches":6,"files":65,"commits":11,"last":"2026-10-06","source_files":34,"hours":{"you":[0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1],"ag":[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,4,1,0]},"wdays":{"you":[2,0,0,0,0,2,1],"ag":[2,1,0,1,0,0,2]},"weeks":{"2026-05-18":{"claude":2},"2026-06-29":{"person":1,"claude":1},"2026-07-06":{"claude":2},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-10-05":{"claude":1}},"prs":5,"prs_open":3,"prs_merged":2,"langs":{"Python":0.882,"HTML and CSS":0.118},"tech":["Lab Streaming Layer","bleak"],"shared":[],"agents":{"you":5,"claude-opus":3,"claude-other":2,"claude-sonnet":1}},{"id":"p21","name":"Umbrella","repo":"umbrella","cluster":"g4","state":"active","vis":"public","src":"scan","branch":"main","branches":20,"files":236,"commits":171,"last":"2026-10-06","source_files":199,"hours":{"you":[0,1,8,17,10,0,0,0,1,2,2,0,0,0,1,1,0,0,0,2,3,2,1,6],"ag":[4,3,3,3,3,13,0,0,4,28,8,5,4,3,0,8,0,4,0,1,0,10,1,0]},"wdays":{"you":[2,3,2,37,4,8,1],"ag":[3,13,31,32,17,7,2]},"weeks":{"2026-06-29":{"person":1,"claude":24},"2026-07-06":{"claude":9},"2026-08-03":{"claude":1},"2026-08-10":{"claude":10,"codex":33},"2026-08-24":{"claude":1},"2026-08-31":{"person":5,"codex":1,"claude":12},"2026-09-07":{"person":14,"claude":10},"2026-09-14":{"claude":3,"person":37,"bot":9},"2026-10-05":{"claude":1}},"prs":13,"prs_open":3,"prs_merged":1,"langs":{"Kotlin":1},"tech":["CameraX","Hilt","Jetpack Compose","MediaPipe","Robolectric","Room","Tink"],"shared":["mod-2","mod-4","mod-7","mod-8"],"agents":{"you":57,"codex":34,"claude-opus":51,"claude-sonnet":11,"claude-fable":8,"claude-other":1}},{"id":"p22","name":"Vine","repo":"vine","cluster":"g4","state":"active","vis":"public","src":"scan","branch":"main","branches":17,"files":424,"commits":214,"last":"2026-10-06","source_files":192,"hours":{"you":[0,1,9,30,9,4,0,0,0,1,0,1,0,0,0,0,0,0,0,1,1,2,0,1],"ag":[9,3,0,5,8,11,0,1,1,16,15,5,0,0,1,15,3,4,24,10,3,0,1,9]},"wdays":{"you":[3,1,4,46,4,2,0],"ag":[24,5,24,3,75,7,6]},"weeks":{"2026-08-10":{"claude":9,"person":1},"2026-08-17":{"claude":9},"2026-08-24":{"claude":6,"bot":2,"codex":22,"person":1},"2026-08-31":{"claude":35,"person":5,"codex":1},"2026-09-07":{"person":3,"claude":16},"2026-09-14":{"person":50,"bot":7,"claude":45},"2026-09-21":{"bot":1},"2026-10-05":{"claude":1}},"prs":20,"prs_open":6,"prs_merged":9,"langs":{"TypeScript":0.443,"JavaScript":0.297,"HTML and CSS":0.089,"Kotlin":0.073,"Shell":0.068},"tech":["Cloudflare Workers","Drizzle","Jetpack Compose","Next.js","Playwright","React","Tailwind","Three.js","Vite"],"shared":["mod-10"],"agents":{"you":60,"claude-other":53,"claude-sonnet":35,"claude-fable":32,"codex":23,"claude-opus":1}},{"id":"p23","name":"Walnut","repo":"walnut","cluster":"g5","state":"shipping","vis":"private","src":"notes","commits":34,"last":"2026-09-28","source_files":0,"langs":{"Kotlin":0.5,"JavaScript":0.4,"Rust":0.1},"tech":["Canvas and WebGL","Play Billing","Tauri"],"shared":["mod-4"],"agents":{},"branch":"main"},{"id":"p24","name":"Yew","repo":"yew","cluster":"g5","state":"active","vis":"private","src":"notes","commits":30,"last":"2026-09-29","source_files":0,"langs":{"JavaScript":0.7,"GLSL":0.2,"HTML and CSS":0.1},"tech":["Canvas and WebGL"],"shared":[],"agents":{},"branch":"main"},{"id":"p25","name":"Zelkova","repo":"zelkova","cluster":"g5","state":"active","vis":"private","src":"notes","commits":14,"last":"2026-09-16","source_files":0,"langs":{},"tech":[],"shared":[],"agents":{},"branch":"main"},{"id":"p26","name":"Aspen","repo":"aspen","cluster":"g5","state":"active","vis":"private","src":"notes","commits":10,"last":"2026-09-12","source_files":0,"langs":{"Monkey C":0.4,"JavaScript":0.35,"Python":0.15,"HTML and CSS":0.1},"tech":["Canvas and WebGL","Connect IQ","Wear OS WFF"],"shared":[],"agents":{},"branch":"main"},{"id":"p27","name":"Beech","repo":"beech","cluster":"g5","state":"seeded","vis":"public","src":"scan","branch":"main","branches":6,"files":25,"commits":30,"last":"2026-10-06","source_files":17,"hours":{"you":[0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1],"ag":[4,0,2,0,2,0,2,0,2,0,0,1,1,0,0,0,0,1,1,0,6,1,0,2]},"wdays":{"you":[2,0,0,0,0,2,1],"ag":[2,6,6,2,0,7,2]},"weeks":{"2026-06-22":{"claude":16},"2026-06-29":{"person":1,"claude":5},"2026-08-24":{"claude":2},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-09-28":{"claude":1},"2026-10-05":{"claude":1}},"prs":6,"prs_open":3,"prs_merged":2,"langs":{"JavaScript":0.882,"HTML and CSS":0.059,"Python":0.059},"tech":["Capacitor"],"shared":[],"agents":{"claude-sonnet":18,"you":5,"claude-opus":6,"claude-other":1}},{"id":"p28","name":"Cypress","repo":"cypress","cluster":"g5","state":"active","vis":"private","src":"notes","commits":40,"last":"2026-10-01","source_files":0,"langs":{"JavaScript":0.8,"HTML and CSS":0.2},"tech":["AntV G6","Canvas and WebGL"],"shared":[],"agents":{},"branch":"main"},{"id":"p29","name":"Alder 2","repo":"alder-2","cluster":"g5","state":"parked","vis":"public","src":"scan","branch":"main","branches":3,"files":30,"commits":32,"last":"2026-10-06","source_files":10,"hours":{"you":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ag":[2,0,1,1,1,2,0,0,0,0,0,0,0,0,0,1,5,5,3,3,0,0,3,4]},"wdays":{"you":[0,0,0,0,0,0,1],"ag":[17,6,4,0,0,0,4]},"weeks":{"2026-06-01":{"claude":2,"person":1},"2026-06-15":{"claude":3},"2026-06-22":{"claude":25},"2026-10-05":{"claude":1}},"prs":2,"prs_open":2,"prs_merged":0,"langs":{"Shell":0.5,"Java":0.4,"Python":0.1},"tech":[],"shared":[],"agents":{"claude-other":30,"claude-sonnet":1,"you":1}},{"id":"p30","name":"Birch 2","repo":"birch-2","cluster":"g6","state":"active","vis":"private","src":"notes","commits":3,"last":"2026-05-23","source_files":0,"langs":{"JavaScript":0.6,"Python":0.4},"tech":["D3"],"shared":[],"agents":{},"branch":"main"},{"id":"p31","name":"Cedar 2","repo":"cedar-2","cluster":"g7","state":"active","vis":"public","src":"scan","branch":"main","branches":17,"files":3120,"commits":98,"last":"2026-10-06","source_files":114,"hours":{"you":[0,1,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,2,1,1],"ag":[4,3,6,11,10,4,3,1,2,2,0,0,3,3,6,7,0,3,4,3,1,7,3,4]},"wdays":{"you":[2,0,1,1,2,2,0],"ag":[11,7,16,9,13,19,15]},"weeks":{"2026-06-29":{"claude":27,"codex":4},"2026-07-06":{"claude":3},"2026-07-13":{"claude":2},"2026-07-20":{"claude":14,"codex":2},"2026-07-27":{"claude":9,"person":1,"codex":1},"2026-08-03":{"claude":7,"person":1},"2026-08-10":{"claude":3,"person":1},"2026-08-17":{"claude":8,"codex":1},"2026-08-24":{"claude":2,"codex":3},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-09-14":{"person":1,"claude":2},"2026-10-05":{"claude":2}},"prs":22,"prs_open":9,"prs_merged":7,"langs":{"TypeScript":0.623,"Kotlin":0.228,"HTML and CSS":0.096},"tech":["Jetpack Compose","Lit","Storybook","Style Dictionary","Vite","iwanthue"],"shared":["mod-9"],"agents":{"claude-opus":47,"claude-fable":14,"claude-other":13,"codex":11,"you":8,"claude-sonnet":5}},{"id":"p32","name":"Damson 2","repo":"damson-2","cluster":"g7","state":"active","vis":"public","src":"scan","branch":"main","branches":4,"files":356,"commits":19,"last":"2026-10-06","source_files":1,"hours":{"you":[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1],"ag":[2,1,0,0,0,3,1,0,0,0,3,3,0,0,1,0,0,0,0,0,0,0,1,0]},"wdays":{"you":[2,0,0,0,0,2,0],"ag":[0,1,2,6,0,4,2]},"weeks":{"2026-07-06":{"claude":13},"2026-08-24":{"claude":1},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-10-05":{"claude":1}},"prs":3,"prs_open":2,"prs_merged":1,"langs":{"HTML and CSS":1},"tech":[],"shared":[],"agents":{"claude-opus":11,"you":4,"claude-other":3,"claude-sonnet":1}},{"id":"p33","name":"Elder 2","repo":"elder-2","cluster":"g7","state":"active","vis":"public","src":"scan","branch":"main","branches":15,"files":502,"commits":83,"last":"2026-10-06","source_files":118,"hours":{"you":[4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,3,0,1],"ag":[6,2,4,5,4,3,1,1,0,4,1,0,5,3,4,0,8,1,1,3,6,2,3,2]},"wdays":{"you":[6,1,1,0,0,2,4],"ag":[5,17,16,1,2,16,12]},"weeks":{"2026-07-27":{"person":5},"2026-08-03":{"claude":12,"person":1},"2026-08-10":{"claude":7},"2026-08-17":{"claude":17,"person":3},"2026-08-24":{"claude":6,"named":1},"2026-08-31":{"claude":4,"person":3,"codex":2},"2026-09-07":{"person":2},"2026-09-14":{"claude":10},"2026-09-21":{"codex":7},"2026-09-28":{"codex":1},"2026-10-05":{"claude":2}},"prs":14,"prs_open":8,"prs_merged":2,"langs":{"Kotlin":0.941,"Python":0.042},"tech":["Jetpack Compose"],"shared":[],"agents":{"claude-other":21,"claude-fable":21,"you":14,"codex":10,"claude-opus":12,"claude-sonnet":4,"named":1}},{"id":"p34","name":"Fig 2","repo":"fig-2","cluster":"g7","state":"seeded","vis":"public","src":"scan","branch":"main","branches":4,"files":26,"commits":9,"last":"2026-10-06","source_files":1,"hours":{"you":[0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1],"ag":[0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0]},"wdays":{"you":[2,0,0,1,0,2,0],"ag":[0,1,0,3,0,0,0]},"weeks":{"2026-06-29":{"person":1,"claude":3},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-10-05":{"claude":1}},"prs":3,"prs_open":1,"prs_merged":2,"langs":{"Python":1},"tech":["Trusted Web Activity"],"shared":[],"agents":{"you":5,"claude-opus":3,"claude-sonnet":1}},{"id":"p35","name":"Ginkgo 2","repo":"ginkgo-2","cluster":"g7","state":"active","vis":"private","src":"notes","commits":12,"last":"2026-10-06","source_files":0,"langs":{"Shell":1},"tech":["GitHub Actions"],"shared":[],"agents":{},"branch":"main"},{"id":"p36","name":"Hazel 2","repo":"hazel-2","cluster":"g8","state":"shipping","vis":"public","src":"scan","branch":"main","branches":28,"files":141,"commits":68,"last":"2026-10-06","source_files":94,"hours":{"you":[3,3,3,1,2,0,0,1,2,0,0,0,0,0,3,0,0,1,0,1,1,3,3,2],"ag":[6,4,5,1,2,0,1,0,1,0,0,0,0,1,3,0,0,1,0,3,1,3,6,1]},"wdays":{"you":[9,4,3,3,6,4,0],"ag":[10,9,4,2,5,3,6]},"weeks":{"2026-07-20":{"person":14,"claude":10},"2026-07-27":{"claude":13,"person":5},"2026-08-03":{"person":1,"claude":1},"2026-08-17":{"claude":3,"person":4,"named":2},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-09-14":{"claude":4},"2026-09-21":{"claude":5},"2026-09-28":{"person":1},"2026-10-05":{"claude":1}},"prs":29,"prs_open":5,"prs_merged":21,"langs":{"JavaScript":0.851,"HTML and CSS":0.128},"tech":["Astro","Readability","Vercel"],"shared":[],"agents":{"you":29,"claude-other":17,"claude-fable":7,"claude-sonnet":6,"claude-opus":7,"named":2}},{"id":"p37","name":"Ilex 2","repo":"ilex-2","cluster":"g8","state":"shipping","vis":"private","src":"notes","commits":8,"last":"2026-09-12","source_files":0,"langs":{"JavaScript":0.9,"HTML and CSS":0.1},"tech":["React","Three.js","Vercel","Vite"],"shared":[],"agents":{},"branch":"main"},{"id":"p38","name":"Juniper 2","repo":"juniper-2","cluster":"g8","state":"seeded","vis":"public","src":"scan","branch":"main","branches":3,"files":5,"commits":4,"last":"2026-10-06","source_files":2,"hours":{"you":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ag":[2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]},"wdays":{"you":[0,0,1,0,0,0,0],"ag":[0,1,2,0,0,0,0]},"weeks":{"2026-08-31":{"claude":2,"person":1},"2026-10-05":{"claude":1}},"prs":2,"prs_open":2,"prs_merged":0,"langs":{"HTML and CSS":1},"tech":[],"shared":[],"agents":{"claude-sonnet":2,"claude-fable":1,"you":1}}],"langs":["Kotlin","JavaScript","HTML and CSS","Python","Shell","TypeScript","C and C++","Monkey C","Java","GLSL","Swift","Rust"],"tech":["Jetpack Compose","Room","OkHttp","ML Kit","WorkManager","Canvas and WebGL","Coil","MediaPipe","Vite","llama.cpp","sshj and smbj","Play Billing","React","Three.js","Ktor","Media3","MapLibre","ONNX Runtime","OrcaSlicer","fontTools","Lab Streaming Layer","CameraX","Tauri","Connect IQ","Capacitor","AntV G6","D3","Lit","Astro"],"tech_folded":["Cloudflare Workers","Compose Multiplatform","Drizzle","Figma Plugin API","GitHub Actions","Hilt","JNA","Next.js","Playwright","Readability","Robolectric","Roborazzi","SQLDelight","Skiko","Storybook","Style Dictionary","Tailwind","Tink","Trusted Web Activity","Vercel","Wear OS WFF","WebView bridge","bleak","iwanthue","stable-diffusion.cpp","zip4j"],"shared":[{"id":"mod-1","name":"module-1","home":"p3","users":[]},{"id":"mod-2","name":"module-2","home":"p18","users":[]},{"id":"mod-3","name":"module-3","home":"p33","users":[]},{"id":"mod-4","name":"module-4","home":"p33","users":[]},{"id":"mod-5","name":"module-5","home":"p33","users":[]},{"id":"mod-6","name":"module-6","home":"p4","users":[]},{"id":"mod-7","name":"module-7","home":"p33","users":[]},{"id":"mod-8","name":"module-8","home":"p31","users":[]},{"id":"mod-9","name":"module-9","home":"p32","users":[]},{"id":"mod-10","name":"module-10","home":"p33","users":[]},{"id":"mod-11","name":"module-11","home":"p11","users":[]},{"id":"mod-12","name":"module-12","home":"p20","users":[]},{"id":"mod-13","name":"module-13","home":"p33","users":[]},{"id":"mod-14","name":"module-14","home":"p34","users":[]}],"agents":[{"id":"you","name":"You","kind":"person","commits":424},{"id":"claude-sonnet","name":"Claude Sonnet","kind":"cloud","commits":443},{"id":"claude-opus","name":"Claude Opus","kind":"cloud","commits":382},{"id":"claude-fable","name":"Claude Fable","kind":"cloud","commits":242},{"id":"claude-other","name":"Claude, model not recorded","kind":"cloud","commits":355},{"id":"codex","name":"Codex","kind":"cloud","commits":1153},{"id":"named","name":"Named build agents","kind":"cloud","commits":65}],"lanes":[["build","Build"],["docs","Plans and docs"],["ci","CI and tooling"],["test","Test and evidence"],["fix","Fix"],["design","Design"],["release","Release"]],"lane_share":{"fonebrew":{"ci":0.125,"docs":0.176,"build":0.521,"fix":0.095,"design":0.054},"asom":{"docs":0.054,"test":0.284,"ci":0.189,"build":0.392},"assay":{"docs":0.119,"test":0.205,"build":0.409,"ci":0.131,"design":0.074},"csapp":{"ci":0.165,"build":0.701,"test":0.071},"orrery":{"docs":0.167,"build":0.5,"ci":0.333},"fylz":{"ci":0.055,"docs":0.106,"build":0.608,"design":0.05,"test":0.096,"fix":0.064},"fotoz":{"docs":0.047,"build":0.592,"design":0.056,"ci":0.11,"test":0.105,"fix":0.077},"nooz":{"ci":0.058,"docs":0.079,"build":0.496,"release":0.058,"test":0.072,"design":0.101,"fix":0.137},"bos":{"docs":0.263,"fix":0.158,"build":0.263,"ci":0.211,"release":0.053,"design":0.053},"edge":{"docs":0.333,"build":0.467,"ci":0.133,"fix":0.067},"alloy":{"docs":0.146,"test":0.142,"build":0.588,"ci":0.04,"release":0.051},"typewright":{"docs":0.072,"build":0.623,"fix":0.043,"design":0.101,"ci":0.072,"test":0.087},"hafx":{"docs":0.125,"build":0.458,"ci":0.104,"test":0.083,"design":0.167,"fix":0.042},"ebbflow":{"docs":0.316,"fix":0.053,"build":0.368,"ci":0.211,"release":0.053},"mw75":{"docs":0.182,"build":0.545,"ci":0.182,"fix":0.091},"crocodyl":{"docs":0.099,"ci":0.149,"fix":0.224,"test":0.075,"build":0.398,"design":0.05},"bocal":{"docs":0.103,"test":0.113,"build":0.49,"design":0.067,"fix":0.124,"ci":0.072},"runout":{"docs":0.233,"design":0.133,"build":0.167,"ci":0.133,"release":0.1,"fix":0.2},"gearvr":{"docs":0.219,"build":0.5,"test":0.062,"fix":0.188},"hyle":{"ci":0.095,"docs":0.074,"design":0.2,"build":0.411,"fix":0.211},"hyledeco":{"docs":0.105,"build":0.421,"ci":0.105,"design":0.158,"fix":0.211},"shared":{"ci":0.187,"docs":0.08,"fix":0.187,"build":0.373,"design":0.067,"test":0.093},"twa":{"docs":0.111,"build":0.556,"ci":0.333},"asoc":{"build":0.721,"fix":0.191,"design":0.044},"artstudio":{"docs":0.25,"test":0.25,"build":0.5}},"days":[["2026-06-17",0,0,0,0],["2026-06-18",0,0,0,0],["2026-06-19",0,0,0,0],["2026-06-20",0,0,0,0],["2026-06-21",0,7,0,0],["2026-06-22",0,22,0,0],["2026-06-23",0,22,0,0],["2026-06-24",0,7,0,0],["2026-06-25",0,4,0,0],["2026-06-26",0,0,0,0],["2026-06-27",0,8,0,0],["2026-06-28",0,4,0,0],["2026-06-29",0,4,0,0],["2026-06-30",0,45,0,0],["2026-07-01",0,9,0,0],["2026-07-02",1,10,0,0],["2026-07-03",0,9,0,0],["2026-07-04",0,15,0,0],["2026-07-05",7,14,4,0],["2026-07-06",0,8,0,0],["2026-07-07",0,13,0,2],["2026-07-08",0,33,0,11],["2026-07-09",0,6,0,1],["2026-07-10",0,5,0,3],["2026-07-11",1,20,0,11],["2026-07-12",3,10,0,1],["2026-07-13",0,0,0,0],["2026-07-14",0,0,0,0],["2026-07-15",2,0,0,0],["2026-07-16",0,3,0,0],["2026-07-17",0,7,0,0],["2026-07-18",1,2,0,0],["2026-07-19",0,11,0,0],["2026-07-20",0,0,0,0],["2026-07-21",0,0,0,0],["2026-07-22",1,2,0,0],["2026-07-23",3,5,1,0],["2026-07-24",6,16,1,0],["2026-07-25",4,8,0,0],["2026-07-26",0,17,0,2],["2026-07-27",8,29,0,3],["2026-07-28",3,5,0,1],["2026-07-29",1,8,0,4],["2026-07-30",2,24,1,0],["2026-07-31",0,3,0,0],["2026-08-01",1,7,0,0],["2026-08-02",12,4,185,0],["2026-08-03",4,30,625,1],["2026-08-04",3,32,45,0],["2026-08-05",4,9,0,4],["2026-08-06",0,4,0,0],["2026-08-07",2,23,0,0],["2026-08-08",0,5,0,0],["2026-08-09",1,15,0,0],["2026-08-10",3,0,0,0],["2026-08-11",0,15,0,0],["2026-08-12",1,18,5,0],["2026-08-13",0,15,28,0],["2026-08-14",1,21,0,0],["2026-08-15",0,16,0,0],["2026-08-16",0,0,0,0],["2026-08-17",0,6,1,0],["2026-08-18",0,26,0,7],["2026-08-19",0,2,0,0],["2026-08-20",0,19,0,0],["2026-08-21",4,31,0,2],["2026-08-22",0,16,0,0],["2026-08-23",12,25,0,0],["2026-08-24",42,0,0,0],["2026-08-25",3,0,0,0],["2026-08-26",0,3,0,0],["2026-08-27",0,6,0,0],["2026-08-28",2,26,27,0],["2026-08-29",0,15,2,1],["2026-08-30",0,18,0,0],["2026-08-31",46,10,1,0],["2026-09-01",5,50,4,0],["2026-09-02",4,29,0,0],["2026-09-03",0,0,0,0],["2026-09-04",0,1,0,0],["2026-09-05",0,3,0,0],["2026-09-06",0,29,0,0],["2026-09-07",1,23,0,0],["2026-09-08",0,0,0,0],["2026-09-09",0,10,0,0],["2026-09-10",3,0,0,0],["2026-09-11",4,1,0,0],["2026-09-12",49,0,0,0],["2026-09-13",0,0,0,0],["2026-09-14",0,0,0,0],["2026-09-15",1,49,0,0],["2026-09-16",6,39,0,0],["2026-09-17",82,11,0,0],["2026-09-18",5,37,0,0],["2026-09-19",0,0,0,0],["2026-09-20",0,4,0,0],["2026-09-21",0,5,77,0],["2026-09-22",0,1,76,0],["2026-09-23",16,50,11,0],["2026-09-24",53,85,0,0],["2026-09-25",7,66,0,0],["2026-09-26",1,9,0,0],["2026-09-27",0,0,0,0],["2026-09-28",0,0,0,0],["2026-09-29",1,0,0,0],["2026-09-30",0,45,8,11],["2026-10-01",0,0,28,0],["2026-10-02",0,0,21,0],["2026-10-03",0,0,2,0],["2026-10-04",0,0,0,0],["2026-10-05",0,0,0,0],["2026-10-06",0,30,0,0]],"work_hours":{"2026-07-05":0.6,"2026-07-11":0.5,"2026-07-12":1.5,"2026-07-15":1,"2026-07-24":4.4,"2026-07-30":0.6,"2026-08-01":0.5,"2026-08-07":1,"2026-08-09":0.5,"2026-08-31":0.9,"2026-09-12":2.2,"2026-09-16":0.5,"2026-09-17":3.4,"2026-09-23":1.8,"2026-09-24":1.3,"2026-09-25":2.5,"2026-08-02":2.2,"2026-08-04":0.5,"2026-08-10":0.5,"2026-07-18":0.5,"2026-08-05":1,"2026-08-28":0.5,"2026-09-11":0.8,"2026-09-15":0.5,"2026-07-25":0.9,"2026-07-27":5.5,"2026-08-23":1.7,"2026-08-24":1.4,"2026-08-25":0.9,"2026-09-26":0.5,"2026-06-03":0.5,"2026-09-01":1.1,"2026-09-10":1.1,"2026-09-18":2.2,"2026-08-12":0.5,"2026-09-02":1.6,"2026-09-07":0.5,"2026-06-07":0.5,"2026-08-14":0.5,"2026-08-03":0.7,"2026-07-02":0.5,"2026-07-22":0.5,"2026-07-23":1.2,"2026-07-28":1.6,"2026-07-29":0.5,"2026-08-21":1.4,"2026-09-29":0.5},"agent_hours":{"2026-06-30":{"claude":14},"2026-07-01":{"claude":1.5},"2026-07-02":{"claude":2.2},"2026-07-05":{"claude":2.8,"codex":1.1},"2026-07-06":{"claude":1.6},"2026-07-11":{"claude":5.1},"2026-07-12":{"claude":5.9},"2026-07-16":{"claude":0.8},"2026-07-17":{"claude":2},"2026-07-18":{"claude":0.3},"2026-07-19":{"claude":3.3},"2026-07-24":{"claude":5.6,"codex":0.2},"2026-07-25":{"claude":1.9},"2026-07-26":{"claude":6.8},"2026-07-27":{"claude":14.3},"2026-07-28":{"claude":1.2},"2026-07-29":{"claude":2.6},"2026-07-30":{"claude":3.7,"codex":0.2},"2026-07-31":{"claude":0.9},"2026-08-01":{"claude":2.5},"2026-08-04":{"claude":11.3,"codex":1.6},"2026-08-07":{"claude":4.7},"2026-08-08":{"claude":1.2},"2026-08-09":{"claude":5.4},"2026-08-12":{"claude":7.1,"codex":0.6},"2026-08-13":{"claude":4.6,"codex":0.6},"2026-08-18":{"claude":10.9},"2026-08-19":{"claude":0.5},"2026-08-20":{"claude":6.8},"2026-08-21":{"claude":11.2},"2026-08-22":{"claude":4.3},"2026-08-27":{"claude":1},"2026-08-28":{"claude":6.6,"codex":1.7},"2026-08-29":{"claude":4,"codex":0.8},"2026-08-30":{"claude":2.3},"2026-08-31":{"claude":1.4,"codex":0.2},"2026-09-01":{"claude":12.4,"codex":0.8},"2026-09-06":{"claude":5.5},"2026-09-15":{"claude":11.3},"2026-10-06":{"claude":6.5},"2026-07-07":{"claude":5},"2026-07-08":{"claude":9.5},"2026-09-11":{"claude":0.2},"2026-09-30":{"claude":8.6,"codex":1.2},"2026-08-03":{"codex":29.1,"claude":4},"2026-08-06":{"claude":1},"2026-08-02":{"codex":6.8,"claude":1},"2026-08-05":{"claude":6.2},"2026-08-11":{"claude":3.1},"2026-08-14":{"claude":4.1},"2026-08-17":{"claude":1.5,"codex":0.2},"2026-08-23":{"claude":8.5},"2026-09-02":{"claude":3.8},"2026-09-07":{"claude":2.8},"2026-09-16":{"claude":3.4},"2026-09-23":{"claude":23.4,"codex":2.6},"2026-09-24":{"claude":28.6},"2026-09-25":{"claude":14.8},"2026-09-26":{"claude":4.5},"2026-08-15":{"claude":3.1},"2026-07-09":{"claude":1.2},"2026-07-10":{"claude":2},"2026-07-22":{"claude":0.5},"2026-09-04":{"claude":0.2},"2026-06-23":{"claude":7.1},"2026-06-21":{"claude":1.8},"2026-09-21":{"codex":11.6,"claude":2},"2026-09-22":{"codex":11.1,"claude":0.2},"2026-10-01":{"codex":5.1},"2026-10-02":{"codex":2.8},"2026-10-03":{"codex":0.3},"2026-06-22":{"claude":5.6},"2026-06-24":{"claude":2.1},"2026-06-25":{"claude":0.9},"2026-06-27":{"claude":2.1},"2026-06-28":{"claude":1},"2026-06-29":{"claude":1.1},"2026-05-24":{"claude":0.8},"2026-05-25":{"claude":0.3},"2026-06-03":{"claude":1},"2026-07-03":{"claude":3.2},"2026-07-04":{"claude":2.8},"2026-09-09":{"claude":0.6},"2026-09-18":{"claude":3.5},"2026-08-26":{"claude":0.3},"2026-09-17":{"claude":1},"2026-06-06":{"claude":0.5},"2026-07-23":{"claude":1.1,"codex":0.2},"2026-09-05":{"claude":0.5},"2026-09-20":{"claude":2.2}},"hours_ist":[53,27,87,54,28,5,0,2,3,8,6,3,1,2,7,2,2,8,5,15,7,59,11,29],"hours_ag":[243,118,267,161,108,163,66,43,82,76,64,44,64,52,71,93,76,79,72,67,90,160,178,203],"wdays":{"you":[104,16,36,144,31,57,36],"ag":[544,739,414,234,291,182,236]},"recent":[{"t":"2026-10-06T17:40Z","p":"p11","s":"Port CI fix: setup-android v4 with packages pinned to platform-tools","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:39Z","p":"p5","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:39Z","p":"p31","s":"Port CI fix: setup-android v4 with explicit packages (legacy 'tools' removed upstream)","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:38Z","p":"p11","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:38Z","p":"p15","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:38Z","p":"p16","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:38Z","p":"p22","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:37Z","p":"p1","s":"Port CI fix: setup-android v4 with packages pinned to platform-tools","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:37Z","p":"p27","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:36Z","p":"p3","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:36Z","p":"p31","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:35Z","p":"p8","s":"Port CI fix: pin setup-android's package list (legacy 'tools' removed upstream)","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:34Z","p":"p6","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:34Z","p":"p12","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:32Z","p":"p1","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:32Z","p":"p33","s":"Port CI fix: setup-android v4 with explicit packages (legacy 'tools' removed upstream)","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:30Z","p":"p8","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:30Z","p":"p38","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:29Z","p":"p20","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:29Z","p":"p33","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:28Z","p":"p9","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:28Z","p":"p19","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:28Z","p":"p21","s":"Add multi-platform porting plan (UT → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:27Z","p":"p29","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:27Z","p":"p32","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:26Z","p":"p13","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:26Z","p":"p14","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:24Z","p":"p4","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:22Z","p":"p36","s":"Add multi-platform porting plan (Ubuntu Touch → Linux → iOS → macOS → Windows)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-06T17:21Z","p":"p34","s":"Add multi-platform porting plan: UT → Linux → iOS → macOS → Windows","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/multi-platform-porting-plan-nnvjug"},{"t":"2026-10-02T18:36Z","p":"p14","s":"Run native G3 evidence script with Bash","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-02T18:34Z","p":"p14","s":"Validate capability safety at runtime","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-02T15:32Z","p":"p14","s":"Clarify aggregate filament estimate scope","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-02T15:28Z","p":"p14","s":"Keep offline support style truthful","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-02T15:27Z","p":"p14","s":"Label aggregate support filament estimates honestly","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-02T15:25Z","p":"p14","s":"Clarify that auto-arrange does not auto-orient","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-02T15:22Z","p":"p14","s":"Record material and profile regression evidence","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-02T15:20Z","p":"p14","s":"Trigger native verification for all instrumentation tests","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-02T15:17Z","p":"p14","s":"Align P1S planning height with pinned profile","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-02T08:43Z","p":"p14","s":"Harden Bambu material and spool capability records","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-02T08:37Z","p":"p14","s":"Verify all supported Bambu planning profiles","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-02T08:30Z","p":"p14","s":"Record local ARM64 recipe evidence","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-02T08:26Z","p":"p14","s":"Keep native recipe contract source-bounded","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-02T08:05Z","p":"p14","s":"Cover native recipe projection without JNI","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-02T08:02Z","p":"p14","s":"Preserve native test failure evidence","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-01T21:15Z","p":"p14","s":"Preserve active native evidence builds","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-01T20:58Z","p":"p14","s":"Run Android acceptance on accelerated macOS hosts","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-01T20:54Z","p":"p14","s":"Stabilize hosted Android emulator acceptance","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-01T20:40Z","p":"p14","s":"Use cropped Alloy mark in immersive views","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-01T20:35Z","p":"p14","s":"Diagnose native recipe contract drift","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-01T20:26Z","p":"p14","s":"Keep workshop profile callouts in sync","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-01T20:25Z","p":"p33","s":"merge published evidence schema into local transport","a":"codex","who":"Codex (by branch)","ref":"codex/evidence-schema-v1"},{"t":"2026-10-01T20:24Z","p":"p14","s":"Pack multi-model plates to selected profile width","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-01T11:52Z","p":"p14","s":"Respect selected printer bounds in workbench","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-10-01T11:41Z","p":"p14","s":"Record Android libnoise notice evidence","a":"codex","who":"Codex (by branch)","ref":"codex/alloy-phone-first-mvp"},{"t":"2026-09-30T17:30Z","p":"p3","s":"Lab: retry a conformance request whose response head was lost to a reset socket, on a fresh server","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/asom-v1-build-brief-vw83oh"},{"t":"2026-09-30T17:17Z","p":"p3","s":"PROGRESS: record the hosted CI state of the mesh program at aa060c4","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/asom-v1-build-brief-vw83oh"},{"t":"2026-09-30T17:07Z","p":"p3","s":"UT: read a click's manifest from its control area for the tree check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/asom-v1-build-brief-vw83oh"},{"t":"2026-09-30T17:06Z","p":"p3","s":"Re-pin lab, desktop and Ubuntu Touch isolation bases to the one-row-per-request test fix","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/asom-v1-build-brief-vw83oh"},{"t":"2026-09-30T17:06Z","p":"p3","s":"Fix a ledger-read race in the one-row-per-request test (wait for the rows like the stream tests)","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/asom-v1-build-brief-vw83oh"}],"totals":{"repos_scanned":27,"projects":38,"commits":3085,"by_agent":{"claude-other":355,"you":424,"claude-fable":242,"claude-sonnet":443,"claude-opus":382,"codex":1153,"named":65},"by_model":{"Claude Sonnet 5":368,"Claude":347,"Claude Opus 4.8":204,"Claude Opus 5":169,"Claude Fable 5":156,"Claude Fable 5.1":86,"Claude Sonnet 5.5":53,"Claude Sonnet 4.6":22,"Claude Opus 5.5":9,"Claude Haiku 4.5":8},"named":{"river build":46,"Foto Xplorr build":7,"orch":6,"builder":5,"Clackpad Agent":1},"branches":276,"source_files":33131,"prs":246,"prs_open":95,"prs_merged":92,"pr_age":{"quarter":39,"week":29,"month":21,"older":6},"kinds":{"ci":296,"docs":321,"build":1621,"fix":269,"design":178,"test":282,"release":67}},"changes":[{"id":"c:claude-multi-platform-porting-plan-nnvjug","branch":"claude/multi-platform-porting-plan-nnvjug","title":"A change in p14","agent":"claude-sonnet","who":["Claude Fable 5.1","Claude Sonnet 5.5"],"repos":[["p14",8,1],["p38",2,1],["p36",29,1],["p3",5,1],["p4",6,1],["p22",20,1],["p12",6,1],["p21",13,1],["p5",13,2],["p19",4,1],["p13",5,1],["p1",22,2],["p9",15,1],["p8",20,2],["p29",2,1],["p16",8,1],["p31",22,2],["p32",3,1],["p20",5,1],["p11",15,2],["p6",2,1],["p27",6,1],["p33",14,2],["p34",3,1],["p15",4,1]],"last":"2026-10-06T17:42Z","first":"2026-10-06T17:21Z","commits":31,"sub":"Port CI fix: setup-android v4 with packages pinned to platform-tools"},{"id":"c:claude-asom-v1-build-brief-vw83oh","branch":"claude/asom-v1-build-brief-vw83oh","title":"A change in p3","agent":"claude-sonnet","who":["Claude Sonnet 5.5"],"repos":[["p3",1,0]],"last":"2026-09-30T17:30Z","first":"2026-09-30T17:30Z","commits":0,"sub":"Lab: retry a conformance request whose response head was lost to a reset socket, on a fresh server"},{"id":"c:claude-fylz-fotoz-complete-y60pfw","branch":"claude/fylz-fotoz-complete-y60pfw","title":"A change in p8","agent":"claude-sonnet","who":["Claude Sonnet 5"],"repos":[["p8",19,104],["p27",5,1]],"last":"2026-09-30T05:10Z","first":"2026-09-23T10:41Z","commits":105,"sub":"Fix CI: exclude fylz-ffi-qt from the core workspace"},{"id":"c:claude-fotoz-p1-foundation","branch":"claude/fotoz-p1-foundation","title":"A change in p9","agent":"claude-sonnet","who":["Claude Sonnet 5"],"repos":[["p9",14,26]],"last":"2026-09-30T03:58Z","first":"2026-09-24T05:44Z","commits":26,"sub":"WP8.1: :ut:bridge -- Kotlin/Native C API over the core (libfotozcore.so)"},{"id":"c:feat-execution-fabric","branch":"feat/execution-fabric","title":"A change in p1","agent":"you","who":["Madhav Baliga"],"repos":[["p1",21,55]],"last":"2026-09-25T17:13Z","first":"2026-09-22T21:06Z","commits":55,"sub":"Fix execution fabric CI failures"},{"id":"c:feat-fonebrew-workspace-contract","branch":"feat/fonebrew-workspace-contract","title":"A change in p8","agent":"you","who":["Madhav Baliga"],"repos":[["p8",18,9]],"last":"2026-09-25T17:03Z","first":"2026-09-22T21:06Z","commits":9,"sub":"Extend Fylz operation contract for resumable staging"},{"id":"c:feat-fonebrew-execution-contract","branch":"feat/fonebrew-execution-contract","title":"A change in p4","agent":"you","who":["Madhav Baliga"],"repos":[["p4",5,158]],"last":"2026-09-23T20:48Z","first":"2026-08-03T09:33Z","commits":158,"sub":"Fix acceptance task list newline"},{"id":"c:dependabot-bocal","branch":"dependabot/npm_and_yarn/web-source/react-runtime-55408ebac4","title":"A change in p22","agent":"bot","who":["dependabot[bot]"],"repos":[["p22",14,1],["p22",15,1],["p22",12,1],["p22",13,1],["p22",16,1]],"last":"2026-09-23T07:24Z","first":"2026-09-17T23:50Z","commits":5,"sub":"Bump the react-runtime group across 1 directory with 3 updates"},{"id":"c:claude-crocodyl-status-bqg31u","branch":"claude/crocodyl-status-bqg31u","title":"A change in p21","agent":"claude-opus","who":["Claude Opus 5"],"repos":[["p21",10,11]],"last":"2026-09-18T10:28Z","first":"2026-09-09T15:55Z","commits":11,"sub":"Merge main into the trunk branch"},{"id":"c:feat-immersive-visuals","branch":"feat/immersive-visuals","title":"A change in p21","agent":"you","who":["Madhav Baliga"],"repos":[["p21",11,55]],"last":"2026-09-16T22:55Z","first":"2026-09-10T05:06Z","commits":55,"sub":"docs(arrow-library): retain successful browser verification record"},{"id":"c:claude-default-store-listings-u991hc","branch":"claude/default-store-listings-u991hc","title":"A change in p3","agent":"claude-opus","who":["Claude Opus 5"],"repos":[["p3",3,1],["p12",4,2],["p5",11,1],["p19",1,3],["p1",19,2],["p8",16,1],["p16",6,1],["p32",1,1],["p11",13,1],["p27",3,2]],"last":"2026-09-16T21:52Z","first":"2026-08-29T18:53Z","commits":15,"sub":"Correct the permissions and data-safety sections: both features are real"},{"id":"c:claude-fotoz-ui-interactions-bxvgbw","branch":"claude/fotoz-ui-interactions-bxvgbw","title":"A change in p9","agent":"claude-sonnet","who":["Claude Fable 5","Claude Sonnet 5"],"repos":[["p9",12,25],["p31",19,1]],"last":"2026-09-16T21:47Z","first":"2026-08-20T20:29Z","commits":26,"sub":"Add Play/F-Droid store listing metadata"},{"id":"c:claude-fylz-ui-interactions-93gf87","branch":"claude/fylz-ui-interactions-93gf87","title":"A change in p8","agent":"claude-other","who":["Claude","Claude Sonnet 5"],"repos":[["p8",14,64],["p31",18,1],["p33",10,2]],"last":"2026-09-16T09:40Z","first":"2026-08-09T23:06Z","commits":67,"sub":"Migrate deprecated icon/AI-proposal APIs; add a tap entry to the actions room"},{"id":"c:claude-pending-work-audit-5v1iuz","branch":"claude/pending-work-audit-5v1iuz","title":"A change in p33","agent":"claude-fable","who":["Claude Fable 5"],"repos":[["p33",13,26]],"last":"2026-09-16T03:54Z","first":"2026-08-08T10:34Z","commits":26,"sub":"Fresh audit: record the 2026-09-16 consolidation checkpoint"},{"id":"c:claude-fonebrew-development-clzu43","branch":"claude/fonebrew-development-clzu43","title":"A change in p4","agent":"claude-fable","who":["Claude Fable 5"],"repos":[["p4",3,155],["p5",10,5],["p1",17,146],["p31",16,37],["p33",3,8]],"last":"2026-09-15T18:42Z","first":"2026-07-05T19:18Z","commits":351,"sub":"Pin TaskStore.createFrom notes persistence in tests"},{"id":"c:claude-handoff-pr7-lc9jb1","branch":"claude/handoff-pr7-lc9jb1","title":"A change in p33","agent":"claude-fable","who":["Claude Fable 5.1"],"repos":[["p33",9,8]],"last":"2026-09-06T23:07Z","first":"2026-08-23T10:48Z","commits":8,"sub":"stickers: unify scale, remove neighbour fragments, rebuild Fauna die-cuts, richer manifest keywords"},{"id":"c:claude-fylz-continue","branch":"claude/fylz-continue","title":"A change in p8","agent":"claude-other","who":["Claude"],"repos":[["p8",15,52]],"last":"2026-09-01T19:11Z","first":"2026-08-09T23:06Z","commits":52,"sub":"Merge claude/fylz-ui-interactions-93gf87 into claude/fylz-continue"},{"id":"c:claude-artist-enterprise-setup-7rji4f","branch":"claude/artist-enterprise-setup-7rji4f","title":"A change in p38","agent":"claude-sonnet","who":["Claude Sonnet 5"],"repos":[["p38",1,2]],"last":"2026-09-01T19:11Z","first":"2026-09-01T19:03Z","commits":2,"sub":"Fix inaccuracies in the setup guides found by verification pass"},{"id":"c:stage1-foundation","branch":"stage1-foundation","title":"A change in p14","agent":"you","who":["Madhav Baliga"],"repos":[["p14",1,17]],"last":"2026-08-24T22:27Z","first":"2026-08-23T16:09Z","commits":17,"sub":"Fix Codex handoff wording"},{"id":"c:stage1-path-b-prusa-runtime","branch":"stage1-path-b-prusa-runtime","title":"A change in p14","agent":"you","who":["Madhav Baliga"],"repos":[["p14",5,42]],"last":"2026-08-23T19:27Z","first":"2026-08-23T16:09Z","commits":42,"sub":"Install AppImage OpenGL runtime and continue to Prusa slicing"},{"id":"c:stage1-runtime-parity","branch":"stage1-runtime-parity","title":"A change in p14","agent":"you","who":["Madhav Baliga"],"repos":[["p14",4,42]],"last":"2026-08-23T19:26Z","first":"2026-08-23T16:09Z","commits":42,"sub":"Install AppImage OpenGL runtime and continue to slicing"},{"id":"c:stage1-gates-prep","branch":"stage1-gates-prep","title":"A change in p14","agent":"you","who":["Madhav Baliga"],"repos":[["p14",2,32]],"last":"2026-08-23T19:22Z","first":"2026-08-23T16:09Z","commits":32,"sub":"Add pinned A1 Mini profile compatibility audit"},{"id":"c:stage1-path-b-g1-lean","branch":"stage1-path-b-g1-lean","title":"A change in p14","agent":"you","who":["Madhav Baliga"],"repos":[["p14",6,33]],"last":"2026-08-23T19:20Z","first":"2026-08-23T16:09Z","commits":33,"sub":"Add lean Path B source build without STEP or OCCT"},{"id":"c:odyssey-asoc-com-launch-pages","branch":"odyssey/asoc-com-launch-pages","title":"A change in p36","agent":"claude-sonnet","who":["Claude Sonnet 5"],"repos":[["p36",26,1]],"last":"2026-08-22T20:54Z","first":"2026-08-22T20:54Z","commits":1,"sub":"Add Odyssey's privacy page and mark it beta on the roster"},{"id":"c:claude-crash-recovery-relaunch-and-salvage","branch":"claude/crash-recovery-relaunch-and-salvage","title":"A change in p33","agent":"claude-opus","who":["Claude Opus 4.8"],"repos":[["p33",7,2]],"last":"2026-08-21T23:02Z","first":"2026-08-21T22:52Z","commits":2,"sub":"crash-recovery: non-destructive reset with quarantine + salvage"},{"id":"c:claude-diagnostics-to-main","branch":"claude/diagnostics-to-main","title":"A change in p33","agent":"claude-other","who":["Claude"],"repos":[["p33",5,6]],"last":"2026-08-15T07:28Z","first":"2026-08-08T10:34Z","commits":6,"sub":"diagnostics: reconcile README/spec to current main, bump 0.2.0 -> 0.3.0"},{"id":"c:claude-repo-status-overview-2c0rgm","branch":"claude/repo-status-overview-2c0rgm","title":"A change in p4","agent":"claude-opus","who":["Claude Opus 5"],"repos":[["p4",2,156],["p1",15,3],["p31",15,1]],"last":"2026-08-06T18:18Z","first":"2026-08-03T09:33Z","commits":160,"sub":"docs: add the orientation map over Assay's thirteen existing documents"},{"id":"c:agent-assay-v1-foundation","branch":"agent/assay-v1-foundation","title":"A change in p4","agent":"codex","who":["Codex (by branch)"],"repos":[["p4",1,150]],"last":"2026-08-03T18:27Z","first":"2026-08-03T09:33Z","commits":150,"sub":"Make verification records non-self-referential"},{"id":"c:claude-asoc-foundations","branch":"claude/asoc-foundations","title":"A change in p36","agent":"claude-opus","who":["Claude Opus 5"],"repos":[["p36",19,6]],"last":"2026-08-02T22:35Z","first":"2026-07-29T08:05Z","commits":6,"sub":"Clackpad: crop the art to the keyboard so the product is legible"},{"id":"c:claude-cross-repo-work-log-kqd0ub","branch":"claude/cross-repo-work-log-kqd0ub","title":"A change in p33","agent":"you","who":["Madhav Baliga"],"repos":[["p33",1,4]],"last":"2026-08-02T19:28Z","first":"2026-08-02T19:16Z","commits":4,"sub":"Fix CI: add the missing CrashRecoveryActivity.kt"},{"id":"c:agent-fylz-foundation","branch":"agent/fylz-foundation","title":"A change in p8","agent":"codex","who":["Codex (by branch)"],"repos":[["p8",3,20]],"last":"2026-08-02T11:54Z","first":"2026-08-02T11:35Z","commits":20,"sub":"Build through the validated Gradle wrapper"},{"id":"c:fix-scrub-main-pricing-leak","branch":"fix/scrub-main-pricing-leak","title":"A change in p1","agent":"claude-other","who":["Claude"],"repos":[["p1",12,1]],"last":"2026-07-30T16:15Z","first":"2026-07-30T16:15Z","commits":1,"sub":"Scrub Studio pricing/vendor detail leaked in this public repo's docs"},{"id":"c:claude-fonebrew-branding-launch-wjweq3","branch":"claude/fonebrew-branding-launch-wjweq3","title":"A change in p36","agent":"claude-other","who":["Claude","Madhav Baliga"],"repos":[["p36",15,2],["p1",9,48],["p31",10,18]],"last":"2026-07-30T16:14Z","first":"2026-07-05T19:18Z","commits":68,"sub":"Scrub Studio pricing/vendor/rollout detail from HANDOFF-CURRENT.md"},{"id":"c:claude-hnm-playground-analysis-x8j29v","branch":"claude/hnm-playground-analysis-x8j29v","title":"A change in p16","agent":"claude-sonnet","who":["Claude Sonnet 5"],"repos":[["p16",5,2]],"last":"2026-07-30T11:24Z","first":"2026-07-27T19:26Z","commits":2,"sub":"Add manual on-device verification checklist for the Clackpad hand-off"},{"id":"c:security-scrub-monetization-refs","branch":"security/scrub-monetization-refs","title":"A change in p36","agent":"claude-other","who":["Claude"],"repos":[["p36",16,1]],"last":"2026-07-27T19:30Z","first":"2026-07-27T19:30Z","commits":1,"sub":"Security: scrub business/licensing strategy from public site content"},{"id":"c:security-scrub-monetization-docs","branch":"security/scrub-monetization-docs","title":"A change in p1","agent":"claude-other","who":["Claude"],"repos":[["p1",10,1]],"last":"2026-07-27T19:27Z","first":"2026-07-27T19:27Z","commits":1,"sub":"Scrub business/monetization content from public docs"},{"id":"c:claude-termux-linux-desktop-phase1-1o7het","branch":"claude/termux-linux-desktop-phase1-1o7het","title":"A change in p13","agent":"claude-other","who":["Claude"],"repos":[["p13",3,4]],"last":"2026-07-26T20:28Z","first":"2026-07-26T18:30Z","commits":4,"sub":"Record on-device confirmation: Clackpad works as designed, non-Shizuku"},{"id":"c:claude-portfolio-detail-pages-yy21tz","branch":"claude/portfolio-detail-pages-yy21tz","title":"A change in p31","agent":"claude-other","who":["Claude"],"repos":[["p31",11,1]],"last":"2026-07-25T16:17Z","first":"2026-07-25T16:17Z","commits":1,"sub":"Add terminal as a first-class surface finish"},{"id":"c:claude-hyle-wallpaper-demo-77c2yr","branch":"claude/hyle-wallpaper-demo-77c2yr","title":"A change in p31","agent":"claude-fable","who":["Claude Fable 5"],"repos":[["p31",7,2]],"last":"2026-07-16T12:35Z","first":"2026-07-16T07:32Z","commits":2,"sub":"Form-World: eight surrealist-nightscape scenes + frost-fleck grit treatment"},{"id":"c:claude-haptics-audio-workbench-lgmpsf","branch":"claude/haptics-audio-workbench-lgmpsf","title":"A change in p16","agent":"claude-sonnet","who":["Claude Sonnet 5"],"repos":[["p16",4,12]],"last":"2026-07-08T13:22Z","first":"2026-07-08T04:46Z","commits":12,"sub":"Device tab: Preferences section (interface feel, workspace mode, replay)"},{"id":"c:claude-cool-galileo-6ax0j","branch":"claude/cool-galileo-6AX0j","title":"A change in p20","agent":"claude-opus","who":["Claude Opus 4.8"],"repos":[["p20",1,3]],"last":"2026-07-06T15:44Z","first":"2026-05-24T15:33Z","commits":3,"sub":"docs(linux): first-class Raspberry Pi setup section"},{"id":"c:claude-mw75-windows-rfcomm","branch":"claude/mw75-windows-rfcomm","title":"A change in p20","agent":"claude-opus","who":["Claude Opus 4.8"],"repos":[["p20",3,3]],"last":"2026-07-06T15:39Z","first":"2026-05-24T15:33Z","commits":3,"sub":"Add Windows support (Winsock AF_BTH RFCOMM), stacked on the Linux port"},{"id":"c:claude-meta-trunk-normalization-2y198w","branch":"claude/meta-trunk-normalization-2y198w","title":"A change in p12","agent":"claude-opus","who":["Claude Opus 4.8"],"repos":[["p12",3,4],["p16",3,3],["p31",6,1]],"last":"2026-07-05T22:03Z","first":"2026-07-05T07:38Z","commits":8,"sub":"fix: bump AGP 8.7.3 → 8.9.1 to match the hyle-design-system includeBuild"},{"id":"c:claude-gear-vr-android-compat-djqjx","branch":"claude/gear-vr-android-compat-DJQjX","title":"A change in p29","agent":"claude-other","who":["Claude"],"repos":[["p29",1,30]],"last":"2026-06-24T00:02Z","first":"2026-06-06T18:53Z","commits":30,"sub":"Document RedMagic DP-hold limitation (phone-side, likely power); Phase 1 solid"}],"merged":[{"p":"p36","pr":28,"title":"A change in p36","date":"2026-09-29T01:37Z","agent":"you"},{"p":"p15","pr":3,"title":"A change in p15","date":"2026-09-25T22:06Z","agent":"you"},{"p":"p15","pr":2,"title":"A change in p15","date":"2026-09-25T05:18Z","agent":"you"},{"p":"p15","pr":1,"title":"A change in p15","date":"2026-09-25T04:39Z","agent":"you"},{"p":"p9","pr":13,"title":"A change in p9","date":"2026-09-24T05:41Z","agent":"you"},{"p":"p22","pr":19,"title":"A change in p22","date":"2026-09-18T14:33Z","agent":"claude-fable"},{"p":"p22","pr":18,"title":"A change in p22","date":"2026-09-18T14:19Z","agent":"claude-other"},{"p":"p22","pr":17,"title":"A change in p22","date":"2026-09-18T00:18Z","agent":"claude-sonnet"},{"p":"p22","pr":11,"title":"A change in p22","date":"2026-09-17T23:49Z","agent":"claude-sonnet"},{"p":"p9","pr":8,"title":"A change in p9","date":"2026-09-15T07:52Z","agent":"you"},{"p":"p22","pr":8,"title":"A change in p22","date":"2026-09-07T03:57Z","agent":"claude-fable"}],"moves":[{"id":"m:claude-multi-platform-porting-plan-nnvjug","branch":"claude/multi-platform-porting-plan-nnvjug","title":"A change in ","agent":"claude-sonnet","agents":["claude-sonnet","claude-fable"],"ps":["alloy","artstudio","asoc","asom","assay","bocal","bos","crocodyl","csapp","ebbflow","edge","fonebrew","fotoz","fylz","gearvr","hafx","hyle","hyledeco","mw75","nooz","orrery","runout","shared","twa","typewright"],"n":30,"last":"2026-10-06T17:40Z","first":"2026-10-06T17:21Z","sub":"Port CI fix: setup-android v4 with packages pinned to platform-tools","prs":25,"trunk":false,"kind":"docs"},{"id":"m:codex-alloy-phone-first-mvp","branch":"codex/alloy-phone-first-mvp","title":"A change in ","agent":"codex","agents":["codex"],"ps":["alloy"],"n":58,"last":"2026-10-02T18:36Z","first":"2026-09-30T00:13Z","sub":"Run native G3 evidence script with Bash","prs":0,"trunk":false,"kind":"build"},{"id":"m:codex-evidence-schema-v1","branch":"codex/evidence-schema-v1","title":"A change in ","agent":"codex","agents":["codex"],"ps":["shared"],"n":1,"last":"2026-10-01T20:25Z","first":"2026-10-01T20:25Z","sub":"merge published evidence schema into local transport","prs":0,"trunk":false,"kind":"release"},{"id":"m:claude-asom-v1-build-brief-vw83oh","branch":"claude/asom-v1-build-brief-vw83oh","title":"A change in ","agent":"claude-sonnet","agents":["claude-sonnet","named","claude-other","claude-fable"],"ps":["asom"],"n":47,"last":"2026-09-30T17:30Z","first":"2026-09-30T03:12Z","sub":"Lab: retry a conformance request whose response head was lost to a reset socket, on a fresh server","prs":1,"trunk":false,"kind":"build"},{"id":"m:claude-fylz-fotoz-complete-y60pfw","branch":"claude/fylz-fotoz-complete-y60pfw","title":"A change in ","agent":"claude-sonnet","agents":["claude-sonnet"],"ps":["fylz","runout"],"n":6,"last":"2026-09-30T05:10Z","first":"2026-09-30T01:33Z","sub":"Fix CI: exclude fylz-ffi-qt from the core workspace","prs":2,"trunk":false,"kind":"design"},{"id":"m:claude-fotoz-p1-foundation","branch":"claude/fotoz-p1-foundation","title":"A change in ","agent":"claude-sonnet","agents":["claude-sonnet"],"ps":["fotoz"],"n":3,"last":"2026-09-30T03:58Z","first":"2026-09-30T01:15Z","sub":"WP8.1: :ut:bridge -- Kotlin/Native C API over the core (libfotozcore.so)","prs":1,"trunk":false,"kind":"design"},{"id":"m:main","branch":"main","title":"A change in ","agent":"you","agents":["you"],"ps":["asoc"],"n":1,"last":"2026-09-29T01:37Z","first":"2026-09-29T01:37Z","sub":"Rebuild the homepage as a stepped conveyor (desktop) and auto-advancing reel (mobile) (#28)","prs":0,"trunk":true,"kind":"build"}],"digest_since":"2026-10-04T18:30Z","agent_last":{"claude-opus":"2026-09-25","you":"2026-09-29","claude-other":"2026-09-30","claude-sonnet":"2026-10-06","claude-fable":"2026-10-06","codex":"2026-10-03","named":"2026-09-30"}};
+window.TRACKER_GRAPH = {"scanned_at":"2026-10-06T17:45:18Z","since":"2026-05-01","clusters":[["g1","Group A"],["g2","Group B"],["g3","Group C"],["g4","Group D"],["g5","Group E"],["g6","Group F"],["g7","Group G"],["g8","Group H"]],"projects":[{"id":"p1","name":"Alder","repo":"alder","cluster":"g1","state":"active","vis":"public","src":"scan","branch":"main","branches":23,"files":1427,"commits":339,"last":"2026-10-06","source_files":818,"hours":{"you":[1,1,52,0,2,0,0,0,0,2,1,0,1,0,2,1,1,0,2,0,1,2,2,2],"ag":[14,22,19,16,35,10,5,6,2,1,3,8,12,10,12,10,14,18,4,12,3,13,4,13]},"wdays":{"you":[2,0,8,49,5,4,5],"ag":[37,35,32,24,75,29,34]},"weeks":{"2026-06-29":{"claude":32,"person":1},"2026-07-06":{"claude":9,"person":4},"2026-07-13":{"claude":21,"person":1},"2026-07-20":{"claude":17,"person":1},"2026-07-27":{"claude":54,"person":2},"2026-08-03":{"claude":31,"person":2},"2026-08-10":{"claude":14},"2026-08-17":{"claude":18},"2026-08-24":{"claude":32,"codex":3},"2026-08-31":{"claude":17,"person":2},"2026-09-07":{"person":2},"2026-09-14":{"person":3,"claude":16},"2026-09-21":{"person":55},"2026-10-05":{"claude":2}},"prs":22,"prs_open":8,"prs_merged":9,"langs":{"Kotlin":0.987},"tech":["Jetpack Compose","ML Kit","OkHttp","Room","SQLDelight","llama.cpp","sshj and smbj","stable-diffusion.cpp"],"shared":["mod-1","mod-4","mod-8","mod-11","mod-13"],"agents":{"claude-other":82,"you":73,"claude-fable":70,"claude-sonnet":58,"claude-opus":53,"codex":3}},{"id":"p2","name":"Birch","repo":"birch","cluster":"g1","state":"stalled","vis":"private","src":"notes","commits":22,"last":"2026-09-16","source_files":0,"langs":{"Kotlin":1},"tech":["Jetpack Compose","OkHttp","Room","llama.cpp"],"shared":["mod-4","mod-6","mod-8"],"agents":{},"branch":"main"},{"id":"p3","name":"Cedar","repo":"cedar","cluster":"g1","state":"active","vis":"public","src":"scan","branch":"main","branches":6,"files":1119,"commits":75,"last":"2026-10-06","source_files":706,"hours":{"you":[0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,3,0,1],"ag":[1,2,6,0,0,0,0,0,1,0,0,1,2,5,3,0,0,6,6,1,4,11,17,2]},"wdays":{"you":[3,0,2,0,0,2,0],"ag":[0,9,56,1,0,1,1]},"weeks":{"2026-07-06":{"claude":10},"2026-07-13":{"person":1},"2026-08-24":{"claude":1},"2026-08-31":{"person":3},"2026-09-07":{"person":2,"claude":1},"2026-09-14":{"person":1,"claude":8},"2026-09-28":{"claude":36,"named":11},"2026-10-05":{"claude":1}},"prs":5,"prs_open":3,"prs_merged":0,"langs":{"Kotlin":0.7,"Swift":0.112,"Python":0.072,"Shell":0.068},"tech":["JNA","Jetpack Compose","Ktor","OkHttp","Room","WorkManager"],"shared":[],"agents":{"claude-sonnet":35,"claude-opus":19,"you":7,"named":11,"claude-fable":2,"claude-other":1}},{"id":"p4","name":"Damson","repo":"damson","cluster":"g1","state":"active","vis":"public","src":"scan","branch":"main","branches":8,"files":91,"commits":176,"last":"2026-10-06","source_files":45,"hours":{"you":[0,2,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1],"ag":[58,6,16,7,0,6,0,0,0,0,0,0,0,0,1,0,0,0,0,0,27,15,1,26]},"wdays":{"you":[2,0,4,4,0,2,1],"ag":[64,96,0,1,0,2,0]},"weeks":{"2026-07-27":{"person":1},"2026-08-03":{"claude":7,"codex":150},"2026-08-24":{"claude":2},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-09-14":{"claude":3},"2026-09-21":{"person":8},"2026-10-05":{"claude":1}},"prs":6,"prs_open":5,"prs_merged":1,"langs":{"Kotlin":0.956,"Shell":0.044},"tech":[],"shared":[],"agents":{"codex":150,"you":13,"claude-other":6,"claude-fable":5,"claude-sonnet":1,"claude-opus":1}},{"id":"p5","name":"Elder","repo":"elder","cluster":"g1","state":"active","vis":"public","src":"scan","branch":"main","branches":11,"files":91,"commits":127,"last":"2026-10-06","source_files":70,"hours":{"you":[0,2,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,2,0,1],"ag":[26,12,1,0,0,19,0,0,4,0,0,0,3,0,1,0,0,0,0,0,0,0,11,42]},"wdays":{"you":[3,1,1,0,0,2,1],"ag":[26,49,1,1,0,1,41]},"weeks":{"2026-07-27":{"codex":58,"person":1},"2026-08-03":{"person":2,"claude":9,"codex":45},"2026-08-24":{"claude":2},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-09-14":{"person":1,"claude":4},"2026-10-05":{"claude":1}},"prs":10,"prs_open":3,"prs_merged":3,"langs":{"Kotlin":1},"tech":["Jetpack Compose","OkHttp","Room","WorkManager"],"shared":["mod-4","mod-6"],"agents":{"codex":103,"you":8,"claude-other":8,"claude-fable":5,"claude-opus":2,"claude-sonnet":1}},{"id":"p6","name":"Fig","repo":"fig","cluster":"g1","state":"seeded","vis":"public","src":"scan","branch":"main","branches":3,"files":3,"commits":6,"last":"2026-10-06","source_files":0,"hours":{"you":[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,2,0,1],"ag":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]},"wdays":{"you":[2,0,0,0,0,3,0],"ag":[0,1,0,0,0,0,0]},"weeks":{"2026-07-13":{"person":1},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-10-05":{"claude":1}},"prs":2,"prs_open":1,"prs_merged":1,"langs":{},"tech":[],"shared":["mod-6"],"agents":{"you":5,"claude-sonnet":1}},{"id":"p7","name":"Ginkgo","repo":"ginkgo","cluster":"g1","state":"parked","vis":"private","src":"notes","commits":4,"last":"2026-09-12","source_files":0,"langs":{"Kotlin":1},"tech":[],"shared":[],"agents":{},"branch":"main"},{"id":"p8","name":"Hazel","repo":"hazel","cluster":"g2","state":"active","vis":"public","src":"scan","branch":"main","branches":15,"files":680,"commits":607,"last":"2026-10-06","source_files":376,"hours":{"you":[0,1,7,1,0,0,0,0,0,0,0,0,0,0,0,0,0,7,1,3,0,2,2,1],"ag":[45,18,145,14,15,23,7,10,50,8,10,7,9,2,15,4,2,3,9,6,17,41,68,52]},"wdays":{"you":[3,1,6,2,4,2,7],"ag":[131,212,51,22,51,24,89]},"weeks":{"2026-07-27":{"codex":115,"bot":2,"person":7},"2026-08-03":{"claude":29,"person":3,"codex":251},"2026-08-10":{"claude":10},"2026-08-17":{"claude":36},"2026-08-24":{"claude":3,"person":2},"2026-08-31":{"claude":12,"person":2},"2026-09-07":{"person":2,"claude":4},"2026-09-14":{"claude":14},"2026-09-21":{"claude":99,"person":9},"2026-09-28":{"claude":5},"2026-10-05":{"claude":2}},"prs":18,"prs_open":7,"prs_merged":4,"langs":{"Kotlin":1},"tech":["Coil","Jetpack Compose","ML Kit","Media3","OkHttp","Robolectric","WorkManager","sshj and smbj","zip4j"],"shared":["mod-3","mod-4","mod-8","mod-13"],"agents":{"codex":366,"claude-sonnet":96,"claude-other":39,"claude-fable":49,"claude-opus":30,"you":25}},{"id":"p9","name":"Ilex","repo":"ilex","cluster":"g2","state":"active","vis":"public","src":"scan","branch":"main","branches":43,"files":512,"commits":430,"last":"2026-10-06","source_files":442,"hours":{"you":[0,1,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,1,1,1,4,0,1],"ag":[24,18,18,81,21,45,10,2,2,6,6,5,5,6,11,30,16,8,2,6,16,27,27,26]},"wdays":{"you":[3,2,1,1,1,2,2],"ag":[141,131,61,49,15,17,4]},"weeks":{"2026-07-27":{"codex":50,"person":2},"2026-08-03":{"claude":21,"person":3,"codex":186},"2026-08-10":{"claude":30},"2026-08-17":{"claude":30,"named":7},"2026-08-24":{"claude":6},"2026-08-31":{"claude":8,"person":2},"2026-09-07":{"person":3,"claude":3},"2026-09-14":{"claude":25,"person":1},"2026-09-21":{"claude":48,"person":1},"2026-09-28":{"claude":3},"2026-10-05":{"claude":1}},"prs":15,"prs_open":3,"prs_merged":6,"langs":{"Kotlin":0.991},"tech":["Coil","Jetpack Compose","ML Kit","MapLibre","MediaPipe","OkHttp","Robolectric","Roborazzi","Room"],"shared":["mod-3","mod-4","mod-8","mod-13"],"agents":{"codex":236,"claude-sonnet":76,"claude-other":47,"claude-opus":26,"claude-fable":26,"you":12,"named":7}},{"id":"p10","name":"Juniper","repo":"juniper","cluster":"g2","state":"shipping","vis":"private","src":"notes","commits":46,"last":"2026-09-30","source_files":0,"langs":{"Kotlin":0.55,"JavaScript":0.3,"HTML and CSS":0.15},"tech":["ML Kit","MediaPipe","Play Billing","WebView bridge"],"shared":["mod-1","mod-4","mod-5"],"agents":{},"branch":"main"},{"id":"p11","name":"Katsura","repo":"katsura","cluster":"g2","state":"shipping","vis":"public","src":"scan","branch":"main","branches":6,"files":451,"commits":139,"last":"2026-10-06","source_files":254,"hours":{"you":[1,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,3,2,1],"ag":[7,3,6,0,3,7,8,2,0,3,10,4,17,10,7,6,1,7,9,1,0,3,2,12]},"wdays":{"you":[4,0,0,0,3,4,0],"ag":[7,37,43,5,4,27,5]},"weeks":{"2026-07-06":{"claude":36,"named":29},"2026-07-20":{"named":2,"claude":4,"person":6},"2026-07-27":{"named":8},"2026-08-03":{"named":5},"2026-08-10":{"claude":2},"2026-08-17":{"claude":4},"2026-08-24":{"claude":1},"2026-08-31":{"claude":31,"person":3},"2026-09-07":{"person":2},"2026-09-14":{"claude":4},"2026-10-05":{"claude":2}},"prs":14,"prs_open":2,"prs_merged":9,"langs":{"Kotlin":0.827,"JavaScript":0.142},"tech":["Coil","Jetpack Compose","ONNX Runtime","Playwright","Readability","Robolectric","Room","WorkManager"],"shared":["mod-1"],"agents":{"named":44,"claude-opus":66,"you":11,"claude-sonnet":11,"claude-other":6,"claude-fable":1}},{"id":"p12","name":"Larch","repo":"larch","cluster":"g2","state":"stalled","vis":"public","src":"scan","branch":"main","branches":5,"files":65,"commits":19,"last":"2026-10-06","source_files":38,"hours":{"you":[0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1],"ag":[4,1,0,1,0,0,0,0,0,0,0,0,0,1,0,1,3,1,0,0,0,0,0,2]},"wdays":{"you":[2,0,0,0,0,2,1],"ag":[3,7,1,1,0,0,2]},"weeks":{"2026-06-22":{"claude":2},"2026-06-29":{"claude":9,"person":1},"2026-08-24":{"claude":1},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-09-14":{"claude":1},"2026-10-05":{"claude":1}},"prs":6,"prs_open":3,"prs_merged":2,"langs":{"Kotlin":0.974},"tech":["Jetpack Compose"],"shared":["mod-4"],"agents":{"claude-opus":8,"you":5,"claude-other":5,"claude-sonnet":1}},{"id":"p13","name":"Maple","repo":"maple","cluster":"g2","state":"parked","vis":"public","src":"scan","branch":"main","branches":5,"files":13,"commits":16,"last":"2026-10-06","source_files":8,"hours":{"you":[0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1],"ag":[3,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,3,0,0,1,0]},"wdays":{"you":[2,0,0,0,0,2,1],"ag":[6,1,0,1,0,0,3]},"weeks":{"2026-06-15":{"claude":4},"2026-06-29":{"person":1,"claude":1},"2026-07-20":{"claude":5},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-10-05":{"claude":1}},"prs":5,"prs_open":2,"prs_merged":2,"langs":{"Shell":1},"tech":[],"shared":[],"agents":{"claude-other":6,"you":5,"claude-opus":4,"claude-sonnet":1}},{"id":"p14","name":"Nutmeg","repo":"nutmeg","cluster":"g3","state":"active","vis":"public","src":"scan","branch":"main","branches":12,"files":52722,"commits":274,"last":"2026-10-06","source_files":28900,"hours":{"you":[42,1,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,2],"ag":[13,4,27,9,0,14,24,19,10,8,0,1,0,0,5,7,20,9,2,11,1,17,16,0]},"wdays":{"you":[44,2,0,0,0,2,9],"ag":[47,81,37,29,13,10,0]},"weeks":{"2026-08-17":{"person":51},"2026-08-24":{"codex":1,"person":2},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-09-21":{"codex":157},"2026-09-28":{"codex":58},"2026-10-05":{"claude":1}},"prs":8,"prs_open":6,"prs_merged":1,"langs":{"C and C++":0.994},"tech":["OrcaSlicer"],"shared":[],"agents":{"codex":216,"you":57,"claude-sonnet":1}},{"id":"p15","name":"Olive","repo":"olive","cluster":"g3","state":"active","vis":"public","src":"scan","branch":"main","branches":3,"files":727,"commits":69,"last":"2026-10-06","source_files":581,"hours":{"you":[0,1,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0],"ag":[4,8,5,3,1,1,0,0,0,0,7,2,2,3,1,2,2,2,3,4,4,3,6,2]},"wdays":{"you":[0,0,1,0,2,1,0],"ag":[0,1,1,35,21,7,0]},"weeks":{"2026-09-21":{"person":4,"claude":64},"2026-10-05":{"claude":1}},"prs":4,"prs_open":1,"prs_merged":3,"langs":{"Kotlin":0.976},"tech":["Compose Multiplatform","Skiko","fontTools"],"shared":["mod-9"],"agents":{"claude-sonnet":55,"claude-opus":9,"you":4,"claude-fable":1}},{"id":"p16","name":"Pine","repo":"pine","cluster":"g3","state":"active","vis":"public","src":"scan","branch":"main","branches":7,"files":113,"commits":48,"last":"2026-10-06","source_files":86,"hours":{"you":[0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0],"ag":[4,4,3,3,3,2,2,0,1,0,1,2,0,5,0,2,2,6,2,0,0,0,1,1]},"wdays":{"you":[2,0,0,0,0,1,1],"ag":[5,10,20,5,0,1,3]},"weeks":{"2026-06-22":{"claude":24},"2026-06-29":{"claude":4,"person":1},"2026-07-06":{"claude":12},"2026-07-27":{"claude":2},"2026-08-24":{"claude":1},"2026-08-31":{"person":2},"2026-09-07":{"person":1},"2026-10-05":{"claude":1}},"prs":8,"prs_open":5,"prs_merged":2,"langs":{"Kotlin":1},"tech":[],"shared":["mod-4"],"agents":{"claude-opus":20,"claude-sonnet":20,"you":4,"claude-other":4}},{"id":"p17","name":"Quince","repo":"quince","cluster":"g3","state":"seeded","vis":"private","src":"notes","commits":6,"last":"2026-09-12","source_files":0,"langs":{"TypeScript":1},"tech":["Figma Plugin API"],"shared":["mod-8","mod-14"],"agents":{},"branch":"main"},{"id":"p18","name":"Rowan","repo":"rowan","cluster":"g4","state":"parked","vis":"private","src":"notes","commits":6,"last":"2026-09-16","source_files":0,"langs":{"Kotlin":1},"tech":[],"shared":["mod-7","mod-12"],"agents":{},"branch":"main"},{"id":"p19","name":"Sorbus","repo":"sorbus","cluster":"g4","state":"active","vis":"public","src":"scan","branch":"main","branches":6,"files":62,"commits":21,"last":"2026-10-06","source_files":25,"hours":{"you":[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,3,0,1],"ag":[1,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,2,0,1,3,4,1]},"wdays":{"you":[2,1,1,0,0,2,0],"ag":[3,2,6,1,0,0,3]},"weeks":{"2026-05-18":{"claude":2},"2026-05-25":{"claude":2},"2026-06-01":{"claude":5,"person":1},"2026-07-06":{"claude":1},"2026-08-24":{"claude":1},"2026-08-31":{"claude":1,"person":3,"codex":1},"2026-09-07":{"person":2},"2026-09-14":{"claude":1},"2026-10-05":{"claude":1}},"prs":4,"prs_open":2,"prs_merged":2,"langs":{"Kotlin":1},"tech":["Jetpack Compose","Room"],"shared":["mod-2","mod-7","mod-12"],"agents":{"claude-other":10,"you":6,"claude-opus":3,"claude-sonnet":1,"codex":1}},{"id":"p20","name":"Tamarind","repo":"tamarind","cluster":"g4","state":"parked","vis":"public","src":"scan","branch":"main","branches":6,"files":65,"commits":11,"last":"2026-10-06","source_files":34,"hours":{"you":[0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1],"ag":[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,4,1,0]},"wdays":{"you":[2,0,0,0,0,2,1],"ag":[2,1,0,1,0,0,2]},"weeks":{"2026-05-18":{"claude":2},"2026-06-29":{"person":1,"claude":1},"2026-07-06":{"claude":2},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-10-05":{"claude":1}},"prs":5,"prs_open":3,"prs_merged":2,"langs":{"Python":0.882,"HTML and CSS":0.118},"tech":["Lab Streaming Layer","bleak"],"shared":[],"agents":{"you":5,"claude-opus":3,"claude-other":2,"claude-sonnet":1}},{"id":"p21","name":"Umbrella","repo":"umbrella","cluster":"g4","state":"active","vis":"public","src":"scan","branch":"main","branches":20,"files":236,"commits":171,"last":"2026-10-06","source_files":199,"hours":{"you":[0,1,8,17,10,0,0,0,1,2,2,0,0,0,1,1,0,0,0,2,3,2,1,6],"ag":[4,3,3,3,3,13,0,0,4,28,8,5,4,3,0,8,0,4,0,1,0,10,1,0]},"wdays":{"you":[2,3,2,37,4,8,1],"ag":[3,13,31,32,17,7,2]},"weeks":{"2026-06-29":{"person":1,"claude":24},"2026-07-06":{"claude":9},"2026-08-03":{"claude":1},"2026-08-10":{"claude":10,"codex":33},"2026-08-24":{"claude":1},"2026-08-31":{"person":5,"codex":1,"claude":12},"2026-09-07":{"person":14,"claude":10},"2026-09-14":{"claude":3,"person":37,"bot":9},"2026-10-05":{"claude":1}},"prs":13,"prs_open":3,"prs_merged":1,"langs":{"Kotlin":1},"tech":["CameraX","Hilt","Jetpack Compose","MediaPipe","Robolectric","Room","Tink"],"shared":["mod-2","mod-4","mod-7","mod-8"],"agents":{"you":57,"codex":34,"claude-opus":51,"claude-sonnet":11,"claude-fable":8,"claude-other":1}},{"id":"p22","name":"Vine","repo":"vine","cluster":"g4","state":"active","vis":"public","src":"scan","branch":"main","branches":17,"files":424,"commits":214,"last":"2026-10-06","source_files":192,"hours":{"you":[0,1,9,30,9,4,0,0,0,1,0,1,0,0,0,0,0,0,0,1,1,2,0,1],"ag":[9,3,0,5,8,11,0,1,1,16,15,5,0,0,1,15,3,4,24,10,3,0,1,9]},"wdays":{"you":[3,1,4,46,4,2,0],"ag":[24,5,24,3,75,7,6]},"weeks":{"2026-08-10":{"claude":9,"person":1},"2026-08-17":{"claude":9},"2026-08-24":{"claude":6,"bot":2,"codex":22,"person":1},"2026-08-31":{"claude":35,"person":5,"codex":1},"2026-09-07":{"person":3,"claude":16},"2026-09-14":{"person":50,"bot":7,"claude":45},"2026-09-21":{"bot":1},"2026-10-05":{"claude":1}},"prs":20,"prs_open":6,"prs_merged":9,"langs":{"TypeScript":0.443,"JavaScript":0.297,"HTML and CSS":0.089,"Kotlin":0.073,"Shell":0.068},"tech":["Cloudflare Workers","Drizzle","Jetpack Compose","Next.js","Playwright","React","Tailwind","Three.js","Vite"],"shared":["mod-10"],"agents":{"you":60,"claude-other":53,"claude-sonnet":35,"claude-fable":32,"codex":23,"claude-opus":1}},{"id":"p23","name":"Walnut","repo":"walnut","cluster":"g5","state":"shipping","vis":"private","src":"notes","commits":34,"last":"2026-09-28","source_files":0,"langs":{"Kotlin":0.5,"JavaScript":0.4,"Rust":0.1},"tech":["Canvas and WebGL","Play Billing","Tauri"],"shared":["mod-4"],"agents":{},"branch":"main"},{"id":"p24","name":"Yew","repo":"yew","cluster":"g5","state":"active","vis":"private","src":"notes","commits":30,"last":"2026-09-29","source_files":0,"langs":{"JavaScript":0.7,"GLSL":0.2,"HTML and CSS":0.1},"tech":["Canvas and WebGL"],"shared":[],"agents":{},"branch":"main"},{"id":"p25","name":"Zelkova","repo":"zelkova","cluster":"g5","state":"active","vis":"private","src":"notes","commits":14,"last":"2026-09-16","source_files":0,"langs":{},"tech":[],"shared":[],"agents":{},"branch":"main"},{"id":"p26","name":"Aspen","repo":"aspen","cluster":"g5","state":"active","vis":"private","src":"notes","commits":10,"last":"2026-09-12","source_files":0,"langs":{"Monkey C":0.4,"JavaScript":0.35,"Python":0.15,"HTML and CSS":0.1},"tech":["Canvas and WebGL","Connect IQ","Wear OS WFF"],"shared":[],"agents":{},"branch":"main"},{"id":"p27","name":"Beech","repo":"beech","cluster":"g5","state":"seeded","vis":"public","src":"scan","branch":"main","branches":6,"files":25,"commits":30,"last":"2026-10-06","source_files":17,"hours":{"you":[0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1],"ag":[4,0,2,0,2,0,2,0,2,0,0,1,1,0,0,0,0,1,1,0,6,1,0,2]},"wdays":{"you":[2,0,0,0,0,2,1],"ag":[2,6,6,2,0,7,2]},"weeks":{"2026-06-22":{"claude":16},"2026-06-29":{"person":1,"claude":5},"2026-08-24":{"claude":2},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-09-28":{"claude":1},"2026-10-05":{"claude":1}},"prs":6,"prs_open":3,"prs_merged":2,"langs":{"JavaScript":0.882,"HTML and CSS":0.059,"Python":0.059},"tech":["Capacitor"],"shared":[],"agents":{"claude-sonnet":18,"you":5,"claude-opus":6,"claude-other":1}},{"id":"p28","name":"Cypress","repo":"cypress","cluster":"g5","state":"active","vis":"private","src":"notes","commits":40,"last":"2026-10-01","source_files":0,"langs":{"JavaScript":0.8,"HTML and CSS":0.2},"tech":["AntV G6","Canvas and WebGL"],"shared":[],"agents":{},"branch":"main"},{"id":"p29","name":"Alder 2","repo":"alder-2","cluster":"g5","state":"parked","vis":"public","src":"scan","branch":"main","branches":3,"files":30,"commits":32,"last":"2026-10-06","source_files":10,"hours":{"you":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ag":[2,0,1,1,1,2,0,0,0,0,0,0,0,0,0,1,5,5,3,3,0,0,3,4]},"wdays":{"you":[0,0,0,0,0,0,1],"ag":[17,6,4,0,0,0,4]},"weeks":{"2026-06-01":{"claude":2,"person":1},"2026-06-15":{"claude":3},"2026-06-22":{"claude":25},"2026-10-05":{"claude":1}},"prs":2,"prs_open":2,"prs_merged":0,"langs":{"Shell":0.5,"Java":0.4,"Python":0.1},"tech":[],"shared":[],"agents":{"claude-other":30,"claude-sonnet":1,"you":1}},{"id":"p30","name":"Birch 2","repo":"birch-2","cluster":"g6","state":"active","vis":"private","src":"notes","commits":3,"last":"2026-05-23","source_files":0,"langs":{"JavaScript":0.6,"Python":0.4},"tech":["D3"],"shared":[],"agents":{},"branch":"main"},{"id":"p31","name":"Cedar 2","repo":"cedar-2","cluster":"g7","state":"active","vis":"public","src":"scan","branch":"main","branches":17,"files":3120,"commits":98,"last":"2026-10-06","source_files":114,"hours":{"you":[0,1,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,2,1,1],"ag":[4,3,6,11,10,4,3,1,2,2,0,0,3,3,6,7,0,3,4,3,1,7,3,4]},"wdays":{"you":[2,0,1,1,2,2,0],"ag":[11,7,16,9,13,19,15]},"weeks":{"2026-06-29":{"claude":27,"codex":4},"2026-07-06":{"claude":3},"2026-07-13":{"claude":2},"2026-07-20":{"claude":14,"codex":2},"2026-07-27":{"claude":9,"person":1,"codex":1},"2026-08-03":{"claude":7,"person":1},"2026-08-10":{"claude":3,"person":1},"2026-08-17":{"claude":8,"codex":1},"2026-08-24":{"claude":2,"codex":3},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-09-14":{"person":1,"claude":2},"2026-10-05":{"claude":2}},"prs":22,"prs_open":9,"prs_merged":7,"langs":{"TypeScript":0.623,"Kotlin":0.228,"HTML and CSS":0.096},"tech":["Jetpack Compose","Lit","Storybook","Style Dictionary","Vite","iwanthue"],"shared":["mod-9"],"agents":{"claude-opus":47,"claude-fable":14,"claude-other":13,"codex":11,"you":8,"claude-sonnet":5}},{"id":"p32","name":"Damson 2","repo":"damson-2","cluster":"g7","state":"active","vis":"public","src":"scan","branch":"main","branches":4,"files":356,"commits":19,"last":"2026-10-06","source_files":1,"hours":{"you":[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1],"ag":[2,1,0,0,0,3,1,0,0,0,3,3,0,0,1,0,0,0,0,0,0,0,1,0]},"wdays":{"you":[2,0,0,0,0,2,0],"ag":[0,1,2,6,0,4,2]},"weeks":{"2026-07-06":{"claude":13},"2026-08-24":{"claude":1},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-10-05":{"claude":1}},"prs":3,"prs_open":2,"prs_merged":1,"langs":{"HTML and CSS":1},"tech":[],"shared":[],"agents":{"claude-opus":11,"you":4,"claude-other":3,"claude-sonnet":1}},{"id":"p33","name":"Elder 2","repo":"elder-2","cluster":"g7","state":"active","vis":"public","src":"scan","branch":"main","branches":15,"files":502,"commits":83,"last":"2026-10-06","source_files":118,"hours":{"you":[4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,3,0,1],"ag":[6,2,4,5,4,3,1,1,0,4,1,0,5,3,4,0,8,1,1,3,6,2,3,2]},"wdays":{"you":[6,1,1,0,0,2,4],"ag":[5,17,16,1,2,16,12]},"weeks":{"2026-07-27":{"person":5},"2026-08-03":{"claude":12,"person":1},"2026-08-10":{"claude":7},"2026-08-17":{"claude":17,"person":3},"2026-08-24":{"claude":6,"named":1},"2026-08-31":{"claude":4,"person":3,"codex":2},"2026-09-07":{"person":2},"2026-09-14":{"claude":10},"2026-09-21":{"codex":7},"2026-09-28":{"codex":1},"2026-10-05":{"claude":2}},"prs":14,"prs_open":8,"prs_merged":2,"langs":{"Kotlin":0.941,"Python":0.042},"tech":["Jetpack Compose"],"shared":[],"agents":{"claude-other":21,"claude-fable":21,"you":14,"codex":10,"claude-opus":12,"claude-sonnet":4,"named":1}},{"id":"p34","name":"Fig 2","repo":"fig-2","cluster":"g7","state":"seeded","vis":"public","src":"scan","branch":"main","branches":4,"files":26,"commits":9,"last":"2026-10-06","source_files":1,"hours":{"you":[0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1],"ag":[0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0]},"wdays":{"you":[2,0,0,1,0,2,0],"ag":[0,1,0,3,0,0,0]},"weeks":{"2026-06-29":{"person":1,"claude":3},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-10-05":{"claude":1}},"prs":3,"prs_open":1,"prs_merged":2,"langs":{"Python":1},"tech":["Trusted Web Activity"],"shared":[],"agents":{"you":5,"claude-opus":3,"claude-sonnet":1}},{"id":"p35","name":"Ginkgo 2","repo":"ginkgo-2","cluster":"g7","state":"active","vis":"private","src":"notes","commits":12,"last":"2026-10-06","source_files":0,"langs":{"Shell":1},"tech":["GitHub Actions"],"shared":[],"agents":{},"branch":"main"},{"id":"p36","name":"Hazel 2","repo":"hazel-2","cluster":"g8","state":"shipping","vis":"public","src":"scan","branch":"main","branches":28,"files":141,"commits":68,"last":"2026-10-06","source_files":94,"hours":{"you":[3,3,3,1,2,0,0,1,2,0,0,0,0,0,3,0,0,1,0,1,1,3,3,2],"ag":[6,4,5,1,2,0,1,0,1,0,0,0,0,1,3,0,0,1,0,3,1,3,6,1]},"wdays":{"you":[9,4,3,3,6,4,0],"ag":[10,9,4,2,5,3,6]},"weeks":{"2026-07-20":{"person":14,"claude":10},"2026-07-27":{"claude":13,"person":5},"2026-08-03":{"person":1,"claude":1},"2026-08-17":{"claude":3,"person":4,"named":2},"2026-08-31":{"person":2},"2026-09-07":{"person":2},"2026-09-14":{"claude":4},"2026-09-21":{"claude":5},"2026-09-28":{"person":1},"2026-10-05":{"claude":1}},"prs":29,"prs_open":5,"prs_merged":21,"langs":{"JavaScript":0.851,"HTML and CSS":0.128},"tech":["Astro","Readability","Vercel"],"shared":[],"agents":{"you":29,"claude-other":17,"claude-fable":7,"claude-sonnet":6,"claude-opus":7,"named":2}},{"id":"p37","name":"Ilex 2","repo":"ilex-2","cluster":"g8","state":"shipping","vis":"private","src":"notes","commits":8,"last":"2026-09-12","source_files":0,"langs":{"JavaScript":0.9,"HTML and CSS":0.1},"tech":["React","Three.js","Vercel","Vite"],"shared":[],"agents":{},"branch":"main"},{"id":"p38","name":"Juniper 2","repo":"juniper-2","cluster":"g8","state":"seeded","vis":"public","src":"scan","branch":"main","branches":3,"files":5,"commits":4,"last":"2026-10-06","source_files":2,"hours":{"you":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ag":[2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]},"wdays":{"you":[0,0,1,0,0,0,0],"ag":[0,1,2,0,0,0,0]},"weeks":{"2026-08-31":{"claude":2,"person":1},"2026-10-05":{"claude":1}},"prs":2,"prs_open":2,"prs_merged":0,"langs":{"HTML and CSS":1},"tech":[],"shared":[],"agents":{"claude-sonnet":2,"claude-fable":1,"you":1}}],"langs":["Kotlin","JavaScript","HTML and CSS","Python","Shell","TypeScript","C and C++","Monkey C","Java","GLSL","Swift","Rust"],"tech":["Jetpack Compose","Room","OkHttp","ML Kit","WorkManager","Canvas and WebGL","Coil","MediaPipe","Vite","llama.cpp","sshj and smbj","Play Billing","React","Three.js","Ktor","Media3","MapLibre","ONNX Runtime","OrcaSlicer","fontTools","Lab Streaming Layer","CameraX","Tauri","Connect IQ","Capacitor","AntV G6","D3","Lit","Astro"],"tech_folded":["Cloudflare Workers","Compose Multiplatform","Drizzle","Figma Plugin API","GitHub Actions","Hilt","JNA","Next.js","Playwright","Readability","Robolectric","Roborazzi","SQLDelight","Skiko","Storybook","Style Dictionary","Tailwind","Tink","Trusted Web Activity","Vercel","Wear OS WFF","WebView bridge","bleak","iwanthue","stable-diffusion.cpp","zip4j"],"shared":[{"id":"mod-1","name":"module-1","home":"p3","users":[]},{"id":"mod-2","name":"module-2","home":"p18","users":[]},{"id":"mod-3","name":"module-3","home":"p33","users":[]},{"id":"mod-4","name":"module-4","home":"p33","users":[]},{"id":"mod-5","name":"module-5","home":"p33","users":[]},{"id":"mod-6","name":"module-6","home":"p4","users":[]},{"id":"mod-7","name":"module-7","home":"p33","users":[]},{"id":"mod-8","name":"module-8","home":"p31","users":[]},{"id":"mod-9","name":"module-9","home":"p32","users":[]},{"id":"mod-10","name":"module-10","home":"p33","users":[]},{"id":"mod-11","name":"module-11","home":"p11","users":[]},{"id":"mod-12","name":"module-12","home":"p20","users":[]},{"id":"mod-13","name":"module-13","home":"p33","users":[]},{"id":"mod-14","name":"module-14","home":"p34","users":[]}],"agents":[{"id":"you","name":"You","kind":"person","commits":424},{"id":"claude-sonnet","name":"Claude Sonnet","kind":"cloud","commits":443},{"id":"claude-opus","name":"Claude Opus","kind":"cloud","commits":382},{"id":"claude-fable","name":"Claude Fable","kind":"cloud","commits":242},{"id":"claude-other","name":"Claude, model not recorded","kind":"cloud","commits":355},{"id":"codex","name":"Codex","kind":"cloud","commits":1153},{"id":"named","name":"Named build agents","kind":"cloud","commits":65}],"lanes":[["build","Build"],["docs","Plans and docs"],["ci","CI and tooling"],["test","Test and evidence"],["fix","Fix"],["design","Design"],["release","Release"]],"lane_share":{"p1":{"ci":0.125,"docs":0.176,"build":0.521,"fix":0.095,"design":0.054},"p2":{"docs":0.054,"test":0.284,"ci":0.189,"build":0.392},"p3":{"docs":0.119,"test":0.205,"build":0.409,"ci":0.131,"design":0.074},"p4":{"ci":0.165,"build":0.701,"test":0.071},"p5":{"docs":0.167,"build":0.5,"ci":0.333},"p6":{"ci":0.055,"docs":0.106,"build":0.608,"design":0.05,"test":0.096,"fix":0.064},"p7":{"docs":0.047,"build":0.592,"design":0.056,"ci":0.11,"test":0.105,"fix":0.077},"p8":{"ci":0.058,"docs":0.079,"build":0.496,"release":0.058,"test":0.072,"design":0.101,"fix":0.137},"p9":{"docs":0.263,"fix":0.158,"build":0.263,"ci":0.211,"release":0.053,"design":0.053},"p10":{"docs":0.333,"build":0.467,"ci":0.133,"fix":0.067},"p11":{"docs":0.146,"test":0.142,"build":0.588,"ci":0.04,"release":0.051},"p12":{"docs":0.072,"build":0.623,"fix":0.043,"design":0.101,"ci":0.072,"test":0.087},"p13":{"docs":0.125,"build":0.458,"ci":0.104,"test":0.083,"design":0.167,"fix":0.042},"p14":{"docs":0.316,"fix":0.053,"build":0.368,"ci":0.211,"release":0.053},"p15":{"docs":0.182,"build":0.545,"ci":0.182,"fix":0.091},"p16":{"docs":0.099,"ci":0.149,"fix":0.224,"test":0.075,"build":0.398,"design":0.05},"p17":{"docs":0.103,"test":0.113,"build":0.49,"design":0.067,"fix":0.124,"ci":0.072},"p18":{"docs":0.233,"design":0.133,"build":0.167,"ci":0.133,"release":0.1,"fix":0.2},"p19":{"docs":0.219,"build":0.5,"test":0.062,"fix":0.188},"p20":{"ci":0.095,"docs":0.074,"design":0.2,"build":0.411,"fix":0.211},"p21":{"docs":0.105,"build":0.421,"ci":0.105,"design":0.158,"fix":0.211},"p22":{"ci":0.187,"docs":0.08,"fix":0.187,"build":0.373,"design":0.067,"test":0.093},"p23":{"docs":0.111,"build":0.556,"ci":0.333},"p24":{"build":0.721,"fix":0.191,"design":0.044},"p25":{"docs":0.25,"test":0.25,"build":0.5}},"days":[["2026-06-17",0,0,0,0],["2026-06-18",0,0,0,0],["2026-06-19",0,0,0,0],["2026-06-20",0,0,0,0],["2026-06-21",0,7,0,0],["2026-06-22",0,22,0,0],["2026-06-23",0,22,0,0],["2026-06-24",0,7,0,0],["2026-06-25",0,4,0,0],["2026-06-26",0,0,0,0],["2026-06-27",0,8,0,0],["2026-06-28",0,4,0,0],["2026-06-29",0,4,0,0],["2026-06-30",0,45,0,0],["2026-07-01",0,9,0,0],["2026-07-02",1,10,0,0],["2026-07-03",0,9,0,0],["2026-07-04",0,15,0,0],["2026-07-05",7,14,4,0],["2026-07-06",0,8,0,0],["2026-07-07",0,13,0,2],["2026-07-08",0,33,0,11],["2026-07-09",0,6,0,1],["2026-07-10",0,5,0,3],["2026-07-11",1,20,0,11],["2026-07-12",3,10,0,1],["2026-07-13",0,0,0,0],["2026-07-14",0,0,0,0],["2026-07-15",2,0,0,0],["2026-07-16",0,3,0,0],["2026-07-17",0,7,0,0],["2026-07-18",1,2,0,0],["2026-07-19",0,11,0,0],["2026-07-20",0,0,0,0],["2026-07-21",0,0,0,0],["2026-07-22",1,2,0,0],["2026-07-23",3,5,1,0],["2026-07-24",6,16,1,0],["2026-07-25",4,8,0,0],["2026-07-26",0,17,0,2],["2026-07-27",8,29,0,3],["2026-07-28",3,5,0,1],["2026-07-29",1,8,0,4],["2026-07-30",2,24,1,0],["2026-07-31",0,3,0,0],["2026-08-01",1,7,0,0],["2026-08-02",12,4,185,0],["2026-08-03",4,30,625,1],["2026-08-04",3,32,45,0],["2026-08-05",4,9,0,4],["2026-08-06",0,4,0,0],["2026-08-07",2,23,0,0],["2026-08-08",0,5,0,0],["2026-08-09",1,15,0,0],["2026-08-10",3,0,0,0],["2026-08-11",0,15,0,0],["2026-08-12",1,18,5,0],["2026-08-13",0,15,28,0],["2026-08-14",1,21,0,0],["2026-08-15",0,16,0,0],["2026-08-16",0,0,0,0],["2026-08-17",0,6,1,0],["2026-08-18",0,26,0,7],["2026-08-19",0,2,0,0],["2026-08-20",0,19,0,0],["2026-08-21",4,31,0,2],["2026-08-22",0,16,0,0],["2026-08-23",12,25,0,0],["2026-08-24",42,0,0,0],["2026-08-25",3,0,0,0],["2026-08-26",0,3,0,0],["2026-08-27",0,6,0,0],["2026-08-28",2,26,27,0],["2026-08-29",0,15,2,1],["2026-08-30",0,18,0,0],["2026-08-31",46,10,1,0],["2026-09-01",5,50,4,0],["2026-09-02",4,29,0,0],["2026-09-03",0,0,0,0],["2026-09-04",0,1,0,0],["2026-09-05",0,3,0,0],["2026-09-06",0,29,0,0],["2026-09-07",1,23,0,0],["2026-09-08",0,0,0,0],["2026-09-09",0,10,0,0],["2026-09-10",3,0,0,0],["2026-09-11",4,1,0,0],["2026-09-12",49,0,0,0],["2026-09-13",0,0,0,0],["2026-09-14",0,0,0,0],["2026-09-15",1,49,0,0],["2026-09-16",6,39,0,0],["2026-09-17",82,11,0,0],["2026-09-18",5,37,0,0],["2026-09-19",0,0,0,0],["2026-09-20",0,4,0,0],["2026-09-21",0,5,77,0],["2026-09-22",0,1,76,0],["2026-09-23",16,50,11,0],["2026-09-24",53,85,0,0],["2026-09-25",7,66,0,0],["2026-09-26",1,9,0,0],["2026-09-27",0,0,0,0],["2026-09-28",0,0,0,0],["2026-09-29",1,0,0,0],["2026-09-30",0,45,8,11],["2026-10-01",0,0,28,0],["2026-10-02",0,0,21,0],["2026-10-03",0,0,2,0],["2026-10-04",0,0,0,0],["2026-10-05",0,0,0,0],["2026-10-06",0,30,0,0]],"work_hours":{"2026-07-05":0.6,"2026-07-11":0.5,"2026-07-12":1.5,"2026-07-15":1,"2026-07-24":4.4,"2026-07-30":0.6,"2026-08-01":0.5,"2026-08-07":1,"2026-08-09":0.5,"2026-08-31":0.9,"2026-09-12":2.2,"2026-09-16":0.5,"2026-09-17":3.4,"2026-09-23":1.8,"2026-09-24":1.3,"2026-09-25":2.5,"2026-08-02":2.2,"2026-08-04":0.5,"2026-08-10":0.5,"2026-07-18":0.5,"2026-08-05":1,"2026-08-28":0.5,"2026-09-11":0.8,"2026-09-15":0.5,"2026-07-25":0.9,"2026-07-27":5.5,"2026-08-23":1.7,"2026-08-24":1.4,"2026-08-25":0.9,"2026-09-26":0.5,"2026-06-03":0.5,"2026-09-01":1.1,"2026-09-10":1.1,"2026-09-18":2.2,"2026-08-12":0.5,"2026-09-02":1.6,"2026-09-07":0.5,"2026-06-07":0.5,"2026-08-14":0.5,"2026-08-03":0.7,"2026-07-02":0.5,"2026-07-22":0.5,"2026-07-23":1.2,"2026-07-28":1.6,"2026-07-29":0.5,"2026-08-21":1.4,"2026-09-29":0.5},"agent_hours":{"2026-06-30":{"claude":14},"2026-07-01":{"claude":1.5},"2026-07-02":{"claude":2.2},"2026-07-05":{"claude":2.8,"codex":1.1},"2026-07-06":{"claude":1.6},"2026-07-11":{"claude":5.1},"2026-07-12":{"claude":5.9},"2026-07-16":{"claude":0.8},"2026-07-17":{"claude":2},"2026-07-18":{"claude":0.3},"2026-07-19":{"claude":3.3},"2026-07-24":{"claude":5.6,"codex":0.2},"2026-07-25":{"claude":1.9},"2026-07-26":{"claude":6.8},"2026-07-27":{"claude":14.3},"2026-07-28":{"claude":1.2},"2026-07-29":{"claude":2.6},"2026-07-30":{"claude":3.7,"codex":0.2},"2026-07-31":{"claude":0.9},"2026-08-01":{"claude":2.5},"2026-08-04":{"claude":11.3,"codex":1.6},"2026-08-07":{"claude":4.7},"2026-08-08":{"claude":1.2},"2026-08-09":{"claude":5.4},"2026-08-12":{"claude":7.1,"codex":0.6},"2026-08-13":{"claude":4.6,"codex":0.6},"2026-08-18":{"claude":10.9},"2026-08-19":{"claude":0.5},"2026-08-20":{"claude":6.8},"2026-08-21":{"claude":11.2},"2026-08-22":{"claude":4.3},"2026-08-27":{"claude":1},"2026-08-28":{"claude":6.6,"codex":1.7},"2026-08-29":{"claude":4,"codex":0.8},"2026-08-30":{"claude":2.3},"2026-08-31":{"claude":1.4,"codex":0.2},"2026-09-01":{"claude":12.4,"codex":0.8},"2026-09-06":{"claude":5.5},"2026-09-15":{"claude":11.3},"2026-10-06":{"claude":6.5},"2026-07-07":{"claude":5},"2026-07-08":{"claude":9.5},"2026-09-11":{"claude":0.2},"2026-09-30":{"claude":8.6,"codex":1.2},"2026-08-03":{"codex":29.1,"claude":4},"2026-08-06":{"claude":1},"2026-08-02":{"codex":6.8,"claude":1},"2026-08-05":{"claude":6.2},"2026-08-11":{"claude":3.1},"2026-08-14":{"claude":4.1},"2026-08-17":{"claude":1.5,"codex":0.2},"2026-08-23":{"claude":8.5},"2026-09-02":{"claude":3.8},"2026-09-07":{"claude":2.8},"2026-09-16":{"claude":3.4},"2026-09-23":{"claude":23.4,"codex":2.6},"2026-09-24":{"claude":28.6},"2026-09-25":{"claude":14.8},"2026-09-26":{"claude":4.5},"2026-08-15":{"claude":3.1},"2026-07-09":{"claude":1.2},"2026-07-10":{"claude":2},"2026-07-22":{"claude":0.5},"2026-09-04":{"claude":0.2},"2026-06-23":{"claude":7.1},"2026-06-21":{"claude":1.8},"2026-09-21":{"codex":11.6,"claude":2},"2026-09-22":{"codex":11.1,"claude":0.2},"2026-10-01":{"codex":5.1},"2026-10-02":{"codex":2.8},"2026-10-03":{"codex":0.3},"2026-06-22":{"claude":5.6},"2026-06-24":{"claude":2.1},"2026-06-25":{"claude":0.9},"2026-06-27":{"claude":2.1},"2026-06-28":{"claude":1},"2026-06-29":{"claude":1.1},"2026-05-24":{"claude":0.8},"2026-05-25":{"claude":0.3},"2026-06-03":{"claude":1},"2026-07-03":{"claude":3.2},"2026-07-04":{"claude":2.8},"2026-09-09":{"claude":0.6},"2026-09-18":{"claude":3.5},"2026-08-26":{"claude":0.3},"2026-09-17":{"claude":1},"2026-06-06":{"claude":0.5},"2026-07-23":{"claude":1.1,"codex":0.2},"2026-09-05":{"claude":0.5},"2026-09-20":{"claude":2.2}},"hours_ist":[53,27,87,54,28,5,0,2,3,8,6,3,1,2,7,2,2,8,5,15,7,59,11,29],"hours_ag":[243,118,267,161,108,163,66,43,82,76,64,44,64,52,71,93,76,79,72,67,90,160,178,203],"wdays":{"you":[104,16,36,144,31,57,36],"ag":[544,739,414,234,291,182,236]},"recent":[{"t":"2026-10-06T17:40Z","p":"p11","s":"Tidy the settings screen","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:39Z","p":"p5","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:39Z","p":"p31","s":"Rework the print layout","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:38Z","p":"p11","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:38Z","p":"p15","s":"Speed up the backup check","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:38Z","p":"p16","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:38Z","p":"p22","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:37Z","p":"p1","s":"Tidy the settings screen","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:37Z","p":"p27","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:36Z","p":"p3","s":"Speed up the backup check","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:36Z","p":"p31","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:35Z","p":"p8","s":"Split the first-run steps","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:34Z","p":"p6","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:34Z","p":"p12","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:32Z","p":"p1","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:32Z","p":"p33","s":"Rework the print layout","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:30Z","p":"p8","s":"Speed up the backup check","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:30Z","p":"p38","s":"Speed up the backup check","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:29Z","p":"p20","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:29Z","p":"p33","s":"Speed up the backup check","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:28Z","p":"p9","s":"Speed up the backup check","a":"claude-fable","who":"Claude Fable 5.1","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:28Z","p":"p19","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:28Z","p":"p21","s":"Rename the date picker","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:27Z","p":"p29","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:27Z","p":"p32","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:26Z","p":"p13","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:26Z","p":"p14","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:24Z","p":"p4","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:22Z","p":"p36","s":"Speed up the backup check","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-06T17:21Z","p":"p34","s":"Fix the empty state","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/rename-the-date-picker"},{"t":"2026-10-02T18:36Z","p":"p14","s":"Add the list animation","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-02T18:34Z","p":"p14","s":"Document the share sheet","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-02T15:32Z","p":"p14","s":"Test the color tokens","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-02T15:28Z","p":"p14","s":"Smooth the sync queue","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-02T15:27Z","p":"p14","s":"Trim the export step","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-02T15:25Z","p":"p14","s":"Move the error message","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-02T15:22Z","p":"p14","s":"Tidy the settings screen","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-02T15:20Z","p":"p14","s":"Speed up the backup check","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-02T15:17Z","p":"p14","s":"Rework the print layout","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-02T08:43Z","p":"p14","s":"Split the first-run steps","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-02T08:37Z","p":"p14","s":"Rename the date picker","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-02T08:30Z","p":"p14","s":"Fix the empty state","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-02T08:26Z","p":"p14","s":"Add the list animation","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-02T08:05Z","p":"p14","s":"Document the share sheet","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-02T08:02Z","p":"p14","s":"Test the color tokens","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-01T21:15Z","p":"p14","s":"Smooth the sync queue","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-01T20:58Z","p":"p14","s":"Trim the export step","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-01T20:54Z","p":"p14","s":"Move the error message","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-01T20:40Z","p":"p14","s":"Tidy the settings screen","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-01T20:35Z","p":"p14","s":"Speed up the backup check","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-01T20:26Z","p":"p14","s":"Rework the print layout","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-01T20:25Z","p":"p33","s":"Split the first-run steps","a":"codex","who":"Codex (by branch)","ref":"codex/add-the-list-animation"},{"t":"2026-10-01T20:24Z","p":"p14","s":"Rename the date picker","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-01T11:52Z","p":"p14","s":"Fix the empty state","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-10-01T11:41Z","p":"p14","s":"Add the list animation","a":"codex","who":"Codex (by branch)","ref":"codex/fix-the-empty-state"},{"t":"2026-09-30T17:30Z","p":"p3","s":"Document the share sheet","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/document-the-share-sheet"},{"t":"2026-09-30T17:17Z","p":"p3","s":"Test the color tokens","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/document-the-share-sheet"},{"t":"2026-09-30T17:07Z","p":"p3","s":"Smooth the sync queue","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/document-the-share-sheet"},{"t":"2026-09-30T17:06Z","p":"p3","s":"Trim the export step","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/document-the-share-sheet"},{"t":"2026-09-30T17:06Z","p":"p3","s":"Move the error message","a":"claude-sonnet","who":"Claude Sonnet 5.5","ref":"claude/document-the-share-sheet"}],"totals":{"repos_scanned":27,"projects":38,"commits":3085,"by_agent":{"claude-other":355,"you":424,"claude-fable":242,"claude-sonnet":443,"claude-opus":382,"codex":1153,"named":65},"by_model":{"Claude Sonnet 5":368,"Claude":347,"Claude Opus 4.8":204,"Claude Opus 5":169,"Claude Fable 5":156,"Claude Fable 5.1":86,"Claude Sonnet 5.5":53,"Claude Sonnet 4.6":22,"Claude Opus 5.5":9,"Claude Haiku 4.5":8},"named":{"build agent 1":46,"build agent 2":7,"build agent 3":6,"build agent 4":5,"build agent 5":1},"branches":276,"source_files":33131,"prs":246,"prs_open":95,"prs_merged":92,"pr_age":{"quarter":39,"week":29,"month":21,"older":6},"kinds":{"ci":296,"docs":321,"build":1621,"fix":269,"design":178,"test":282,"release":67}},"changes":[{"id":"c:claude-rename-the-date-picker","branch":"claude/rename-the-date-picker","title":"A change in p14","agent":"claude-sonnet","who":["Claude Fable 5.1","Claude Sonnet 5.5"],"repos":[["p14",8,1],["p38",2,1],["p36",29,1],["p3",5,1],["p4",6,1],["p22",20,1],["p12",6,1],["p21",13,1],["p5",13,2],["p19",4,1],["p13",5,1],["p1",22,2],["p9",15,1],["p8",20,2],["p29",2,1],["p16",8,1],["p31",22,2],["p32",3,1],["p20",5,1],["p11",15,2],["p6",2,1],["p27",6,1],["p33",14,2],["p34",3,1],["p15",4,1]],"last":"2026-10-06T17:42Z","first":"2026-10-06T17:21Z","commits":31,"sub":"Tidy the settings screen"},{"id":"c:claude-document-the-share-sheet","branch":"claude/document-the-share-sheet","title":"A change in p3","agent":"claude-sonnet","who":["Claude Sonnet 5.5"],"repos":[["p3",1,0]],"last":"2026-09-30T17:30Z","first":"2026-09-30T17:30Z","commits":0,"sub":"Document the share sheet"},{"id":"c:claude-test-the-color-tokens","branch":"claude/test-the-color-tokens","title":"A change in p8","agent":"claude-sonnet","who":["Claude Sonnet 5"],"repos":[["p8",19,104],["p27",5,1]],"last":"2026-09-30T05:10Z","first":"2026-09-23T10:41Z","commits":105,"sub":"Tidy the settings screen"},{"id":"c:claude-smooth-the-sync-queue","branch":"claude/smooth-the-sync-queue","title":"A change in p9","agent":"claude-sonnet","who":["Claude Sonnet 5"],"repos":[["p9",14,26]],"last":"2026-09-30T03:58Z","first":"2026-09-24T05:44Z","commits":26,"sub":"Speed up the backup check"},{"id":"c:feat-trim-the-export-step","branch":"feat/trim-the-export-step","title":"A change in p1","agent":"you","who":["You"],"repos":[["p1",21,55]],"last":"2026-09-25T17:13Z","first":"2026-09-22T21:06Z","commits":55,"sub":"Rework the print layout"},{"id":"c:feat-move-the-error-message","branch":"feat/move-the-error-message","title":"A change in p8","agent":"you","who":["You"],"repos":[["p8",18,9]],"last":"2026-09-25T17:03Z","first":"2026-09-22T21:06Z","commits":9,"sub":"Split the first-run steps"},{"id":"c:feat-tidy-the-settings-screen","branch":"feat/tidy-the-settings-screen","title":"A change in p4","agent":"you","who":["You"],"repos":[["p4",5,158]],"last":"2026-09-23T20:48Z","first":"2026-08-03T09:33Z","commits":158,"sub":"Rename the date picker"},{"id":"c:work-speed-up-the-backup-check","branch":"work/speed-up-the-backup-check","title":"A change in p22","agent":"bot","who":["dependabot[bot]"],"repos":[["p22",14,1],["p22",15,1],["p22",12,1],["p22",13,1],["p22",16,1]],"last":"2026-09-23T07:24Z","first":"2026-09-17T23:50Z","commits":5,"sub":"Fix the empty state"},{"id":"c:claude-rework-the-print-layout","branch":"claude/rework-the-print-layout","title":"A change in p21","agent":"claude-opus","who":["Claude Opus 5"],"repos":[["p21",10,11]],"last":"2026-09-18T10:28Z","first":"2026-09-09T15:55Z","commits":11,"sub":"Add the list animation"},{"id":"c:feat-split-the-first-run-steps","branch":"feat/split-the-first-run-steps","title":"A change in p21","agent":"you","who":["You"],"repos":[["p21",11,55]],"last":"2026-09-16T22:55Z","first":"2026-09-10T05:06Z","commits":55,"sub":"Document the share sheet"},{"id":"c:claude-rename-the-date-picker-2","branch":"claude/rename-the-date-picker-2","title":"A change in p3","agent":"claude-opus","who":["Claude Opus 5"],"repos":[["p3",3,1],["p12",4,2],["p5",11,1],["p19",1,3],["p1",19,2],["p8",16,1],["p16",6,1],["p32",1,1],["p11",13,1],["p27",3,2]],"last":"2026-09-16T21:52Z","first":"2026-08-29T18:53Z","commits":15,"sub":"Test the color tokens"},{"id":"c:claude-fix-the-empty-state","branch":"claude/fix-the-empty-state","title":"A change in p9","agent":"claude-sonnet","who":["Claude Fable 5","Claude Sonnet 5"],"repos":[["p9",12,25],["p31",19,1]],"last":"2026-09-16T21:47Z","first":"2026-08-20T20:29Z","commits":26,"sub":"Smooth the sync queue"},{"id":"c:claude-add-the-list-animation","branch":"claude/add-the-list-animation","title":"A change in p8","agent":"claude-other","who":["Claude","Claude Sonnet 5"],"repos":[["p8",14,64],["p31",18,1],["p33",10,2]],"last":"2026-09-16T09:40Z","first":"2026-08-09T23:06Z","commits":67,"sub":"Trim the export step"},{"id":"c:claude-document-the-share-sheet-2","branch":"claude/document-the-share-sheet-2","title":"A change in p33","agent":"claude-fable","who":["Claude Fable 5"],"repos":[["p33",13,26]],"last":"2026-09-16T03:54Z","first":"2026-08-08T10:34Z","commits":26,"sub":"Move the error message"},{"id":"c:claude-test-the-color-tokens-2","branch":"claude/test-the-color-tokens-2","title":"A change in p4","agent":"claude-fable","who":["Claude Fable 5"],"repos":[["p4",3,155],["p5",10,5],["p1",17,146],["p31",16,37],["p33",3,8]],"last":"2026-09-15T18:42Z","first":"2026-07-05T19:18Z","commits":351,"sub":"Tidy the settings screen"},{"id":"c:claude-smooth-the-sync-queue-2","branch":"claude/smooth-the-sync-queue-2","title":"A change in p33","agent":"claude-fable","who":["Claude Fable 5.1"],"repos":[["p33",9,8]],"last":"2026-09-06T23:07Z","first":"2026-08-23T10:48Z","commits":8,"sub":"Speed up the backup check"},{"id":"c:claude-trim-the-export-step","branch":"claude/trim-the-export-step","title":"A change in p8","agent":"claude-other","who":["Claude"],"repos":[["p8",15,52]],"last":"2026-09-01T19:11Z","first":"2026-08-09T23:06Z","commits":52,"sub":"Rework the print layout"},{"id":"c:claude-move-the-error-message","branch":"claude/move-the-error-message","title":"A change in p38","agent":"claude-sonnet","who":["Claude Sonnet 5"],"repos":[["p38",1,2]],"last":"2026-09-01T19:11Z","first":"2026-09-01T19:03Z","commits":2,"sub":"Split the first-run steps"},{"id":"c:work-tidy-the-settings-screen","branch":"work/tidy-the-settings-screen","title":"A change in p14","agent":"you","who":["You"],"repos":[["p14",1,17]],"last":"2026-08-24T22:27Z","first":"2026-08-23T16:09Z","commits":17,"sub":"Rename the date picker"},{"id":"c:work-speed-up-the-backup-check-2","branch":"work/speed-up-the-backup-check-2","title":"A change in p14","agent":"you","who":["You"],"repos":[["p14",5,42]],"last":"2026-08-23T19:27Z","first":"2026-08-23T16:09Z","commits":42,"sub":"Fix the empty state"},{"id":"c:work-rework-the-print-layout","branch":"work/rework-the-print-layout","title":"A change in p14","agent":"you","who":["You"],"repos":[["p14",4,42]],"last":"2026-08-23T19:26Z","first":"2026-08-23T16:09Z","commits":42,"sub":"Add the list animation"},{"id":"c:work-split-the-first-run-steps","branch":"work/split-the-first-run-steps","title":"A change in p14","agent":"you","who":["You"],"repos":[["p14",2,32]],"last":"2026-08-23T19:22Z","first":"2026-08-23T16:09Z","commits":32,"sub":"Document the share sheet"},{"id":"c:work-rename-the-date-picker","branch":"work/rename-the-date-picker","title":"A change in p14","agent":"you","who":["You"],"repos":[["p14",6,33]],"last":"2026-08-23T19:20Z","first":"2026-08-23T16:09Z","commits":33,"sub":"Test the color tokens"},{"id":"c:work-fix-the-empty-state","branch":"work/fix-the-empty-state","title":"A change in p36","agent":"claude-sonnet","who":["Claude Sonnet 5"],"repos":[["p36",26,1]],"last":"2026-08-22T20:54Z","first":"2026-08-22T20:54Z","commits":1,"sub":"Smooth the sync queue"},{"id":"c:claude-add-the-list-animation-2","branch":"claude/add-the-list-animation-2","title":"A change in p33","agent":"claude-opus","who":["Claude Opus 4.8"],"repos":[["p33",7,2]],"last":"2026-08-21T23:02Z","first":"2026-08-21T22:52Z","commits":2,"sub":"Trim the export step"},{"id":"c:claude-document-the-share-sheet-2-2","branch":"claude/document-the-share-sheet-2-2","title":"A change in p33","agent":"claude-other","who":["Claude"],"repos":[["p33",5,6]],"last":"2026-08-15T07:28Z","first":"2026-08-08T10:34Z","commits":6,"sub":"Move the error message"},{"id":"c:claude-test-the-color-tokens-2-2","branch":"claude/test-the-color-tokens-2-2","title":"A change in p4","agent":"claude-opus","who":["Claude Opus 5"],"repos":[["p4",2,156],["p1",15,3],["p31",15,1]],"last":"2026-08-06T18:18Z","first":"2026-08-03T09:33Z","commits":160,"sub":"Tidy the settings screen"},{"id":"c:agent-smooth-the-sync-queue","branch":"agent/smooth-the-sync-queue","title":"A change in p4","agent":"codex","who":["Codex (by branch)"],"repos":[["p4",1,150]],"last":"2026-08-03T18:27Z","first":"2026-08-03T09:33Z","commits":150,"sub":"Speed up the backup check"},{"id":"c:claude-trim-the-export-step-2","branch":"claude/trim-the-export-step-2","title":"A change in p36","agent":"claude-opus","who":["Claude Opus 5"],"repos":[["p36",19,6]],"last":"2026-08-02T22:35Z","first":"2026-07-29T08:05Z","commits":6,"sub":"Rework the print layout"},{"id":"c:claude-move-the-error-message-2","branch":"claude/move-the-error-message-2","title":"A change in p33","agent":"you","who":["You"],"repos":[["p33",1,4]],"last":"2026-08-02T19:28Z","first":"2026-08-02T19:16Z","commits":4,"sub":"Split the first-run steps"},{"id":"c:agent-tidy-the-settings-screen","branch":"agent/tidy-the-settings-screen","title":"A change in p8","agent":"codex","who":["Codex (by branch)"],"repos":[["p8",3,20]],"last":"2026-08-02T11:54Z","first":"2026-08-02T11:35Z","commits":20,"sub":"Rename the date picker"},{"id":"c:fix-speed-up-the-backup-check","branch":"fix/speed-up-the-backup-check","title":"A change in p1","agent":"claude-other","who":["Claude"],"repos":[["p1",12,1]],"last":"2026-07-30T16:15Z","first":"2026-07-30T16:15Z","commits":1,"sub":"Fix the empty state"},{"id":"c:claude-rework-the-print-layout-2","branch":"claude/rework-the-print-layout-2","title":"A change in p36","agent":"claude-other","who":["Claude","You"],"repos":[["p36",15,2],["p1",9,48],["p31",10,18]],"last":"2026-07-30T16:14Z","first":"2026-07-05T19:18Z","commits":68,"sub":"Add the list animation"},{"id":"c:claude-split-the-first-run-steps","branch":"claude/split-the-first-run-steps","title":"A change in p16","agent":"claude-sonnet","who":["Claude Sonnet 5"],"repos":[["p16",5,2]],"last":"2026-07-30T11:24Z","first":"2026-07-27T19:26Z","commits":2,"sub":"Document the share sheet"},{"id":"c:work-rename-the-date-picker-2","branch":"work/rename-the-date-picker-2","title":"A change in p36","agent":"claude-other","who":["Claude"],"repos":[["p36",16,1]],"last":"2026-07-27T19:30Z","first":"2026-07-27T19:30Z","commits":1,"sub":"Test the color tokens"},{"id":"c:work-fix-the-empty-state-2","branch":"work/fix-the-empty-state-2","title":"A change in p1","agent":"claude-other","who":["Claude"],"repos":[["p1",10,1]],"last":"2026-07-27T19:27Z","first":"2026-07-27T19:27Z","commits":1,"sub":"Smooth the sync queue"},{"id":"c:claude-add-the-list-animation-2-2","branch":"claude/add-the-list-animation-2-2","title":"A change in p13","agent":"claude-other","who":["Claude"],"repos":[["p13",3,4]],"last":"2026-07-26T20:28Z","first":"2026-07-26T18:30Z","commits":4,"sub":"Trim the export step"},{"id":"c:claude-document-the-share-sheet-2-2-2","branch":"claude/document-the-share-sheet-2-2-2","title":"A change in p31","agent":"claude-other","who":["Claude"],"repos":[["p31",11,1]],"last":"2026-07-25T16:17Z","first":"2026-07-25T16:17Z","commits":1,"sub":"Move the error message"},{"id":"c:claude-test-the-color-tokens-2-2-2","branch":"claude/test-the-color-tokens-2-2-2","title":"A change in p31","agent":"claude-fable","who":["Claude Fable 5"],"repos":[["p31",7,2]],"last":"2026-07-16T12:35Z","first":"2026-07-16T07:32Z","commits":2,"sub":"Tidy the settings screen"},{"id":"c:claude-smooth-the-sync-queue-2-2","branch":"claude/smooth-the-sync-queue-2-2","title":"A change in p16","agent":"claude-sonnet","who":["Claude Sonnet 5"],"repos":[["p16",4,12]],"last":"2026-07-08T13:22Z","first":"2026-07-08T04:46Z","commits":12,"sub":"Speed up the backup check"},{"id":"c:claude-trim-the-export-step-2-2","branch":"claude/trim-the-export-step-2-2","title":"A change in p20","agent":"claude-opus","who":["Claude Opus 4.8"],"repos":[["p20",1,3]],"last":"2026-07-06T15:44Z","first":"2026-05-24T15:33Z","commits":3,"sub":"Rework the print layout"},{"id":"c:claude-move-the-error-message-2-2","branch":"claude/move-the-error-message-2-2","title":"A change in p20","agent":"claude-opus","who":["Claude Opus 4.8"],"repos":[["p20",3,3]],"last":"2026-07-06T15:39Z","first":"2026-05-24T15:33Z","commits":3,"sub":"Split the first-run steps"},{"id":"c:claude-tidy-the-settings-screen","branch":"claude/tidy-the-settings-screen","title":"A change in p12","agent":"claude-opus","who":["Claude Opus 4.8"],"repos":[["p12",3,4],["p16",3,3],["p31",6,1]],"last":"2026-07-05T22:03Z","first":"2026-07-05T07:38Z","commits":8,"sub":"Rename the date picker"},{"id":"c:claude-speed-up-the-backup-check","branch":"claude/speed-up-the-backup-check","title":"A change in p29","agent":"claude-other","who":["Claude"],"repos":[["p29",1,30]],"last":"2026-06-24T00:02Z","first":"2026-06-06T18:53Z","commits":30,"sub":"Fix the empty state"}],"merged":[{"p":"p36","pr":28,"title":"A change in p36","date":"2026-09-29T01:37Z","agent":"you"},{"p":"p15","pr":3,"title":"A change in p15","date":"2026-09-25T22:06Z","agent":"you"},{"p":"p15","pr":2,"title":"A change in p15","date":"2026-09-25T05:18Z","agent":"you"},{"p":"p15","pr":1,"title":"A change in p15","date":"2026-09-25T04:39Z","agent":"you"},{"p":"p9","pr":13,"title":"A change in p9","date":"2026-09-24T05:41Z","agent":"you"},{"p":"p22","pr":19,"title":"A change in p22","date":"2026-09-18T14:33Z","agent":"claude-fable"},{"p":"p22","pr":18,"title":"A change in p22","date":"2026-09-18T14:19Z","agent":"claude-other"},{"p":"p22","pr":17,"title":"A change in p22","date":"2026-09-18T00:18Z","agent":"claude-sonnet"},{"p":"p22","pr":11,"title":"A change in p22","date":"2026-09-17T23:49Z","agent":"claude-sonnet"},{"p":"p9","pr":8,"title":"A change in p9","date":"2026-09-15T07:52Z","agent":"you"},{"p":"p22","pr":8,"title":"A change in p22","date":"2026-09-07T03:57Z","agent":"claude-fable"}],"moves":[{"id":"m:claude-rename-the-date-picker","branch":"claude/rename-the-date-picker","title":"A change in ","agent":"claude-sonnet","agents":["claude-sonnet","claude-fable"],"ps":["p1","p2","p3","p4","p5","p6","p7","p8","p9","p10","p11","p12","p13","p14","p15","p16","p17","p18","p19","p20","p21","p22","p23","p24","p25"],"n":30,"last":"2026-10-06T17:40Z","first":"2026-10-06T17:21Z","sub":"Tidy the settings screen","prs":25,"trunk":false,"kind":"docs"},{"id":"m:codex-fix-the-empty-state","branch":"codex/fix-the-empty-state","title":"A change in ","agent":"codex","agents":["codex"],"ps":["p1"],"n":58,"last":"2026-10-02T18:36Z","first":"2026-09-30T00:13Z","sub":"Add the list animation","prs":0,"trunk":false,"kind":"build"},{"id":"m:codex-add-the-list-animation","branch":"codex/add-the-list-animation","title":"A change in ","agent":"codex","agents":["codex"],"ps":["p23"],"n":1,"last":"2026-10-01T20:25Z","first":"2026-10-01T20:25Z","sub":"Split the first-run steps","prs":0,"trunk":false,"kind":"release"},{"id":"m:claude-document-the-share-sheet","branch":"claude/document-the-share-sheet","title":"A change in ","agent":"claude-sonnet","agents":["claude-sonnet","named","claude-other","claude-fable"],"ps":["p4"],"n":47,"last":"2026-09-30T17:30Z","first":"2026-09-30T03:12Z","sub":"Document the share sheet","prs":1,"trunk":false,"kind":"build"},{"id":"m:claude-test-the-color-tokens","branch":"claude/test-the-color-tokens","title":"A change in ","agent":"claude-sonnet","agents":["claude-sonnet"],"ps":["p14","p22"],"n":6,"last":"2026-09-30T05:10Z","first":"2026-09-30T01:33Z","sub":"Tidy the settings screen","prs":2,"trunk":false,"kind":"design"},{"id":"m:claude-smooth-the-sync-queue","branch":"claude/smooth-the-sync-queue","title":"A change in ","agent":"claude-sonnet","agents":["claude-sonnet"],"ps":["p13"],"n":3,"last":"2026-09-30T03:58Z","first":"2026-09-30T01:15Z","sub":"Speed up the backup check","prs":1,"trunk":false,"kind":"design"},{"id":"m:main","branch":"main","title":"A change in ","agent":"you","agents":["you"],"ps":["p3"],"n":1,"last":"2026-09-29T01:37Z","first":"2026-09-29T01:37Z","sub":"Add the list animation","prs":0,"trunk":true,"kind":"build"}],"digest_since":"2026-10-04T18:30Z","agent_last":{"claude-opus":"2026-09-25","you":"2026-09-29","claude-other":"2026-09-30","claude-sonnet":"2026-10-06","claude-fable":"2026-10-06","codex":"2026-10-03","named":"2026-09-30"}};
 
 // Sample content, derived from a real workspace with every name replaced (scan/sample.js).
 window.TRACKER_SEED = {
@@ -1154,7 +1154,7 @@ window.TRACKER_SEED = {
  ],
  "tasks": [
   {
-   "id": "g-spec",
+   "id": "g-100",
    "kind": "gate",
    "title": "Fix the build for Alder",
    "p": "p1",
@@ -1165,7 +1165,7 @@ window.TRACKER_SEED = {
    "plan": true
   },
   {
-   "id": "g-porting",
+   "id": "g-101",
    "kind": "gate",
    "title": "Review the draft for Elder 2",
    "p": "p33",
@@ -1184,7 +1184,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "g-crash",
+   "id": "g-102",
    "kind": "gate",
    "title": "Ship the beta for Elder 2",
    "p": "p33",
@@ -1200,7 +1200,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "g-privacy",
+   "id": "g-103",
    "kind": "gate",
    "title": "Measure the baseline for Juniper",
    "p": "p10",
@@ -1211,7 +1211,7 @@ window.TRACKER_SEED = {
    "plan": true
   },
   {
-   "id": "g-endorse",
+   "id": "g-104",
    "kind": "gate",
    "title": "Answer the reviewers for Birch 2",
    "p": "p30",
@@ -1222,7 +1222,7 @@ window.TRACKER_SEED = {
    "plan": true
   },
   {
-   "id": "g-a1",
+   "id": "g-105",
    "kind": "gate",
    "title": "Record the demo for Birch 2",
    "p": "p30",
@@ -1233,7 +1233,7 @@ window.TRACKER_SEED = {
    "real": true
   },
   {
-   "id": "g-wear",
+   "id": "g-106",
    "kind": "gate",
    "title": "Carve out the module for Aspen",
    "p": "p26",
@@ -1244,7 +1244,7 @@ window.TRACKER_SEED = {
    "plan": true
   },
   {
-   "id": "g-glyphs",
+   "id": "g-107",
    "kind": "gate",
    "title": "Port the screen for Damson 2",
    "p": "p32",
@@ -1255,7 +1255,7 @@ window.TRACKER_SEED = {
    "real": true
   },
   {
-   "id": "g-refs",
+   "id": "g-108",
    "kind": "gate",
    "title": "Tune the model for Birch 2",
    "p": "p30",
@@ -1265,7 +1265,7 @@ window.TRACKER_SEED = {
    "owner": "you"
   },
   {
-   "id": "g-pay",
+   "id": "g-109",
    "kind": "gate",
    "title": "Write the brief for Birch",
    "p": "p2",
@@ -1275,7 +1275,7 @@ window.TRACKER_SEED = {
    "owner": "you"
   },
   {
-   "id": "g-aarso",
+   "id": "g-110",
    "kind": "gate",
    "title": "Fix the build for Ginkgo",
    "p": "p7",
@@ -1287,7 +1287,7 @@ window.TRACKER_SEED = {
    "real": true
   },
   {
-   "id": "g-mw75",
+   "id": "g-111",
    "kind": "gate",
    "title": "Review the draft for Tamarind",
    "p": "p20",
@@ -1298,7 +1298,7 @@ window.TRACKER_SEED = {
    "real": true
   },
   {
-   "id": "t-ci",
+   "id": "t-112",
    "title": "Ship the beta for Alder",
    "p": "p1",
    "lane": "build",
@@ -1312,18 +1312,18 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "t-merge",
+   "id": "t-113",
    "title": "Measure the baseline for Alder",
    "p": "p1",
    "lane": "build",
    "status": "backlog",
    "agent": "claude-opus",
    "by": [
-    "t-ci"
+    "t-112"
    ]
   },
   {
-   "id": "t-reveal",
+   "id": "t-114",
    "title": "Answer the reviewers for Alder",
    "p": "p1",
    "lane": "publish",
@@ -1332,7 +1332,7 @@ window.TRACKER_SEED = {
    "plan": true
   },
   {
-   "id": "t-fapp",
+   "id": "t-115",
    "title": "Record the demo for Hazel 2",
    "p": "p36",
    "lane": "publish",
@@ -1341,7 +1341,7 @@ window.TRACKER_SEED = {
    "plan": true
   },
   {
-   "id": "t-fdev",
+   "id": "t-116",
    "title": "Carve out the module for Hazel 2",
    "p": "p36",
    "lane": "publish",
@@ -1349,11 +1349,11 @@ window.TRACKER_SEED = {
    "agent": "claude-sonnet",
    "plan": true,
    "by": [
-    "g-spec"
+    "g-100"
    ]
   },
   {
-   "id": "t-asocdev",
+   "id": "t-117",
    "title": "Port the screen for Hazel 2",
    "p": "p36",
    "lane": "publish",
@@ -1362,53 +1362,53 @@ window.TRACKER_SEED = {
    "plan": true
   },
   {
-   "id": "t-smoke",
+   "id": "t-118",
    "title": "Tune the model for Alder",
    "p": "p1",
    "lane": "release",
    "status": "backlog",
    "agent": "you",
    "by": [
-    "t-merge"
+    "t-113"
    ]
   },
   {
-   "id": "t-carve",
+   "id": "t-119",
    "title": "Write the brief for Birch",
    "p": "p2",
    "lane": "build",
    "status": "backlog",
    "agent": "claude-opus",
    "by": [
-    "t-merge"
+    "t-113"
    ],
    "stalled": "9 wk"
   },
   {
-   "id": "t-unlock",
+   "id": "t-120",
    "title": "Fix the build for Birch",
    "p": "p2",
    "lane": "release",
    "status": "backlog",
    "agent": "claude-sonnet",
    "by": [
-    "g-pay",
-    "t-carve"
+    "g-109",
+    "t-119"
    ]
   },
   {
-   "id": "t-inrts",
+   "id": "t-121",
    "title": "Review the draft for Zelkova",
    "p": "p25",
    "lane": "build",
    "status": "backlog",
    "agent": "codex",
    "by": [
-    "t-smoke"
+    "t-118"
    ]
   },
   {
-   "id": "t-fylz-qml",
+   "id": "t-122",
    "title": "Ship the beta for Hazel",
    "p": "p8",
    "lane": "build",
@@ -1417,7 +1417,7 @@ window.TRACKER_SEED = {
    "real": true
   },
   {
-   "id": "t-fotoz-ut",
+   "id": "t-123",
    "title": "Measure the baseline for Ilex",
    "p": "p9",
    "lane": "build",
@@ -1426,7 +1426,7 @@ window.TRACKER_SEED = {
    "real": true
   },
   {
-   "id": "t-alloy",
+   "id": "t-124",
    "title": "Answer the reviewers for Nutmeg",
    "p": "p14",
    "lane": "build",
@@ -1435,7 +1435,7 @@ window.TRACKER_SEED = {
    "real": true
   },
   {
-   "id": "t-asom",
+   "id": "t-125",
    "title": "Record the demo for Cedar",
    "p": "p3",
    "lane": "build",
@@ -1444,22 +1444,22 @@ window.TRACKER_SEED = {
    "real": true
   },
   {
-   "id": "t-devpass",
+   "id": "t-126",
    "title": "Carve out the module for Hazel",
    "p": "p8",
    "lane": "release",
    "status": "backlog",
    "agent": "you",
    "by": [
-    "t-fylz-qml",
-    "t-fotoz-ut"
+    "t-122",
+    "t-123"
    ],
    "also": [
     "p9"
    ]
   },
   {
-   "id": "t-tw-p12",
+   "id": "t-127",
    "title": "Port the screen for Olive",
    "p": "p15",
    "lane": "build",
@@ -1467,29 +1467,29 @@ window.TRACKER_SEED = {
    "agent": "claude-sonnet"
   },
   {
-   "id": "t-ebbflow",
+   "id": "t-128",
    "title": "Tune the model for Sorbus",
    "p": "p19",
    "lane": "build",
    "status": "backlog",
    "agent": "claude-opus",
    "by": [
-    "g-mw75"
+    "g-111"
    ]
   },
   {
-   "id": "t-signal",
+   "id": "t-129",
    "title": "Write the brief for Ginkgo 2",
    "p": "p35",
    "lane": "build",
    "status": "backlog",
    "agent": "claude-sonnet",
    "by": [
-    "g-mw75"
+    "g-111"
    ]
   },
   {
-   "id": "t-eegpath",
+   "id": "t-130",
    "title": "Fix the build for Rowan",
    "p": "p18",
    "lane": "research",
@@ -1499,7 +1499,7 @@ window.TRACKER_SEED = {
    "real": true
   },
   {
-   "id": "t-index",
+   "id": "t-131",
    "title": "Review the draft for Ginkgo 2",
    "p": "p35",
    "lane": "build",
@@ -1507,7 +1507,7 @@ window.TRACKER_SEED = {
    "agent": "claude-opus"
   },
   {
-   "id": "t-projects",
+   "id": "t-132",
    "title": "Ship the beta for Ginkgo 2",
    "p": "p35",
    "lane": "build",
@@ -1515,56 +1515,56 @@ window.TRACKER_SEED = {
    "agent": "claude-sonnet"
   },
   {
-   "id": "t-nudge",
+   "id": "t-133",
    "title": "Measure the baseline for Ginkgo 2",
    "p": "p35",
    "lane": "build",
    "status": "backlog",
    "agent": "claude-sonnet",
    "by": [
-    "t-projects"
+    "t-132"
    ]
   },
   {
-   "id": "t-chakra",
+   "id": "t-134",
    "title": "Answer the reviewers for Birch 2",
    "p": "p30",
    "lane": "research",
    "status": "backlog",
    "agent": "you",
    "by": [
-    "g-a1"
+    "g-105"
    ],
    "slipped": "from August",
    "real": true
   },
   {
-   "id": "t-preprint",
+   "id": "t-135",
    "title": "Record the demo for Birch 2",
    "p": "p30",
    "lane": "research",
    "status": "backlog",
    "agent": "you",
    "by": [
-    "t-chakra",
-    "g-endorse"
+    "t-134",
+    "g-104"
    ],
    "plan": true
   },
   {
-   "id": "t-noema",
+   "id": "t-136",
    "title": "Carve out the module for Birch 2",
    "p": "p30",
    "lane": "publish",
    "status": "backlog",
    "agent": "you",
    "by": [
-    "g-a1"
+    "g-105"
    ],
    "plan": true
   },
   {
-   "id": "t-pudding",
+   "id": "t-137",
    "title": "Port the screen for Birch 2",
    "p": "p30",
    "lane": "publish",
@@ -1573,7 +1573,7 @@ window.TRACKER_SEED = {
    "plan": true
   },
   {
-   "id": "t-oii-prop",
+   "id": "t-138",
    "title": "Tune the model for Birch 2",
    "p": "p30",
    "lane": "research",
@@ -1581,7 +1581,7 @@ window.TRACKER_SEED = {
    "agent": "you"
   },
   {
-   "id": "t-oii-ps",
+   "id": "t-139",
    "title": "Write the brief for Birch 2",
    "p": "p30",
    "lane": "research",
@@ -1589,7 +1589,7 @@ window.TRACKER_SEED = {
    "agent": "you"
   },
   {
-   "id": "t-oii-work",
+   "id": "t-140",
    "title": "Fix the build for Birch 2",
    "p": "p30",
    "lane": "research",
@@ -1597,7 +1597,7 @@ window.TRACKER_SEED = {
    "agent": "you"
   },
   {
-   "id": "t-dis",
+   "id": "t-141",
    "title": "Review the draft for Birch 2",
    "p": "p30",
    "lane": "research",
@@ -1606,19 +1606,19 @@ window.TRACKER_SEED = {
    "plan": true
   },
   {
-   "id": "t-chi",
+   "id": "t-142",
    "title": "Ship the beta for Birch 2",
    "p": "p30",
    "lane": "research",
    "status": "backlog",
    "agent": "you",
    "by": [
-    "t-preprint"
+    "t-135"
    ],
    "plan": true
   },
   {
-   "id": "t-so1",
+   "id": "t-143",
    "title": "Measure the baseline for Walnut",
    "p": "p23",
    "lane": "publish",
@@ -1627,7 +1627,7 @@ window.TRACKER_SEED = {
    "plan": true
   },
   {
-   "id": "t-m1",
+   "id": "t-144",
    "title": "Answer the reviewers for Walnut",
    "p": "p23",
    "lane": "publish",
@@ -1636,30 +1636,30 @@ window.TRACKER_SEED = {
    "plan": true
   },
   {
-   "id": "t-deco",
+   "id": "t-145",
    "title": "Record the demo for Damson 2",
    "p": "p32",
    "lane": "release",
    "status": "backlog",
    "agent": "you",
    "by": [
-    "g-glyphs"
+    "g-107"
    ]
   },
   {
-   "id": "t-watch-prod",
+   "id": "t-146",
    "title": "Carve out the module for Aspen",
    "p": "p26",
    "lane": "release",
    "status": "backlog",
    "agent": "you",
    "by": [
-    "g-wear"
+    "g-106"
    ],
    "plan": true
   },
   {
-   "id": "d-asoc",
+   "id": "d-147",
    "title": "Port the screen for Hazel 2",
    "p": "p36",
    "lane": "publish",
@@ -1669,7 +1669,7 @@ window.TRACKER_SEED = {
    "at": "2026-09-29"
   },
   {
-   "id": "d-tw",
+   "id": "d-148",
    "title": "Tune the model for Olive",
    "p": "p15",
    "lane": "build",
@@ -1679,7 +1679,7 @@ window.TRACKER_SEED = {
    "at": "2026-09-26"
   },
   {
-   "id": "d-fotoz",
+   "id": "d-149",
    "title": "Write the brief for Ilex",
    "p": "p9",
    "lane": "build",
@@ -1689,7 +1689,7 @@ window.TRACKER_SEED = {
    "at": "2026-09-24"
   },
   {
-   "id": "d-fylz-ops",
+   "id": "d-150",
    "title": "Fix the build for Hazel",
    "p": "p8",
    "lane": "build",
@@ -1699,7 +1699,7 @@ window.TRACKER_SEED = {
    "at": "2026-09-30"
   },
   {
-   "id": "d-fotoz-c",
+   "id": "d-151",
    "title": "Review the draft for Ilex",
    "p": "p9",
    "lane": "build",
@@ -1709,7 +1709,7 @@ window.TRACKER_SEED = {
    "at": "2026-09-30"
   },
   {
-   "id": "d-launch",
+   "id": "d-152",
    "title": "Ship the beta for Walnut",
    "p": "p23",
    "lane": "release",
@@ -1725,7 +1725,7 @@ window.TRACKER_SEED = {
  ],
  "schedule": [
   {
-   "id": "s-oii",
+   "id": "s-153",
    "title": "Paper draft due",
    "lane": "research",
    "at": "2027-01-07T12:00:00Z",
@@ -1747,19 +1747,19 @@ window.TRACKER_SEED = {
    "send": [
     [
      "Research proposal, 2,500 words",
-     "t-oii-prop"
+     "t-138"
     ],
     [
      "Personal statement, 500 words",
-     "t-oii-ps"
+     "t-139"
     ],
     [
      "Written work, 2,000 words",
-     "t-oii-work"
+     "t-140"
     ],
     [
      "Three referees confirmed",
-     "g-refs"
+     "g-108"
     ],
     [
      "Official transcripts",
@@ -1771,15 +1771,15 @@ window.TRACKER_SEED = {
     ]
    ],
    "by": [
-    "t-oii-prop",
-    "t-oii-ps",
-    "t-oii-work",
-    "g-refs"
+    "t-138",
+    "t-139",
+    "t-140",
+    "g-108"
    ],
    "note": "What this date is for."
   },
   {
-   "id": "s-dis-a",
+   "id": "s-154",
    "title": "Studio open day",
    "lane": "research",
    "at": "2027-01-12T11:59:00Z",
@@ -1796,15 +1796,15 @@ window.TRACKER_SEED = {
    "send": [
     [
      "Title and abstract",
-     "t-dis"
+     "t-141"
     ]
    ],
    "by": [
-    "t-dis"
+    "t-141"
    ]
   },
   {
-   "id": "s-dis-f",
+   "id": "s-155",
    "title": "Grant form closes",
    "lane": "research",
    "at": "2027-01-19T11:59:00Z",
@@ -1820,15 +1820,15 @@ window.TRACKER_SEED = {
    "send": [
     [
      "Pictorial, 12 pages at most",
-     "t-dis"
+     "t-141"
     ]
    ],
    "by": [
-    "s-dis-a"
+    "s-154"
    ]
   },
   {
-   "id": "s-chi",
+   "id": "s-156",
    "title": "Poster to print",
    "lane": "research",
    "at": "2027-01-22T11:59:00Z",
@@ -1845,15 +1845,15 @@ window.TRACKER_SEED = {
    "send": [
     [
      "Poster paper, 4 pages",
-     "t-chi"
+     "t-142"
     ]
    ],
    "by": [
-    "t-chi"
+    "t-142"
    ]
   },
   {
-   "id": "s-iui",
+   "id": "s-157",
    "title": "Talk proposal",
    "lane": "research",
    "at": "2026-11-10T11:59:00Z",
@@ -1867,7 +1867,7 @@ window.TRACKER_SEED = {
    "plan": true
   },
   {
-   "id": "s-chakra",
+   "id": "s-158",
    "title": "Milestone 6",
    "lane": "research",
    "at": "2026-10-23T12:30:00Z",
@@ -1878,11 +1878,11 @@ window.TRACKER_SEED = {
    ],
    "plan": true,
    "by": [
-    "t-chakra"
+    "t-134"
    ]
   },
   {
-   "id": "s-preprint",
+   "id": "s-159",
    "title": "Milestone 7",
    "lane": "research",
    "at": "2026-11-19T12:30:00Z",
@@ -1893,12 +1893,12 @@ window.TRACKER_SEED = {
    ],
    "plan": true,
    "by": [
-    "t-preprint"
+    "t-135"
    ],
    "note": "What this date is for."
   },
   {
-   "id": "s-reveal",
+   "id": "s-160",
    "title": "Milestone 8",
    "lane": "publish",
    "at": "2026-10-12T02:30:00Z",
@@ -1911,20 +1911,20 @@ window.TRACKER_SEED = {
    "send": [
     [
      "Code and spec public and findable",
-     "g-spec"
+     "g-100"
     ],
     [
      "The post, link in the first comment",
-     "t-reveal"
+     "t-114"
     ]
    ],
    "by": [
-    "g-spec",
-    "t-reveal"
+    "g-100",
+    "t-114"
    ]
   },
   {
-   "id": "s-noema",
+   "id": "s-161",
    "title": "Milestone 9",
    "lane": "publish",
    "at": "2026-11-30T04:30:00Z",
@@ -1939,15 +1939,15 @@ window.TRACKER_SEED = {
    "send": [
     [
      "Full draft, about 3,500 words",
-     "t-noema"
+     "t-136"
     ]
    ],
    "by": [
-    "t-noema"
+    "t-136"
    ]
   },
   {
-   "id": "s-pudding",
+   "id": "s-162",
    "title": "Milestone 10",
    "lane": "publish",
    "at": "2026-10-30T04:30:00Z",
@@ -1957,11 +1957,11 @@ window.TRACKER_SEED = {
    ],
    "plan": true,
    "by": [
-    "t-pudding"
+    "t-137"
    ]
   },
   {
-   "id": "r-so1",
+   "id": "r-163",
    "title": "Milestone 11",
    "lane": "publish",
    "at": "2026-10-08T04:30:00Z",
@@ -1969,14 +1969,14 @@ window.TRACKER_SEED = {
    "minor": "S",
    "plan": true,
    "by": [
-    "t-so1"
+    "t-143"
    ],
    "ladder": [
     1
    ]
   },
   {
-   "id": "r-m1",
+   "id": "r-164",
    "title": "Milestone 12",
    "lane": "publish",
    "at": "2026-10-13T04:30:00Z",
@@ -1984,14 +1984,14 @@ window.TRACKER_SEED = {
    "minor": "M",
    "plan": true,
    "by": [
-    "t-m1"
+    "t-144"
    ],
    "ladder": [
     1
    ]
   },
   {
-   "id": "r-so2",
+   "id": "r-165",
    "title": "Milestone 13",
    "lane": "publish",
    "at": "2026-10-22T04:30:00Z",
@@ -2003,7 +2003,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "r-m2",
+   "id": "r-166",
    "title": "Milestone 14",
    "lane": "publish",
    "at": "2026-10-27T04:30:00Z",
@@ -2015,7 +2015,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "r-n1",
+   "id": "r-167",
    "title": "Milestone 15",
    "lane": "publish",
    "at": "2026-10-29T02:30:00Z",
@@ -2027,7 +2027,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "r-so3",
+   "id": "r-168",
    "title": "Milestone 16",
    "lane": "publish",
    "at": "2026-11-05T04:30:00Z",
@@ -2039,7 +2039,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "r-m3",
+   "id": "r-169",
    "title": "Milestone 17",
    "lane": "publish",
    "at": "2026-11-10T04:30:00Z",
@@ -2051,7 +2051,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "r-so4",
+   "id": "r-170",
    "title": "Milestone 18",
    "lane": "publish",
    "at": "2026-11-19T04:30:00Z",
@@ -2063,7 +2063,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "r-m4",
+   "id": "r-171",
    "title": "Milestone 19",
    "lane": "publish",
    "at": "2026-11-24T04:30:00Z",
@@ -2075,7 +2075,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "r-n2",
+   "id": "r-172",
    "title": "Milestone 20",
    "lane": "publish",
    "at": "2026-11-26T02:30:00Z",
@@ -2087,7 +2087,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "r-so5",
+   "id": "r-173",
    "title": "Milestone 21",
    "lane": "publish",
    "at": "2026-12-03T04:30:00Z",
@@ -2099,7 +2099,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "r-m5",
+   "id": "r-174",
    "title": "Milestone 22",
    "lane": "publish",
    "at": "2026-12-08T04:30:00Z",
@@ -2111,7 +2111,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "r-so6",
+   "id": "r-175",
    "title": "Milestone 23",
    "lane": "publish",
    "at": "2026-12-17T04:30:00Z",
@@ -2123,7 +2123,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "r-n3",
+   "id": "r-176",
    "title": "Milestone 24",
    "lane": "publish",
    "at": "2026-12-17T02:30:00Z",
@@ -2135,7 +2135,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "r-m6",
+   "id": "r-177",
    "title": "Milestone 25",
    "lane": "publish",
    "at": "2026-12-22T04:30:00Z",
@@ -2147,7 +2147,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "s-featuring",
+   "id": "s-178",
    "title": "Milestone 26",
    "lane": "release",
    "at": "2026-10-09T06:30:00Z",
@@ -2158,7 +2158,7 @@ window.TRACKER_SEED = {
    ]
   },
   {
-   "id": "s-fapp",
+   "id": "s-179",
    "title": "Milestone 27",
    "lane": "release",
    "at": "2026-10-16T12:30:00Z",
@@ -2168,11 +2168,11 @@ window.TRACKER_SEED = {
     3
    ],
    "by": [
-    "t-fapp"
+    "t-115"
    ]
   },
   {
-   "id": "s-wear-track",
+   "id": "s-180",
    "title": "Milestone 28",
    "lane": "release",
    "at": "2026-10-15T06:30:00Z",
@@ -2182,11 +2182,11 @@ window.TRACKER_SEED = {
     2
    ],
    "by": [
-    "g-wear"
+    "g-106"
    ]
   },
   {
-   "id": "s-fdev",
+   "id": "s-181",
    "title": "Milestone 29",
    "lane": "release",
    "at": "2026-10-23T12:30:00Z",
@@ -2196,11 +2196,11 @@ window.TRACKER_SEED = {
     3
    ],
    "by": [
-    "t-fdev"
+    "t-116"
    ]
   },
   {
-   "id": "s-wear-prod",
+   "id": "s-182",
    "title": "Milestone 30",
    "lane": "release",
    "at": "2026-10-30T06:30:00Z",
@@ -2212,12 +2212,12 @@ window.TRACKER_SEED = {
    ],
    "note": "What this date is for.",
    "by": [
-    "s-wear-track",
-    "t-watch-prod"
+    "s-180",
+    "t-146"
    ]
   },
   {
-   "id": "s-asocdev",
+   "id": "s-183",
    "title": "Milestone 31",
    "lane": "release",
    "at": "2026-10-30T12:30:00Z",
@@ -2227,11 +2227,11 @@ window.TRACKER_SEED = {
     3
    ],
    "by": [
-    "t-asocdev"
+    "t-117"
    ]
   },
   {
-   "id": "s-deco",
+   "id": "s-184",
    "title": "Milestone 32",
    "lane": "release",
    "at": "2026-12-15T12:30:00Z",
@@ -2240,7 +2240,7 @@ window.TRACKER_SEED = {
     7
    ],
    "by": [
-    "t-deco"
+    "t-145"
    ]
   }
  ],
@@ -2310,16 +2310,16 @@ window.TRACKER_SEED = {
  },
  "earlier": "Three apps went live earlier this year",
  "chains": [
-  "s-reveal",
-  "s-oii",
-  "s-chi",
-  "s-wear-prod",
-  "t-unlock",
-  "t-inrts",
-  "t-signal",
-  "s-deco",
-  "t-ebbflow",
-  "t-preprint"
+  "s-160",
+  "s-153",
+  "s-156",
+  "s-182",
+  "t-120",
+  "t-121",
+  "t-129",
+  "s-184",
+  "t-128",
+  "t-135"
  ],
  "notes": [
   {

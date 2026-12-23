@@ -100,7 +100,7 @@ export class Brew extends EventTarget {
     const model = async (out, given, ms = 900) => { this.step++; say({ kind: 'think' }); await wait(ms); this.log.pop(); this.put({ type: 'model', step: this.step, place: 'device', [F.OP]: 'chat', [F.MODEL]: MODEL, [F.IN]: given, [F.OUT]: Math.round(out.length / 3.6) + 24, tokens: 'estimated', cost: { source: 'on_device', minor: 0 }, output: words(out) }); };
     const tool = (name, args, result, ok = true, more = {}) => this.put({ type: 'tool', step: this.step, [F.OP]: 'execute_tool', [F.TOOL]: name, arguments: words(args), status: ok ? 'ok' : 'error', result: words(result), ...more });
     const tests = async () => { say({ kind: 'work', text: 'Running the tests' }); await wait(700); this.log.pop(); const r = runTests(this.code, this.test); tool('run_tests', 'npm test', r.text, r.ok, { exit_code: r.ok ? 0 : 1 }); say({ kind: 'did', ok: r.ok, text: r.ok ? `Tests: all ${r.total} passed` : `Tests: ${r.bad.length} of ${r.total} failed`, more: r.ok ? '' : r.bad[0].says }); return r; };
-    const edit = (which, to) => { const path = PATHS[which], a = text[which][this[which]], b = text[which][to], d = diff(a, b); tool('replace_in_file', `path=${path}`, `Changed ${path}`); this.put({ type: 'file', step: this.step, path, act: 'modified', before_sha256: sha256(a), after_sha256: sha256(b), diff: words(d) }); this[which] = to; say({ kind: 'edit', path, diff: d }); };
+    const edit = (which, to) => { const path = PATHS[which], a = text[which][this[which]], b = text[which][to], d = diff(a, b); tool('replace_in_file', `path=${path}`, `Changed ${path}`); this.put({ type: 'file', step: this.step, path, act: 'modified', before_sha256: sha256(a), after_sha256: sha256(b), diff: words(d) }); this[which] = to; this.onedit?.(path, b); say({ kind: 'edit', path, diff: d }); };
     const open = (job) => { this.writer = new Writer({ id: crypto.randomUUID?.() ?? String(Math.random()).slice(2), kind: 'agent', title: job, objective: words(job), app: { name: 'Fonebrew', version: 'on the web page' }, project: 'tea-stall', branch: 'main' }); this.step = 0; say({ kind: 'you', text: job }); };
     const close = (reason, summary) => { this.put({ type: 'end', reason, summary: words(summary) }); this.busy = false; };
     const quit = (t) => { say({ kind: 'it', text: t }); close('stopped', t); this.over = true; this.tell(); };
@@ -139,7 +139,7 @@ export class Brew extends EventTarget {
   flip(which) { this.keep[which] = !this.keep[which]; this.tell(); }
   commitKept() {
     if (this.stage !== 'done') return; const k = this.kept, some = k.code || k.test;
-    if (some) { this.commit = sha256(text.code[k.code] + text.test[k.test]).slice(0, 40); this.put({ type: 'approval', [F.TOOL]: 'commit', decision: 'allowed_once', by: 'person' }); this.put({ type: 'commit', id: this.commit, branch: 'main', message: words('Make the shares add up') }); }
+    if (some) { this.commit = this.oncommit?.({ code: text.code[k.code], test: text.test[k.test] }) ?? sha256(text.code[k.code] + text.test[k.test]).slice(0, 40); this.put({ type: 'approval', [F.TOOL]: 'commit', decision: 'allowed_once', by: 'person' }); this.put({ type: 'commit', id: this.commit, branch: 'main', message: words('Make the shares add up') }); }
     this.put({ type: 'end', reason: 'finished', summary: words(some ? 'Changes committed.' : 'Nothing was kept, so nothing was committed.') }); this.at('committed'); this.tell();
   }
 }
