@@ -50,17 +50,17 @@ To switch to D1:
 
 To go back, set `LEDGER_PROVIDER=github` again. Orders written to D1 in the meantime stay in D1 and are not copied back.
 
-## Analytics
+## Page counter
 
-`BaseLayout.astro` renders Vercel Analytics only in a Vercel build, and the Cloudflare Web Analytics beacon only when the build has `PUBLIC_CF_WEB_ANALYTICS_TOKEN`. Both stay opt-in per page, so the reader, the tools and Forge are outside the boundary by construction.
+Cloudflare Web Analytics adds its script to pages of this zone by itself, and leaves out visitors from the EU. A **configuration rule** in Cloudflare (Rules > Configuration Rules, "No page counter except on the pages the privacy page names") switches it off everywhere, `forge.asystemofcells.com` included, except on a list of paths: the pages the privacy page says are counted.
 
-In the Cloudflare dashboard add the site to Web Analytics with **Enable with JS Snippet installation**. Do not use the default automatic setup: it injects the beacon into every page, tools included. The beacon also sends page-load timing and Core Web Vitals (Cloudflare documents no way to switch that off), and the privacy page says so. If you want visit counts with no script at all, use Cloudflare's server-side traffic analytics for the zone instead and leave the token unset.
+- A new page is **not** counted until its path is added to that rule. If a page of a new kind is added, update the privacy page first.
+- `BaseLayout.astro` can also add the script when the build has `PUBLIC_CF_WEB_ANALYTICS_TOKEN`. Leave that unset: with both, pages would be counted twice.
+- To see what is counted, look at Web Analytics in the dashboard, by path. A script's request never gets the counter, only real browsers do.
 
 ## Build
 
 Workers Builds: build command `pnpm install --frozen-lockfile && pnpm run build`, deploy command `npx wrangler@4 deploy --config wrangler.jsonc && sleep 10 && node scripts/check-live.mjs https://www.asystemofcells.com`, Node 22 (build variable `NODE_VERSION=22`). The build clones `mbaliga/Alloy` (public) at the commit in `forge.ref`. A build of `main` counts as production (placeholders hidden) via `WORKERS_CI_BRANCH`; set `ASOC_PRODUCTION=1` or `0` to force it.
-
-Whether Cloudflare's page counter is on a page can't be read from a script's request (Cloudflare adds it only for real browsers): look at Web Analytics in the dashboard, by path.
 
 `scripts/check-live.mjs` asks the served site for every built file, every redirect, the 404 page and the `/api/` helpers. A build marked failed at that last step has already been published: read the lines that start with `WRONG:`.
 

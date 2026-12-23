@@ -24,10 +24,9 @@
  * If a future tool ships as an Astro page rather than a static file, it uses
  * this layout directly and simply does not pass `analytics`.
  *
- * On Cloudflare the same rule needs one dashboard setting: add the site to Web
- * Analytics with "Enable with JS Snippet installation" (manual). The default
- * "automatic setup" injects the beacon into EVERY page, tools included, which
- * would break this boundary. See docs/CLOUDFLARE.md.
+ * On Cloudflare the counter is added by the zone, not by this layout, and a
+ * configuration rule there limits it to the pages the privacy page names. A new
+ * page is not counted until it is on that list. See docs/CLOUDFLARE.md.
  */
 import '@asoc/kit/hyle-fonts.css'
 import '@asoc/kit/tokens.css'
