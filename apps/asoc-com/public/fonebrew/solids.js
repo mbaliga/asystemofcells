@@ -69,7 +69,7 @@ export class Stage {
   /** Where a thing wants to be: its place in this scene, or out of sight past the nearest edge. */
   want(s, scene = this.scene) {
     let p = s.poses[scene]; if (typeof p === 'function') p = p(s); p = p && (this.narrow ? p.n && { ...p, ...p.n } : p); if (p) return { yaw: 0, pitch: 0, roll: 0, front: false, ...p, here: true };
-    const l = s.last ?? { x: .5, y: 1.2, s: 1, yaw: 0, pitch: 0, roll: 0 }, out = l.out ?? [l.x < .5 ? -.5 : .5, l.y < .5 ? -.35 : .6]; return { ...l, x: l.x + out[0], y: l.y + out[1], roll: l.roll + out[0] * 60, here: false };
+    const l = s.last ?? { x: .5, y: 1.2, s: 1, yaw: 0, pitch: 0, roll: 0 }, out = l.out ?? [l.x < .5 ? -.7 : .7, l.y < .5 ? -.8 : .9]; return { ...l, x: l.x + out[0], y: l.y + out[1], roll: l.roll + out[0] * 60, here: false };
   }
   step(dt) {
     let busy = false; for (let i = 0; i < 2; i++) { const d = this.aim[i] - this.eye[i]; this.eye[i] += d * Math.min(1, dt * 7); if (Math.abs(d) > .05) busy = true; }
