@@ -9,6 +9,16 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/fonebrew",
+      "destination": "https://fonebrew.app/",
+      "permanent": true
+    },
+    {
+      "source": "/fonebrew/",
+      "destination": "https://fonebrew.app/",
+      "permanent": true
+    },
+    {
       "source": "/hyle",
       "destination": "/hyle-fonts",
       "permanent": false
