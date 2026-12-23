@@ -57,7 +57,7 @@ const OPTS = {
   talk: [[['Slang', 'slang'], ['Hindi', 'hi'], ['Spanish', 'es'], ['French', 'fr'], ['German', 'de']], () => 'slang', (v) => send({ act: ['talk', [v, TONGUE[v]]] })],
   learn: [['jugaad', 'timepass', 'wahala', 'dreich'].map((w) => [w, w]), () => FIRST, (v) => { taught(v); send({ act: ['teach', v] }); }],
   mood: [['so tired', 'chai?', 'on it', 'ugh', 'high five', 'happy holi'].map((w) => [w, w]), () => '', (v) => { moods++; speak(v); }],
-  stick: [[['All of Bao', 'originals'], ['Bugs and birds', 'fauna'], ['Draw on one', 'draw'], ['Back to the keys', 'shut']], () => 'shut', (v) => { moods++; send(v === 'draw' ? { draw: `../../clackpad/bao/${onStage}.webp` } : v === 'shut' ? { shut: 1 } : { sticker: v }); }],
+  stick: [[['All of Bao', 'originals'], ['Bugs and birds', 'fauna'], ['Draw on one', 'draw'], ['Keys', 'shut']], () => 'shut', (v) => { moods++; send(v === 'draw' ? { draw: `../../clackpad/bao/${onStage}.webp` } : v === 'shut' ? { shut: 1 } : { sticker: v }); }],
   dev: [[['Brackets', 'pairs'], ['Snippets', 'snip'], ['Macros', 'macro'], ['Sums', 'sums']], () => 'pairs', (v) => { say('code', DEV[v]); send({ act: [v, PAIRS] }); }]
 };
 /* the line above the choices says what the choice does */
@@ -91,7 +91,7 @@ function show(d) {
   if (S[now].id === 'learn') return stamp(d);
   if (d.from !== d.to) { const m = document.createElement('mark'); m.textContent = d.text.slice(d.from, d.to); field.append(d.text.slice(0, d.from), m, d.text.slice(d.to)); }
   else field.append(d.text.slice(0, d.cur), cur, d.text.slice(d.cur));
-  if (S[now].id === 'bao') { const s = find(d.text.slice(0, d.cur)); if (s) appear(s[0]); }
+  if (S[now].id === 'bao') { clearTimeout(hear); hear = setTimeout(() => { const s = S[now].id === 'bao' && find(d.text.slice(0, d.cur)); if (s) appear(s[0]); }, 180); }
   if (S[now].id === 'pad' && !won && /\bthe cursor\b/i.test(text)) { won = true; field.classList.add('won'); setTimeout(() => field.classList.remove('won'), 900); $('.ask').hidden = true; $('p.won').hidden = false; }
 }
 /* a word on its way in: thin the first time, solid by the third */
@@ -124,7 +124,7 @@ function find(t) {
     s = BAO.find((b) => near.includes(b[1])) || BAO.find((b) => b[2].split(' ').includes(x)) || BAO.find((b) => near.some((q) => q.length > 3 && b[2].split(' ').some((k) => k.startsWith(q)))); if (s) return s; }
   return null;
 }
-let bt = 0;
+let bt = 0, hear = 0;
 function appear(n) {
   if (!n || n === onStage) return; const was = onStage; onStage = n; clearTimeout(bt); const im = new Image(); im.src = `bao/${n}.webp`;
   const up = () => { if (onStage !== n) return; face.src = im.src; stage.classList.remove('up'); void stage.offsetWidth; stage.classList.add('up'); };
@@ -132,7 +132,7 @@ function appear(n) {
   bt = setTimeout(() => (im.decode ? im.decode().then(up, up) : up()), was ? 170 : 0);
 }
 function speak(t) { send({ act: ['say', t] }); }
-const DAY = ['What a day', 'chai?', 'on it', 'Shipped it! high five'];
+let warm = 0; const DAY = ['What a day', 'chai?', 'on it', 'Shipped it! high five'];
 function nextMood() { if (S[now].id !== 'bao' || moods || mine) return; turn++; if (turn < DAY.length) speak(DAY[turn]); }
 
 addEventListener('message', (e) => {
@@ -145,7 +145,7 @@ addEventListener('message', (e) => {
   if (d.learnt) learnt(d);
   if (d.vol && S[now].id === 'thumbs') loud(vol + d.vol);
   if (d.sticker) appear(d.sticker);
-  if (d.done && S[now].id === 'bao' && (d.done === 'bao' || d.done === 'say')) setTimeout(nextMood, 1500);
+  if (d.done && S[now].id === 'bao' && (d.done === 'bao' || d.done === 'say')) setTimeout(nextMood, 2300);
   if (d.done === 'macro' && S[now].id === 'code') say('code', 'Played back: three moves, one tap. The cursor even goes back inside the braces.');
   if (d.ring) ring(d.ring, n, d.mine);
   if (d.stroke) stroke(d);
@@ -186,6 +186,7 @@ function onScroll() {
   if (S[now].id === 'look' && !picked) { const s = S[now], t = Math.floor(clamp((prog - s.a) / (s.b - s.a), 0, .999) * TOUR.length); if (t !== tour) { tour = t; setLook(TOUR[t]); } }
   if (was !== inRig) ground();
   if (prog > S[2].a) open('land');
+  if (!warm && i >= 6) { warm = 1; DAY.forEach((t) => { const s = find(t); if (s) new Image().src = `bao/${s[0]}.webp`; }); }
 }
 function go() {
   if (want === now) return; if (S[now].id === 'look' && !picked) { tour = -1; Object.assign(look, TOUR[0]); Object.keys(TOUR[0]).forEach((k) => press($(`.opts p[data-o=${k}]`), TOUR[0][k])); }
