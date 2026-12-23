@@ -2,7 +2,7 @@
 // The app's screens, built from its own sizes, colors, words and motion (RoomFrame, ChatScreen, ProjectAgentPanel, RunsScreen, LoopMap).
 import { readRecord, facts, describe } from './engine/record.js';
 import { walk, nameOf, outgoing, sayWay, isStep } from './engine/loop.js';
-import { SHIPPED } from './engine/theme.js';
+import { SHIPPED, ratio } from './engine/theme.js';
 import { runTests, JOB, PATHS, text, pays } from './brew.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -63,14 +63,22 @@ export class Phone {
   send() { const b = this.brew; if (this.view !== 'agent') return; if (b.stage === 'idle' && !b.busy || b.over || b.stage === 'committed') { this.seen.clear(); this.$('.log').textContent = ''; b.start(); } }
   click(e) {
     const g = e.target.closest('[data-go]'); if (g) return this.go(g.dataset.go);
-    const t = e.target.closest('[data-theme]'); if (t) { const s = SHIPPED[t.dataset.theme]; this.look(s.accent, s.mode); this.press('[data-theme]', t); return; }
-    const m = e.target.closest('[data-mode]'); if (m) return this.look(null, m.dataset.mode);
+    const t = e.target.closest('[data-theme]'); if (t) { this.ship(t.dataset.theme); this.el.dispatchEvent(new CustomEvent('themed', { detail: t.dataset.theme })); return; }
+    const m = e.target.closest('[data-mode]'); if (m) return this.look(this.worn?.colors[m.dataset.mode.toLowerCase()].primary, m.dataset.mode);
     const d = e.target.closest('[data-do]'); if (!d) return; const [a, v] = d.dataset.do.split(':'), b = this.brew;
     ({ yes: () => b.answer(true), no: () => b.answer(false), send: () => this.send(), map: () => this.go('map'), home: () => this.go('chat'), look: () => { this.review = !this.review; this.draw(); }, flip: () => b.flip(v), keep: () => { this.review = false; b.commitKept(); }, again: () => { this.review = false; b.reset(); this.seen.clear(); this.$('.log').textContent = ''; b.start(); },
       size: () => { this.who = { size: Number(v) }; this.drawWho(); }, cloud: () => { this.who = { cloud: v }; this.drawWho(); }, pack: () => { this.packed = !this.packed; this.drawWeigh(); }, loop: () => this.play(), step: () => { this.open = this.open === v ? null : v; this.drawLoop(); }, done: () => { this.todo[v][1] = !this.todo[v][1]; this.tasks(); }, who: () => {} }[a])?.();
   }
   press(sel, on) { this.el.querySelectorAll(sel).forEach((x) => x.setAttribute('aria-pressed', x === on)); }
-  look(accent, mode) { if (accent) this.el.style.setProperty('--acc', accent); if (mode) { this.el.classList.toggle('light', mode === 'LIGHT'); this.press('[data-mode]', this.$(`[data-mode=${mode}]`)); } }
+  /* one of the app's own themes */
+  ship(name) { const s = SHIPPED[name]; this.worn = null; this.press('[data-theme]', this.$(`[data-theme=${name}]`)); this.look(s.accent, s.mode); }
+  /* the theme the whole site wears: one of the app's own if it came from here, else its lead color as the app's accent */
+  wear(t) { if (!t) return this.ship('Fonebrew'); if (t.from && SHIPPED[t.name]?.accent === t.from) return this.ship(t.name); this.worn = t; this.press('[data-theme]', null); this.look(t.colors[this.el.classList.contains('light') ? 'light' : 'dark'].primary); }
+  look(accent, mode) {
+    /* __raw: this color is already the theme's, so kit/theme.js mustn't turn it a second time */
+    if (accent) { const s = this.el.style; s.__raw = true; s.setProperty('--acc', accent); s.setProperty('--on-acc', ratio('#0E0B1C', accent) >= ratio('#FFFFFF', accent) ? '#0E0B1C' : '#FFFFFF'); }
+    if (mode) { this.el.classList.toggle('light', mode === 'LIGHT'); this.press('[data-mode]', this.$(`[data-mode=${mode}]`)); }
+  }
   tasks() { this.$('.todo ul').innerHTML = this.todo.map(([t, d], i) => `<li><button type="button" data-do="done:${i}" aria-pressed="${d}"><i></i>${esc(t)}</button></li>`).join(''); }
 
   go(room) { const map = room === 'map'; this.$('.cells').hidden = false; this.el.classList.toggle('mapped', map); this.$('.cells').inert = !map; if (!map) { this.room = room; this.$('.world').dataset.room = room; } this.el.querySelectorAll('.cell').forEach((c) => c.classList.toggle('on', c.dataset.go === this.room)); this.el.querySelectorAll('.room').forEach((r) => { r.inert = map || r.dataset.r !== this.room; }); this.$('.edge').hidden = map || this.room === 'chat'; }
