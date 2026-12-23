@@ -12463,7 +12463,7 @@ function renderGifTab(){
     const shown=names.filter(n=>(!gifSearchQ||n.toLowerCase().indexOf(gifSearchQ)>=0)&&(!gifFavOnly||isFav('gif',n)));
     shown.forEach(function(n,i){
       const cell=document.createElement('div'); cell.className='cpgif-cell'; cell.style.height=H[i%H.length]+'px';
-      const img=document.createElement('img'); img.src=window.gifUrl(n); img.alt='';
+      const img=document.createElement('img'); img.src='https://gifs.clackpad.local/'+encodeURIComponent(n); img.alt='';
       cell.appendChild(img);
       const hold=attachFavHold(cell,'gif',n,()=>{ if(gifFavOnly) buildGrid(); });
       cell.addEventListener('click',()=>{ if(hold.wasLongPress()) return; if(bridge&&bridge.insertGif) bridge.insertGif(n);
