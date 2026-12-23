@@ -20,7 +20,7 @@ export function stripData(r, signs) {
 export function drawStrip(fig, steps, { pick, label = true } = {}) {
   const cv = fig.querySelector('canvas'), cap = fig.querySelector('figcaption'), x = cv.getContext('2d'), css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(); let over = null, W = 0, H = 0, PX = 0;
   const known = steps.some((s) => s.given), most = Math.max(1, ...steps.map((s) => s.given ?? 0)), n = steps.length;
-  const idle = known ? 'How much the model was given at each step. Plain is on the device, hatched is in the cloud. Below: ○ read, ■ changed a file, ✓ tests passed, × something failed.' : 'This file doesn’t say how much the model was given. Below: ○ read, ■ changed a file, ✓ tests passed, × something failed.';
+  const idle = known ? 'How much the model was given at each step. Plain is on the device, hatched is in the cloud. Below: ○ read, ■ changed a file, ✓ tests passed, × something failed, • you spoke. ▼ marks a bad sign.' : 'This file doesn’t say how much the model was given. Below: ○ read, ■ changed a file, ✓ tests passed, × something failed, • you spoke. ▼ marks a bad sign.';
   const hatch = () => { const c = document.createElement('canvas'), d = Math.min(2, devicePixelRatio || 1); c.width = c.height = 9 * d; const y = c.getContext('2d'); if (!y) return css('--tea'); y.scale(d, d); y.fillStyle = css('--tea'); y.fillRect(0, 0, 9, 9); y.strokeStyle = css('--deep'); y.lineWidth = 2.3; y.beginPath(); for (const o of [-9, 0, 9]) { y.moveTo(o - 1, 10); y.lineTo(o + 10, -1); } y.stroke(); const p = x.createPattern(c, 'repeat'); p?.setTransform?.(new DOMMatrix().scale(1 / d)); return p; };
   const X = (i) => PX + (W - PX * 2) * (n === 1 ? .5 : (i + .5) / n);
   function draw() {
