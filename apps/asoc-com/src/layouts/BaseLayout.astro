@@ -23,6 +23,11 @@
  *
  * If a future tool ships as an Astro page rather than a static file, it uses
  * this layout directly and simply does not pass `analytics`.
+ *
+ * On Cloudflare the same rule needs one dashboard setting: add the site to Web
+ * Analytics with "Enable with JS Snippet installation" (manual). The default
+ * "automatic setup" injects the beacon into EVERY page, tools included, which
+ * would break this boundary. See docs/CLOUDFLARE.md.
  */
 import '@asoc/kit/hyle-fonts.css'
 import '@asoc/kit/tokens.css'
@@ -32,6 +37,10 @@ import SiteHeader from '@asoc/kit/SiteHeader.astro'
 import SiteFooter from '@asoc/kit/SiteFooter.astro'
 
 const { title, description, canonical, jsonLd, noindex = false, noChrome = false, analytics = false } = Astro.props
+// Counting is host-specific and both are off unless the build asks for them: Vercel's component only in a Vercel build,
+// Cloudflare Web Analytics only when PUBLIC_CF_WEB_ANALYTICS_TOKEN is set for the build. Still opt-in per page.
+const onVercel = !!process.env.VERCEL
+const cfToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN
 ---
 <!doctype html>
 <html lang="en">
@@ -40,7 +49,8 @@ const { title, description, canonical, jsonLd, noindex = false, noChrome = false
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <Seo title={title} description={description} canonical={canonical} jsonLd={jsonLd} noindex={noindex} />
-  {analytics && <Analytics />}
+  {analytics && onVercel && <Analytics />}
+  {analytics && cfToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
 </head>
 <body>
   {noChrome ? (

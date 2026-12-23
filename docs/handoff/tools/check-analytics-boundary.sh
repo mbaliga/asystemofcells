@@ -14,7 +14,7 @@ while IFS= read -r f; do
   fi
 done < <(grep -rlE '(^|\s)analytics(\s|$|=|/>)' "$ROOT" --include='*.astro' || true)
 # Static tool dirs must never contain the analytics script tag.
-if grep -rlE 'vercel.*(insights|analytics)' apps/asoc-com/public 2>/dev/null | grep -q .; then
+if grep -rlE '(vercel.*(insights|analytics)|cloudflareinsights)' apps/asoc-com/public 2>/dev/null | grep -q .; then
   echo "BOUNDARY VIOLATION: analytics script referenced under public/" >&2; bad=1
 fi
 [[ $bad -eq 0 ]] && echo "analytics boundary OK"

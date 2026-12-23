@@ -75,12 +75,14 @@ convention, a pair of root scripts like the ones above.
 
 ### Deploying the other sites
 
-`vercel.json` at the repo root configures the `.com` project only, and the root
-`api/*.js` functions behind the Nooz reader need that project's Root Directory to
-stay `/`. `.dev` needs a project of its own (`pnpm run build:dev`). The two
-Fonebrew sites are static files on Cloudflare Workers. Each has a
-`wrangler.jsonc` whose first lines give its build and deploy commands, and
-neither needs anything installed to build.
+**Cloudflare.** The `.com` site deploys to Cloudflare Workers on each push to
+`main` (`wrangler.jsonc`, `workers/asoc/`, `apps/asoc-com/public/_redirects` and
+`_headers`); see `docs/CLOUDFLARE.md`. `vercel.json` at the repo root configures
+the older `.com` project on Vercel only.
+
+The two Fonebrew sites are static files on Cloudflare Workers too. Each has a
+`wrangler.jsonc` in its own folder whose first lines give its build and deploy
+commands, and neither needs anything installed to build.
 
 See `packages/roster/README.md` for what's confirmed vs. still needs an owner
 confirm in the product roster.
