@@ -227,7 +227,7 @@ export function building({ To, w, walls, glassUA, sunIn, floorArea, slabArea, vo
   const wIn = humidity(Ti, rhIn), q = (volume * ach) / 3.6 // L/s
   const latent = Float64Array.from({ length: N }, (_, t) => Math.max(0, 3.0 * q * (w[t] - wIn)) + on[t] * people * use.lat)
   const total = sensible.map((v, t) => Math.max(0, v) + latent[t]), i = total.indexOf(Math.max(...total))
-  return { parts, surfaces, sensible, latent, total, peak: total[i], peakAt: i * 24 / N, kWh: total.reduce((s, v) => s + v, 0) * 24 / N / 1000, F, on, people }
+  return { parts, surfaces, sensible, latent, total, peak: total[i], peakAt: i * 24 / N, kWh: total.reduce((s, v) => s + v, 0) * 24 / N / 1000, F, gF, on, people }
 }
 /** Inside air temperature with no cooling, windows open to `ach` air changes an hour all day. Same building, same day. */
 export function freeRunning({ To, walls, glassUA, sunIn, floorArea, slabArea, volume, use, ach }, F) {

@@ -36,7 +36,7 @@
 .cf-band span{position:absolute;left:50%;top:7px;transform:translateX(-50%);font:400 11px/1 var(--cf-mono);color:var(--cf-mute);white-space:nowrap}
 /* the dial */
 .cf.cf-dial{grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto;column-gap:18px;align-items:end}
-.cf-dial .cf-ring{grid-column:1;grid-row:1/3;position:relative;width:104px;height:104px;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.cf-dial .cf-ring{grid-column:1;grid-row:1/3;position:relative;width:104px;height:104px;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 .cf-dial.cf-held .cf-ring{cursor:grabbing}
 .cf-dial .cf-l{grid-column:2;grid-row:1}
 .cf-dial .cf-v{grid-column:2;grid-row:2;justify-self:start;align-self:start}
@@ -87,7 +87,8 @@ input.cf-scrub.cf-held{color:var(--cf-fill)}
                    the same around a <select>.
    Any number box  add data-scrub to an <input type="number">, in a table too: press and drag sideways on the box or
                    its .cf-l label to change it, click to type. Give it min, max and step. data-scrub="0.5" sets how
-                   much one step of the drag (4 px) changes; empty uses the input's own step. Shift is ten times that,
+                   much one step of the drag (4 px) changes; empty uses the input's own step, or 1/3600 of its range
+                   when that is larger, so a latitude typed to four places still drags at a useful speed. Shift is ten times that,
                    Alt is the finest step. `input` fires all through the drag and `change` once at the end.
    A tick          <label class="cf-tick"><input type="checkbox" /> Shade from trees</label>
    On dark         class="cf-dark" on the page's body or any wrapper.
