@@ -1,6 +1,6 @@
 <section class="line"><h2>Use them in your own code</h2><p>This site’s readers have no dependencies. Take them as they are, under the GPL, or write your own from the documents.</p>
-<pre tabindex="0"><code>import { readRecord, facts } from './engine/record.js';
-
-const run = readRecord(await file.text());
-const { ended, tokens, cost, signs } = facts(run);</code></pre>
+<pre tabindex="0" data-language="js"><code><span class="line">import { readRecord, facts } from './engine/record.js';</span>
+<span class="line"></span>
+<span class="line">const run = readRecord(await file.text());</span>
+<span class="line">const { ended, tokens, cost, signs } = facts(run);</span></code></pre>
 <p class="do"><a class="act" href="{{up}}schemas/run-record.schema.json">Run record schema</a><a class="act" href="{{up}}schemas/theme.schema.json">Theme schema</a><a class="act" href="{{up}}samples/example.run.jsonl">Example run</a></p></section>

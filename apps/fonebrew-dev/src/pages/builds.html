@@ -1,6 +1,6 @@
 <header class="lead"><h1>Builds</h1><p>0.4.1 is a test build for Android 12 and later, on 64-bit ARM phones. It isn’t on Google Play or F-Droid yet.</p><p class="do"><a class="go" href="https://github.com/mbaliga/android-ide-core/tree/apk-dist">Get the APK</a><a class="act" href="https://github.com/mbaliga/android-ide-core">Read the code</a></p></header>
 <section class="line"><h2>What is in it, and what is next</h2>
-<div class="tbl" tabindex="0"><table class="state"><thead><tr><th scope="col">Part</th><th scope="col">0.4.1</th><th scope="col">Next build</th></tr></thead><tbody>
+<div class="wide" tabindex="0"><table class="state"><thead><tr><th scope="col">Part</th><th scope="col">0.4.1</th><th scope="col">Next build</th></tr></thead><tbody>
 <tr><th scope="row">Chat with models on the phone or in the cloud</th><td class="y">Yes</td><td class="y">Yes</td></tr>
 <tr><th scope="row">Chats as trees, with weights and compaction</th><td class="y">Yes</td><td class="y">Yes</td></tr>
 <tr><th scope="row">Loops, drawn and saved as BPMN</th><td class="y">Yes</td><td class="y">Yes, and signed</td></tr>
@@ -13,7 +13,7 @@
 <tr><th scope="row">Extensions that run scripts</th><td>No</td><td>No</td></tr>
 </tbody></table></div>
 <p>The next build has run on a simulated phone and not yet on a real one. Arduino, Raspberry Pi and ESP boards are built in and untried on real hardware.</p></section>
-<section class="line"><h2>Build it yourself</h2><pre tabindex="0"><code>git clone --recurse-submodules https://github.com/mbaliga/android-ide-core
-cd android-ide-core
-./gradlew :core-engine:testFullDebugUnitTest</code></pre><p>It takes JDK 17, the Android SDK, NDK 28.2.13676358 and CMake 3.31.6. The tests need no phone and no NDK.</p></section>
+<section class="line"><h2>Build it yourself</h2><pre tabindex="0" data-language="sh"><code><span class="line">git clone --recurse-submodules https://github.com/mbaliga/android-ide-core</span>
+<span class="line">cd android-ide-core</span>
+<span class="line">./gradlew :core-engine:testFullDebugUnitTest</span></code></pre><p>It takes JDK 17, the Android SDK, NDK 28.2.13676358 and CMake 3.31.6. The tests need no phone and no NDK.</p></section>
 <section class="line"><h2>Take part</h2><p>The app is GPL-3.0-or-later and the formats are Apache-2.0. Contributions come in under Apache-2.0, with a sign-off on each commit.</p><p class="do"><a class="act" href="https://github.com/mbaliga/android-ide-core/blob/main/CONTRIBUTING.md">How to contribute</a><a class="act" href="https://github.com/mbaliga/android-ide-core/issues">Issues</a></p></section>
