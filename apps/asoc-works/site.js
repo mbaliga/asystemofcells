@@ -79,7 +79,7 @@ export function appHref(cell, house) {
 function appCard(cell, house) {
   const w = 220, h = 150
   return `<li><a class="app" href="${esc(appHref(cell, house))}" style="--a:${esc(cell.accent || '#7867E6')}">
-<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${cellPath(hash(cell.slug), w, h)}"/></svg>
+<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="${cellPath(hash(cell.slug), w, h)}"/></svg>
 <b>${esc(cell.name)}</b><span>${esc(cell.oneLiner)}</span><i>${esc(STATUS[cell.status] || '')}</i></a></li>`
 }
 
