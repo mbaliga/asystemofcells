@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/DocLayout.astro
 title: Fylz
-description: The file manager opens each kind of file with a small viewer plugin. You can add one in the source. Colour themes are planned.
+description: The file manager opens each kind of file with a small viewer plugin. You can add one in the source. Reading the shared colour file is written and not in a release yet.
 app: fylz
 ---
 
@@ -43,4 +43,14 @@ The full guide is `viewer/docs/WRITING_A_PLUGIN.md` in the repository. The sampl
 
 ## Themes
 
-Fylz has four built-in accents. Reading the [shared colour file](/themes/#the-shared-colour-file) is planned.
+Fylz will read the [shared colour file](/themes/#the-shared-colour-file). It is [written](https://github.com/mbaliga/Fyl-Manager/pull/42) and not in a release yet.
+
+```json file=shared/pond.json
+```
+
+1. Open **Settings**, then **Appearance**, then **Theme file**, and pick the file.
+2. Fylz shows both halves and the whole text. Tap **Use it**.
+
+Light or dark follows the choice above it in Settings. All eight keys are needed for both. If one is missing or isn't a colour, Fylz names it and changes nothing. If text would be hard to read it says so, and still lets you use the file.
+
+**Back to Fylz's own colours** takes it off. Home-screen widgets keep the phone's colours.

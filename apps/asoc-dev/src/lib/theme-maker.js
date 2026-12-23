@@ -144,7 +144,7 @@ export function typewright(t, mode) {
 
 /** The apps a theme can be made for, in the order the maker lists them. `both` means one file holds light and dark. */
 export const APPS = [
-  { id: 'house', apps: ['Fotoz', 'Runout'], both: true, write: house, where: 'Fotoz: Settings, theme, Custom. Runout: Settings, Custom theme, Import JSON.' },
+  { id: 'house', apps: ['Fotoz', 'Runout'], both: true, write: house, where: 'Fotoz: Settings, theme, Custom. Runout: Settings, Custom theme, Import JSON. Fylz, Brwzr and You\'ve got Mail read it too, from their next releases.' },
   { id: 'clackpad', apps: ['Clackpad'], write: clackpad, where: 'Settings, Appearance, Theme, Import theme.' },
   { id: 'liftoff', apps: ['Liftoff'], write: liftoff, where: 'Ground Control, Look, Themes, Import theme.' },
   { id: 'fonebrew', apps: ['Fonebrew'], write: fonebrew, where: 'Settings, Look. In the next release.' },

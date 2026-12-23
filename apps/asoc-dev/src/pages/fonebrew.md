@@ -1,11 +1,11 @@
 ---
 layout: ../layouts/DocLayout.astro
 title: Fonebrew
-description: The IDE for your phone has a theme format and a format for loops. Both are written and neither is in a release yet.
+description: The agentic IDE on your phone has a theme format and a format for loops. Both are written and neither is in a release yet.
 app: fonebrew
 ---
 
-Fonebrew is getting its own developer site at **fonebrew.dev**, with the full format documents, a loop builder and builds to try. It isn't up yet. This page covers the parts it shares with the other apps.
+Fonebrew has its own developer site, [fonebrew.dev](https://fonebrew.dev/), with the full format documents, a loop builder and a checker for runs. This page covers the parts it shares with the other apps.
 
 ## A theme
 
@@ -33,4 +33,4 @@ The [theme maker](/themes/maker/) moves a ground just far enough when it has to,
 
 ## Loops and scripts
 
-A loop is a `.floop.json` file: the steps of a piece of work, the limits on it and what counts as done. Its builder and reference will be on fonebrew.dev. Scripts are designed and not built, so there is nothing to write against yet.
+A loop is a `.floop.json` file: the steps of a piece of work, the limits on it and what counts as done. Its builder and reference are on [fonebrew.dev](https://fonebrew.dev/). Scripts are designed and not built, so there is nothing to write against yet.

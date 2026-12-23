@@ -28,6 +28,9 @@ All sixteen are required. Write colours as `#RRGGBB`. `version` is `1`, and `nam
 |---|---|---|
 | [Fotoz](/fotoz/) | The shared file | |
 | [Runout](/runout/) | The shared file | |
+| [Fylz](/fylz/#themes) | The shared file | Written, not released |
+| [Brwzr](/brwzr/) | The shared file | Dark half only. Written, not released |
+| [You've got Mail](/mail/) | The shared file | Both halves at once. Written, not released |
 | [Clackpad](/clackpad/themes/) | `clackpad-theme/1` | Key shape, frets, board texture, light effects |
 | [Liftoff](/liftoff/) | `liftoff-theme` | Wallpaper, icon shape, dock, font |
 | [Fonebrew](/fonebrew/) | `fonebrew-extension` | Grain. Written, not released |
@@ -39,6 +42,7 @@ Text needs a contrast of at least 4.5 to 1 against what it sits on. Lines, icons
 
 - **Clackpad** corrects the colour and tells the person.
 - **Fonebrew** and **Typewright** refuse the theme and say which colour is at fault.
+- **Fylz**, **Brwzr** and **You've got Mail** say that text may be hard to read, and let the person decide.
 - **Fotoz**, **Runout** and **Liftoff** take it as it is, so checking is on you.
 
 The theme maker checks all of this as you go. If a colour has to move for one app, it moves in that app's file only, and it says so.

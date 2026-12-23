@@ -39,6 +39,8 @@ export const FILES = [
     ['/asom/', 'asom.md', 'ASOM', 'md'],
     ['/ebbflow/', 'ebbflow.md', 'Ebbflow', 'md'],
     ['/fylz/', 'fylz.md', 'Fylz', 'md'],
+    ['/brwzr/', 'brwzr.md', 'Brwzr', 'md'],
+    ['/mail/', 'mail.md', "You've got Mail", 'md'],
   ] },
   { name: 'house', files: [
     ['/roster/', 'roster/', 'Roster', 'astro'],

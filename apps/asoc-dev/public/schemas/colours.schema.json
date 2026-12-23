@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://asystemofcells.dev/schemas/colours.schema.json",
   "title": "Shared colour file",
-  "description": "Read by Fotoz and Runout.",
+  "description": "Read by Fotoz and Runout, and by Fylz, Brwzr and You've got Mail from their next releases.",
   "type": "object",
   "required": [
     "version",
