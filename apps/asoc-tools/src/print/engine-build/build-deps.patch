@@ -1,0 +1,13 @@
+diff --git a/toolchain/build-deps.sh b/toolchain/build-deps.sh
+index c5dc087..d3b677a 100755
+--- a/toolchain/build-deps.sh
++++ b/toolchain/build-deps.sh
+@@ -100,7 +100,7 @@ build_gmp() {
+ }
+ 
+ build_mpfr() {
+-  local ver=4.2.2
++  local ver=4.2.1
+   [[ -f "$PREFIX/lib/libmpfr.a" ]] && { echo "mpfr: up to date"; return; }
+   fetch "mpfr-$ver.tar.xz" "https://ftp.gnu.org/gnu/mpfr/mpfr-$ver.tar.xz"
+   rm -rf "$SRC/mpfr-$ver"; tar xf "$DL/mpfr-$ver.tar.xz" -C "$SRC"

@@ -1,0 +1,61 @@
+<div class="pr" id="pr" data-view="place">
+  <canvas id="prStage" tabindex="0" aria-label="The print plate. Drag to turn it, pinch or scroll to zoom, drag a model to move it."></canvas>
+  <canvas id="prFlat" hidden aria-label="The plate seen from above."></canvas>
+  <canvas id="prInk" aria-hidden="true"></canvas>
+
+  <header class="pr-top">
+    <div class="pr-title">
+      <h1 id="prName">Print</h1>
+      <p id="prFacts" role="status"></p>
+      <div class="pr-acts" id="prActs">
+        <label class="pr-open"><span>Open a model</span><input id="prFile" type="file" multiple /></label>
+        <button type="button" id="prFlatten" hidden>Lay flat</button>
+        <button type="button" id="prTurn" hidden>Turn</button>
+        <button type="button" id="prCopy" hidden>Copy</button>
+        <button type="button" id="prRemove" hidden>Remove</button>
+        <label class="pr-num" hidden><span class="cf-l">Size</span><input id="prScale" type="number" min="5" max="1000" step="1" value="100" data-scrub /><i>%</i></label>
+      </div>
+    </div>
+    <div class="pr-side">
+      <button type="button" id="prInfo" class="pr-round" aria-expanded="false" aria-controls="prAbout" title="About Print">i</button>
+      <button type="button" id="prDark" class="pr-round" aria-pressed="false" title="Light or dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 0 0 15Z"/><circle cx="10" cy="10" r="7.5"/></svg></button>
+      <button type="button" id="prHome" class="pr-round" title="See the whole plate"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+    </div>
+  </header>
+
+  <section class="pr-about" id="prAbout" hidden aria-label="About Print">
+    <p>Your model is read and sliced in this browser. It is never uploaded.</p>
+    <p id="prProof"></p>
+    <p id="prSource"></p>
+  </section>
+
+  <div class="pr-rail" id="prRail" hidden>
+    <output id="prLayerOut"></output>
+    <canvas id="prRailC" role="slider" tabindex="0" aria-label="Layer" aria-orientation="vertical"></canvas>
+  </div>
+
+  <nav class="pr-plates" id="prPlates" aria-label="Plates"></nav>
+
+  <div class="pr-dock">
+    <div class="pr-tray" id="prTray" hidden></div>
+    <div class="pr-row">
+      <div class="pr-strip" id="prStrip" role="group" aria-label="Print settings"></div>
+      <div class="pr-read" id="prRead" hidden></div>
+      <div class="pr-go">
+        <button type="button" id="prBack" class="pr-text" hidden>Edit</button>
+        <button type="button" id="prGo" class="pr-main">Slice</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="pr-pick" id="prPick" aria-label="Choose your printer">
+    <div class="pr-pick-head">
+      <input id="prSearch" type="search" placeholder="Your printer" autocomplete="off" aria-label="Search printers" />
+      <button type="button" id="prPickClose" class="pr-round" title="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+    </div>
+    <div class="pr-noz" id="prNozzles"></div>
+    <p class="pr-pick-n" id="prPickN" role="status"></p>
+    <div class="pr-pick-list" id="prPickList"></div>
+  </dialog>
+  <p class="pr-drop" id="prDrop" aria-hidden="true">Drop it on the plate</p>
+</div>
