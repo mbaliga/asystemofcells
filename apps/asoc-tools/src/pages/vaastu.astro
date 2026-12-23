@@ -25,13 +25,13 @@ const related = [{ label: 'All tools for architects', href: L('tools.architects'
         <div><svg id="grid" viewBox="0 0 800 800" tabindex="0" role="application" aria-label="Nine by nine grid. Arrow keys move, Space paints the chosen room." aria-describedby="here"></svg></div>
         <figcaption><h2>Your plan</h2><p>Paint the room in hand. Press the outer wall for the entrance.</p></figcaption>
         <p id="here" class="sh-say vs-here" role="status"></p>
+        <p class="mx-row vs-out"><a class="at-btn vs-ask" id="ask" href={L('work.commission')}>Ask Madhav about this plan</a><button class="at-btn" id="svgOut" type="button">Save the plan (SVG)</button><button class="at-btn" id="print" type="button">Print</button></p>
       </figure>
       <div class="sh-side vs-side">
         <section><h2>Room in hand</h2><div id="rooms" class="vs-rooms" role="radiogroup" aria-label="Room"></div></section>
         <section><h2>What the tradition says</h2><p class="sh-say vs-sum" id="sum"></p><ul id="report" class="vs-report"></ul></section>
       </div>
     </div>
-    <p class="mx-row vs-out"><a class="at-btn vs-ask" id="ask" href={L('work.commission')}>Ask Madhav about this plan</a><button class="at-btn" id="svgOut" type="button">Save the plan (SVG)</button><button class="at-btn" id="print" type="button">Print</button></p>
   </div>
 </ToolsLayout>
 <script>import '../scripts/arch/vastu-ui.js'</script>

@@ -60,7 +60,7 @@ function rooms() {
   layer.rooms.replaceChildren(); const pen = Math.max(3.4, C * 0.1)
   for (const { f, list } of groups()) {
     const has = new Set(list.map((q) => q.join())); let d = ''; for (const [r, c] of list) { const x = X + c * C, y = X + r * C, p = pen / 2; if (!has.has(`${r - 1},${c}`)) d += `M${x - p},${y}h${C + pen}`; if (!has.has(`${r + 1},${c}`)) d += `M${x - p},${y + C}h${C + pen}`; if (!has.has(`${r},${c - 1}`)) d += `M${x},${y - p}v${C + pen}`; if (!has.has(`${r},${c + 1}`)) d += `M${x + C},${y - p}v${C + pen}` }
-    svg('path', { d, class: `vs-wall${f === S.room ? ' hand' : ''}`, 'stroke-width': pen }, layer.rooms)
+    svg('path', { d, class: `vs-wall${f === S.room ? ' held' : ''}`, 'stroke-width': pen }, layer.rooms)
   }
   for (const { f, list } of groups()) {
     // the name once, on the longest row nearest the middle; letters where it won't fit

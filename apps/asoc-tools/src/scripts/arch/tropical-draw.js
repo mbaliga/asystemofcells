@@ -51,7 +51,7 @@ export function strip(box, on, label) { const s = start(box, 240, 40, label); s.
 // ---- the window ---------------------------------------------------------------------------------------------------------------
 const WALL = 0.23, SC = [10, 20, 25, 50, 100, 200], pick = (most) => SC.find((v) => pxAt(v) <= most) || 200
 /** The scale the window is drawn at in a sheet W wide: one for both drawings. */
-export function windowScale(W, w) { const [a, b, h] = W > 640 ? [W * 0.52 - 70, W * 0.44 - 60, 330] : [W - 84, W - 90, 300]; return pick(Math.min(a / Math.max(1.4, w.out + WALL + 0.5), b / (w.w + 0.7), h / (w.h + 1.1), (h - 40) / Math.max(1, w.fin + WALL + 0.5))) }
+export function windowScale(W, w) { const [a, b, h] = W > 640 ? [W * 0.52 - 70, W * 0.46 - 50, 296] : [W - 84, W - 40, 300]; return pick(Math.min(a / Math.max(1.4, w.out + WALL + 0.5), b / (w.w + 0.5), h / (w.h + 0.6), (h - 40) / Math.max(1, w.fin + WALL + 0.5))) }
 /** The window cut through, and the same window from above, with the chosen hour's sun. c: that hour. */
 export function windowCut(s, W, w, c, now, scale) {
   const side = W > 640, k = pxAt(scale), X = side ? W * 0.52 : W - 20 - WALL * k, wall = WALL * k, top = 96, foot = top + w.h * k, base = side ? 392 : Math.max(foot + 64, 250), P = side ? 150 : base + 104, H = side ? 430 : P + Math.max(w.fin, w.out) * k + 150, lit = c.lit, t = 0.1 * k, tip = X - w.out * k, end = X + wall; s.replaceChildren()
