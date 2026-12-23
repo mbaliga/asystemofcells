@@ -124,7 +124,7 @@
 
 @media (max-width:1180px){.sh-spec{grid-template-columns:repeat(2,minmax(0,1fr))}#help,.sh-four{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-bar{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.sh-bar .pl{grid-column:1/-1}}
 @media (max-width:900px){.sh-lead,.sh-two{grid-template-columns:minmax(0,1fr)}#view{height:clamp(360px,62vh,560px)}#plan{height:min(92vw,460px)}.sh-side{align-content:start}}
-@media (max-width:620px){.tp:has(.sh){width:calc(100vw - 44px)}.sh{gap:56px}.sh-bar,.sh-spec{grid-template-columns:minmax(0,1fr)}#help,.sh-four{gap:32px 22px}.sh-year{gap:3px}.sh-year button{font-size:0}.sh-year button span::first-letter{font-size:15px}.sh-key{margin-left:0}.sh-opts{gap:12px}.sh-big b{font-size:clamp(5rem,27vw,8rem)}.sh h1{font-size:clamp(2.7rem,14vw,4.4rem)}}
+@media (max-width:620px){.tp:has(.sh){width:calc(100vw - 44px)}.sh{gap:56px}.sh-bar,.sh-spec{grid-template-columns:minmax(0,1fr)}#help,.sh-four{gap:32px 22px}.sh-year{gap:3px}.sh-year button{font-size:0}.sh-year button span::first-letter{font-size:15px}#view{height:min(108vw,62vh)}.sh .cseg>button{padding:6px 11px!important;font-size:16px}.sh-key{margin-left:0}.sh-opts{gap:12px}.sh-big b{font-size:clamp(5rem,27vw,8rem)}.sh h1{font-size:clamp(2.7rem,14vw,4.4rem)}}
 @media (max-width:1000px){.tr-six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){.sh .tr-nums{grid-template-columns:44px repeat(4,minmax(0,1fr))}.sh .tr-nums :is(input,span){min-height:44px}}
 @media (max-width:820px){.sh .hub{grid-template-columns:minmax(0,1fr)}.sh .hub li:first-child svg{width:150%;max-width:none;margin-left:-32%}.sh .hub li:first-child{overflow:hidden}.sh .hub li:first-child a>div{border-top:3.4px solid var(--ink)}.sh .hub li:first-child svg{border:0}}
