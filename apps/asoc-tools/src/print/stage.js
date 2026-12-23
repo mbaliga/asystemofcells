@@ -1,14 +1,16 @@
 // The stage: the print plate, the printer around it, the models on it and the sliced layers. Plain WebGL 1, no library,
 // so it starts at once on a phone. Units are millimetres, Z is up, the plate is z = 0.
-// Look (owner's rules): matte, low contrast greys that dissolve into the ground with no horizon; the printable volume
-// is an outline; a model is lit while it is inside the volume and grey when it is not; changing plates lifts one away
-// while the next comes down.
+// Look (owner's rules): a drawing on paper. The machine is in matte, low contrast greys that dissolve into the ground
+// with no horizon; the printable volume is an outline; ink lines carry their weight (outline 2.4, edge 1.2, line 0.8,
+// hair 0.55 px) and a model casts a solid black shadow, hatched at night. A model is lit while it is inside the volume,
+// and grey with diagonal strokes when it is not. Changing plates lifts one away while the next comes down.
 import { STRIDE, K } from './gcode.js'
 
 const LOOK = {
-  light: { ground: '#eef0f2', bed: '#e3e7ea', bedEdge: '#c6ccd2', grid: '#d5dade', body: '#e2e6ea', line: '#848e9a', out: '#aab2ba', shadow: '#c3c9d0', amb: 0.50, key: 0.44 },
-  dark: { ground: '#0a0b0d', bed: '#1a1d21', bedEdge: '#2c3138', grid: '#262a30', body: '#1b1e23', line: '#5e6875', out: '#3a4149', shadow: '#0f1113', amb: 0.30, key: 0.56 },
+  light: { ground: '#ffffff', bed: '#f3f4f5', bedEdge: '#d3d6da', grid: '#c9cdd2', body: '#eceef0', ink: '#07070a', out: '#d4d7db', shadow: '#07070a', grain: '#8b8b92', amb: 0.52, key: 0.46 },
+  dark: { ground: '#0e0e14', bed: '#191920', bedEdge: '#2b2b35', grid: '#3a3a46', body: '#24242f', ink: '#f1f1f6', out: '#4a4a56', shadow: '#8f8f9c', grain: '#191920', amb: 0.34, key: 0.58 },
 }
+const PEN = { cut: 3.4, outline: 2.4, edge: 1.2, line: 0.8, hair: 0.55 }
 // Layer view: greys carry the print, by how deep inside the part a line lies. Only what is not the part has a colour.
 const TINT = {
   light: ['#e9ebee', '#c9ced4', '#aab2bb', '#a7aeb7', '#bac0c7', '#f7f8f9', '#bac0c7', '#9aa3ad', '#b3a6ff', '#cfd4da', '#c2c8ce', '#b3a6ff', '#c2c8ce'],
@@ -23,14 +25,28 @@ const PREC = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\n
 const VS_MESH = `attribute vec3 p;attribute vec3 n;uniform mat4 vp;uniform mat4 m;varying vec3 vw,vn;
 void main(){vec4 w=m*vec4(p,1.);vw=w.xyz;vn=mat3(m)*n;gl_Position=vp*w;}`
 const LIGHT = `uniform vec3 ground,centre;uniform float reach,amb,key;
-vec3 lit(vec3 c,vec3 n,float glow){float k=dot(n,normalize(vec3(-.45,-.6,.75)))*.5+.5;float up=n.z*.5+.5;return c*(amb+key*k*k+.10*up+glow);}
+vec3 lit(vec3 c,vec3 n,float glow){float k=dot(n,normalize(vec3(-.72,-.2,.72)))*.5+.5;float up=n.z*.5+.5;return c*(amb+key*k*k+.10*up+glow);}
 vec3 haze(vec3 c,vec3 w,float a){float d=length((w-centre)*vec3(1.,1.,.8))/reach;return mix(c,ground,clamp(smoothstep(.75,2.3,d)*a,0.,1.));}`
-const FS_MESH = `${PREC}varying vec3 vw,vn;uniform vec3 colour;uniform float alpha,glow;${LIGHT}
-void main(){vec3 n=normalize(vn);if(!gl_FrontFacing)n=-n;gl_FragColor=vec4(haze(lit(colour,n,glow),vw,1.),alpha);}`
-const VS_FLAT = `attribute vec3 p;uniform mat4 vp;uniform mat4 m;uniform vec3 squash;varying vec3 vw;
-void main(){vec4 w=m*vec4(p,1.);if(squash.z>0.){w.xy+=squash.xy*w.z;w.z=squash.z;}vw=w.xyz;gl_Position=vp*w;}`
-const FS_FLAT = `${PREC}varying vec3 vw;uniform vec3 colour;uniform float alpha,fade;${LIGHT}
-void main(){vec3 c=haze(colour,vw,fade);gl_FragColor=vec4(c,alpha);}`
+const FS_MESH = `${PREC}varying vec3 vw,vn;uniform vec3 colour,ink;uniform float alpha,glow,hatch,dpx;${LIGHT}
+void main(){vec3 n=normalize(vn);if(!gl_FrontFacing)n=-n;vec3 c=lit(colour,n,glow);
+float s=fract((gl_FragCoord.x+gl_FragCoord.y)/(dpx*8.));c=mix(c,ink,hatch*step(s,.17)*.8);gl_FragColor=vec4(haze(c,vw,1.),alpha);}`
+const VS_FLAT = `attribute vec3 p;uniform mat4 vp;uniform mat4 m;uniform vec3 squash;varying vec3 vw;uniform float roof;
+void main(){vec4 w=m*vec4(p,1.);if(squash.z>0.){w.xy+=squash.xy*min(w.z,roof);w.z=squash.z;}vw=w.xyz;gl_Position=vp*w;}`
+const FS_FLAT = `${PREC}varying vec3 vw;uniform vec3 colour,paper;uniform float alpha,fade,grain,dpx;uniform vec4 edge;${LIGHT}
+// a shadow stays on the plate (edge: half width, half depth, or a radius); solid with a fine paper grain, or strokes at night
+void main(){vec3 c=colour;if(grain>0.){vec2 q=vw.xy-centre.xy;if(edge.z>0.?length(q)>edge.z:(abs(q.x)>edge.x||abs(q.y)>edge.y))discard;vec2 g=floor(gl_FragCoord.xy/dpx);
+if(grain<1.5){float r=fract(sin(dot2(g))*43758.5453);c=mix(c,paper,step(.962,r));}else if(fract((gl_FragCoord.x-gl_FragCoord.y)/(dpx*5.))>.3)discard;}
+gl_FragColor=vec4(haze(c,vw,fade),alpha);}`.replace('void main(){vec3 c', 'float dot2(vec2 g){return g.x*12.9898+g.y*78.233;}void main(){vec3 c')
+// a pen line: the segment a to b, w px wide whatever the distance, and brought `bias` px nearer the eye, so that it sits on its surface
+const VS_PEN = `attribute vec3 a;attribute vec3 b;attribute vec2 c;uniform mat4 vp;uniform mat4 m;uniform vec2 view;uniform float w,bias;varying vec3 vw;
+void main(){vec4 p=m*vec4(a,1.),q=m*vec4(b,1.);vec4 A=vp*p,B=vp*q;if(A.w<1.&&B.w>1.){float k=(1.-A.w)/(B.w-A.w);A=mix(A,B,k);p=mix(p,q,k);}else if(B.w<1.&&A.w>1.){float k=(1.-B.w)/(A.w-B.w);B=mix(B,A,k);q=mix(q,p,k);}
+vec2 d=(B.xy/B.w-A.xy/A.w)*view;d=length(d)>1e-4?normalize(d):vec2(1.,0.);vec4 P=mix(A,B,c.y);vw=mix(p,q,c.y).xyz;
+P.xy+=(vec2(-d.y,d.x)*c.x+d*(c.y*2.-1.)*.5)*w/view*P.w;P.z-=bias/P.w;gl_Position=P;}`
+// the outline of a model: the model again, a little larger on the screen and behind itself
+const VS_HULL = `attribute vec3 p;attribute vec3 n;uniform mat4 vp;uniform mat4 m;uniform vec2 view;uniform float w,bias;varying vec3 vw;
+void main(){vec4 q=m*vec4(p,1.);vw=q.xyz;vec4 P=vp*q;vec4 e=vp*vec4(q.xyz+mat3(m)*n,1.);vec2 d=(e.xy/e.w-P.xy/P.w)*view;d=length(d)>1e-5?normalize(d):vec2(0.);P.xy+=d*w*2./view*P.w;P.z+=bias/P.w;gl_Position=P;}`
+const FS_PEN = `${PREC}varying vec3 vw;uniform vec3 colour;uniform float alpha,fade;${LIGHT}
+void main(){gl_FragColor=vec4(haze(colour,vw,fade),alpha);}`
 const VS_LINE = `attribute vec3 v;attribute vec4 a;attribute vec3 b;attribute vec2 c;uniform mat4 vp;uniform float maxOrder,lift;uniform vec3 tint[13];uniform vec3 hot;uniform float heat;uniform vec3 at,eye;uniform float near;
 varying vec3 vw,vn,vc;
 void main(){vec2 d=a.zw-a.xy;float l=max(length(d),1e-4);d/=l;vec2 s=vec2(-d.y,d.x);float w=b.y,h=b.z;
@@ -75,6 +91,25 @@ export function normalsOf(pos, crease = 0.82) {
   return n
 }
 
+/** The edges to draw: where two faces meet at more than about 35 degrees, and where a face has no neighbour. */
+export function edgesOf(pos, crease = 0.82) {
+  if (pos.length / 9 > 220000) return new Float32Array(0)
+  const ids = new Map(), id = (i) => { const k = Math.round(pos[i] * 200) + ',' + Math.round(pos[i + 1] * 200) + ',' + Math.round(pos[i + 2] * 200); let v = ids.get(k); if (v === undefined) ids.set(k, v = ids.size); return v }
+  const seen = new Map(), out = []
+  for (let t = 0; t < pos.length; t += 9) {
+    const n = norm(cross([pos[t + 3] - pos[t], pos[t + 4] - pos[t + 1], pos[t + 5] - pos[t + 2]], [pos[t + 6] - pos[t], pos[t + 7] - pos[t + 1], pos[t + 8] - pos[t + 2]])), v = [id(t), id(t + 3), id(t + 6)]
+    for (let e = 0; e < 3; e++) { const a = v[e], b = v[(e + 1) % 3]; if (a === b) continue; const k = a < b ? a * 4194304 + b : b * 4194304 + a, was = seen.get(k); if (was) { was.k++; if (dot(was.n, n) < crease) was.on = true } else seen.set(k, { n, k: 1, on: false, i: t + e * 3, j: t + (e + 1) % 3 * 3 }) }
+  }
+  for (const e of seen.values()) if (e.on || e.k === 1) out.push(pos[e.i], pos[e.i + 1], pos[e.i + 2], pos[e.j], pos[e.j + 1], pos[e.j + 2])
+  return Float32Array.from(out)
+}
+/** Segments as pen strokes: two triangles for each, a and b in every corner, and which side and end it is. */
+function strokes(seg) {
+  const n = seg.length / 6, o = new Float32Array(n * 48), C = [-1, 0, 1, 0, 1, 1, -1, 0, 1, 1, -1, 1]
+  for (let i = 0; i < n; i++) for (let k = 0; k < 6; k++) { const q = (i * 6 + k) * 8; for (let j = 0; j < 6; j++) o[q + j] = seg[i * 6 + j]; o[q + 6] = C[k * 2]; o[q + 7] = C[k * 2 + 1] }
+  return o
+}
+
 export function getGL(canvas) {
   const o = { antialias: true, alpha: false, powerPreference: 'high-performance' }
   try { const gl = canvas.getContext('webgl', o); return gl && gl.getExtension('ANGLE_instanced_arrays') ? gl : null } catch { return null }
@@ -87,10 +122,10 @@ export class Stage {
     this.view = { yaw: -0.62, pitch: 0.5, dist: 500, at: [90, 90, 50] }; this.goal = null
     this.plates = [{ models: [], path: null }]; this.plate = 0; this.swap = null
     this.printer = { bed: [[0, 0], [180, 0], [180, 180], [0, 180]], height: 180, kind: 'i3' }
-    this.layer = null; this.order = Infinity; this.coded = false; this.colour = '#eceef0'; this.off = new Set()
+    this.layer = null; this.order = Infinity; this.coded = false; this.chosen = null; this.colour = '#eceef0'; this.off = new Set()
     this.dirty = true
     const P = (vs, fs) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h) } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}, a = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const q = gl.getActiveUniform(p, i); const nm = q.name.replace(/\[0\]$/, ''); u[nm] = gl.getUniformLocation(p, q.name) } for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES); i++) { const q = gl.getActiveAttrib(p, i); a[q.name] = gl.getAttribLocation(p, q.name) } return { p, u, a } }
-    this.mesh = P(VS_MESH, FS_MESH); this.flat = P(VS_FLAT, FS_FLAT); this.line = P(VS_LINE, FS_LINE)
+    this.mesh = P(VS_MESH, FS_MESH); this.flat = P(VS_FLAT, FS_FLAT); this.line = P(VS_LINE, FS_LINE); this.penP = P(VS_PEN, FS_PEN); this.hull = P(VS_HULL, FS_PEN)
     // one printed line: a soft diamond tube, two rings of four
     const ring = [[-1, 0], [0, 1], [1, 0], [0, -1]], v = [], ix = []
     for (const t of [0, 1]) for (const [s, u] of ring) v.push(t, s, u)
@@ -120,24 +155,30 @@ export class Stage {
     const grid = [], step = this.span > 600 ? 100 : this.span > 260 ? 50 : 20
     for (let x = Math.ceil(lo[0] / step) * step; x <= hi[0] + 0.01; x += step) { const s = clip(B, 0, x); if (s) grid.push(x, s[0], 0, x, s[1], 0) }
     for (let y = Math.ceil(lo[1] / step) * step; y <= hi[1] + 0.01; y += step) { const s = clip(B, 1, y); if (s) grid.push(s[0], y, 0, s[1], y, 0) }
-    const cage = [], corners = B.length > 8 ? [] : B
-    B.forEach((p, i) => { const q = B[(i + 1) % B.length]; cage.push(p[0], p[1], 0, q[0], q[1], 0, p[0], p[1], H, q[0], q[1], H) })
+    const ring = [], cage = [], corners = B.length > 8 ? [] : B
+    B.forEach((p, i) => { const q = B[(i + 1) % B.length]; ring.push(p[0], p[1], 0, q[0], q[1], 0); cage.push(p[0], p[1], H, q[0], q[1], H) })
+    const lip = []; rim.forEach((p, i) => { const q = rim[(i + 1) % rim.length]; lip.push(p[0], p[1], -0.05, q[0], q[1], -0.05) })
+    this.reachOf = B.length > 8 ? [0, 0, rim.reduce((a, p) => Math.max(a, Math.hypot(p[0] - c[0], p[1] - c[1])), 0), 0] : [(hi[0] - lo[0]) / 2 + m, (hi[1] - lo[1]) / 2 + m, 0, 0]
     for (const p of corners) cage.push(p[0], p[1], 0, p[0], p[1], H)
     if (!corners.length) for (let i = 0; i < 3; i++) { const p = B[Math.round(i * B.length / 3) % B.length]; cage.push(p[0], p[1], 0, p[0], p[1], H) }
     const body = printerBody(pr.kind, lo, hi, H)
-    this.g = { top: [this.buf(Float32Array.from(top)), top.length / 3], edge: [this.buf(Float32Array.from(edge)), this.buf(normalsOf(Float32Array.from(edge))), edge.length / 3], grid: [this.buf(Float32Array.from(grid)), grid.length / 3], cage: [this.buf(Float32Array.from(cage)), cage.length / 3], body: [this.buf(body), this.buf(normalsOf(body, 0.99)), body.length / 3] }
-    this.printerBufs = [this.g.top[0], this.g.edge[0], this.g.edge[1], this.g.grid[0], this.g.cage[0], this.g.body[0], this.g.body[1]]
+    this.g = { top: [this.buf(Float32Array.from(top)), top.length / 3], edge: [this.buf(Float32Array.from(edge)), this.buf(normalsOf(Float32Array.from(edge))), edge.length / 3], grid: this.pens(grid), ring: this.pens(ring), lip: this.pens(lip), cage: this.pens(cage), body: [this.buf(body), this.buf(normalsOf(body, 0.99)), body.length / 3] }
+    this.printerBufs = [this.g.top[0], this.g.edge[0], this.g.edge[1], this.g.grid[0], this.g.ring[0], this.g.lip[0], this.g.cage[0], this.g.body[0], this.g.body[1]]
     this.frame(true); this.dirty = true
   }
+
+  pens(seg) { return [this.buf(strokes(seg)), seg.length] } // 6 numbers and 6 corners to a segment
 
   // ---- plates and models ----
   now() { return this.plates[this.plate] }
   addPlate() { this.plates.push({ models: [], path: null }); return this.plates.length - 1 }
   goPlate(i, t = 0) { if (i === this.plate || !this.plates[i]) return; this.swap = { from: this.plate, to: i, dir: i > this.plate ? 1 : -1, t0: t }; this.plate = i; this.layer = this.now().path ? this.now().path.layers.length - 1 : null; this.order = Infinity; this.dirty = true }
   /** model: { pos: Float32Array soup in mm resting on z = 0, x, y, inside } */
-  addModel(model, plate = this.plate) { const M = { x: 0, y: 0, inside: true, lit: 1, ...model }; M.b = this.buf(M.pos); M.n = this.buf(normalsOf(M.pos)); M.count = M.pos.length / 3; this.plates[plate].models.push(M); this.dirty = true; return M }
-  reshape(M, pos) { const gl = this.gl; gl.deleteBuffer(M.b); gl.deleteBuffer(M.n); M.pos = pos; M.b = this.buf(pos); M.n = this.buf(normalsOf(pos)); M.count = pos.length / 3; this.dirty = true }
-  removeModel(M) { for (const p of this.plates) { const i = p.models.indexOf(M); if (i >= 0) { p.models.splice(i, 1); this.gl.deleteBuffer(M.b); this.gl.deleteBuffer(M.n) } } this.dirty = true }
+  addModel(model, plate = this.plate) { const M = { x: 0, y: 0, inside: true, lit: 1, ...model }; M.b = this.buf(M.pos); this.dress(M); this.plates[plate].models.push(M); this.dirty = true; return M }
+  dress(M) { M.n = this.buf(normalsOf(M.pos)); M.s = this.buf(normalsOf(M.pos, -2)); M.e = this.pens(edgesOf(M.pos)); M.count = M.pos.length / 3 }
+  undress(M) { for (const b of [M.b, M.n, M.s, M.e[0]]) this.gl.deleteBuffer(b) }
+  reshape(M, pos) { this.undress(M); M.pos = pos; M.b = this.buf(pos); this.dress(M); this.dirty = true }
+  removeModel(M) { for (const p of this.plates) { const i = p.models.indexOf(M); if (i >= 0) { p.models.splice(i, 1); this.undress(M) } } this.dirty = true }
 
   /** The sliced layers of the current plate, or null. Outer lines and inner lines are kept apart: from outside only the
    *  outer ones can be seen, so a whole print costs a fraction of its lines. */
@@ -159,7 +200,9 @@ export class Stage {
 
   // ---- camera ----
   eye() { const v = this.view, c = Math.cos(v.pitch); return [v.at[0] + v.dist * c * Math.sin(v.yaw), v.at[1] - v.dist * c * Math.cos(v.yaw), v.at[2] + v.dist * Math.sin(v.pitch)] }
-  matrix() { const [w, h] = this.size, v = this.view; return mul(persp(0.56, w / h, Math.max(1, v.dist / 60), v.dist * 8 + 2000), look(this.eye(), v.at)) }
+  px() { return 2 * this.view.dist * Math.tan(0.28) / this.size[1] } // mm to a px, about where the camera looks
+  near() { return Math.max(1, this.view.dist / 60) }
+  matrix() { const [w, h] = this.size, v = this.view; return mul(persp(0.56, w / h, this.near(), v.dist * 8 + 2000), look(this.eye(), v.at)) }
   /** Whole plate and volume in view, centred. pad: free share of the view on each side. */
   frame(now = false, pad = this.pad || [0.06, 0.06, 0.06, 0.06]) {
     const H = this.printer.height, v = { ...this.view, yaw: -0.62, pitch: 0.5, at: [this.centre[0], this.centre[1], H * 0.42] }
@@ -176,6 +219,8 @@ export class Stage {
     const goal = this.view; if (now) this.view = { ...goal }; else { this.view = keep; this.goal = { from: { ...keep }, to: goal, t0: null } }
     this.touched = false; this.dirty = true
   }
+  /** A point of the plate, in mm, as px on the canvas, or null behind the eye. */
+  toScreen() { const m = this.matrix(), [w, h] = this.size; return (p) => { const q = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; if (q <= 0) return null; const t = tf(m, [...p, 1]); return [(t[0] + 1) / 2 * w, (1 - t[1]) / 2 * h] } }
   pan(dx, dy) { const v = this.view, z = norm(this.eye().map((c, i) => c - v.at[i])), x = norm(cross([0, 0, 1], z)), y = cross(z, x), k = 2 * v.dist * Math.tan(0.28) / this.size[1]; v.at = v.at.map((c, i) => c + (x[i] * dx - y[i] * dy) * k); this.dirty = true }
   orbit(dx, dy) { const v = this.view; v.yaw -= dx * 0.008; v.pitch = Math.max(-0.12, Math.min(1.5, v.pitch + dy * 0.007)); this.touched = true; this.goal = null; this.dirty = true }
   zoom(f) { const v = this.view; v.dist = Math.max(15, Math.min(this.span * 12, v.dist * f)); this.touched = true; this.goal = null; this.dirty = true }
@@ -194,7 +239,13 @@ export class Stage {
     if (!live && !this.dirty) return false
     this.dirty = false; this.draw(t); return live
   }
-  use(P, vp, L) { const gl = this.gl, u = P.u; gl.useProgram(P.p); gl.uniformMatrix4fv(u.vp, false, vp); gl.uniform3fv(u.ground, rgb(L.ground)); gl.uniform3fv(u.centre, [this.centre[0], this.centre[1], this.printer.height * 0.3]); gl.uniform1f(u.reach, Math.max(this.span, this.printer.height) * 0.8); u.amb && gl.uniform1f(u.amb, L.amb); u.key && gl.uniform1f(u.key, L.key); return P }
+  use(P, vp, L) { const gl = this.gl, u = P.u; gl.useProgram(P.p); gl.uniformMatrix4fv(u.vp, false, vp); gl.uniform3fv(u.ground, rgb(L.ground)); gl.uniform3fv(u.centre, [this.centre[0], this.centre[1], this.printer.height * 0.3]); gl.uniform1f(u.reach, Math.max(this.span, this.printer.height) * 0.8); u.amb && gl.uniform1f(u.amb, L.amb); u.key && gl.uniform1f(u.key, L.key); u.dpx && gl.uniform1f(u.dpx, this.ratio); u.hatch && gl.uniform1f(u.hatch, 0); u.grain && gl.uniform1f(u.grain, 0); u.ink && gl.uniform3fv(u.ink, rgb(L.ink)); u.view && gl.uniform2f(u.view, this.size[0], this.size[1]); return P }
+  /** Draws pen strokes: [buffer, count], how wide in px, in which colour. */
+  ink(pen, vp, L, T, w, { colour = L.ink, alpha = 1, bias = 1, fade = 1 } = {}) {
+    if (!pen[1]) return; const gl = this.gl, P = this.use(this.penP, vp, L), thin = Math.min(1, w * this.ratio)
+    gl.uniformMatrix4fv(P.u.m, false, T); gl.uniform1f(P.u.w, Math.max(w, 1 / this.ratio)); gl.uniform1f(P.u.bias, bias * 2 * this.near() * this.px()); gl.uniform1f(P.u.fade, fade); gl.uniform1f(P.u.alpha, alpha * thin); gl.uniform3fv(P.u.colour, rgb(colour))
+    gl.enable(gl.BLEND); this.attr(P.a.a, pen[0], 3, 32, 0); this.attr(P.a.b, pen[0], 3, 32, 12); this.attr(P.a.c, pen[0], 2, 32, 24); gl.drawArrays(gl.TRIANGLES, 0, pen[1]); gl.disable(gl.BLEND)
+  }
   attr(loc, b, n, stride = 0, off = 0, div = 0) { const gl = this.gl; if (loc == null || loc < 0) return; gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, stride, off); this.inst.vertexAttribDivisorANGLE(loc, div) }
   draw(t = 0) {
     const gl = this.gl, L = this.look, [w, h] = this.size, vp = this.matrix()
@@ -212,8 +263,7 @@ export class Stage {
       this.drawPlate(this.plates[S.to], vp, L, [S.dir * (1 - down) * W * 0.5, 0, (1 - down) * H * 1.6], this.layer)
     } else this.drawPlate(this.now(), vp, L, [0, 0, 0], this.layer)
     // the printable volume, last, so that it reads over everything
-    P = this.use(this.flat, vp, L); gl.enable(gl.BLEND); gl.uniform1f(P.u.fade, 0.75); gl.uniform1f(P.u.alpha, 0.55); gl.uniform3f(P.u.squash, 0, 0, 0); gl.uniformMatrix4fv(P.u.m, false, I); gl.uniform3fv(P.u.colour, rgb(L.line))
-    this.attr(P.a.p, this.g.cage[0], 3); gl.drawArrays(gl.LINES, 0, this.g.cage[1]); gl.disable(gl.BLEND)
+    this.ink(this.g.ring, vp, L, I, PEN.edge, { alpha: 0.9, fade: 0.6, bias: 1 }); this.ink(this.g.cage, vp, L, I, PEN.line, { alpha: 0.62, fade: 0.75 })
   }
   drawPlate(plate, vp, L, at, layer) {
     const gl = this.gl, T = move(...at)
@@ -221,16 +271,24 @@ export class Stage {
     this.attr(P.a.p, this.g.edge[0], 3); this.attr(P.a.n, this.g.edge[1], 3); gl.drawArrays(gl.TRIANGLES, 0, this.g.edge[2])
     P = this.use(this.flat, vp, L); gl.uniformMatrix4fv(P.u.m, false, T); gl.uniform1f(P.u.fade, 1); gl.uniform1f(P.u.alpha, 1); gl.uniform3f(P.u.squash, 0, 0, 0); gl.uniform3fv(P.u.colour, rgb(L.bed))
     this.attr(P.a.p, this.g.top[0], 3); gl.drawArrays(gl.TRIANGLES, 0, this.g.top[1])
-    gl.uniform3fv(P.u.colour, rgb(L.grid)); this.attr(P.a.p, this.g.grid[0], 3); gl.drawArrays(gl.LINES, 0, this.g.grid[1])
+    gl.depthMask(false); this.ink(this.g.grid, vp, L, T, PEN.line, { colour: L.grid }); gl.depthMask(true); this.ink(this.g.lip, vp, L, T, PEN.outline, { alpha: 0.9, fade: 0.8 })
     const sliced = plate.path && (layer != null || this.swap)
-    if (!sliced) { // shadows first, flat on the plate
-      gl.uniform3fv(P.u.colour, rgb(L.shadow)); gl.uniform3f(P.u.squash, 0.32, 0.42, 0.06 + at[2])
-      for (const M of plate.models) { gl.uniformMatrix4fv(P.u.m, false, move(M.x + at[0], M.y + at[1], at[2])); if (!at[2]) { this.attr(P.a.p, M.b, 3); gl.drawArrays(gl.TRIANGLES, 0, M.count) } }
-      P = this.use(this.mesh, vp, L); const on = rgb(this.colour), out = rgb(L.out)
+    if (!at[2]) { // shadows first, flat on the plate; in the layer view only as tall as what is printed
+      const l = sliced && plate.path.layers[Math.min(layer ?? 1e9, plate.path.layers.length - 1)]
+      P = this.use(this.flat, vp, L); gl.uniform1f(P.u.fade, 0.5); gl.uniform1f(P.u.alpha, 1); gl.uniform1f(P.u.grain, this.dark ? 2 : 1); gl.uniform4fv(P.u.edge, this.reachOf); gl.uniform1f(P.u.roof, l ? l.z : 1e6)
+      gl.uniform3fv(P.u.colour, rgb(L.shadow)); gl.uniform3fv(P.u.paper, rgb(L.grain)); gl.uniform3f(P.u.squash, 0.78, 0.2, 0.2)
+      for (const M of plate.models) { gl.uniformMatrix4fv(P.u.m, false, move(M.x + at[0], M.y + at[1], 0)); this.attr(P.a.p, M.b, 3); gl.drawArrays(gl.TRIANGLES, 0, M.count) }
+      gl.uniform3f(P.u.squash, 0, 0, 0)
+    }
+    if (!sliced) {
+      const on = rgb(this.colour), out = rgb(L.out)
       for (const M of plate.models) {
-        gl.uniformMatrix4fv(P.u.m, false, move(M.x + at[0], M.y + at[1], at[2])); gl.uniform3fv(P.u.colour, on.map((c, i) => out[i] + (c - out[i]) * M.lit)); gl.uniform1f(P.u.glow, (this.dark ? 0.10 : 0.06) * M.lit)
-        const thin = M.lit < 0.5; if (thin) { gl.enable(gl.BLEND); gl.uniform1f(P.u.alpha, 0.72) } else gl.uniform1f(P.u.alpha, 1)
-        this.attr(P.a.p, M.b, 3); this.attr(P.a.n, M.n, 3); gl.drawArrays(gl.TRIANGLES, 0, M.count); if (thin) gl.disable(gl.BLEND)
+        const at3 = move(M.x + at[0], M.y + at[1], at[2])
+        P = this.use(this.hull, vp, L); gl.uniformMatrix4fv(P.u.m, false, at3); gl.uniform1f(P.u.w, M === this.chosen ? PEN.outline * 1.25 : PEN.outline * 0.75); gl.uniform1f(P.u.bias, 10 * 2 * this.near() * this.px()); gl.uniform1f(P.u.fade, 0.7); gl.uniform1f(P.u.alpha, 1); gl.uniform3fv(P.u.colour, rgb(L.ink))
+        this.attr(P.a.p, M.b, 3); this.attr(P.a.n, M.s, 3); gl.drawArrays(gl.TRIANGLES, 0, M.count)
+        P = this.use(this.mesh, vp, L); gl.uniformMatrix4fv(P.u.m, false, at3); gl.uniform3fv(P.u.colour, on.map((c, i) => out[i] + (c - out[i]) * M.lit)); gl.uniform1f(P.u.glow, (this.dark ? 0.10 : 0.04) * M.lit); gl.uniform1f(P.u.hatch, 1 - M.lit); gl.uniform1f(P.u.alpha, 1)
+        this.attr(P.a.p, M.b, 3); this.attr(P.a.n, M.n, 3); gl.drawArrays(gl.TRIANGLES, 0, M.count)
+        this.ink(M.e, vp, L, at3, PEN.edge, { alpha: this.dark ? 0.55 : 0.85, fade: 0.7 })
       }
       return
     }
