@@ -59,9 +59,9 @@ export function section(box, W, Hh, o) {
   // the ground, solid, carrying the drawing's own title
   svg('rect', { x: 0, y: gy, width: W, height: G, class: 'ground' }, s)
   const [step, m] = barFor(k, W < 600 ? 90 : 170), bl = step * m * k, bx = W - 24 - bl
-  letter(s, 24, gy + 29, W < 600 ? 'Section A-A' : 'Section A-A, looking north', { c: 'on m' }); if (W >= 480) letter(s, bx - 16, gy + 29, `Scale 1:${scale}`, { c: 'on', at: 'end' })
+  letter(s, 24, gy + 29, W < 600 ? 'Section A-A' : 'Section A-A, looking north', { halo: true, c: 'on m' }); if (W >= 480) letter(s, bx - 16, gy + 29, `Scale 1:${scale}`, { halo: true, c: 'on', at: 'end' })
   for (let i = 0; i < m; i++) svg('rect', { x: bx + i * step * k, y: gy + 27, width: step * k, height: 5, class: i % 2 ? 'bar0' : 'bar1' }, s)
-  for (let i = 0; i <= m; i += 2) letter(s, bx + i * step * k, gy + 20, i === m ? `${i * step} m` : String(i * step), { c: 'on s', at: i === m ? 'end' : 'middle' })
+  for (let i = 0; i <= m; i += 2) letter(s, bx + i * step * k, gy + 20, i === m ? `${i * step} m` : String(i * step), { halo: true, c: 'on s', at: i === m ? 'end' : 'middle' })
   letter(s, 24, 30, `${fmt(o.outside, 1)} °C outside`, { c: 'm', halo: true }); letter(s, 24, 52, sun ? `Sun ${Math.round(Math.asin(sun[2]) * 180 / Math.PI)}° up at ${clock(o.min)}` : `Sun down at ${clock(o.min)}`, { halo: true })
   return { grip, px: k, s }
 }
