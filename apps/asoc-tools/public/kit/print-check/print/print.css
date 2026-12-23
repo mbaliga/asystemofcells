@@ -154,6 +154,11 @@ html.pr-dark body{--ground:#0e0e14;--ink:#f1f1f6;--mute:#a3a3b2;--hair:#33333f;-
   .pr-row{flex-direction:column;align-items:stretch;gap:8px}
   .pr-strip{margin-right:-18px}.pr-strip button{min-width:92px}.pr-strip svg{width:50px;height:50px;margin-bottom:6px}
   .pr-go{padding:0}.pr-main{flex:1}
+  /* with a setting open the plate stays in sight: long rows slide sideways, and the rest scrolls */
+  .pr-tray{max-height:min(46svh,390px);overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:14px;margin-bottom:10px}.pr-tray::-webkit-scrollbar{display:none}
+  .pr-pats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px}.pr-pats button{flex:none}
+  .pr[data-tray] :is(#prFacts,.pr-acts){visibility:hidden}
+  .pr-tray .fields{gap:6px 24px}
   .pr.is-busy .pr-main{min-width:0;font-size:19px!important}
   .pr-plates{left:18px;bottom:242px}
   .pr[data-view=layers] .pr-rail{top:148px;bottom:318px}.pr-rail output b{font-size:2.7rem}
