@@ -1,9 +1,9 @@
 /* What the phone normally does for the keyboard: keep the text, move the cursor, buzz, play the key sound. */
 (function () {
   window.FORCE_PORT = !/mode=landport/.test(location.search); var PAGE = /[?&]page/.test(location.search), LAND = !window.FORCE_PORT;
-  var busy = 0, T = PAGE ? '' : 'A more intuitive keyboard, with natural gestures. ', c = T.length, a = c, undo = [], clip = '', clips = '[]';
+  var busy = 0, T = PAGE ? '' : 'A more intuitive keyboard, with natural gestures. ', c = T.length, a = c, undo = [], redo = [], clip = '', clips = '[]';
   function say() { window.tell({ text: T, from: Math.min(a, c), to: Math.max(a, c), cur: c }); }
-  function put(s) { undo.push([T, c]); if (undo.length > 80) undo.shift(); var i = Math.min(a, c), j = Math.max(a, c); T = T.slice(0, i) + s + T.slice(j); a = c = i + s.length; if (T.length > 220 && !busy) { var k = T.length - 220; T = T.slice(k); c = a = Math.max(0, c - k); } say(); }
+  function put(s) { undo.push([T, c]); redo = []; if (undo.length > 80) undo.shift(); var i = Math.min(a, c), j = Math.max(a, c); T = T.slice(0, i) + s + T.slice(j); a = c = i + s.length; if (T.length > 220 && !busy) { var k = T.length - 220; T = T.slice(k); c = a = Math.max(0, c - k); } say(); }
   function step(d, w) { d = d > 0 ? 1 : -1; if (!w) return Math.max(0, Math.min(T.length, c + d)); var i = c; if (d < 0) { while (i > 0 && T[i - 1] === ' ') i--; while (i > 0 && T[i - 1] !== ' ') i--; } else { while (i < T.length && T[i] === ' ') i++; while (i < T.length && T[i] !== ' ') i++; } return i; }
   function go(i, keep) { c = i; if (!keep) a = c; say(); }
   function big(g) { return g && g !== 'char'; }
@@ -13,16 +13,16 @@
   ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (e) { addEventListener(e, unlock, true); });
   function click(kind) { if (busy) return; if (ac && bufs[snd]) { var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = bufs[snd]; s.playbackRate.value = (kind === 'del' ? .86 : 1) * (.97 + Math.random() * .06); g.gain.value = .55; s.connect(g).connect(ac.destination); s.start(); } try { navigator.vibrate && navigator.vibrate(kind === 'key' ? 9 : 14); } catch (e) {} }
   var B = {
-    typeKey: put, commitText: put, commitPastedText: put, pressEnter: function () { put('\n'); }, insertGif: function () {}, insertSticker: function () {},
+    typeKey: put, commitText: put, commitPastedText: put, pressEnter: function () { put('\n'); }, insertGif: function () {}, insertSticker: function (n) { window.tell({ sticker: n }); }, volumeAdjust: function (d) { window.tell({ vol: d }); },
     deleteBack: function () { if (a === c) a = Math.max(0, c - 1); put(''); }, deleteForward: function () { if (a === c) a = Math.min(T.length, c + 1); put(''); }, deleteWord: function () { a = step(-1, 1); put(''); }, deleteLine: function () { a = 0; c = T.length; put(''); }, clearField: function () { a = 0; c = T.length; put(''); }, restoreChar: function (s) { put(s || ''); },
-    moveCursor: function (d) { go(step(d)); }, moveCursorBy: function (g, d) { go(step(d, big(g))); }, wordJump: function (d) { go(step(d, 1)); }, moveCursorVert: function (d) { go(d > 0 ? Math.min(T.length, c + 24) : Math.max(0, c - 24)); }, moveCursorLine: function (d) { go(d > 0 ? T.length : 0); },
+    moveCursor: function (d) { go(Math.abs(d) > 1 ? Math.max(0, Math.min(T.length, c + d)) : step(d)); }, moveCursorBy: function (g, d) { go(step(d, big(g))); }, wordJump: function (d) { go(step(d, 1)); }, moveCursorVert: function (d) { go(d > 0 ? Math.min(T.length, c + 24) : Math.max(0, c - 24)); }, moveCursorLine: function (d) { go(d > 0 ? T.length : 0); },
     selectStart: function () { a = c; }, selectExtend: function (d) { go(step(d), 1); }, extendSelection: function (g, d) { go(step(d, big(g)), 1); }, selectAll: function () { a = 0; c = T.length; say(); }, selectWord: function () { a = step(-1, 1); c = a; c = step(1, 1); say(); }, selectLine: function () { a = 0; c = T.length; say(); }, selectParagraph: function () { a = 0; c = T.length; say(); },
-    keyCombo: function (k) { var s = T.slice(Math.min(a, c), Math.max(a, c)); if (k === 'c' || k === 'copy') clip = s; else if (k === 'x' || k === 'cut') { clip = s; put(''); } else if (k === 'v' || k === 'paste') put(clip); else if (k === 'z' || k === 'undo') { var u = undo.pop(); if (u) { T = u[0]; a = c = u[1]; say(); } } else if (k === 'a' || k === 'selectall') B.selectAll(); },
+    keyCombo: function (k) { var s = T.slice(Math.min(a, c), Math.max(a, c)); if (k === 'c' || k === 'copy') clip = s; else if (k === 'x' || k === 'cut') { clip = s; put(''); } else if (k === 'v' || k === 'paste') put(clip); else if (k === 'z' || k === 'undo') { var u = undo.pop(); if (u) { redo.push([T, c]); T = u[0]; a = c = u[1]; say(); } } else if (k === 'y' || k === 'redo') { var f = redo.pop(); if (f) { undo.push([T, c]); T = f[0]; a = c = f[1]; say(); } } else if (k === 'a' || k === 'selectall') B.selectAll(); },
     copyToClipboard: function (s) { clip = String(s || ''); }, textBeforeCursor: function (n) { return T.slice(Math.max(0, c - (n || 50)), c); }, textAfterCursor: function (n) { return T.slice(c, c + (n || 50)); },
-    vibrate: function (k) { click(k); }, pointerReady: function () { return false; }, clipHistory: function () { return clips; }, gifList: function () { return '[]'; }, stickerList: function () { return '[]'; }, recoveryHistory: function () { return '[]'; }, learnedWords: function () { return '{}'; }, lastLang: function () { return ''; }
+    vibrate: function (k) { click(k); }, pointerReady: function () { return false; }, clipHistory: function () { return clips; }, gifList: function () { return '[]'; }, stickerList: function () { return JSON.stringify(window.STK || []); }, recoveryHistory: function () { return '[]'; }, learnedWords: function () { return '{}'; }, lastLang: function () { return ''; }
   };
   window.AndroidBridge = new Proxy(B, { get: function (t, p) { return typeof p !== 'string' ? undefined : t[p] || function () { return ''; }; } });
-  var cfg = window.CPCFG = { colorway: 'black', layoutGeometry: 'staggered', swipeAcross: 'glide', keySound: 'thock', vibrate: true, proUnlocked: true, autocap: false, keyStyle: 'soft', popup: true };
+  var cfg = window.CPCFG = { colorway: 'black', layoutGeometry: 'staggered', swipeAcross: 'glide', keySound: 'thock', vibrate: true, proUnlocked: true, autocap: false, keyStyle: 'soft', popup: true, dictPacks: 'slang', localProofread: false, noCorrect: 'afaik,byee,deadass,gr8,gtg,hbd,heyy,hmu,hru,iykyk,ilu,l8r,lmk,okayy,omw,oml,ootd,otw,plzz,rizz,tmr,tmrw,tysm,thanx,ttyl,wassup,wbu,whatsup,wya,yesss,nooo,sooo,yaar,bhaiya,habibi,paneer', snippets: [{ k: '/log', v: 'console.log({cursor})' }, { k: '/today', v: '{date}' }] };
   window.onset = function (o) { if (PAGE && window.pageSet(o)) return; if (o.sound !== undefined) { snd = o.sound; cfg.keySound = o.sound; } if (o.type !== undefined) { put(o.type); return; } if (o.back) { B.deleteBack(); return; } for (var k in o) if (k in cfg || k === 'keyLightEffect') cfg[k] = o[k]; window.applyConfig && window.applyConfig(cfg); size(); };
   function size() { var f = document.querySelector('.cpfit,.lport-fit'), k = f && f.querySelector('.cpkb,.lport-cv'); if (k && k.offsetWidth) window.tell({ h: Math.ceil(f.clientWidth * k.offsetHeight / k.offsetWidth) }); }
   // a computer's own keys type too, and the matching key goes down
@@ -30,8 +30,9 @@
     [].forEach.call(document.querySelectorAll('button'), function (b) { if ((b.getAttribute('aria-label') || '').toLowerCase() !== n.toLowerCase()) return; b.classList.add('hit'); setTimeout(function () { b.classList.remove('hit'); }, 110); }); });
   addEventListener('load', function () { window.applyConfig(cfg); if (PAGE) window.pageReady(); say(); setTimeout(size, 80); setTimeout(size, 500); addEventListener('resize', function () { setTimeout(size, 120); }); });
 
+  window.stkUrl = function (n) { return '../../clackpad/bao/' + n + '.webp'; };
   // the app's full word list sits beside this file, so gliding knows the same words here
-  var net = window.fetch; window.fetch = function (u, o) { if (/full_en\.txt$/.test(String(u))) return net.call(window, 'words.txt', o); return new Promise(function () {}); };
+  var net = window.fetch; window.fetch = function (u, o) { u = String(u); if (/full_en\.txt$/.test(u)) return net.call(window, 'words.txt', o); var d = u.match(/dicts\/((?:lang|pack)_[a-z]+\.json)$/); if (d) return net.call(window, 'dicts/' + d[1], o); return new Promise(function () {}); };
   addEventListener('load', function () { setTimeout(function () { try { loadFullDict().then(function () { applyDict(); }).catch(function () {}); } catch (e) {} }, 400); });
   // each word drawn in one stroke is told to the page, shape and all
   var shape = null, before = '';
@@ -51,7 +52,7 @@
 
   /* ===== Clackpad's own page. The story asks for a scene: a text, a look, and how to put the text there. ===== */
   var st = document.createElement('style');
-  st.textContent = '.cprbn{background:#050506!important;-webkit-mask:none!important;mask:none!important}.cpk>span{transition:rotate .16s ease-in,opacity .16s}.cpk.flip>span{rotate:x 90deg;opacity:0}.cpk.fnk span{font-size:38px;font-weight:600;letter-spacing:.02em}.cpk.fnk.on{filter:brightness(1.5)}.cpk.fnk.on span{color:#a99bff;text-shadow:0 0 18px #8e7bff}.cpk.hi>span:first-child{font-family:"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",Inter,sans-serif}.cpk.lay .cpka{display:none!important}.cpk.sm>span:first-child{font-size:60px}';
+  st.textContent = '.cprbn{background:#050506!important;-webkit-mask:none!important;mask:none!important}.cpk>span{transition:rotate .16s ease-in,opacity .16s}.cpk.flip>span{rotate:x 90deg;opacity:0}.cpk.fnk span{font-size:38px;font-weight:600;letter-spacing:.02em}.cpk.fnk.on{filter:brightness(1.5)}.cpk.fnk.on span{color:#a99bff;text-shadow:0 0 18px #8e7bff}.cpk.hi>span:first-child{font-family:"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",Inter,sans-serif}.cpk.lay .cpka{display:none!important}.cpk.sm>span:first-child{font-size:60px}.thumb{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;border-radius:50% 50% 47% 47%/46% 46% 54% 54%;background:radial-gradient(60% 55% at 50% 40%,#ffffff5c,#a99bff42 60%,#a99bff14);box-shadow:0 0 0 1.5px #ffffff59,0 0 34px #a99bff70;opacity:0;transition:opacity .22s}.thumb.on{opacity:1}.trail{display:none}';
   document.head.append(st);
   var run = 0, wait = function (ms) { var r = run; return new Promise(function (ok, no) { setTimeout(function () { r === run ? ok() : no(0); }, ms); }); };
   var q = function (s) { return document.querySelector(s); };
@@ -62,7 +63,7 @@
   // every touch the visitor makes ends whatever the page was typing
   function hand() { if (busy) { run++; busy = 0; sync(); } window.tell({ hand: 1 }); }
   ['pointerdown', 'touchstart'].forEach(function (n) { addEventListener(n, function (e) { if (!e.isTrusted) return; hand(); var k = e.target.closest && e.target.closest('.cpk,.lport-key,.fi'); if (k && n === 'pointerdown') ring(k); }, { capture: true, passive: true }); });
-  window.pageKey = function (k) { hand(); var ch = k === 'Backspace' ? '\b' : k === 'Enter' ? '\n' : k; if (L.on && k.length === 1 && L.map[k.toUpperCase()]) { put(L.map[k.toUpperCase()]); after(); dip(keyEl(ch)); click('key'); return; } if (k === 'Backspace') B.deleteBack(); else if (k === 'Enter') { if (!(CFG.codeMode && window.handleAutoIndent())) B.pressEnter(); } else if (k.length === 1 && !(CFG.codeMode && window.autoPairHandle(k))) put(k); dip(keyEl(ch)); click(k === 'Backspace' ? 'del' : 'key'); sync(); };
+  window.pageKey = function (k) { hand(); if (engine) { press(k === 'Backspace' ? '\b' : k === 'Enter' ? '\n' : k); dip(keyEl(k === 'Backspace' ? '\b' : k === 'Enter' ? '\n' : k)); click(k === 'Backspace' ? 'del' : 'key'); return; } var ch = k === 'Backspace' ? '\b' : k === 'Enter' ? '\n' : k; if (L.on && k.length === 1 && L.map[k.toUpperCase()]) { put(L.map[k.toUpperCase()]); after(); dip(keyEl(ch)); click('key'); return; } if (k === 'Backspace') B.deleteBack(); else if (k === 'Enter') { if (!(CFG.codeMode && window.handleAutoIndent())) B.pressEnter(); } else if (k.length === 1 && !(CFG.codeMode && window.autoPairHandle(k))) put(k); dip(keyEl(ch)); click(k === 'Backspace' ? 'del' : 'key'); sync(); };
 
   // ---- layers: the same rules the app reads, one key held, toggled, or good for one press
   var L = { on: 0, map: {}, rows: null, kind: 'mo', el: null };
@@ -117,17 +118,73 @@
       if (s.hold) { await wait(500); layer(1); await wait(900); put(' '); for (var w of s.hold) { var k = letters().find(function (z) { return z.lay === w; }); if (k) { dip(k.el, 110); put(w); } await wait(190); } await wait(700); layer(0); }
     } catch (e) { if (e) console.warn(e); } finally { if (me === run) { busy = 0; sync(); window.tell({ done: s.id }); } }
   }
+  // ---- the app's typing engine, key by key: what it corrects, learns, expands and works out is its own doing
+  var engine = 0;
+  function press(ch) {
+    if (ch === ' ') return onFn('space'); if (ch === '\b') return onFn(BKSP); if (ch === '\n') return onFn(ENTER);
+    if (/[a-z]/i.test(ch)) { var k = letters().find(function (z) { return z.p.toLowerCase() === ch.toLowerCase(); }); if (k) return pressKey(k, ch !== ch.toLowerCase()); }
+    pressKey({ p: ch, isPunc: 1 });
+  }
+  async function real(s, ms) { for (var i = 0; i < s.length; i++) { press(s[i]); dip(keyEl(s[i]), 80); await wait((ms || 62) * (.7 + Math.random() * .7) + (s[i] === ' ' ? 40 : 0)); } }
+  // every word the app counts is told to the page, with how often it has seen it
+  addEventListener('load', function () { var was = window.vernObserve; window.vernObserve = function (w, p) { was(w, p); if (!w) return; var l = String(w).toLowerCase(); window.tell({ learnt: l, n: LEARNED.get(l) || 0 }); }; });
+
+  // ---- thumbs, drawn where they touch
+  var skin = null, trail = null;
+  function print(i) { if (!skin) { skin = [0, 1].map(function () { var d = document.createElement('div'); d.className = 'thumb'; document.body.append(d); return d; }); trail = document.createElement('canvas'); trail.className = 'trail'; document.body.append(trail); } return skin[i]; }
+  function lay(i, x, y, down) { var d = print(i), w = innerWidth * (innerWidth < 600 ? .15 : .1); d.style.width = w + 'px'; d.style.height = w * 1.24 + 'px'; d.style.transform = 'translate(' + (x - w / 2) + 'px,' + (y - w * .52) + 'px) scale(' + (down ? 1 : 1.25) + ')'; d.classList.toggle('on', !!down); }
+  function lift() { if (skin) skin.forEach(function (d) { d.classList.remove('on'); }); }
+  // moves one or two thumbs along a line and calls back at each step
+  async function slide(from, to, ms, each, two) {
+    var n = Math.max(8, Math.round(ms / 16)); lay(0, from[0], from[1], 1); if (two) lay(1, from[0] + two, from[1] + 6, 1); await wait(170);
+    for (var i = 1; i <= n; i++) { var u = i / n, e = u * u * (3 - 2 * u), x = from[0] + (to[0] - from[0]) * e, y = from[1] + (to[1] - from[1]) * e; lay(0, x, y, 1); if (two) lay(1, x + two, y + 6, 1); if (each) each(x, y, e); await wait(16); }
+  }
+  function mid(el) { var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width, r.height]; }
+  function rowBtn(ch) { return ch === 'emoji' ? emojiBtn : ch === 'ctrl' ? ctrlBtn : null; }
+  async function pull(dx) { var el = keyEl(' '), p = mid(el), d = p[2] * .62 * dx; finger('touchstart', el, p[0], p[1]); dip(el, 420); await slide(p, [p[0] + d, p[1]], 420, function (x, y) { finger('touchmove', el, x, y); }); finger('touchend', el, p[0] + d, p[1]); lift(); await wait(420); }
+  var ACT = {
+    // the space bar goes sideways
+    comma: async function () { await type('Right for a comma'); await wait(260); await pull(1); if (T.slice(-1) !== ' ') put(' '); await type('left for a period'); await wait(260); await pull(-1); },
+    jump: async function () { await type('Two thumbs, one word at a time', 30); await wait(300); var g = mid(letters().find(function (k) { return k.p === 'D'; }).el), w = innerWidth * .42, last = 0; await slide([g[0] + w * .3, g[1]], [g[0] - w * .1, g[1]], 1500, function (x, y, e) { var s = Math.floor(e * 4.99); if (s > last) { last = s; B.wordJump(-1); } }, w); lift(); await wait(500); last = 0; await slide([g[0] - w * .1, g[1]], [g[0] + w * .3, g[1]], 1200, function (x, y, e) { var s = Math.floor(e * 4.99); if (s > last) { last = s; B.wordJump(1); } }, w); lift(); },
+    volume: async function () { await type('Louder', 60); await wait(300); var g = mid(letters().find(function (k) { return k.p === 'X'; }).el), h = innerHeight * .5, w = innerWidth * .42, last = 0; await slide(g, [g[0], g[1] - h], 1500, function (x, y, e) { var s = Math.floor(e * 6.99); if (s > last) { last = s; B.volumeAdjust(1); } }, w); await wait(500); last = 0; await slide([g[0], g[1] - h], g, 1300, function (x, y, e) { var s = Math.floor(e * 6.99); if (s > last) { last = s; B.volumeAdjust(-1); } }, w); lift(); },
+    sweep: async function () { await type('Slide back further than you meant to', 30); await wait(300); var el = keyEl('\b'), g = mid(el), last = 0; el.classList.add('pressed'); await slide(g, [g[0] - innerWidth * .5, g[1] + 2], 1500, function (x, y, e) { var s = Math.floor(e * 19.99); while (last < s) { last++; B.deleteBack(); } }); el.classList.remove('pressed'); lift(); },
+    pick: async function () { await type('Pull down, let go ', 36); await wait(300); var el = emojiBtn, g = mid(el), h = innerHeight * .62, ev = function (n, x, y) { el.dispatchEvent(new PointerEvent(n, { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 1, isPrimary: true })); }; ev('pointerdown', g[0], g[1]); try { await slide(g, [g[0] + 6, g[1] + h], 2300, function (x, y) { ev('pointermove', x, y); }); await wait(420); } finally { ev('pointerup', g[0] + 6, g[1] + h); } lift(); },
+    // Ctrl, and one letter after it
+    ctrl: async function (v) { setCtrl(true); click('fn'); await wait(430); var k = letters().find(function (z) { return z.p.toLowerCase() === v; }); if (k) { dip(k.el, 150); pressKey(k, false); click('key'); } await wait(120); setCtrl(false); },
+    ctrls: async function () { await type('Undo is where you expect it.'); for (var v of ['a', 'x', 'z']) { await wait(620); await ACT.ctrl(v); } await wait(300); go(T.length); },
+    // a word it has never met, three times
+    teach: async function (w) { engine = 1; for (var i = 0; i < 3; i++) { await real(w + ' ', 74); await wait(480); } },
+    talk: async function (v) { engine = 1; oneTongue(); if (v[0] !== 'slang') { cfg._lastLang2 = v[0]; CFG._lastLang2 = v[0]; if ((CFG.lang2 || 'off') === 'off') { var el = keyEl(' '), p = mid(el); finger('touchstart', el, p[0], p[1]); await slide(p, [p[0], p[1] + p[3] * .8], 380, function (x, y) { finger('touchmove', el, x, y); }); finger('touchend', el, p[0], p[1] + Math.max(40, p[3] * .8)); lift(); await wait(700); } } await real(v[1], 54); },
+    say: async function (v) { await type(v, 56); },
+    pairs: async function (v) { await type(v, 62, 1); },
+    snip: async function () { engine = 1; await real('/log', 90); await wait(420); await real(' '); await wait(520); await type('"it works"', 46); },
+    sums: async function () { engine = 1; await real('(84*3)+19', 90); await wait(420); await real('='); await wait(1100); await wipe(); sync(); await real('26 mi to km', 80); await wait(420); await real('='); },
+    macro: async function () { panel('macro'); await wait(1500); shutPanels(); playMacro('try and catch'); await wait(200); sync(); }
+  };
+  try { localStorage.setItem('clackpad_macros', JSON.stringify({ 'try and catch': [{ m: 'commitText', a: ['try {\n  '] }, { m: 'commitText', a: ['\n} catch (e) {}'] }, { m: 'moveCursor', a: [-15] }] })); } catch (e) {}
+  async function act(n, v) {
+    var me = ++run; busy = 1; engine = 0; shutPanels(); lift(); try { if (T) await wipe(); undo = []; redo = []; sync(); await ACT[n](v); } catch (e) { if (e) console.warn(e); } finally { if (me === run) { busy = 0; lift(); sync(); window.tell({ done: n }); } }
+  }
+
   function shutPanels() { try { if (typeof hideClipboard === 'function') hideClipboard(); else if (clipPanelEl) clipPanelEl.classList.remove('show'); } catch (e) {} }
   var look = '';
+  function oneTongue() { if ((CFG.lang2 || 'off') !== 'off') { CFG.lang2 = 'off'; loadLang2('off'); applyDict(); } }
   window.pageSet = function (o) {
     if (o.scene) {
-      var s = o.scene; run++; busy = 0; shutPanels(); if (s.clips) clips = JSON.stringify(s.clips);
+      var s = o.scene; run++; busy = 0; shutPanels(); lift(); oneTongue(); if (ctrlOn) setCtrl(false); if (s.clips) clips = JSON.stringify(s.clips);
       Object.assign(cfg, s.cfg || {}); if (cfg.sound) { snd = cfg.sound; cfg.keySound = snd; } dress(!!s.layer);
       if (s.layer) { L.rows = s.layer.rows; L.kind = s.layer.kind; cells(); }
+      if (s.stk) window.STK = s.stk; engine = 0;
       if (s.panel) { setTimeout(function () { panel(s.panel); }, 60); }
-      play(s); return 1;
+      if (s.act && speed() && !s.still) { undo = []; act(s.act[0], s.act[1]); } else play(s);
+      if (s.engine) engine = 1; return 1;
     }
     if (o.layer) { if (o.layer.rows) L.rows = o.layer.rows; if (o.layer.kind) L.kind = o.layer.kind; var was = L.on; if (was) layer(0, 1); cells(); if (was || o.layer.show) layer(1); return 1; }
+    if (o.act) { act(o.act[0], o.act[1]); return 1; }
+    if (o.combo) { hand(); ACT.ctrl(o.combo).catch(function () { setCtrl(false); }); return 1; }
+    if (o.shut) { shutPanels(); return 1; }
+    if (o.sticker) { stkCat = o.sticker; panel('sticker'); return 1; }
+    if (o.draw) { openStickerEditor(o.draw); return 1; }
     if (o.panel) { panel(o.panel); return 1; }
     if (o.key) { window.pageKey(o.key); return 1; }
     if (o.arrow) { hand(); B.moveCursor(o.arrow); return 1; }

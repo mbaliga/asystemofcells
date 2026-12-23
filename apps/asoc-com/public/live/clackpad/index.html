@@ -12932,7 +12932,7 @@ function renderStickersTab(){
     names.filter(n=>(!stkSearchQ||n.toLowerCase().indexOf(stkSearchQ)>=0)&&(!stkFavOnly||isFav('sticker',n))&&(stkCat==='all'||stkCatOf(n)===stkCat))
       .forEach(function(n){
       const cell=document.createElement('div'); cell.className='cpstk-cell';
-      const img=document.createElement('img'); img.src='https://stickers.clackpad.local/'+encodeURIComponent(n); img.alt='';
+      const img=document.createElement('img'); img.loading='lazy'; img.src=window.stkUrl(n); img.alt='';
       cell.appendChild(img);
       const hold=attachFavHold(cell,'sticker',n,()=>{ if(stkFavOnly) buildGrid(); });
       cell.addEventListener('click',()=>{ if(hold.wasLongPress()) return; if(bridge&&bridge.insertSticker) bridge.insertSticker(n);
@@ -12940,7 +12940,7 @@ function renderStickersTab(){
       // Re-open an existing sticker in the editor to add more text/emoji/ink.
       const editBtn=document.createElement('div'); editBtn.className='cpstk-editbtn';
       editBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="m15 4l-4 4l-6 6l0 4l4 0l6-6l4-4z"/></svg>';
-      editBtn.addEventListener('click',e=>{ e.stopPropagation(); openStickerEditor('https://stickers.clackpad.local/'+encodeURIComponent(n)); });
+      editBtn.addEventListener('click',e=>{ e.stopPropagation(); openStickerEditor(window.stkUrl(n)); });
       cell.appendChild(editBtn);
       grid.appendChild(cell);
     });
