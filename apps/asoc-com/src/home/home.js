@@ -33,7 +33,7 @@ const A=(slug,name,status,line,extra={})=>Object.assign({slug,name,status,line,h
 const ROWS=[
  {key:'apps',label:'Apps',k:'#7867E6',site:'asystemofcells.com',siteHref:SITE+'/',items:[
   A('animalcules','Animalcules','live','Real microscopic life, drawn live on your lock screen and never the same twice.',{href:'https://animalcules.app/'}),
-  A('fonebrew','Fonebrew™','beta','A coding agent for your phone that you can check.',{href:'https://fonebrew.app/'}),
+  A('fonebrew','Fonebrew™','beta','A complete agentic IDE on your phone, with an agent you can check.',{href:'https://fonebrew.app/'}),
   A('clackpad','Clackpad','beta','A keyboard you can make entirely your own, with a trackpad under your thumbs.'),
   A('nooz','Nooz','beta','News from only the sources you chose, and an honest view of what you read.',{web:['Read on the web',`${SITE}/nooz/read`]}),
   A('odyssey','Odyssey','beta','Homer’s Odyssey crosses your home screen, rowed by your own footsteps.'),
@@ -352,7 +352,7 @@ animalcules:{
 },
 fonebrew:{
  name:"Fonebrew™",
- promise:"Fonebrew is a coding agent for your phone that you can check. It shows what ran on the phone and what went to the cloud, and changes your code only after you approve it.",
+ promise:"Fonebrew is a complete agentic IDE on your phone, with an agent you can check. It shows what ran on the phone and what went to the cloud, and changes your code only after you approve it.",
  intro:"The phone in your pocket is both handy and powerful, and much of the heavy compute is remote anyway. Fonebrew brings an agent loop of the kind desktop developers now take for granted to Android, and keeps you in charge of it.",
  why:["Fonebrew began as a tool for the founder of my last company, who did nearly all of his work from a phone. Back then I couldn’t find an Android app with a proper agent loop, so the phone was only for reading and typing, never for making.",
   "Good coding tools are still rare on phones, and yet phones have quietly become serious computers. USB-C on a phone can do far more than charge it and move a few photos. When compute is remote and phones are handy as well as powerful, why not use your phone to the fullest of its ability?",

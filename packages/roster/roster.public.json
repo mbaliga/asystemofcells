@@ -158,7 +158,7 @@
       "type": "C",
       "status": "beta",
       "accent": "#E4572E",
-      "oneLiner": "A coding agent for your phone that you can check: it shows what ran where, and you approve every change.",
+      "oneLiner": "A complete agentic IDE on your phone, with an agent you can check: it shows what ran where, and you approve every change.",
       "isHub": true,
       "hubUrl": "https://fonebrew.app",
       "repo": "mbaliga/android-ide-core",
