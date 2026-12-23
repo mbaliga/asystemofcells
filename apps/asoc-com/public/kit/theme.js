@@ -64,32 +64,36 @@
     if (s[0] === '#') { if ([4, 5, 7, 9].indexOf(s.length) < 0) return s; var q = hex2(s), o = hx(shift(q[0], q[1], q[2])); return s.length === 9 || s.length === 5 ? o + hx([q[3]]).slice(1) : o; }
     var n = s.match(/[\d.]+%?/g); if (!n || n.length < 3 || /%/.test(n[0] + n[1] + n[2])) return s; var w = shift(+n[0] | 0, +n[1] | 0, +n[2] | 0); return 'rgb(' + w.join(' ') + (n[3] ? ' / ' + n[3] : '') + ')';
   }
+  // a colour that means something (an error, a warning) keeps its own hue: name its variable --warn, --err, --bad, --danger, --alert or --keep-…, or its class the same
+  var KEEPV = /^--(warn|err|bad|danger|alert|keep)(ing|or|c)?(-|$)/, KEEPS = /\.(warn|err|bad|danger|alert|keep)(ing|or)?(?![\w-])/;
+  var KEEPT = /--(?:warn|err|bad|danger|alert|keep)(?:ing|or|c)?(?:-[\w-]*)?\s*:[^;}]*|[^{}]*\.(?:warn|err|bad|danger|alert|keep)(?:ing|or)?(?![\w-])[^{}]*\{[^{}]*\}|#[0-9a-f]{3,8}\b|rgba?\([^()]*\)/gi;
+  function tintCss(t) { return !T ? t : t.replace(KEEPT, function (m) { return /^(#|rgb)/i.test(m) && m.indexOf('{') < 0 ? one(m) : m; }); }
   function tint(v) { return !T || typeof v !== 'string' ? v : v.replace(RX, one); }
 
   /* ---------- the page's own stylesheets ---------- */
   var MODE = window.SITE_THEME_MODE || H.getAttribute('data-theme-bits') || 'all'; // all | canvas | accent | none
   var rows = null, extra = [];
   function sheetRows() {
-    var out = []; var walk = function (rules) { for (var i = 0; i < rules.length; i++) { var r = rules[i]; if (r.type === 5) continue; if (r.style) grab(r.style, out); if (r.cssRules && r.cssRules.length) walk(r.cssRules); } };
+    var out = []; var walk = function (rules) { for (var i = 0; i < rules.length; i++) { var r = rules[i]; if (r.type === 5) continue; if (r.style && !KEEPS.test(r.selectorText || '')) grab(r.style, out); if (r.cssRules && r.cssRules.length) walk(r.cssRules); } };
     for (var i = 0; i < D.styleSheets.length; i++) { var s = D.styleSheets[i]; if (s.ownerNode && s.ownerNode.hasAttribute && s.ownerNode.hasAttribute('data-theme-ui')) continue; try { walk(s.cssRules); } catch (e) { late(s); } }
     return out;
   }
-  function grab(st, out) { for (var j = 0; j < st.length; j++) { var p = st[j], v = st.getPropertyValue(p); if (v && v.indexOf('data:') < 0 && /#[0-9a-f]{3}|rgb/i.test(v)) out.push([st, p, v, st.getPropertyPriority(p)]); } }
+  function grab(st, out) { for (var j = 0; j < st.length; j++) { var p = st[j], v = st.getPropertyValue(p); if (!KEEPV.test(p) && v && v.indexOf('data:') < 0 && /#[0-9a-f]{3}|rgb/i.test(v)) out.push([st, p, v, st.getPropertyPriority(p)]); } }
   // where a browser won't let a page read its own linked styles, read the file and carry a recoloured copy
   function late(s) { var u = s.href; if (!u || s.__late || new URL(u).origin !== new URL(D.baseURI).origin && location.origin !== 'null') return; s.__late = 1; fetch(u).then(function (r) { return r.text(); }).then(function (t) { t = t.replace(/url\((['"]?)(?!data:|https?:|#)([^)'"]+)\1\)/g, function (_, q, p) { return 'url("' + new URL(p, u).href + '")'; }).replace(/@font-face\s*\{[^}]*\}/g, ''); var el = D.createElement('style'); el.setAttribute('data-theme-ui', ''); s.ownerNode.after(el); extra.push([el, t]); paint(); }).catch(function () {}); }
   // the page's own lead colour: its ground if that has a colour, else its accent
   function base() { var h = null, seek = function (rx) { return rows.some(function (q) { if (!rx.test(q[1])) return 0; var m = q[2].match(/#[0-9a-f]{3,8}/i); if (!m) return 0; var c = hex2(m[0]); c = lch(c[0], c[1], c[2]); if (c[1] < .05 || c[0] < .36) return 0; h = c[2]; return 1; }); }; if (!rows.length) return h; var first = rows.filter(function (q) { return q[1] === '--g'; })[0], keep = rows; if (first) { rows = [first]; seek(/^--g$/); rows = keep; } if (h === null) seek(/^--(a|vio|pri|accent|acc|vi)$/); return h; }
   function paint() {
     if (MODE === 'none') return; if (!rows) { if (!T) return; rows = sheetRows(); var h = base(); ref = h === null ? 1.2 : h; memo = {}; } else if (T && D.readyState !== 'complete') rows = rows.concat(sheetRows().filter(function (q) { return !rows.some(function (w) { return w[0] === q[0]; }); }));
-    rows.forEach(function (q) { if (MODE === 'accent' && !/^--(a|on-a)$/.test(q[1])) return; q[0].setProperty(q[1], T ? tint(q[2]) : q[2], q[3]); });
-    extra.forEach(function (q) { q[0].textContent = !T ? '' : MODE === 'accent' ? (q[1].match(/:root\{[^}]*\}/g) || []).join('').replace(/(--(?!a\b|on-a\b)[\w-]+|color-scheme)\s*:[^;}]*;?/g, '').replace(RX, one) : tint(q[1]); });
+    rows.forEach(function (q) { if (MODE === 'accent' && !/^--(a|on-a)$/.test(q[1])) return; rawSet(q[0], q[1], T ? tint(q[2]) : q[2], q[3]); });
+    extra.forEach(function (q) { q[0].textContent = !T ? '' : MODE === 'accent' ? (q[1].match(/:root\{[^}]*\}/g) || []).join('').replace(/(--(?!a\b|on-a\b)[\w-]+|color-scheme)\s*:[^;}]*;?/g, '').replace(RX, one) : tintCss(q[1]); });
   }
   // colours a page's script draws with, on canvas or by setting a variable, go the same way
   var hooked = 0;
   function hook() {
     if (hooked || !T || MODE === 'none' || MODE === 'accent') return; hooked = 1; var seen = new Map(), fast = function (v) { if (!T || typeof v !== 'string') return v; var o = seen.get(v); if (o === undefined) { if (seen.size > 4000) seen.clear(); o = tint(v); seen.set(v, o); } return o; };
     api._flush = function () { seen.clear(); }; var sp = CSSStyleDeclaration.prototype.setProperty;
-    CSSStyleDeclaration.prototype.setProperty = function (p, v, i) { return sp.call(this, p, T && !this.__raw && p.slice(0, 2) === '--' && /^#|^rgb/.test(v) ? fast(String(v)) : v, i || ''); }; rawSet = function (st, p, v, i) { sp.call(st, p, v, i || ''); };
+    CSSStyleDeclaration.prototype.setProperty = function (p, v, i) { return sp.call(this, p, T && !this.__raw && p.slice(0, 2) === '--' && !KEEPV.test(p) && /^#|^rgb/.test(v) ? fast(String(v)) : v, i || ''); }; rawSet = function (st, p, v, i) { sp.call(st, p, v, i || ''); };
     if (MODE !== 'canvas' || !window.CanvasRenderingContext2D) return; var C = CanvasRenderingContext2D.prototype;
     ['fillStyle', 'strokeStyle', 'shadowColor'].forEach(function (k) { var d = Object.getOwnPropertyDescriptor(C, k); if (!d || !d.set) return; Object.defineProperty(C, k, { configurable: true, enumerable: true, get: d.get, set: function (v) { d.set.call(this, fast(v)); } }); });
     var ac = CanvasGradient.prototype.addColorStop; CanvasGradient.prototype.addColorStop = function (o, c) { return ac.call(this, o, fast(c)); };
@@ -151,7 +155,7 @@
     D.body.append(s); var L = s.querySelector('.th-l'), hue = s.querySelector('input'), stops = []; for (var i = 0; i <= 12; i++) stops.push(hx(make(.33, .68, .13, i * Math.PI / 6))); hue.style.setProperty('--rb', 'linear-gradient(90deg,' + stops.join(',') + ')');
     PRESETS.forEach(function (p) { var x = D.createElement('button'); x.type = 'button'; x.setAttribute('role', 'radio'); x.dataset.id = p.id; x.innerHTML = cell(p) + '<span>' + p.name + '</span>'; x.addEventListener('click', function () { api.pick(p.id, { silent: 1 }); }); L.append(x); });
     var own = function (v) { return hx(make(.33, .68, .15, v * Math.PI / 180)); };
-    hue.addEventListener('input', function () { var c = own(+hue.value); s.style.setProperty('--now', c); api.pick(derive(c), { silent: 1 }); });
+    hue.addEventListener('input', function () { var c = own(+hue.value); rawSet(s.style, '--now', c); api.pick(derive(c), { silent: 1 }); });
     s.addEventListener('click', function (e) { if (e.target === s) { s.close(); return; } var x = e.target.closest('[data-x]'); if (!x) return; if (x.dataset.x === 'off') api.clear(); else save(x); });
     s.addEventListener('close', function () { opened && opened.focus && opened.focus({ preventScroll: true }); });
     function save(x) { var j = JSON.stringify({ version: 1, name: T.name, colors: T.colors }, null, 2), a = D.createElement('a'); try { a.href = URL.createObjectURL(new Blob([j], { type: 'application/json' })); a.download = T.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.json'; a.click(); } catch (e) {} if (navigator.clipboard) navigator.clipboard.writeText(j).then(function () { x.textContent = 'Saved, and copied too'; }, function () {}); }
