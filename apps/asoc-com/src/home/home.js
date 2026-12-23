@@ -27,7 +27,9 @@ const ART={
 const fixVars=(root)=>root.querySelectorAll('[stroke^="var"],[fill^="var"]').forEach(e=>{for(const a of['stroke','fill']){const v=e.getAttribute(a);if(v&&v.startsWith('var')){e.style[a]=v;e.removeAttribute(a)}}});
 
 /* ---------- content ---------- */
-const A=(slug,name,status,line,extra={})=>Object.assign({slug,name,status,line,href:`#/${slug}`,img:LOGO[slug]},extra);
+/* apps with a page of their own (public/<slug>/): cards, search and old #/slug links go straight there */
+const OWN='/',PAGE='/',OWNED=new Set('runout clackpad liftoff fylz fotoz brwzr youve-got-mail nooz typewright alloy orrery assay ping asom hafx crocodyl bocal clavis ebbflow picture-this odyssey argonautica'.split(' '));
+const A=(slug,name,status,line,extra={})=>Object.assign({slug,name,status,line,href:OWNED.has(slug)?OWN+slug+PAGE:`#/${slug}`,img:LOGO[slug]},extra);
 const ROWS=[
  {key:'apps',label:'Apps',k:'#7867E6',site:'asystemofcells.com',siteHref:SITE+'/',items:[
   A('animalcules','Animalcules','live','Real microscopic life, drawn live on your lock screen and never the same twice.',{href:'https://animalcules.app/'}),
@@ -56,18 +58,18 @@ const ROWS=[
   A('picture-this','Picture This','soon','A camera and scene editor, with AI in the loop.')
  ]},
  {key:'work',label:'Work',k:'var(--nuc2)',site:'asoc.works',siteHref:'https://asoc.works/',items:[
-  {name:'Sun path',status:'free',line:'Sun and shadow for any site, any hour.',art:'sun',href:`${SITE}/architecture/tools/sun/`},
-  {name:'Wind rose',status:'free',line:'Prevailing winds, read for ventilation.',art:'wind',href:`${SITE}/architecture/tools/wind/`},
-  {name:'Vaastu grid',status:'free',line:'The 9 by 9 grid, laid over your plan.',art:'vaastu',href:`${SITE}/architecture/tools/vaastu/`},
-  {name:'Tropical design',status:'free',line:'Mahoney tables for warm, humid climates.',art:'mahoney',href:`${SITE}/architecture/tools/tropical/`},
-  {name:'Built work',status:'soon',line:'Past projects, as explorables.',art:'built',href:`${SITE}/architecture/`},
-  {name:'Commission',status:'open',line:'Bring a site, a plan or a question.',art:'commission',href:`${SITE}/architecture/commission/`}
+  {name:'Sun path',status:'free',line:'Sun and shadow for any site, any hour.',art:'sun',href:`https://asoc.tools/sun/`},
+  {name:'Wind rose',status:'free',line:'Prevailing winds, read for ventilation.',art:'wind',href:`https://asoc.tools/wind/`},
+  {name:'Vaastu grid',status:'free',line:'The 9 by 9 grid, laid over your plan.',art:'vaastu',href:`https://asoc.tools/vaastu/`},
+  {name:'Tropical design',status:'free',line:'Mahoney tables for warm, humid climates.',art:'mahoney',href:`https://asoc.tools/tropical/`},
+  {name:'Built work',status:'soon',line:'Past projects, as explorables.',art:'built',href:`https://asoc.works/`},
+  {name:'Commission',status:'open',line:'Bring a site, a plan or a question.',art:'commission',href:`https://asoc.works/commission/`}
  ]},
  {key:'tools',label:'Tools',k:'#9BB359',site:'asoc.tools',siteHref:'https://asoc.tools/',items:[
-  {name:'File viewer',status:'free',line:'Open any file. Nothing is uploaded.',art:'viewer',href:`${SITE}/tools/viewer/`},
-  {name:'Texture generator',status:'free',line:'Grainy gradient backdrops, at full size.',art:'texture',href:`${SITE}/tools/texture-background.html`},
-  {name:'Cell generator',status:'free',line:'A new cell mark, every time.',art:'cells',href:`${SITE}/tools/cells-logo.html`},
-  {name:'Make a font',status:'free',line:'Draw your letters. Download a font.',art:'font',href:`${SITE}/tools/typewright/`},
+  {name:'File viewer',status:'free',line:'Open any file. Nothing is uploaded.',art:'viewer',href:`https://asoc.tools/viewer/`},
+  {name:'Texture generator',status:'free',line:'Grainy gradient backdrops, at full size.',art:'texture',href:`https://asoc.tools/texture/`},
+  {name:'Cell generator',status:'free',line:'A new cell mark, every time.',art:'cells',href:`https://asoc.tools/cells/`},
+  {name:'Make a font',status:'free',line:'Draw your letters. Download a font.',art:'font',href:`https://asoc.tools/typewright/`},
   {name:'Alloy Forge',status:'free',line:'CAD for enclosures, in the browser.',art:'forge',href:'https://forge.asystemofcells.com'}
  ]}
 ];
@@ -177,7 +179,7 @@ const a=streams[mod(Math.round(cam),NR)],moving=Math.abs(a.tgt-a.pos)>.04||Math.
 const shown={j:-1,i:-1};
 /* the facts strip under an app's line: age rating first, then price and licence. A missing age shows as a dash until it is filled in. */
 const FACTS={clackpad:['Free','Pro $4.99'],nooz:['Free','tips welcome'],odyssey:['Free'],crocodyl:['Free','source public'],hafx:['Free','open source'],
- alloy:['One-time licence','free for students'],fylz:['Free','open source'],liftoff:['Free','open source'],brwzr:['Free','open source'],typewright:['Free','open source'],
+ alloy:['One-time licence','free for students'],fylz:['Free','open source'],liftoff:['Free','open source'],brwzr:['Free','open source'],typewright:['Free','source public'],
  clavis:['Free','open source'],orrery:['Free to read','paid write-back'],bocal:['Mostly free'],runout:['Free'],asom:['Free','Apache 2.0']};
 const AGE={};
 function factStrip(it){const f=FACTS[it.slug]||[],a=AGE[it.slug];
@@ -204,8 +206,9 @@ function syncNav(){const j=curJ();
  tabs.querySelectorAll('button').forEach(b=>{const on=+b.dataset.s===j;b.setAttribute('aria-selected',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
 const goSec=(j)=>{camT=Math.round(camT)+wrapd(j-curJ());wake();syncNav()};
 const stepSec=(n)=>{camT=Math.round(camT)+n;wake();syncNav()};
-sec.addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(!a)return;e.preventDefault();goSec(+a.dataset.s)});
-tabs.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)goSec(+b.dataset.s)});
+sec.addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(!a||+a.dataset.s)return;e.preventDefault();goSec(0)}); /* Work and Tools have sites of their own, and open beside this one */
+tabs.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const j=+b.dataset.s;if(j)open(ROWS[j].siteHref,'_blank','noopener');else goSec(0)});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&/^asoc\.(tools|works)$/.test(a.hostname)){a.target='_blank';a.rel='noopener'}},true);
 
 /* wordmark on the phone sits in the header */
 const wm=document.getElementById('wm'),brand=document.getElementById('brand'),wslot=document.querySelector('#top .wmslot'),lede=document.getElementById('lede');
@@ -351,7 +354,7 @@ fonebrew:{
  name:"Fonebrew™",
  promise:"Fonebrew is a coding agent for your phone that you can check. It shows what ran on the phone and what went to the cloud, and changes your code only after you approve it.",
  intro:"The phone in your pocket is both handy and powerful, and much of the heavy compute is remote anyway. Fonebrew brings an agent loop of the kind desktop developers now take for granted to Android, and keeps you in charge of it.",
- why:["Fonebrew began as a tool for the founder of my last company, who did nearly all of his work from a phone. Back then I couldn’t find an Android app with a proper agent loop, so his phone stayed a place for reading and replying, never for making.",
+ why:["Fonebrew began as a tool for the founder of my last company, who did nearly all of his work from a phone. Back then I couldn’t find an Android app with a proper agent loop, so the phone was only for reading and typing, never for making.",
   "Good coding tools are still rare on phones, and yet phones have quietly become serious computers. USB-C on a phone can do far more than charge it and move a few photos. When compute is remote and phones are handy as well as powerful, why not use your phone to the fullest of its ability?",
   "There are other agents on Android now. What I want from mine is that I can see, question and undo what the machine did."],
  beats:[
@@ -531,7 +534,7 @@ liftoff:{
   {t:"Every provider, iCloud included",b:"Your accounts sit side by side, whichever provider they are with."},
   {t:"Almost no interface",b:"A super-minimal screen that leaves room for your mail and nothing else."}
  ],
- price:"Free and fully open source.",
+ price:"Free.",
  today:"Being built."
 },
 brwzr:{
@@ -637,7 +640,7 @@ runout:{
  beats:[
   {t:"Spin to scrub",b:"Drag the record or the reel to move through a track, change its speed or play it backwards."},
   {t:"Details from real hardware",b:"A linear-tracking tonearm, a waveform spiral cut into the disc and a round dot-matrix display."},
-  {t:"Your library, your server",b:"Play files stored on your phone, or stream from your own Subsonic or Navidrome server."}
+  {t:"Your own library",b:"Play the files stored on your phone. Streaming from your own Subsonic or Navidrome server is planned."}
  ],
  price:"Free.",
  today:"Coming soon."
@@ -714,7 +717,7 @@ function closePage(fromHash){if(!ppOpen)return;ppOpen=false;pp.classList.remove(
  document.title='asystemofcells';
  if(!fromHash&&location.hash.startsWith('#/')){try{history.pushState('',document.title,location.pathname+location.search)}catch(_){location.hash=''}}
  setTimeout(()=>{if(!ppOpen)pp.innerHTML=''},400);ppBack&&ppBack.focus&&ppBack.focus({preventScroll:true});wake()}
-function route(){const m=location.hash.match(/^#\/([a-z0-9-]+)$/);if(m)openPage(m[1]);else closePage(true)}
+function route(){const m=location.hash.match(/^#\/([a-z0-9-]+)$/);if(m&&OWNED.has(m[1])){location.replace(OWN+m[1]+PAGE);return}if(m)openPage(m[1]);else closePage(true)}
 addEventListener('hashchange',route);
 pp.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closePage(false)});
 pp.addEventListener('scroll',()=>pp.classList.toggle('sc',pp.scrollTop>8),{passive:true});

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fotoz</title>
+<link rel="stylesheet" href="font.css"><link rel="stylesheet" href="stage.css"><style>
+*{box-sizing:border-box}html,body{height:100%;overflow:hidden;margin:0}
+body{--g:#CBB4FF;--k:#16121F;background:#CBB4FF;color:#16121F;font:400 17px/1.4 "Hyle Grotesk",system-ui,sans-serif;letter-spacing:-.01em}
+#fz{position:absolute;inset:0}
+.top{position:absolute;z-index:5;left:0;right:0;top:8px;display:flex;align-items:center;gap:14px;padding:0 clamp(20px,5vw,84px);pointer-events:none}
+nav{display:flex;gap:0 clamp(16px,2vw,30px);min-width:0;overflow-x:auto;scrollbar-width:none;pointer-events:auto}nav::-webkit-scrollbar{display:none}
+.top button{font:inherit;font-size:17px;font-weight:500;color:inherit;background:none;border:0;padding:0;min-height:46px;cursor:pointer;white-space:nowrap;position:relative;flex:none;-webkit-tap-highlight-color:transparent}
+nav button::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;border-radius:2px;background:currentColor;scale:0 1;transform-origin:0 50%;transition:scale .22s}nav button:hover::after,nav [aria-pressed=true]::after{scale:1 1}
+.top .own{margin-left:auto;pointer-events:auto;display:flex;align-items:center;gap:7px}.top button:focus-visible{outline:2px solid currentColor;outline-offset:-2px;border-radius:6px}
+.fz-close,.fz-back{top:62px!important}
+@media(max-width:699px){.top{top:4px;padding:0 0 0 20px;gap:0}nav{padding-right:20px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.top .own{width:58px;justify-content:center}.own span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="fz"></div>
+<div class="top"><nav aria-label="What to do with the photos"></nav><button class="own" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Open your own</span></button></div>
+<script>window.LIVE='fotoz'</script><script src="../shim.js"></script><script src="lib.js"></script><script src="packs.js"></script><script src="app.js"></script>
+</body></html>

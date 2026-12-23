@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-bits="all">
+<head>
+<meta charset="utf-8">
+<title>Fylz: free, open source, and it opens every file</title>
+<link rel="canonical" href="https://www.asystemofcells.com/fylz/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Fylz: free, open source, and it opens every file">
+<meta property="og:description" content="A free, open source file manager for Android that opens every file. The app runs on this page, so drop a file on it and look inside.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A free, open source file manager for Android that opens every file. The app runs on this page, so drop a file on it and look inside.">
+<meta name="theme-color" content="#2F5FBC">
+<link rel="stylesheet" href="../kit/story.css">
+<link rel="stylesheet" href="fylz.css">
+<script src="../kit/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#why">Skip the app</a>
+<header class="bar pad"><a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/fylz.webp" alt=""><span>Fylz</span></a><span class="sp"></span><button class="go sm" type="button" data-get>Get Fylz</button></header>
+
+<main>
+<div class="rig" id="top">
+  <div class="hold">
+    <div class="hero">
+      <h1><span>Free and</span> <span>open source.</span> <b><span>Opens every</span> <span>file.</span></b></h1>
+      <div class="start">
+        <label class="go pick"><input type="file" multiple><span>Open a file of yours</span></label>
+        <p><span class="d">Or drop one anywhere on this page, or paste it. </span>It is read here and goes nowhere.<span class="i"><button type="button" aria-expanded="false" aria-label="How files open">i</button><span>Many files open in full. Some open as a preview, or as a list of what is inside. Whatever is left still tells you its type, the words in it and its bytes.</span></span></p>
+        <a class="txt src" href="https://github.com/mbaliga/Fyl-Manager">The source, Apache 2.0</a>
+      </div>
+    </div>
+    <div class="caps">
+      <section class="c" data-s="glb"><h2>.glb</h2><p>A 3D model. Drag the lighthouse round and look at it from the sea.<span class="i"><button type="button" aria-expanded="false" aria-label="About 3D files">i</button><span>In the app today STL, OBJ, PLY and OFF models open as wireframes. The solid view is in the Fylz source and not in the app yet.</span></span><span class="first">On this page first. Not in the app yet.</span></p></section>
+      <section class="c" data-s="dxf"><h2>.dxf</h2><p>A floor plan straight out of CAD. Take the furniture out and only the walls are left.</p></section>
+      <section class="c" data-s="mp4"><h2>.mp4</h2><p>Video plays where it lies, and stays quiet until you ask for the sound.</p></section>
+      <section class="c" data-s="sqlite"><h2>.sqlite</h2><p>A database opens as its tables. If you speak SQL, ask it more.<span class="first">On this page first. Not in the app yet.</span></p></section>
+      <section class="c" data-s="7z"><h2>.7z</h2><p>An archive opens like a folder. Open the drawing inside without unpacking a thing.<span class="first">On this page first. Not in the app yet.</span></p></section>
+      <section class="c" data-s="lie"><h2>.txt</h2><p>The name says text. The bytes say photograph, so a photograph is what you get.</p></section>
+      <section class="c" data-s="find"><h2>Just ask</h2><p>Say it the way you would to a person. Take off any part you did not mean.<span class="i"><button type="button" aria-expanded="false" aria-label="About the search">i</button><span>The test build searches names, types, sizes and the words inside text files. Colors, dates and whole sentences are shown here first.</span></span><span class="first">Colors, dates and sentences are on this page first.</span></p>
+        <div class="opts" role="group" aria-label="Things to ask for"><button type="button">the red photos</button><button type="button">big videos from last month</button><button type="button">pdfs that mention invoice</button><button type="button">drawings and 3d models</button></div></section>
+      <section class="c" data-s="rename"><h2>All at once</h2><p>You see every new name before anything changes. If one cannot be used, none of them move.<span class="first">The live list of names is on this page first.</span></p></section>
+      <section class="c" data-s="log"><h2>On the record</h2><p>Copies, moves, batch renames and deletes are written down before they happen. A flat battery leaves a trail.</p></section>
+      <section class="c" data-s="bin"><h2>Shredded</h2><p>Deleted files wait here until you decide. When you do shred, it asks once.</p>
+        <div class="opts"><button type="button" data-shred>Shred these</button><button type="button" data-back>Put them back</button></div></section>
+      <section class="c" data-s="own"><h2>.you</h2><p></p></section>
+    </div>
+    <div class="plate">
+      <ol class="tabs"></ol>
+      <div class="room"><div class="view"></div><div class="shield" hidden></div><button class="big" type="button" aria-label="Use the app full screen" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="o" d="M14 5h5v5M10 19H5v-5M19 5l-6 6M5 19l6-6"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    </div>
+  </div>
+</div>
+
+<section class="why" id="why">
+  <div class="hold">
+    <div class="say pad"><h2>&ldquo;Preposterous and unacceptable.&rdquo;</h2><p>One app for files, another for archives, another for models and drawings, and one more just to rename things. Fylz is the folder they all go into.</p></div>
+    <div class="desk" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="wall" id="wall">
+  <div class="lead pad"><h2>Every file format known to man</h2>
+    <p>This is the list Fylz carries in its source, <span data-n></span> extensions long. The bright ones open in full. The dim ones still tell you what they are, which words are in them and what their bytes look like.<span class="i"><button type="button" aria-expanded="false" aria-label="How many open, and how">i</button><span data-how></span></span></p></div>
+  <div class="turn">
+    <div class="hold">
+      <div class="head pad"><div class="now"><h3></h3><p aria-live="polite"></p></div><form class="look" role="search"><label><span class="sr">Look up an extension</span><input type="text" placeholder="Look one up" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="14"></label></form></div>
+      <canvas role="img" aria-label="Every extension in the list, each as a colored page, grouped by kind" tabindex="0"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="foss" id="source">
+  <div class="shout pad"><h2><span>Free and</span> <span>open source</span></h2>
+    <div class="terms"><p>Every line of Fylz is public, <span data-lines></span> of them in Kotlin. Read it, change it, build your own from it, even sell what you make. The Apache 2.0 license asks you to keep the notice and to say what you changed.</p>
+      <p class="do"><a class="go" href="https://github.com/mbaliga/Fyl-Manager">Read the source</a><a class="txt" href="https://github.com/mbaliga/Fyl-Manager/blob/main/LICENSE">The license</a></p></div></div>
+  <div class="ran pad"><h3>You have been running it</h3><p>This page follows the app&rsquo;s own rules, carried over to the browser. Here are the lines behind what you just did.</p></div>
+  <div class="files"></div>
+  <div class="make pad"><h3>Build your own</h3><div class="cmd"><pre tabindex="0"><code>git clone --recursive https://github.com/mbaliga/Fyl-Manager
+cd Fyl-Manager
+gradle :app:assembleDebug</code></pre><button class="txt" type="button" data-copy>Copy</button></div><p>You need JDK 17 and the Android SDK, version 36.</p></div>
+</section>
+
+<section class="ask pad">
+  <h2>Before you install it</h2>
+  <div class="qa">
+    <details><summary>Is it finished?</summary><p>No. It is an early test build, 1.0.0-alpha01. The first version is written and has not yet had its round of checks on real devices, so keep a copy of anything you care about.</p></details>
+    <details><summary>Does the app open everything this page does?</summary><p>Not yet. The app shows pictures, video, sound, PDFs, fonts, text, code, Markdown and ZIP files, the words in office documents, and STL, OBJ, PLY, OFF and DXF as line drawings. Solid 3D, databases, 7z and STEP are in the same source and still have to be wired in. Until then those files open as their type, their words and their bytes.</p></details>
+    <details><summary>Where do the files I drop here go?</summary><p>Nowhere. Your browser reads them on your own device, and they are gone when you close the page.</p></details>
+    <details><summary>What does it need?</summary><p>Android 12 or later. It asks for access to all files, because that is the job. Say no and it works with the folders you pick.</p></details>
+    <details><summary>Does it need the internet?</summary><p>Not for the files on your phone. It connects when you add a network drive yourself, or an AI service of your own.</p></details>
+    <details><summary>Can I undo a change?</summary><p>Deleted files come back out of the bin. Edits can be undone once you switch on file history, which keeps the earlier versions on the phone.</p></details>
+  </div>
+</section>
+
+<section class="next pad">
+  <h2>If you like this one</h2>
+  <div class="near">
+    <a href="../fotoz/"><img src="../logos/fotoz.webp" alt="" width="52" height="52"><span><b>Fotoz</b><span>A gallery that keeps your photos on your phone</span></span></a>
+    <a href="../alloy/"><img src="../logos/alloy.webp" alt="" width="52" height="52"><span><b>Alloy</b><span>Draw, shape and slice small things to print</span></span></a>
+    <a href="../assay/"><img src="../logos/assay.webp" alt="" width="52" height="52"><span><b>Assay</b><span>See what is inside an Android app before you trust it</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/fylz/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/fylz/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
+
+<div class="drop" hidden><div class="fold"></div><p>Let go and it opens</p></div>
+
+<dialog class="get" aria-labelledby="gt"><div class="in">
+  <h2 id="gt">Get Fylz</h2><p>Free, for Android 12 and later. It is still an early test build.</p>
+  <ul>
+    <li><a href="https://github.com/mbaliga/Fyl-Manager/releases">GitHub <small>APK, test build</small></a></li>
+    <li><span>Google Play <span>not out yet</span></span></li>
+    <li><span>F-Droid <span>not listed yet</span></span></li>
+  </ul>
+  <button class="txt" type="button" data-close>Close</button>
+</div></dialog>
+<script src="fylz.bundle.js" defer></script>
+</body>
+</html>

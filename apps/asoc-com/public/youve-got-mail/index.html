@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-bits="canvas">
+<head>
+<meta charset="utf-8">
+<title>You've got Mail: your inbox in one sentence</title>
+<link rel="canonical" href="https://www.asystemofcells.com/youve-got-mail/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="You've got Mail: your inbox in one sentence">
+<meta property="og:description" content="A mail app for Android that says what is new in one sentence, finds half-remembered letters and clears sixty-two at once. The real one runs on this page.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A mail app for Android that says what is new in one sentence, finds half-remembered letters and clears sixty-two at once. The real one runs on this page.">
+<meta name="theme-color" content="#F2C14E">
+<link rel="stylesheet" href="../kit/story.css">
+<link rel="stylesheet" href="../live/youve-got-mail/font.css">
+<link rel="stylesheet" href="youve-got-mail.css">
+<script src="../kit/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#rules">Skip the inbox</a>
+<header class="bar pad"><a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/youve-got-mail.webp" alt=""><span>You’ve got Mail</span></a><span class="sp"></span><button class="go sm" type="button" data-get>Get You’ve got Mail</button></header>
+
+<main>
+<div class="rig" id="top">
+  <div class="hold" data-s="inbox">
+    <canvas class="pile" aria-hidden="true"></canvas>
+    <div class="say">
+      <section class="c on" data-s="inbox"><h1>All that mail in one sentence.</h1>
+        <p>How much is new, in which inbox, since when. Every part of the sentence can be changed. <span class="d">Press any of it.</span><span class="t">Tap any of it.</span></p></section>
+      <section class="c" data-s="find"><h2>Half remember it. Find it.</h2>
+        <p>Type the words you still have, in any order. It looks through senders, subjects, the letters themselves and the names of files.<span class="i"><button type="button" aria-expanded="false" aria-label="About search">i</button><span>It reads the names of attached files, and does not look inside them yet.</span></span></p></section>
+      <section class="c" data-s="short"><h2>One line for each letter.</h2>
+        <p>Who wants what. Press <b>in short</b> to open every letter out, and again to fold them back.<span class="i"><button type="button" aria-expanded="false" aria-label="About the one line">i</button><span>The line is picked from the letter’s own words, on your phone. A language model on the phone can write a better one if you have one.</span></span><span class="first">The in short button is on this page first. Not in the app yet.</span></p></section>
+      <section class="c" data-s="sweep"><h2>Clear sixty-two at once.</h2>
+        <p>Hold a letter and drag to take its neighbors. Select all means everything that matches, even what you have not scrolled to.</p></section>
+      <section class="c" data-s="write"><h2>Ten seconds to think again.</h2>
+        <p>A letter waits a moment before it leaves. Undo gives it back to you, just as you wrote it.<span class="i"><button type="button" aria-expanded="false" aria-label="About the wait">i</button><span>Ten seconds to begin with. You can make it five, twenty or thirty, or have no wait at all.</span></span></p></section>
+      <section class="c" data-s="quiet"><h2>Then it goes quiet.</h2>
+        <p>The number only counts what is still in your inbox, so every letter you deal with makes it smaller.</p></section>
+      <button class="carry" type="button">Back to the page</button>
+    </div>
+    <div class="frame"><div class="veil"></div></div>
+  </div>
+</div>
+
+<section class="rules pad" id="rules">
+  <p class="why">Mail on a phone has always lagged behind mail on a computer. Rules are a good example.</p>
+  <h2 class="sr">A rule, written as a sentence</h2>
+  <p class="rule">When mail is <span class="ph a"><select aria-label="Kind of mail"><option value="category:newsletters">a newsletter</option><option value="category:promotions">an advert</option><option value="category:receipts">a receipt</option><option value="has:attachment larger:5mb">bigger than 5 MB</option><option value="is:person">from a real person</option></select></span> and <span class="ph b"><select aria-label="How old"><option value="older_than:7d">a week old</option><option value="older_than:30d">a month old</option><option value="older_than:1y">a year old</option><option value="is:read">already read</option><option value="is:unread">still unread</option></select></span> then <span class="ph c3"><select aria-label="What to do"><option>archive it</option><option>star it</option><option>mark it read</option><option>delete it</option></select></span></p>
+  <canvas class="field" role="img" aria-label="One mark for every message in the sample inbox. The ones this rule matches are filled in."></canvas>
+  <p class="tally" aria-live="polite"></p>
+  <p class="under">You see that number before you save a rule, and it changes as you write it.<span class="i"><button type="button" aria-expanded="false" aria-label="About rules">i</button><span>Rules run on the phone: when mail arrives, on a schedule, or when you ask. This one is counted here by the app’s own search, on made-up mail.</span></span></p>
+</section>
+
+<section class="trip" id="journey">
+  <div class="hold">
+    <h2 class="sr">What happens to a letter</h2>
+    <ol class="leg">
+      <li class="on"><b>You write it.</b><span>It is saved a second after you stop typing, so nothing is lost if you wander off.</span></li>
+      <li><b>It waits ten seconds.</b><span>Folded, sealed, and still yours.</span></li>
+      <li><b>No signal? It stays put.</b><span>It tries again after a minute, then two, then four. You can go on reading, sorting and writing while you are offline.</span></li>
+      <li><b>It leaves.</b><span>Straight from your phone to your mail provider, encrypted on the way. We have no server in between.</span></li>
+      <li><b>It is filed.</b><span>A copy lands in Sent, and the reply finds its way back to the same conversation.</span></li>
+    </ol>
+    <button class="signal" type="button" role="switch" aria-checked="true"><i aria-hidden="true"><u></u><u></u><u></u><u></u></i><span>Signal is on</span></button>
+    <svg class="env" viewBox="-400 -330 800 620" role="img" aria-label="A letter to Priya being folded into an envelope, held, sent and filed">
+      <defs><g id="face0"><rect x="-260" y="-160" width="520" height="320" fill="#F2C14E" stroke="#1D1603" stroke-width="3"/><path d="M-260-160L0 52L260-160M-260 160L-62 0M260 160L62 0" fill="none" stroke="#1D1603" stroke-width="3" opacity=".3"/><g font-size="26" font-weight="500" fill="#1D1603"><text x="-206" y="72">Priya Raman</text><text x="-206" y="106">priya.raman@post.example</text></g><g transform="translate(190 -92)"><rect x="-38" y="-46" width="76" height="92" fill="#fff" stroke="#1D1603" stroke-width="3" stroke-dasharray="3 5"/><rect x="-28" y="-36" width="56" height="72" fill="#1F72E8"/><path d="M-18-12h36v26h-36zM-18-12L0 4L18-12" fill="none" stroke="#fff" stroke-width="3"/></g></g></defs>
+      <g class="copy" style="display:none"><use href="#face0"/></g>
+      <g class="whole">
+        <path class="open" d="M-260-160L0-352L260-160Z" fill="#C99A2C" stroke="#1D1603" stroke-width="3"/>
+        <rect x="-260" y="-160" width="520" height="320" fill="#C99A2C" stroke="#1D1603" stroke-width="3"/>
+        <g class="page"><rect x="-232" y="-142" width="464" height="290" fill="#fff"/><g font-size="22" fill="#000"><text x="-204" y="-98">Hi Priya,</text><text x="-204" y="-56">Thursday at 3 is good. I will bring</text><text x="-204" y="-28">the signed lease, the original, not a scan.</text><text x="-204" y="0">Could you ask about the lift?</text><text x="-204" y="42">Ira</text></g></g>
+        <path d="M-260-160L0 52L260-160V160H-260Z" fill="#F2C14E" stroke="#1D1603" stroke-width="3"/><path d="M-260 160L-62 0M260 160L62 0" stroke="#1D1603" stroke-width="3" opacity=".3"/>
+        <path class="flap" style="display:none" fill="#F2C14E" stroke="#1D1603" stroke-width="3"/>
+        <g class="face" opacity="0"><rect x="-260" y="-160" width="520" height="320" fill="#F2C14E" stroke="#1D1603" stroke-width="3"/><g font-size="26" font-weight="500" fill="#1D1603"><text x="-206" y="72">Priya Raman</text><text x="-206" y="106">priya.raman@post.example</text></g></g>
+        <g class="stamp" opacity="0"><rect x="-38" y="-46" width="76" height="92" fill="#fff" stroke="#1D1603" stroke-width="3" stroke-dasharray="3 5"/><rect x="-28" y="-36" width="56" height="72" fill="#1F72E8"/><path d="M-18-12h36v26h-36zM-18-12L0 4L18-12" fill="none" stroke="#fff" stroke-width="3"/></g>
+        <g class="ink" opacity="0" fill="none" stroke="#1D1603" stroke-width="4"><circle cx="112" cy="-86" r="40"/><circle cx="112" cy="-86" r="30"/><path d="M158-108q14-9 28 0t28 0 28 0M158-90q14-9 28 0t28 0 28 0M158-72q14-9 28 0t28 0 28 0"/></g>
+        <g class="wait" opacity="0"><text class="sec" x="-206" y="-58" font-size="112" font-weight="500" fill="#1D1603">10</text></g>
+        <text class="filed" x="-206" y="-86" opacity="0" font-size="44" font-weight="700" fill="#1D1603">SENT</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="post pad" id="accounts">
+  <h2>Bring every address you have</h2>
+  <p class="how" aria-live="polite"></p>
+  <div class="sheet" role="group" aria-label="Mail providers"></div>
+  <p class="more">And any other server that speaks IMAP, POP3 or JMAP, your company’s included. Type your address and it looks up the settings.</p>
+</section>
+
+<section class="veiled pad" id="private">
+  <h2>Your mail stays on your phone</h2>
+  <p>If you give it a key to an AI service of your own, you choose what that service may help with, and this is what it gets to see. Change the letter and look.</p>
+  <button class="flip" type="button" aria-pressed="false"><span>On your phone</span><i aria-hidden="true"></i></button>
+  <div class="swap"><textarea class="mine" spellcheck="false" aria-label="A letter, as it is on your phone">Hi Ira, the agent is Rosa Quill, rosa.quill@keystone.example, or ring +44 20 7946 0123. The deposit goes to GB12 KEYS 2040 3060 5070 80. Door code 4471 until Friday. Your page is https://keystone.example/visit?token=8f3a91c2. See you Thursday at 3.</textarea><p class="theirs" hidden></p></div>
+  <p class="under">Mail about money, security and sign-in codes is never sent at all, unless you change that yourself.<span class="i"><button type="button" aria-expanded="false" aria-label="More on privacy">i</button><span>With no key of your own, nothing goes to any AI service. Tracking pixels are taken out of letters, and pictures from the web wait until you ask for them.</span></span></p>
+</section>
+
+<section class="ask pad" id="questions">
+  <h2>Questions</h2>
+  <div class="qa">
+    <details><summary>Do I need any AI for this?</summary><p>No. Sorting, search, codes and the one-line version all work from the letter’s own words. A model on the phone, or a key of your own, makes some of it better.</p></details>
+    <details><summary>Can I get it today?</summary><p>Not yet. It is written, and it has still to be lived with on real phones before it goes out.</p></details>
+    <details><summary>Which phones will it run on?</summary><p>Android 12 and later. On tablets and foldables the list and the letter sit side by side.</p></details>
+    <details><summary>Can it sign in to Gmail and Outlook?</summary><p>Yes. Gmail takes a Google sign-in or an app password, and Outlook takes a Microsoft sign-in. Both sign-ins have to be registered with Google and Microsoft before the app is released.</p></details>
+    <details><summary>What can it not do yet?</summary><p>It does not search inside attached files. Proton Mail needs Proton’s Bridge running on a computer. Tuta and HEY do not let any other mail app in.</p></details>
+    <details><summary>Is it open source?</summary><p>There is no license on the code yet, so for now nobody else may reuse it. The typeface, Hyle Grotesk Classic, is free for anyone under the Open Font License.</p></details>
+  </div>
+</section>
+
+<section class="next pad">
+  <h2>If you like this one</h2>
+  <div class="near">
+    <a href="../nooz/"><img src="../logos/nooz.webp" alt=""><span><b>Nooz</b><span>Read the news, and see how you read it</span></span></a>
+    <a href="../fylz/"><img src="../logos/fylz.webp" alt=""><span><b>Fylz</b><span>See inside any file on your phone</span></span></a>
+    <a href="../brwzr/"><img src="../logos/brwzr.webp" alt=""><span><b>Brwzr</b><span>A browser with no bars, only an orb</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/youve-got-mail/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/youve-got-mail/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
+
+<dialog class="get" aria-labelledby="gt"><div class="in">
+  <h2 id="gt">Get You’ve got Mail</h2><p>For Android 12 and later. It is not out yet, and this is where it will be.</p>
+  <ul>
+    <li><span>Google Play <span>not out yet</span></span></li>
+    <li><span>GitHub <span>no download yet</span></span></li>
+    <li><span>F-Droid <span>not listed yet</span></span></li>
+  </ul>
+  <button class="txt" type="button" data-close>Close</button>
+</div></dialog>
+<script src="youve-got-mail.bundle.js" defer></script>
+</body>
+</html>
