@@ -156,7 +156,8 @@ html.pr-dark body{--ground:#0e0e14;--ink:#f1f1f6;--mute:#a3a3b2;--hair:#33333f;-
   .pr-go{padding:0}.pr-main{flex:1}
   .pr.is-busy .pr-main{min-width:0;font-size:19px!important}
   .pr-plates{left:18px;bottom:242px}
-  .pr[data-view=layers] .pr-rail{top:140px;bottom:350px}
+  .pr[data-view=layers] .pr-rail{top:148px;bottom:318px}.pr-rail output b{font-size:2.7rem}
+  .pr[data-view=layers] .pr-title{max-width:calc(100% - 60px)}
   .pr-read{gap:4px}.pr-read dl{gap:2px 26px}.pr-play{gap:16px}.pr-play button{font-size:16px}
   .pr-pick{padding-inline:18px}.pr-pick ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

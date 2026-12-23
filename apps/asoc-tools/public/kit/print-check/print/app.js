@@ -67,7 +67,7 @@ function measure() {
 function drawFlat() {
   const dark = isDark(), p = plate()
   flatMap = flat(flatC, { bed: printer().bed, models: p.models, selected, colour: S.colour, accent: '#7867e6', path: view === 'layers' && p.path, layer: p.layer, order: p.order,
-    pad: root.clientWidth <= 760 ? [190, 290] : [150, 230], look: dark ? { bed: '#191920', ink: '#f1f1f6', grid: '#3a3a46', out: '#4a4a56' } : { bed: '#f3f4f5', ink: '#07070a', grid: '#c9cdd2', out: '#d4d7db' }, tint: dark ? ['#e4e7eb', '#a5adb7', '#8f98a3', '#7d8792', '#8f98a3', '#e4e7eb', '#8f98a3', '#a5adb7', '#a79cff', '#6e7782', '#a5adb7', '#a79cff', '#a5adb7'] : ['#30353b', '#69727d', '#7b848f', '#8f98a3', '#7b848f', '#4a5058', '#7b848f', '#69727d', '#8e7bff', '#a9b1ba', '#69727d', '#8e7bff', '#69727d'] })
+    pad: root.clientWidth <= 760 ? [view === 'layers' ? 170 : 190, 290, view === 'layers' ? 64 : 0] : [150, 230], look: dark ? { bed: '#191920', ink: '#f1f1f6', grid: '#3a3a46', out: '#4a4a56' } : { bed: '#f3f4f5', ink: '#07070a', grid: '#c9cdd2', out: '#d4d7db' }, tint: dark ? ['#e4e7eb', '#a5adb7', '#8f98a3', '#7d8792', '#8f98a3', '#e4e7eb', '#8f98a3', '#a5adb7', '#a79cff', '#6e7782', '#a5adb7', '#a79cff', '#a5adb7'] : ['#30353b', '#69727d', '#7b848f', '#8f98a3', '#7b848f', '#4a5058', '#7b848f', '#69727d', '#8e7bff', '#a9b1ba', '#69727d', '#8e7bff', '#69727d'] })
 }
 function size() {
   const w = root.clientWidth, h = root.clientHeight, r = Math.min(devicePixelRatio || 1, 2), phone = w <= 760
