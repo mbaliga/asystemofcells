@@ -27,6 +27,7 @@ const ART={
 const fixVars=(root)=>root.querySelectorAll('[stroke^="var"],[fill^="var"]').forEach(e=>{for(const a of['stroke','fill']){const v=e.getAttribute(a);if(v&&v.startsWith('var')){e.style[a]=v;e.removeAttribute(a)}}});
 
 /* ---------- content ---------- */
+/* the wheel turns apps only. Works and Tools are sites of their own: plain links in the menu, and their pieces turn up in search */
 /* apps with a page of their own (public/<slug>/): cards, search and old #/slug links go straight there */
 const OWN='/',PAGE='/',OWNED=new Set('runout clackpad liftoff fylz fotoz brwzr youve-got-mail nooz typewright alloy orrery assay ping asom hafx crocodyl bocal clavis ebbflow picture-this odyssey argonautica'.split(' '));
 const A=(slug,name,status,line,extra={})=>Object.assign({slug,name,status,line,href:OWNED.has(slug)?OWN+slug+PAGE:`#/${slug}`,img:LOGO[slug]},extra);
@@ -56,12 +57,10 @@ const ROWS=[
   A('asom','ASOM','soon','One place on your phone to keep your AI keys and route every app through them.'),
   A('argonautica','Argonautica','soon','Jason and the Argonauts sail across your home screen for the Golden Fleece.'),
   A('picture-this','Picture This','soon','A camera and scene editor, with AI in the loop.')
- ]},
- {key:'work',label:'Work',k:'var(--nuc2)',site:'asoc.works',siteHref:'https://asoc.works/',items:[
-  {name:'Sun path',status:'free',line:'Sun and shadow for any site, any hour.',art:'sun',href:`https://asoc.tools/sun/`},
-  {name:'Wind rose',status:'free',line:'Prevailing winds, read for ventilation.',art:'wind',href:`https://asoc.tools/wind/`},
-  {name:'Vaastu grid',status:'free',line:'The 9 by 9 grid, laid over your plan.',art:'vaastu',href:`https://asoc.tools/vaastu/`},
-  {name:'Tropical design',status:'free',line:'Mahoney tables for warm, humid climates.',art:'mahoney',href:`https://asoc.tools/tropical/`},
+ ]}
+];
+const AWAY=[
+ {key:'works',label:'Works',k:'var(--nuc2)',site:'asoc.works',siteHref:'https://asoc.works/',items:[
   {name:'Built work',status:'soon',line:'Past projects, as explorables.',art:'built',href:`https://asoc.works/`},
   {name:'Commission',status:'open',line:'Bring a site, a plan or a question.',art:'commission',href:`https://asoc.works/commission/`}
  ]},
@@ -70,6 +69,10 @@ const ROWS=[
   {name:'Texture generator',status:'free',line:'Grainy gradient backdrops, at full size.',art:'texture',href:`https://asoc.tools/texture/`},
   {name:'Cell generator',status:'free',line:'A new cell mark, every time.',art:'cells',href:`https://asoc.tools/cells/`},
   {name:'Make a font',status:'free',line:'Draw your letters. Download a font.',art:'font',href:`https://asoc.tools/typewright/`},
+  {name:'Sun path',status:'free',line:'Sun and shadow for any site, any hour.',art:'sun',href:`https://asoc.tools/sun/`},
+  {name:'Wind rose',status:'free',line:'Prevailing winds, read for ventilation.',art:'wind',href:`https://asoc.tools/wind/`},
+  {name:'Vaastu grid',status:'free',line:'The 9 by 9 grid, laid over your plan.',art:'vaastu',href:`https://asoc.tools/vaastu/`},
+  {name:'Tropical design',status:'free',line:'Mahoney tables for warm, humid climates.',art:'mahoney',href:`https://asoc.tools/tropical/`},
   {name:'Alloy Forge',status:'free',line:'CAD for enclosures, in the browser.',art:'forge',href:'https://forge.asystemofcells.com'}
  ]}
 ];
@@ -113,11 +116,10 @@ let cardW=400,SP=180,WR=900,WX=300,IS=60,IG=24,IR=700;
 const CA=1.62; /* card aspect: wider strips */
 const PHONE_WHEEL=true; /* phone: true = same turning wheel as desktop, false = the upright carousel */
 const carousel=()=>phone&&!PHONE_WHEEL;
-const NR=3,wrapd=x=>x-NR*Math.round(x/NR),curJ=()=>mod(Math.round(camT),NR);
-let cam=0,camT=0,camV=0,cardH=300,phone=PH.matches,K=6,W=0,H=0,compact=false,gapD=3;
+let cardH=300,phone=PH.matches,K=6,W=0,H=0,compact=false,gapD=3;
 
 /* the marketing image on each card: a screenshot where one exists, otherwise a poster with the product's promise */
-const CARDSHOT={odyssey:'odyssey',crocodyl:'crocodyl',hafx:'hafx',alloy:'forge2',bocal:'bocal',orrery:'orrery',nooz:'nooz','Texture generator':'texgen','Cell generator':'cellgen','Alloy Forge':'forge2'};
+const CARDSHOT={odyssey:'odyssey',crocodyl:'crocodyl',hafx:'hafx',alloy:'forge2',bocal:'bocal',orrery:'orrery',nooz:'nooz'};
 const TINTS=['#EFEBFF','#F1F7DF','#F4ECE4','#E6EBF0','#F6F2EC','#ECE8E4'];
 /* each card is one featurette: a feature of the product in a line or two, with its screenshot where there is one */
 function feat(it){const pg=it.slug&&PAGES[it.slug];
@@ -168,12 +170,10 @@ function place(st,off,vis){
   ic.style.opacity=el.style.opacity;ic.style.zIndex=off.front?1500:500}}
 
 function frame(force){
- for(const st of streams){const d=wrapd(st.j-cam);let off;
-  if(carousel()){const a=Math.abs(d);off={x:d*W*.92,s:1-.12*Math.min(a,1),o:1-.5*Math.min(a,1),front:a<.5};place(st,off,a<1.3)}
-  else{off={a:d*1.15,o:Math.max(0,1-Math.abs(d)*1.4),front:Math.abs(d)<.5};place(st,off,Math.abs(d)<.85)}}
-const a=streams[mod(Math.round(cam),NR)],moving=Math.abs(a.tgt-a.pos)>.04||Math.abs(a.vel)>.25||Math.abs(camT-cam)>.03;
- if(phone)focusEl.classList.toggle('hide',Math.abs(camT-cam)>.25);else focusEl.classList.toggle('hide',moving&&!force);
- const fi=mod(Math.round(a.tgt),a.n);if(force||fi!==shown.i||a.j!==shown.j)showFocus(a.j,fi)}
+ const st=streams[0];place(st,{x:0,a:0,s:1,o:1,front:true},true);
+ const moving=Math.abs(st.tgt-st.pos)>.04||Math.abs(st.vel)>.25;
+ focusEl.classList.toggle('hide',!phone&&moving&&!force);
+ const fi=mod(Math.round(st.tgt),st.n);if(force||fi!==shown.i)showFocus(0,fi)}
 
 /* ---------- the centre card's details ---------- */
 const shown={j:-1,i:-1};
@@ -185,29 +185,20 @@ const AGE={};
 function factStrip(it){const f=FACTS[it.slug]||[],a=AGE[it.slug];
  return `<div class="fx mono"><span class="${a?'':'na'}"><b>age</b> ${a?esc(a):'–'}</span>${f.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`}
 function showFocus(j,i){shown.j=j;shown.i=i;const R=ROWS[j],it=R.items[i];
- let acts='';
- if(j===0){acts+=`<button class="btn pri" type="button" data-get="${i}">Get it</button>`;if(it.web)acts+=`<a class="btn" href="${esc(it.web[1])}">${esc(it.web[0])}</a>`;acts+=`<a class="btn" href="${esc(it.href)}">Read the story</a>`}
- else acts+=`<a class="btn pri" href="${esc(it.href)}">${it.status==='soon'?'Take a look':it.art==='commission'?'Get in touch':'Open'}</a><a class="btn" href="${esc(R.siteHref)}">${esc(R.site)}</a>`;
+ let acts=`<button class="btn pri" type="button" data-get="${i}">Get it</button>`;if(it.web)acts+=`<a class="btn" href="${esc(it.web[1])}">${esc(it.web[0])}</a>`;acts+=`<a class="btn" href="${esc(it.href)}">Read the story</a>`;
  focusEl.style.setProperty('--k',R.k);
- focusEl.innerHTML=`<div class="b"><p class="kk mono"><i class="${it.status}"></i>${R.key} / ${STW[it.status]} / ${pad(i+1)} of ${pad(R.items.length)}</p><h2><span class="lg" aria-hidden="true">${artOf(it)}</span><span>${esc(it.name)}</span></h2><p>${esc(it.line)}</p>${j===0?factStrip(it):''}<div class="acts">${acts}</div><p class="hint mono">scroll, drag or use the arrow keys</p></div>`+
-  `<nav id="mlinks" class="mono" aria-label="Studio"><a href="${SITE}/about/">about</a><i>/</i><a href="${SITE}/privacy/">privacy</a><i>/</i><a href="${SITE}/contact/">contact</a></nav>`;
- syncNav()}
+ focusEl.innerHTML=`<div class="b"><p class="kk mono"><i class="${it.status}"></i>${R.key} / ${STW[it.status]} / ${pad(i+1)} of ${pad(R.items.length)}</p><h2><span class="lg" aria-hidden="true">${artOf(it)}</span><span>${esc(it.name)}</span></h2><p>${esc(it.line)}</p>${factStrip(it)}<div class="acts">${acts}</div><p class="hint mono">scroll, drag or use the arrow keys</p></div>`+
+  `<nav id="mlinks" class="mono" aria-label="Studio"><a href="${SITE}/about/">about</a><i>/</i><a href="${SITE}/privacy/">privacy</a><i>/</i><a href="${SITE}/contact/">contact</a></nav>`}
 function layoutFocus(){focusEl.classList.toggle('compact',!phone&&compact);
  if(phone){focusEl.style.cssText='';focusEl.style.setProperty('--k',ROWS[shown.j]?ROWS[shown.j].k:'');return}
  const st=focusEl.style;st.left=`${(WX+cardW/2+Math.max(32,W*.03)).toFixed(0)}px`;st.right='3.4%';st.top=`${(H/2-cardH/2).toFixed(0)}px`;st.minHeight=`${cardH.toFixed(0)}px`;st.transform='none';st.display='flex';st.bottom='auto';st.width='auto'}
 
-/* ---------- section nav (desktop) and tabs (phone) ---------- */
-const sec=document.getElementById('sec'),tabs=document.getElementById('tabs');
-sec.innerHTML=ROWS.map((R,j)=>`<a href="${R.siteHref}" data-s="${j}" style="--k:${R.k}"><span class="dot"></span>${R.label}<sup>${R.items.length}</sup></a>`).join('')+
- `<button id="find" type="button" data-find aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><kbd>/</kbd></button>`;
-tabs.innerHTML=ROWS.map((R,j)=>`<button type="button" role="tab" data-s="${j}">${R.label}<sup>${R.items.length}</sup></button>`).join('');
-function syncNav(){const j=curJ();
- sec.querySelectorAll('a').forEach(a=>{if(+a.dataset.s===j)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
- tabs.querySelectorAll('button').forEach(b=>{const on=+b.dataset.s===j;b.setAttribute('aria-selected',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
-const goSec=(j)=>{camT=Math.round(camT)+wrapd(j-curJ());wake();syncNav()};
-const stepSec=(n)=>{camT=Math.round(camT)+n;wake();syncNav()};
-sec.addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(!a||+a.dataset.s)return;e.preventDefault();goSec(0)}); /* Work and Tools have sites of their own, and open beside this one */
-tabs.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const j=+b.dataset.s;if(j)open(ROWS[j].siteHref,'_blank','noopener');else goSec(0)});
+/* ---------- the menu: Apps is this page, Works and Tools open beside it ---------- */
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=`<button type="button" aria-current="page">Apps<sup>${ROWS[0].items.length}</sup></button>`+AWAY.map(R=>`<a href="${R.siteHref}" target="_blank" rel="noopener" aria-label="${R.label}, opens ${R.site} in a new tab">${R.label}<i aria-hidden="true">↗</i></a>`).join('');
+tabs.querySelector('button').addEventListener('click',()=>toItem(0));
+/* turn the wheel to an item the short way round */
+function toItem(i){const st=streams[0],base=Math.round(st.tgt);st.tgt=base+mod(i-mod(base,st.n),st.n);if(st.tgt-base>st.n/2)st.tgt-=st.n;wake()}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&/^asoc\.(tools|works)$/.test(a.hostname)){a.target='_blank';a.rel='noopener'}},true);
 
 /* wordmark on the phone sits in the header */
@@ -215,49 +206,44 @@ const wm=document.getElementById('wm'),brand=document.getElementById('brand'),ws
 function moveWordmark(){if(PH.matches){if(wm.parentNode!==wslot)wslot.append(wm)}else if(wm.parentNode!==brand)brand.append(wm)}
 
 /* ---------- motion ---------- */
-const KH=64,KA=11,KC=34;let auto=false,lastIn=performance.now(),lastStep=performance.now(),last=performance.now(),dragging=null,raf=0,lean=false;
+const KH=64,KA=11;let auto=false,lastIn=performance.now(),lastStep=performance.now(),last=performance.now(),dragging=null,raf=0,lean=false;
 function spring(p,t,v,k,dt,z=1.02){const c=2*z*Math.sqrt(k);const acc=k*(t-p)-c*v;v+=acc*dt;p+=v*dt;if(Math.abs(t-p)<.0005&&Math.abs(v)<.002){p=t;v=0}return[p,v]}
 function tick(now){raf=requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;
- const idle=now-lastIn,a=streams[curJ()],busy=ppOpen||pick.classList.contains('on')||srch.classList.contains('on')||dragging;
+ const idle=now-lastIn,a=streams[0],busy=ppOpen||pick.classList.contains('on')||srch.classList.contains('on')||dragging;
  if(!RM.matches&&!busy&&!document.hidden&&idle>5000&&now-lastStep>3600){a.tgt=Math.round(a.tgt)+1;a.vel-=.12;auto=true;lastStep=now}
- for(const st of streams){if(dragging&&dragging.st===st&&dragging.axis==='x'){const dv=dt>0?(st.pos-(st.pp??st.pos))/dt:0;st.pp=st.pos;
+ for(const st of streams){if(dragging&&dragging.st===st&&dragging.axis){const dv=dt>0?(st.pos-(st.pp??st.pos))/dt:0;st.pp=st.pos;
    if(!RM.matches)[st.lean,st.leanV]=spring(st.lean,Math.max(-2.5,Math.min(2.5,dv)),st.leanV,40,dt,.85);continue}
   st.pp=st.pos;
   if(RM.matches){st.pos=st.tgt;st.vel=0;st.lean=0}else{[st.pos,st.vel]=spring(st.pos,st.tgt,st.vel,auto?KA:KH,dt,.95);
    [st.lean,st.leanV]=spring(st.lean,Math.max(-2.5,Math.min(2.5,st.vel)),st.leanV,40,dt,.85)}}
- if(!(dragging&&dragging.axis==='y')){if(RM.matches)cam=camT;else[cam,camV]=spring(cam,camT,camV,KC,dt)}
  frame(false)}
 function wake(){lastIn=performance.now();lastStep=lastIn;auto=false;if(lean){lean=false;document.documentElement.classList.remove('lean')}}
-const cur=()=>streams[curJ()];
+const cur=()=>streams[0];
 function stepBy(n){const st=cur();st.tgt=Math.round(st.tgt)+n;if(Math.abs(st.vel)<.5)st.vel-=Math.sign(n)*.2;wake()}
 
 /* wheel and trackpad: about half a card a notch, then settle on the nearest */
 let wheelT=0;
 addEventListener('wheel',e=>{if(ppOpen||pick.classList.contains('on')||srch.classList.contains('on'))return;e.preventDefault();wake();
  const st=cur(),d=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?33:1);
- if(phone&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){if(Math.abs(d)>30&&!wheelLock){stepSec(Math.sign(d));wheelLock=true;setTimeout(()=>wheelLock=false,450)}return}
  st.tgt+=d*.0045;clearTimeout(wheelT);wheelT=setTimeout(()=>{st.tgt=Math.round(st.tgt)},140)},{passive:false});
-let wheelLock=false,lastWasDrag=false;
+let lastWasDrag=false;
 
-/* drag: along the train on a laptop; sideways for items and up or down for rows on a phone */
+/* drag: along the train */
 stage.addEventListener('pointerdown',e=>{if(e.button>0)return;const st=cur();
- dragging={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,st,p0:st.pos,c0:cam,axis:null,moved:false,hist:[[e.timeStamp,e.clientX,e.clientY]],card:e.target.closest('.cd')};
+ dragging={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,st,p0:st.pos,axis:null,moved:false,hist:[[e.timeStamp,e.clientX,e.clientY]],card:e.target.closest('.cd')};
  lastWasDrag=false;wake()});
 stage.addEventListener('pointermove',e=>{const d=dragging;if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;
- if(!d.axis){if(Math.hypot(dx,dy)<8)return;d.moved=true;stage.classList.add('drag');d.axis=phone&&Math.abs(dx)>Math.abs(dy)*1.1?'y':'x';try{stage.setPointerCapture(e.pointerId)}catch(_){}}
+ if(!d.axis){if(Math.hypot(dx,dy)<8)return;d.moved=true;stage.classList.add('drag');d.axis='x';try{stage.setPointerCapture(e.pointerId)}catch(_){}}
  d.hist.push([e.timeStamp,e.clientX,e.clientY]);if(d.hist.length>6)d.hist.shift();
- if(d.axis==='x'){const along=carousel()?-dy/(cardH*.66):-dy/SP;d.st.pos=d.p0+along;d.st.tgt=d.st.pos;d.st.vel=0}
- else{cam=d.c0-dx/(W*.92);camV=0}});
+ const along=carousel()?-dy/(cardH*.66):-dy/SP;d.st.pos=d.p0+along;d.st.tgt=d.st.pos;d.st.vel=0});
 function endDrag(e){const d=dragging;if(!d||e.pointerId!==d.id)return;dragging=null;stage.classList.remove('drag');lastWasDrag=d.moved;
- const h=d.hist,a=h[0],b=h[h.length-1],dt=Math.max(16,b[0]-a[0]),vx=(b[1]-a[1])/dt,vy=(b[2]-a[2])/dt;
- if(d.axis==='x'){const v=carousel()?-vy/(cardH*.66):-vy/SP;d.st.tgt=Math.round(d.st.pos+Math.max(-4,Math.min(4,v*260)));d.st.vel=v*1000*.6}
- else if(d.axis==='y'){const v=-vx*1000/(W*.92);camT=Math.round(cam+(Math.abs(v)>.6?Math.sign(v)*.5:0));syncNav()}
+ const h=d.hist,a=h[0],b=h[h.length-1],dt=Math.max(16,b[0]-a[0]),vy=(b[2]-a[2])/dt;
+ if(d.axis){const v=carousel()?-vy/(cardH*.66):-vy/SP;d.st.tgt=Math.round(d.st.pos+Math.max(-4,Math.min(4,v*260)));d.st.vel=v*1000*.6}
  wake()}
 stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
 /* a click brings a card to the centre; a click on the centre card opens it */
 stage.addEventListener('click',e=>{if(lastWasDrag){e.preventDefault();lastWasDrag=false;return}
- const c=e.target.closest('.cd');if(!c)return;const st=streams[+c.dataset.s],i=+c.dataset.i;
- if(st.j!==curJ()){e.preventDefault();goSec(st.j);return}
+ const c=e.target.closest('.cd');if(!c)return;const st=streams[0],i=+c.dataset.i;
  if(phone)return;
  if(Math.round(st.tgt)!==i||Math.abs(st.pos-i)>.15){e.preventDefault();st.tgt=i;wake()}});
 
@@ -269,11 +255,8 @@ addEventListener('keydown',e=>{if(e.defaultPrevented)return;
  const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea')return;
  wake();
  if(e.key==='/'){e.preventDefault();openSearch();return}
- const nx=phone?['ArrowDown']:['ArrowRight','ArrowDown'],pv=phone?['ArrowUp']:['ArrowLeft','ArrowUp'],sn=phone?['ArrowRight','PageDown']:['PageDown'],sp=phone?['ArrowLeft','PageUp']:['PageUp'];
- if(nx.includes(e.key)){e.preventDefault();stepBy(1)}
- else if(pv.includes(e.key)){e.preventDefault();stepBy(-1)}
- else if(sn.includes(e.key)){e.preventDefault();stepSec(1)}
- else if(sp.includes(e.key)){e.preventDefault();stepSec(-1)}});
+ if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();stepBy(1)}
+ else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();stepBy(-1)}});
 ['pointermove','touchstart','focusin'].forEach(t=>addEventListener(t,()=>wake(),{passive:true}));
 
 /* ---------- page ground: the four-cell asoc mark (seed 70), enlarged and cropped by the page edge, as on the minimal square card ---------- */
@@ -308,16 +291,16 @@ function colony(){const ab=app.getBoundingClientRect(),Wc=ab.width,Hc=ab.height;
  col.setAttribute('viewBox',`0 0 ${Wc} ${Hc}`);col.innerHTML=out;grown=true}
 
 /* ---------- everything, as plain links, for screen readers ---------- */
-document.getElementById('all').innerHTML=ROWS.map(R=>`<h2>${R.label}</h2><ul>${R.items.map(it=>`<li><a href="${esc(it.href)}">${esc(it.name)}: ${esc(it.line)}</a></li>`).join('')}</ul>`).join('');
+document.getElementById('all').innerHTML=[...ROWS,...AWAY].map(R=>`<h2>${R.label}</h2><ul>${R.items.map(it=>`<li><a href="${esc(it.href)}">${esc(it.name)}: ${esc(it.line)}</a></li>`).join('')}</ul>`).join('');
 
 /* ---------- search ---------- */
 const srch=document.getElementById('srch'),q=document.getElementById('q'),res=document.getElementById('res');let hits=[],sel=0,srchFrom=null;
-const ALL=ROWS.flatMap((R,j)=>R.items.map((it,i)=>({R,j,i,it})));
-function renderHits(){const s=q.value.trim().toLowerCase();hits=ALL.filter(h=>!s||(h.it.name+' '+h.it.line+' '+h.R.label).toLowerCase().includes(s)).slice(0,30);sel=Math.min(sel,Math.max(0,hits.length-1));
- res.innerHTML=hits.length?hits.map((h,k)=>`<li><button type="button" role="option" data-k="${k}" aria-selected="${k===sel}"><span class="ic">${artOf(h.it)}</span><span><b>${esc(h.it.name)}</b><small>${h.R.key} / ${STW[h.it.status]}</small></span></button></li>`).join(''):`<li class="none">Nothing called “${esc(q.value)}”.</li>`;fixVars(res)}
+const ALL=[...ROWS,...AWAY].flatMap(R=>R.items.map((it,i)=>({R,i,it,away:R!==ROWS[0]})));
+function renderHits(){const s=q.value.trim().toLowerCase();hits=ALL.filter(h=>!s||(h.it.name+' '+h.it.line+' '+h.R.label).toLowerCase().includes(s)).slice(0,40);sel=Math.min(sel,Math.max(0,hits.length-1));
+ res.innerHTML=hits.length?hits.map((h,k)=>`<li><button type="button" role="option" data-k="${k}" aria-selected="${k===sel}"><span class="ic">${artOf(h.it)}</span><span><b>${esc(h.it.name)}</b><small>${h.R.key} / ${STW[h.it.status]}${h.away?' ↗':''}</small></span></button></li>`).join(''):`<li class="none">Nothing called “${esc(q.value)}”.</li>`;fixVars(res)}
 function openSearch(){srchFrom=document.activeElement;srch.classList.add('on');q.value='';sel=0;renderHits();q.focus()}
 function closeSearch(){srch.classList.remove('on');srchFrom&&srchFrom.focus&&srchFrom.focus()}
-function goHit(h){closeSearch();camT=Math.round(camT)+wrapd(h.j-curJ());const st=streams[h.j],base=Math.round(st.tgt);st.tgt=base+((h.i-mod(base,st.n))+st.n)%st.n;if(st.tgt-base>st.n/2)st.tgt-=st.n;wake();syncNav()}
+function goHit(h){closeSearch();if(h.away)open(h.it.href,'_blank','noopener');else toItem(h.i)}
 q.addEventListener('input',()=>{sel=0;renderHits()});
 q.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeSearch()}else if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(hits.length-1,sel+1);renderHits()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);renderHits()}else if(e.key==='Enter'&&hits[sel]){e.preventDefault();goHit(hits[sel])}});
 res.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)goHit(hits[+b.dataset.k])});
@@ -703,7 +686,7 @@ function openPage(slug){const i=ROWS[0].items.findIndex(x=>x.slug===slug);if(i<0
  const it=ROWS[0].items[i],P=PAGES[slug]||{};
  pp.innerHTML=pageHTML(i);fixVars(pp);pp.scrollTop=0;pp.classList.add('on');pp.setAttribute('aria-label',(P.name||it.name)+' page');ppOpen=true;wake();
  document.title=(P.name||it.name)+' / asystemofcells';
- const st=streams[0],base=Math.round(st.tgt);st.tgt=base+((i-mod(base,st.n))+st.n)%st.n;if(st.tgt-base>st.n/2)st.tgt-=st.n;camT=Math.round(camT)+wrapd(0-curJ());syncNav();
+ toItem(i);
  if(ppIO)ppIO.disconnect();
  const story=pp.querySelector('[data-story]');
  if(story){const dv=story.querySelector('.dv'),beats=[...story.querySelectorAll('.beat')],B=P.beats;let curB=0;
@@ -727,7 +710,7 @@ let rt=0;
 function relayout(){moveWordmark();measure();colony()}
 addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(relayout,120)});
 PH.addEventListener('change',relayout);
-relayout();syncNav();
+relayout();
 document.fonts&&document.fonts.ready.then(()=>{grown=false;colony()});
 raf=requestAnimationFrame(tick);
 route();

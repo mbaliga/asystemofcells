@@ -79,18 +79,6 @@ button{font:inherit;color:inherit}
 .mk .dvc{position:absolute;right:9%;top:9%;height:128%;aspect-ratio:9/19.5;border-radius:calc(var(--h)*.085);background:var(--dev);padding:calc(var(--h)*.018);box-shadow:0 calc(var(--h)*.06) calc(var(--h)*.1) calc(var(--h)*-.05) rgb(7 7 10/.45)}
 .mk .dvc img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:calc(var(--h)*.068);pointer-events:none}
 
-/* chrome: sections top right */
-#sec{position:absolute;top:clamp(18px,2.4vw,32px);right:3.4%;z-index:6;display:flex;align-items:center;gap:clamp(16px,2vw,30px);transition:opacity .5s var(--ease)}
-#sec a{position:relative;display:inline-flex;align-items:baseline;gap:7px;padding:8px 0;text-decoration:none;font-size:clamp(14px,1.25vw,18px);color:var(--mute);transition:color .25s}
-#sec a sup{font-family:var(--mono);font-size:11px;vertical-align:0;opacity:.8}
-#sec a:hover{color:var(--ink)}
-#sec a[aria-current]{color:var(--ink);font-weight:500}
-#sec a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--ink)}
-#sec .dot{width:7px;height:7px;align-self:center;border-radius:44% 56% 52% 48%/55% 45% 55% 45%;background:var(--k)}
-#find{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--hair);border-radius:999px;background:transparent;cursor:pointer;color:var(--mute)}
-#find:hover{color:var(--ink);border-color:var(--sil)}
-#find svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
-#find kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--hair);border-radius:5px;padding:0 5px;line-height:18px}
 
 /* chrome: wordmark bottom left */
 #brand{position:absolute;right:3.4%;bottom:clamp(30px,3.4vw,46px);z-index:6;max-width:46vw;display:flex;flex-direction:column;align-items:flex-end;text-align:right}
@@ -140,7 +128,7 @@ button{font:inherit;color:inherit}
 #focus.compact .acts{justify-content:flex-end}
 
 /* lean-back: after a quiet minute the chrome steps away and the ground turns ink */
-.lean #sec,.lean #links,.lean #lede,.lean #legal,.lean #focus p,.lean #focus .acts,.lean #focus .hint{opacity:0;pointer-events:none}
+.lean #links,.lean #lede,.lean #legal,.lean #focus p,.lean #focus .acts,.lean #focus .hint{opacity:0;pointer-events:none}
 .lean .cd{--shadow:rgb(0 0 0/.6)}
 
 /* search */
@@ -174,21 +162,22 @@ button{font:inherit;color:inherit}
 
 /* phone: categories on top, one upright carousel in the middle, the wordmark at the foot */
 #top{display:none}
-/* desktop: the same floating toolbar as the phone, so the section names sit on glass, not over the lines */
-#sec{display:none}
+/* desktop: the same floating toolbar as the phone, so the menu sits on glass, not over the lines */
 #pbar{display:flex;position:absolute;left:0;right:0;top:clamp(16px,2vw,28px);z-index:8;justify-content:flex-end;align-items:center;pointer-events:none;padding:0 calc(3.4% + 60px) 0 3.4%;transition:opacity .5s var(--ease)}
 #pbar>*{pointer-events:auto;height:50px;border:1px solid var(--hair);background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 10px 28px -14px rgb(7 7 10/.35),0 1px 2px rgb(7 7 10/.06)}
 #tabs{display:flex;align-items:center;justify-content:center;gap:clamp(18px,2vw,30px);padding:0 clamp(20px,2vw,30px);border-radius:999px}
-#tabs button{background:none;border:0;padding:10px 2px;height:48px;font-size:clamp(14px,1.1vw,16px);color:var(--mute);position:relative;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:color .25s}
-#tabs button:hover{color:var(--ink)}
-#tabs button sup{font-family:var(--mono);font-size:11px;vertical-align:0}
-#tabs button[aria-current]{color:var(--ink);font-weight:500}
-#tabs button[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:11px;height:1px;background:var(--ink)}
+#tabs :is(a,button){background:none;border:0;padding:10px 2px;height:48px;font-size:clamp(14px,1.1vw,16px);color:var(--mute);position:relative;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:color .25s}
+#tabs :is(a,button):hover{color:var(--ink)}
+#tabs :is(a,button) sup{font-family:var(--mono);font-size:11px;vertical-align:0}
+#tabs :is(a,button)[aria-current]{color:var(--ink);font-weight:500}
+#tabs :is(a,button)[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:11px;height:1px;background:var(--ink)}
+#tabs a{text-decoration:none}
+#tabs a i{font-style:normal;font-size:.78em;opacity:.7}
 #pfind{position:absolute;right:3.4%;top:0;width:50px;flex:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;color:var(--ink)}
 #pfind svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.6}
 @media (min-width:761px){.lean #pbar{opacity:0;pointer-events:none}.lean #pbar>*{pointer-events:none}}
 @media (max-width:760px){
- #sec,#brand,#legal{display:none}
+ #brand,#legal{display:none}
  #app{display:flex;flex-direction:column}
  #top{display:flex;flex-direction:row-reverse;order:4;position:relative;z-index:6;flex:none;align-items:center;justify-content:space-between;padding:6px 16px calc(10px + env(safe-area-inset-bottom,0px));min-height:56px;background:var(--ground)}
  #top #wm{font-size:clamp(24px,7vw,30px)}
@@ -198,10 +187,10 @@ button{font:inherit;color:inherit}
  #tabs{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,24px);padding:0 clamp(14px,4vw,24px);border-radius:999px}
  #pfind{position:absolute;right:16px;top:0;width:50px;flex:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0}
  #pfind svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.6}
- #tabs button{background:none;border:0;padding:10px 2px;min-height:44px;height:48px;align-items:center!important;font-size:15px;color:var(--mute);position:relative;cursor:pointer;display:inline-flex;gap:6px;align-items:baseline}
- #tabs button sup{font-family:var(--mono);font-size:11px;vertical-align:0}
- #tabs button[aria-current]{color:var(--ink);font-weight:500}
- #tabs button[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:11px;height:1px;background:var(--ink)}
+ #tabs :is(a,button){background:none;border:0;padding:10px 2px;min-height:44px;height:48px;align-items:center!important;font-size:15px;color:var(--mute);position:relative;cursor:pointer;display:inline-flex;gap:6px;align-items:baseline}
+ #tabs :is(a,button) sup{font-family:var(--mono);font-size:11px;vertical-align:0}
+ #tabs :is(a,button)[aria-current]{color:var(--ink);font-weight:500}
+ #tabs :is(a,button)[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:11px;height:1px;background:var(--ink)}
  #stage{position:relative;order:2;inset:auto;flex:1;perspective:1000px;cursor:default;overflow:visible}
  .mk .ft span{font-size:max(12px,calc(var(--h)*.046));-webkit-line-clamp:4}
  .mk.wide .ft span{-webkit-line-clamp:1}
