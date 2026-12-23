@@ -1,7 +1,7 @@
 /* The file viewer, shared by asystemofcells.com/tools/viewer/ and asoc.tools/viewer/. */
 .viewer { width: min(1000px, calc(100vw - 10vw)); margin: 28px 0 40px 50%; transform: translateX(-50%); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.v-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 240px; border-radius: 16px; background: #282828; color: #f0ede6; cursor: pointer; border: 1px dashed rgba(240,237,230,.35); transition: border-color .18s, background .18s; }
+.v-drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 240px; border-radius: 16px; background: #282828; color: #f0ede6; cursor: pointer; border: 1px dashed rgba(240,237,230,.35); transition: border-color .18s, background .18s; }
 .v-drop[hidden] { display: none; }
 .v-drop:hover, .v-drop.is-over, .v-drop:focus-within { border-color: #08fed5; background: #303030; }
 .v-drop-title { font-size: 1.5rem; font-weight: 500; }
@@ -59,3 +59,8 @@
 .v-stage .v-ext summary { cursor: pointer; color: rgba(240,237,230,.8); }
 @media (max-width: 700px) { .v-3d { height: 60vh; } }
 @media (max-width: 700px) { .v-split { grid-template-columns: 1fr; } .v-ghost { margin-left: 0; } }
+/* The file box itself fills the drop area (invisible), so a tap lands on it directly: iPad Safari then opens the
+   picker without relying on the label passing the tap on. No accept list, so no file is greyed out. */
+.v-drop .v-pick { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; border: 0; padding: 0; margin: 0; }
+.v-err { margin: 0 0 10px; padding: 10px 12px; border-left: 3px solid #e5484d; background: rgba(229,72,77,.08); font-size: 14px; line-height: 1.5; color: inherit; }
+.v-err[hidden] { display: none; }
