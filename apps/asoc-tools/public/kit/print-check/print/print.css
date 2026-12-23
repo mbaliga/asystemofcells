@@ -169,7 +169,7 @@ html.pr-dark body{--ground:#0e0e14;--ink:#f1f1f6;--mute:#a3a3b2;--hair:#33333f;-
 }
 /* a phone on its side: the settings beside the plate would be lost, so everything gets closer */
 @media (max-height:520px){
-  .pr{min-height:320px}.pr-top{top:6px}.pr h1{font-size:1.8rem}#prFacts{display:none}.pr-acts{margin-top:0;font-size:16px}
+  .pr{min-height:320px}.pr-top{top:6px}.pr h1{font-size:1.8rem}#prFacts{display:none}.pr-acts{max-width:26.5rem;margin-top:0;font-size:16px}
   .pr-strip svg{display:none}.pr-strip button{padding-bottom:6px}.pr-dock::before{margin-bottom:6px}.pr-dock{padding-bottom:8px}
   .pr-plates{bottom:84px}.pr-main{font-size:2rem!important;min-width:130px}.pr.is-busy .pr-main{min-width:200px}
   .pr-tray{max-height:calc(100svh - 190px);overflow:auto;margin-bottom:6px;padding-bottom:10px}
