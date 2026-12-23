@@ -43,7 +43,7 @@ const canvas = $('prStage'), flatC = $('prFlat'), gl = getGL(canvas)
 const plates = [{ models: [], path: null, order: Infinity, layer: 0 }]
 let at = 0, stage = null, selected = null, view = 'place', open = null
 const plate = () => plates[at]
-const isDark = () => S.dark ?? matchMedia('(prefers-color-scheme: dark)').matches
+const isDark = () => S.dark ?? (document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : null) ?? matchMedia('(prefers-color-scheme: dark)').matches
 if (gl) stage = new Stage(gl, { dark: isDark() }); else { canvas.hidden = true; flatC.hidden = false }
 
 let raf = 0

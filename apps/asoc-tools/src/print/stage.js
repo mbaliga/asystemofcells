@@ -18,28 +18,30 @@ const TINT = {
 const CODED = ['#e8893a', '#e6cf4d', '#4a6fe0', '#b3524a', '#a874d8', '#e4574f', '#6f74dd', '#5c93cf', '#4cbf62', '#4f9a8c', '#f2f2f2', '#c8e3c9', '#9aa3ad']
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
 
+// Millimetres squared overflow a phone's half floats, so ask for full precision wherever there is any.
+const PREC = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n'
 const VS_MESH = `attribute vec3 p;attribute vec3 n;uniform mat4 vp;uniform mat4 m;varying vec3 vw,vn;
 void main(){vec4 w=m*vec4(p,1.);vw=w.xyz;vn=mat3(m)*n;gl_Position=vp*w;}`
 const LIGHT = `uniform vec3 ground,centre;uniform float reach,amb,key;
 vec3 lit(vec3 c,vec3 n,float glow){float k=dot(n,normalize(vec3(-.45,-.6,.75)))*.5+.5;float up=n.z*.5+.5;return c*(amb+key*k*k+.10*up+glow);}
 vec3 haze(vec3 c,vec3 w,float a){float d=length((w-centre)*vec3(1.,1.,.8))/reach;return mix(c,ground,clamp(smoothstep(.75,2.3,d)*a,0.,1.));}`
-const FS_MESH = `precision mediump float;varying vec3 vw,vn;uniform vec3 colour;uniform float alpha,glow;${LIGHT}
+const FS_MESH = `${PREC}varying vec3 vw,vn;uniform vec3 colour;uniform float alpha,glow;${LIGHT}
 void main(){vec3 n=normalize(vn);if(!gl_FrontFacing)n=-n;gl_FragColor=vec4(haze(lit(colour,n,glow),vw,1.),alpha);}`
 const VS_FLAT = `attribute vec3 p;uniform mat4 vp;uniform mat4 m;uniform vec3 squash;varying vec3 vw;
 void main(){vec4 w=m*vec4(p,1.);if(squash.z>0.){w.xy+=squash.xy*w.z;w.z=squash.z;}vw=w.xyz;gl_Position=vp*w;}`
-const FS_FLAT = `precision mediump float;varying vec3 vw;uniform vec3 colour;uniform float alpha,fade;${LIGHT}
+const FS_FLAT = `${PREC}varying vec3 vw;uniform vec3 colour;uniform float alpha,fade;${LIGHT}
 void main(){vec3 c=haze(colour,vw,fade);gl_FragColor=vec4(c,alpha);}`
 const VS_LINE = `attribute vec3 v;attribute vec4 a;attribute vec3 b;attribute vec2 c;uniform mat4 vp;uniform float maxOrder,lift;uniform vec3 tint[13];uniform vec3 hot;uniform float heat;uniform vec3 at,eye;uniform float near;
 varying vec3 vw,vn,vc;
 void main(){vec2 d=a.zw-a.xy;float l=max(length(d),1e-4);d/=l;vec2 s=vec2(-d.y,d.x);float w=b.y,h=b.z;
 vec2 q=mix(a.xy,a.zw,v.x)+d*(v.x*2.-1.)*w*.32+s*v.y*w*.5;vec3 P=vec3(q,b.x-h*.5+v.z*h*.5)+at;
-vw=P;vec3 round=vec3(s*v.y,v.z);
+vw=P;vec3 tube=vec3(s*v.y,v.z);
 // Seen from afar a layer is thinner than a pixel, and round lines would shimmer. There a wall takes the wall's own
 // direction and a flat fill faces up; near by, every line is round.
 bool lies=c.x>2.5&&c.x<7.5;vec3 even=lies?vec3(0.,0.,1.):vec3(s*(dot(s,eye.xy-P.xy)<0.?-1.:1.),0.);
-float px=h/distance(eye,P)*near;vn=mix(even,round,smoothstep(1.2,4.,px));vec3 t=tint[int(c.x+.5)];vc=mix(t,hot,heat);
+float px=h/distance(eye,P)*near;vn=mix(even,tube,smoothstep(1.2,4.,px));vec3 t=tint[int(c.x+.5)];vc=mix(t,hot,heat);
 gl_Position=c.y>maxOrder?vec4(2.,2.,2.,1.):vp*vec4(P,1.);}`
-const FS_LINE = `precision mediump float;varying vec3 vw,vn,vc;uniform float glow;${LIGHT}
+const FS_LINE = `${PREC}varying vec3 vw,vn,vc;uniform float glow;${LIGHT}
 void main(){gl_FragColor=vec4(haze(lit(vc,normalize(vn),glow),vw,1.),1.);}`
 
 // ---- small matrix helpers (column-major) ----
