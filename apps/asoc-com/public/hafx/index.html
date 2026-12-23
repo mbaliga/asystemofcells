@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-bits="canvas">
+<head>
+<meta charset="utf-8">
+<title>HAfx Studio: feel a buzz before you build it</title>
+<link rel="canonical" href="https://www.asystemofcells.com/hafx/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="HAfx Studio: feel a buzz before you build it">
+<meta property="og:description" content="Design what a phone does to your hand, and the sound that goes with it. This page taps back: felt on an Android phone, heard on a computer.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Design what a phone does to your hand, and the sound that goes with it. This page taps back: felt on an Android phone, heard on a computer.">
+<meta name="theme-color" content="#160A15">
+<link rel="stylesheet" href="../kit/story.css">
+<link rel="stylesheet" href="hafx.css">
+<script src="../kit/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#make">Skip to the pad</a>
+<header class="bar pad"><a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/hafx.webp" alt=""><span>HAfx Studio</span></a><span class="sp"></span><button class="go sm" type="button" data-get>Get HAfx</button></header>
+
+<main>
+<div class="rig" id="top">
+  <div class="hold">
+    <canvas class="score" aria-hidden="true"></canvas>
+    <div class="copy pad">
+    <button class="tog" type="button" data-turn aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path class="w" d="M3.5 9v6M20.5 9v6"/></svg><span></span></button>
+      <section class="c" data-s="top">
+        <h1><span class="felt">Feel</span><span class="heard">Hear</span> a buzz before you build it</h1>
+        <div><p>Design what a phone does to your hand, and the sound that goes with it. Every word above is a real tap.<span class="i heard"><button type="button" aria-expanded="false" aria-label="Why you hear it here">i</button><span class="tx"><span class="desk">There is no motor here for a page to use, so you hear the taps. Open this in Chrome on an Android phone and you feel them.</span><span class="ios">iPhones do not let a web page use the motor, so here you hear the taps. On an Android phone you feel them.</span></span></span></p>
+        <button class="go" type="button" data-turn><span class="a"><span class="felt">Let it tap your hand</span><span class="heard">Turn the sound on</span></span><span class="b">Do it again</span></button></div>
+      </section>
+      <section class="c" data-s="strong"><h2>Strength</h2>
+        <div><p>One tick, three times, harder each time. The heavier the letters, the harder it lands.</p><button class="txt" type="button" data-play>At full speed</button></div></section>
+      <section class="c" data-s="sharp"><h2>Sharpness</h2>
+        <div><p>A pin at one end and a fist at the other. Narrow words are crisp, wide ones are dull. This one is at <b class="hz">300 beats a second</b>.</p>
+        <label class="rng"><span>Sharp</span><input id="r-sharp" type="range" min="0" max="100" value="3" aria-label="From sharp to dull"><span>Dull</span></label></div></section>
+      <section class="c" data-s="attack"><h2>Attack</h2>
+        <div><p>How long it takes to arrive. Cut it short and it bites. Give it time and it swells up under your thumb. Now it arrives <b class="at">at once</b>.</p>
+        <label class="rng"><span>Bite</span><input id="r-attack" type="range" min="0" max="300" value="0" aria-label="Attack"><span>Swell</span></label></div></section>
+      <section class="c" data-s="rough"><h2>Texture</h2>
+        <div><p>Pull a finger over gravel and it rattles as fast as you pull. This is the same: <span class="fd">cellular spikes, gravel-like</span>.</p>
+        <p class="opt o-field" role="group" aria-label="Surface"><button type="button" data-v="WORLEY" aria-pressed="true">Worley</button><button type="button" data-v="PERLIN" aria-pressed="false">Perlin</button><button type="button" data-v="FBM" aria-pressed="false">fBm</button><button type="button" data-v="VALUE" aria-pressed="false">Value</button></p></div></section>
+      <section class="c" data-s="both"><h2>Touch with sound</h2>
+        <div><p>Both run on one clock, so the note reaches your ear as the tick reaches your hand.</p>
+        <p class="opt o-both" role="group" aria-label="Play"><button type="button" data-v="both" aria-pressed="true">Together</button><button type="button" data-v="touch" aria-pressed="false">Touch alone</button><button type="button" data-v="tone" aria-pressed="false">Sound alone</button></p></div></section>
+      <section class="c" data-s="strike"><h2>Knock on something</h2>
+        <div><p>Choose what it is made of. The knock and the ring come out of the same sum, so metal sings on and rubber gives up at once.</p></div></section>
+    </div>
+  </div>
+</div>
+
+<section class="make" id="make">
+  <div class="pad top"><h2>Tap out your own</h2>
+    <p>A buzz is usually drawn at a desk and felt at the very end. Here you start with your hand. Tap a rhythm below, harder near the top.</p></div>
+  <div class="pad-c"><canvas tabindex="0" role="button" aria-label="Tap a rhythm here, or press the space bar in time"></canvas></div>
+  <div class="pad low">
+    <div class="line"><p class="said" aria-live="polite">This is Confirm, one of the fifteen that come with the app.</p><button class="go again" type="button">Play it back</button></div>
+    <form class="tell"><label for="tell">Or say what you want</label><input id="tell" autocomplete="off" spellcheck="false" maxlength="60" placeholder="metal tap"><button class="txt" type="submit">Make it</button></form>
+    <p class="opt ideas" role="group" aria-label="Ideas"><button type="button">urgent alert</button><button type="button">slow breath</button><button type="button">a glass clink</button><button type="button">make it softer</button><button type="button">sharper</button></p>
+    <p class="opt lib" role="group" aria-label="Presets"></p>
+  </div>
+</section>
+
+<section class="phones" id="phones">
+  <div class="pad"><h2>The same thing on four machines</h2>
+  <p>Not every motor can do what you asked. The app works out the nearest thing each one can manage, and lets you try it before anybody else has to.</p></div>
+  <div class="rows">
+    <button class="dev pad" type="button" data-k="pixel"><span class="n"><b>Pixel 8</b><span>Three kinds of tap, each as strong as you like</span></span><canvas aria-hidden="true"></canvas></button>
+    <button class="dev pad" type="button" data-k="apple"><span class="n"><b>iPhone 15</b><span>Strength and sharpness carry over, in Apple’s own file</span></span><canvas aria-hidden="true"></canvas></button>
+    <button class="dev pad" type="button" data-k="erm"><span class="n"><b>A cheap Android phone</b><span>On or off, so soft and hard come out the same</span></span><canvas aria-hidden="true"></canvas></button>
+    <button class="dev pad" type="button" data-k="none"><span class="n"><b>A computer</b><span>No motor at all, so only the sound is left</span></span><canvas aria-hidden="true"></canvas></button>
+  </div>
+</section>
+
+<section class="code pad" id="code">
+  <h2>Take it with you</h2>
+  <div class="cd">
+    <p class="opt o-code" role="group" aria-label="Export"><button type="button" data-v="kotlin" aria-pressed="true">Android</button><button type="button" data-v="ahap" aria-pressed="false">Apple</button><button type="button" data-v="json" aria-pressed="false">HAfx file</button><button type="button" data-v="wav" aria-pressed="false">Sound file</button></p>
+    <p class="nt"><b class="named">Confirm</b> <span class="note"></span></p>
+    <pre tabindex="0" aria-label="Exported code"></pre>
+    <p class="wavs" hidden><button class="go" type="button" data-v="touch">Save the touch</button><button class="txt" type="button" data-v="tone">Save the sound</button><span class="none" hidden>This one has no sound of its own.</span></p>
+    <button class="go copyit" type="button">Copy it</button>
+  </div>
+</section>
+
+<section class="ask pad" id="quiet">
+  <p class="big">It asks your phone for one permission, to vibrate.</p>
+  <p>It cannot reach the internet, so nothing you make can leave unless you copy it out yourself.</p>
+</section>
+
+<section class="have pad" id="questions">
+  <div><h2>Free, and early</h2><p>There is a build you can put on your phone today. It works, and it is still rough at the edges.</p><button class="go" type="button" data-get>Get HAfx Studio</button></div>
+  <div class="qa">
+    <details><summary>Which phones does it run on?</summary><p>Android 12 and later. It runs on a phone with a basic motor too, but there is less to feel.</p></details>
+    <details><summary>Will an effect feel the same everywhere?</summary><p>No. Motors differ too much for that. HAfx Studio reads what a phone says it can do and picks the closest match.</p></details>
+    <details><summary>Is there an iPhone app?</summary><p>No. It writes Apple’s haptic file, which an iPhone developer can use, and it can open one too.</p></details>
+    <details><summary>Does it use AI when I type?</summary><p>No. It looks for the words it knows and builds the effect from those, on the phone. That is also why it sometimes misses what you meant.</p></details>
+    <details><summary>What is not finished?</summary><p>Playing straight through a game controller. For now you export a sound file for that. A computer version runs from the source code, without an installer.</p></details>
+    <details><summary>Can I read the code?</summary><p>Yes, and you can reuse it. It is under the Apache 2.0 license.</p></details>
+  </div>
+</section>
+
+<section class="next pad">
+  <h2>If you like this one</h2>
+  <div class="near">
+    <a href="../runout/"><img src="../logos/runout.webp" alt="" width="52" height="52" loading="lazy"><span><b>Runout</b><span>Put your hand on the music</span></span></a>
+    <a href="../clackpad/"><img src="../logos/clackpad.webp" alt="" width="52" height="52" loading="lazy"><span><b>Clackpad</b><span>A keyboard you can feel working</span></span></a>
+    <a href="../bocal/"><img src="../logos/bocal.webp" alt="" width="52" height="52" loading="lazy"><span><b>Bocal</b><span>Practice with something that listens</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/hafx/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/hafx/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
+
+<dialog class="get" aria-labelledby="gt"><div class="in">
+  <h2 id="gt">Get HAfx Studio</h2><p>For Android 12 and later. An early build, for people who like trying things.</p>
+  <ul>
+    <li><a href="https://github.com/mbaliga/hnm_playground/releases/tag/android-player-debug">GitHub <small>APK, test build</small></a></li>
+    <li><span>Google Play <span>not listed yet</span></span></li>
+    <li><span>F-Droid <span>not listed yet</span></span></li>
+  </ul>
+  <button class="txt" type="button" data-close>Close</button>
+</div></dialog>
+<script src="hafx.bundle.js" defer></script>
+</body>
+</html>

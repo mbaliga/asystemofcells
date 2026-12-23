@@ -1,6 +1,6 @@
 // You've got Mail, live: Home (HomeScreen.kt, Digest.kt) and Find (FindRoom.kt) over one mailbox in memory.
 // The list, selection and sheets are MessageList.kt, ListController.kt and Selection.kt; the engine is in youve-got-mail-core.js.
-import { Mail, Sel, selHas, selToggle, selAdd, PRESETS, WINDOWS, HIT, catLabel, accountPhrase, accountName, explain, correct, lossy, render } from './youve-got-mail-core.js';
+import { Mail, Sel, selHas, selToggle, selAdd, PRESETS, WINDOWS, HIT, catLabel, accountPhrase, accountName, explain, correct, lossy, render, windowStart } from './youve-got-mail-core.js';
 import { build, ACCOUNTS } from './youve-got-mail-data.js';
 import { ICONS } from './youve-got-mail-icons.js';
 
@@ -21,18 +21,20 @@ const mono = (name, s = 36) => `<i class="mono" style="background:${HUES[hash(na
 const { messages, late } = build(Date.now(), !wide() && !still.matches), mail = new Mail(messages, ACCOUNTS);
 const S = { tldr: true, win: 'SINCE_YESTERDAY', accounts: new Set([1]), lastLook: Date.now() - 5 * 3600000, tab: null, text: '', live: '', recent: [], saved: [], speaking: null };
 const who = (h) => h.from.name || h.from.address;
+/** the summary, with the sender's name marked if it opens with it: that word is what stays put when a message folds */
+const lead = (h) => { const a = who(h).split(' '), b = h.tldr.split(' '); let n = 0; while (n < a.length && n < b.length && b[n].replace(/:$/, '') === a[n]) n++; return n ? `<b class="nm">${esc(b.slice(0, n).join(' '))}</b> ${esc(b.slice(n).join(' '))}` : esc(h.tldr); };
 
 // ---------- bars: undo and short notes (AppRoot.kt) ----------
 let undo = null, barT = 0; const bars = $('.bars');
 function bar(html, ms, onUndo) { clearTimeout(barT); bars.innerHTML = html; bars.classList.add('up'); const b = $('button', bars); if (b) b.onclick = onUndo; barT = setTimeout(() => { bars.classList.remove('up'); undo = null; setTimeout(() => { if (!bars.classList.contains('up')) bars.innerHTML = ''; }, 260); }, ms); }
-const say = (t) => { if (!undo) bar(`<p>${esc(t)}</p>`, 2600); };
+const say = (t) => { if (!undo || undo === 1) bar(`<p>${esc(t)}</p>`, 2600); };
 /** MailActions: do it, remember how it was, offer the way back. */
 function run(label, ids, change, same) {
   const before = ids.map((id) => mail.byId.get(id)).filter((h) => !same || !same(h)).map((h) => ({ h, box: h.box, seen: h.seen, flagged: h.flagged, snoozed: h.snoozed }));
   if (!before.length) return; before.forEach(({ h }) => change(h)); changed(); undo = before;
   bar(`<p>${label} · ${countPhrase(before.length, 'message')}</p><button type="button">Undo</button>`, 6000, undoLast);
 }
-function undoLast() { if (!undo) return; undo.forEach(({ h, ...was }) => Object.assign(h, was)); undo = null; clearTimeout(barT); bars.classList.remove('up'); changed(); }
+function undoLast() { if (!undo) return; if (undo === 1) { $('button', bars).click(); return; } undo.forEach(({ h, ...was }) => Object.assign(h, was)); undo = null; clearTimeout(barT); bars.classList.remove('up'); changed(); }
 const A = {
   archive: (ids) => run('Archived', ids, (h) => { h.box = 'ARCHIVE'; }), trash: (ids) => run('Moved to Trash', ids, (h) => { h.box = 'TRASH'; }), spam: (ids) => run('Reported spam', ids, (h) => { h.box = 'JUNK'; }),
   read: (ids, on) => run(on ? 'Marked read' : 'Marked unread', ids, (h) => { h.seen = on; }, (h) => h.seen === on), star: (ids, on) => run(on ? 'Starred' : 'Unstarred', ids, (h) => { h.flagged = on; }, (h) => h.flagged === on), snooze: (ids, at) => run('Snoozed', ids, (h) => { h.snoozed = at; }),
@@ -72,7 +74,7 @@ class List {
   row(h) {
     const marks = (h.flagged ? icon('starFilled', 13) : '') + (h.parts.length ? icon('paperclip', 13) : ''), snip = this.snippets && mail.snippet(this.pq, h), hit = snip ? `<small class="snip">${esc(snip).split(HIT[0]).join('<b>').split(HIT[1]).join('</b>')}</small>` : '';
     const said = `${who(h)}. ${h.tldr}${h.flagged ? ' Starred.' : ''}${h.parts.length ? ' Attachment.' : ''}`;
-    return `<button type="button" class="b" aria-label="${esc(said)}"><span class="ck">${icon('square')}</span>${S.tldr ? `<span class="t"><span class="line">${esc(h.tldr)}</span>${hit}</span>${marks ? `<span class="mk">${marks}</span>` : ''}` : `${mono(who(h))}<span class="t"><span class="top"><strong>${esc(who(h))}</strong>${marks}<time>${shortWhen(h.at)}</time></span><span class="one">${esc(h.subject)}</span>${hit || `<small class="one">${esc(h.body.replace(/\s+/g, ' '))}</small>`}</span>`}</button>`;
+    return `<button type="button" class="b" aria-label="${esc(said)}"><span class="ck">${icon('square')}</span>${S.tldr ? `<span class="t"><span class="line">${lead(h)}</span>${hit}</span>${marks ? `<span class="mk">${marks}</span>` : ''}` : `${mono(who(h))}<span class="t"><span class="top"><strong class="nm">${esc(who(h))}</strong>${marks}<time>${shortWhen(h.at)}</time></span><span class="one">${esc(h.subject)}</span>${hit || `<small class="one">${esc(h.body.replace(/\s+/g, ' '))}</small>`}</span>`}</button>`;
   }
   render() {
     const rows = (this.rows = this.rows || new Map()), box = this.box, H = box.clientHeight || 0, was = new Map(), old = rows.size > 0;
@@ -86,7 +88,7 @@ class List {
       if (li === at) at = at.nextSibling; else this.ul.insertBefore(li, at);
     }
     $('.note', this.host).textContent = lossy(this.pq.root) ? 'Mixed text-and-filter OR is checked against subjects, senders and message text.' : ''; $('.empty', this.host).innerHTML = ''; if (!this.items.length) this.empty($('.empty', this.host)); this.host.classList.toggle('none', !this.items.length);
-    this.paint(); if (!old || !H || still.matches) return;
+    this.paint(); if (!old || !H || still.matches || this.folding) return;
     for (const h of this.items) { const li = rows.get(h.id), y = li.offsetTop - box.scrollTop; if (y > H) break; if (y < -80 || !li.animate) continue; const p = was.get(h.id); if (p === undefined) li.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); else if (Math.abs(p - y) > 1) li.animate([{ transform: `translateY(${Math.max(-H, Math.min(H, p - y))}px)` }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
   }
   /** Hold to select, keep holding and drag to sweep; drag a row sideways to archive or snooze. */
@@ -130,15 +132,31 @@ function drawHome() {
   ['.acc', '.win'].forEach((c, i) => { const b = $(c, home); if (b._t !== ph[i]) { b._t = ph[i]; b.innerHTML = `<span>${esc(ph[i])}</span><i></i>`; b.setAttribute('aria-label', ph[i] + ', change'); } });
   const strip = $('.tabs', home), key = digest.tabs.map((t) => t.id).join(); if (strip._k !== key) { strip._k = key; strip.innerHTML = digest.tabs.map((t) => `<button type="button" role="tab" data-id="${t.id}">${t.label}</button>`).join(''); }
   strip.querySelectorAll('button').forEach((b) => { const t = digest.tabs.find((x) => x.id === b.dataset.id), on = !!tab && t.id === tab.id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; b.setAttribute('aria-label', `${t.label[0] + (t.label === 'OTP' ? 'TP' : t.label.slice(1).toLowerCase())}, ${t.unread} new`); });
-  const q = tab ? tab.query : digest.base; if (q !== homeList.query) homeList.setQuery(q); else homeList.refresh(); fit();
+  const q = tab ? tab.query : digest.base; if (q !== homeList.query) homeList.setQuery(q); else homeList.refresh(); fit(); window.tell && window.tell({ n: digest.total });
 }
 /** PhraseButton: the largest size, down to 60%, at which the phrase and its triangle fit on one line. */
-function fit() { const h = $('.head', home), max = h.clientWidth, full = parseFloat(getComputedStyle(h).fontSize) || 40; if (!max) return; home.querySelectorAll('.phrase').forEach((b) => { let s = full; b.style.fontSize = ''; while (s > full * 0.6 && b.firstChild.offsetWidth + s * 0.42 * 1.6 > max) { s--; b.style.fontSize = s + 'px'; } }); }
+function fit() { const h = $('.head', home), max = h.clientWidth, full = parseFloat(getComputedStyle(h).fontSize) || 40; if (!max) return; home.querySelectorAll('.phrase').forEach((b) => { let s = full; if (b.classList.contains('len')) return; b.style.fontSize = ''; while (s > full * 0.6 && b.firstChild.offsetWidth + s * 0.42 * 1.6 > max) { s--; b.style.fontSize = s + 'px'; } }); }
 $('.tabs', home).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pickTab(b); });
 function pickTab(b) { S.tab = b.dataset.id; drawHome(); const s = $('.tabs', home), x = b.offsetLeft - parseFloat(getComputedStyle(s).paddingLeft || 0); if (s.scrollTo) s.scrollTo({ left: Math.max(0, x), behavior: still.matches ? 'auto' : 'smooth' }); else s.scrollLeft = x; }
 $('.tabs', home).addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const b = [...e.currentTarget.children], n = b[(b.indexOf(document.activeElement) + d + b.length) % b.length]; e.preventDefault(); e.stopPropagation(); pickTab(n); n.focus(); });
-document.querySelectorAll('.tldr button').forEach((b) => { b.onclick = () => { S.tldr = !S.tldr; drawTldr(); homeList.refresh(); if (S.live) findList.refresh(); }; });
-function drawTldr() { const o = S.tldr, b = $('.tldr button'); b.setAttribute('aria-checked', o); b.setAttribute('aria-label', o ? 'Showing summaries, show subjects' : 'Showing subjects, show summaries'); b.innerHTML = `<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="2.4" y="4" width="35.2" height="32" rx="3" fill="#EDEDED" stroke="#D3D3D3"/><rect x="8" y="12.8" width="24" height="6.4" fill="${o ? '#fff' : '#BDBDBD'}"/><rect x="8" y="22.4" width="${o ? 15.2 : 24}" height="6.4" fill="${o ? '#BDBDBD' : '#fff'}"/></svg>`; }
+/* "in short" is one line a message, who wants what; "in full" is who, what about and how it starts. */
+$('.len', home).innerHTML = '<span><em>in short</em><em>in full</em></span><i></i>';
+function drawLen() { const o = S.tldr, b = $('.len', home); b.classList.toggle('full', !o); b.querySelectorAll('em').forEach((e, i) => { e.classList.toggle('on', !i === o); e.setAttribute('aria-hidden', !i !== o); }); b.setAttribute('aria-label', o ? 'in short. One line for each message. Show them in full' : 'in full. Sender, subject and first words. Show them in short'); }
+/** Fold every message to its one line, or open it again. The sender's name keeps its place and the rest closes up to it. */
+function setLen(short) {
+  if (S.tldr === short) return; const lists = [homeList, ...(S.live ? [findList] : [])], was = new Map(), move = !still.matches && !!home.animate;
+  if (move) lists.forEach((l) => l.items.slice(0, 40).forEach((h) => { const li = l.rows.get(h.id), y = li.offsetTop - l.box.scrollTop; if (y > -90 && y < l.box.clientHeight) { const n = $('.nm', li), r = n && n.getBoundingClientRect(); was.set(li, { h: li.offsetHeight, x: r && r.left, y: r && r.top - li.getBoundingClientRect().top }); } }));
+  S.tldr = short; drawLen(); lists.forEach((l) => { l.folding = true; l.refresh(); l.folding = false; }); let i = 0;
+  was.forEach((o, li) => {
+    if (!li.isConnected) return; const T = { duration: 380, delay: Math.min(i++, 9) * 16, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }, h = li.offsetHeight, n = $('.nm', li), t = $('.t', li);
+    li.animate([{ height: o.h + 'px' }, { height: h + 'px' }], T);
+    if (n && o.x !== undefined && o.x !== null) { const r = n.getBoundingClientRect(), y = r.top - li.getBoundingClientRect().top; n.animate([{ left: o.x - r.left + 'px', top: o.y - y + 'px' }, { left: 0, top: 0 }], T); }
+    if (short) $('.line', li).animate([{ clipPath: 'inset(-4px 100% 0 0)' }, { clipPath: 'inset(-4px 0 0 0)' }], T); else { const m = $('.mono', li); if (m) m.animate([{ scale: 0 }, { scale: 1 }], T); t.querySelectorAll('.one,time').forEach((e) => e.animate([{ opacity: 0, translate: '0 -10px' }, { opacity: 1, translate: '0 0' }], { ...T, delay: T.delay + 70 })); }
+  });
+}
+$('.len', home).onclick = () => setLen(!S.tldr);
+/* a pinch does it too: fingers together folds the letters, apart opens them */
+{ const P = new Map(); let d0 = 0; const gap = () => { const [a, b] = [...P.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); }; home.addEventListener('pointerdown', (e) => { P.set(e.pointerId, [e.clientX, e.clientY]); d0 = P.size === 2 ? gap() : 0; }, true); home.addEventListener('pointermove', (e) => { if (!P.has(e.pointerId)) return; P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size !== 2 || !d0) return; const k = gap() / d0; if (k < .78 || k > 1.28) { d0 = 0; setLen(k < 1); } }, true); ['pointerup', 'pointercancel'].forEach((t) => addEventListener(t, (e) => P.delete(e.pointerId), true)); }
 
 // DropdownMenu, under its phrase
 let menu = null; const closeMenu = (back) => { if (!menu) return; const m = menu; menu = null; m.el.remove(); m.from.setAttribute('aria-expanded', 'false'); if (back) m.from.focus(); };
@@ -191,7 +209,7 @@ function drawFind() {
   }
   if (findList.query !== live) findList.setQuery(live); else findList.refresh();
   const pq = findList.pq, n = findList.total, ch = pq.chips; chips(F('.chips'), ch.length > 1 || ch.some((c) => c.facet) ? ch.map((c) => ({ label: c.text })) : [], (c) => typed(ch.filter((x) => x.text !== c.label).map((x) => x.text).join(' ')));
-  const d = pq.diagnostics.slice(0, 2); F('.diag').hidden = !d.length; F('.diag').textContent = d.map(explain).join('  '); F('.count').textContent = countPhrase(n, 'result');
+  const d = pq.diagnostics.slice(0, 2); F('.diag').hidden = !d.length; F('.diag').textContent = d.map(explain).join('  '); F('.count').textContent = countPhrase(n, 'result'); window.tell && window.tell({ hits: n });
   const fixes = n < 3 ? mail.didYouMean(mail.parse(live, false)) : [], fx = F('.fix'); fx.hidden = !fixes.length; fx.textContent = 'Did you mean ' + fixes.map((f) => f.to).join(' ') + '?'; fx.onclick = () => typed(correct(S.text, fixes));
   const f = mail.facets(mail.search(pq, {})), r = []; f.senders.filter((x) => x[2] < f.sampled).slice(0, 3).forEach(([a, nm, k]) => r.push([(nm || a).split(' ')[0] + ` (${k})`, 'from:' + a])); f.categories.filter((x) => x[1] < f.sampled).slice(0, 3).forEach(([c, k]) => r.push([`${catLabel(c)} (${k})`, 'category:' + c])); f.years.filter((x) => x[1] < f.sampled).slice(0, 2).forEach(([y, k]) => r.push([`${y} (${k})`, 'date:' + y])); if (f.files > 0 && f.files < f.sampled) r.push([`With files (${f.files})`, 'has:attachment']); if (f.unread > 0 && f.unread < f.sampled) r.push([`Unread (${f.unread})`, 'is:unread']);
   chips(F('.refine'), r.map(([label, term]) => ({ label, term })), (c) => typed((S.text.trimEnd() + ' ' + c.term).trim())); F('.refrow').hidden = !r.length;
@@ -223,10 +241,25 @@ const reader = {
 };
 { const el = reader.el, on = (c, f) => { $(c, el).onclick = f; }, one = (f, out) => () => { const id = reader.id; if (out) reader.done(); f([id]); }; on('.back', () => reader.close()); on('.prev', () => reader.go(-1)); on('.next', () => reader.go(1)); on('.a', one(A.archive, true)); on('.t', one(A.trash, true)); on('.z', () => momentSheet(reader.from, [reader.id], () => reader.done())); on('.star', () => { const h = mail.byId.get(reader.id); A.star([h.id], !h.flagged); reader.show(h.id); }); on('.un', () => { const id = reader.id; reader.close(); A.read([id], false); }); }
 
+// ---------- writing, and taking it back (ComposeScreen.kt, Outbox.kt, the bar in AppRoot.kt) ----------
+const pen = { el: $('.write'), to: null, from: null };
+{ const w = pen.el, q = (c) => $(c, w); q('.back').innerHTML = icon('arrowLeft'); q('.dis').innerHTML = icon('trash');
+  Object.assign(pen, {
+    open(d) { if (w.hidden) pen.from = document.activeElement; q('.to').innerHTML = `<span class="chip">${esc(d.to)}</span>`; pen.to = d.to; q('.subj').value = d.subject; q('textarea').value = d.text; q('h2').textContent = d.subject || 'New message'; w.hidden = false; },
+    close() { w.hidden = true; },
+    draft: () => ({ to: pen.to, subject: q('.subj').value, text: q('textarea').value }),
+    /* a letter waits in the outbox for ten seconds. Undo takes it out again, whole. */
+    send(d = pen.draft(), hold) { pen.close(); clearTimeout(barT); undo = 1; bars.innerHTML = `<p>Sending “${esc(d.subject || '(no subject)')}”</p><button type="button">Undo</button>`; bars.classList.add('up'); $('button', bars).onclick = () => { pen.unsend(); pen.open(d); q('textarea').focus({ preventScroll: true }); }; if (!hold) barT = setTimeout(pen.unsend, 10000); },
+    unsend() { clearTimeout(barT); bars.classList.remove('up'); undo = null; },
+  });
+  q('.back').onclick = q('.dis').onclick = () => { pen.close(); if (!wide()) $('.open', home).focus({ preventScroll: true }); }; q('.go').onclick = () => pen.send(); q('.lat').onclick = () => { const d = pen.draft(); openSheet(homeList, 'Send at', moments().map(([l], i) => sheetRow('', l, i)).join(''), (el) => { el.onclick = (e) => { const b = e.target.closest('.srow'); if (!b) return; const l = moments()[b.dataset.i][0]; closeSheet(true); pen.close(); say('Scheduled for ' + l.split(' · ')[1]); }; }); void d; };
+  q('.subj').oninput = () => { q('h2').textContent = q('.subj').value || 'New message'; };
+}
+
 // ---------- bottom sheets (Selection.kt, Pickers.kt) ----------
 let sheet = null;
 function openSheet(list, title, html, wire) {
-  closeSheet(true); const pane = !reader.el.hidden ? reader.el : list.host.closest('.pane'), el = document.createElement('div'), back = document.activeElement; el.className = 'modal'; el.innerHTML = `<button type="button" class="scrim" aria-label="Close" tabindex="-1"></button><div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(title)}" tabindex="-1"><h2>${esc(title)}</h2>${html}</div>`;
+  closeSheet(true); const pane = !pen.el.hidden ? pen.el : !reader.el.hidden ? reader.el : list.host.closest('.pane'), el = document.createElement('div'), back = document.activeElement; el.className = 'modal'; el.innerHTML = `<button type="button" class="scrim" aria-label="Close" tabindex="-1"></button><div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(title)}" tabindex="-1"><h2>${esc(title)}</h2>${html}</div>`;
   const others = [...pane.children].filter((c) => !c.inert); others.forEach((c) => { c.inert = true; }); pane.append(el); sheet = { el, back, others }; $('.scrim', el).onclick = () => closeSheet(); wire($('.dlg', el)); $('.dlg', el).focus({ preventScroll: true });
 }
 function closeSheet(quiet) { if (!sheet) return; const s = sheet; sheet = null; s.others.forEach((c) => { c.inert = false; }); s.el.classList.add('out'); setTimeout(() => s.el.remove(), still.matches ? 0 : 220); if (!quiet && s.back && s.back.isConnected) s.back.focus({ preventScroll: true }); }
@@ -273,7 +306,7 @@ function stopIntro() { if (intro) { clearTimeout(intro); intro = 0; } }
 const DEMO = 'lease from priya';
 function type(i = 1) { input._demo = true; setText(DEMO.slice(0, i)); intro = i < DEMO.length ? setTimeout(type, DEMO[i - 1] === ' ' ? (i < 7 ? 620 : 90) : 62, i + 1) : 0; }
 function arrive() { const n = $('.n', home); n.classList.add('busy'); late.slice().reverse().forEach((h, i) => setTimeout(() => { h.hidden = false; h.at = Date.now(); changed(); if (i === late.length - 1) n.classList.remove('busy'); }, 700 + i * 800)); }
-drawTldr(); drawEar(false); drawHome(); typeahead(); drawFind(); document.body.classList.remove('finding'); find.inert = !wide();
+drawLen(); drawEar(false); drawHome(); typeahead(); drawFind(); document.body.classList.remove('finding'); find.inert = !wide();
 if (wide() && still.matches) { input._demo = true; setText(DEMO, true); }
 let begun = false; const begin = () => { if (begun) return; begun = true; if (late.length) arrive(); else if (wide() && !still.matches) intro = setTimeout(type, 650); };
 addEventListener('pointerdown', () => { if (intro) { stopIntro(); if (!input.value) setText('', true); } }, true);
@@ -281,5 +314,28 @@ addEventListener('pointerdown', () => { if (intro) { stopIntro(); if (!input.val
 const live = (on) => document.body.classList.toggle('live', on); addEventListener('click', () => live(true)); addEventListener('focusin', (e) => { if (e.target.matches && e.target.matches(':focus-visible')) live(true); }); document.documentElement.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') live(false); });
 new IntersectionObserver((es) => { const r = es[es.length - 1].intersectionRatio; if (r > 0.35) begin(); if (r < 0.6) live(false); }, { threshold: [0, 0.35, 0.6, 1] }).observe(document.body);
 wideQ.addEventListener('change', () => { if (reader.id !== null) reader.close(); find.inert = !wide(); home.inert = false; document.body.classList.remove('finding'); fit(); }); addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-// the page around the frame may ask for a search
-window.onset = (o) => { if (typeof o.q === 'string') { stopIntro(); openFind(true); setText(o.q, true); } };
+// ---------- a page around this frame may tell the story: a scene, and how far through it is. Every scene can be scrubbed both ways. ----------
+const HUNT = 'lease from priya', LETTER = { to: 'Priya', subject: 'Thursday at the flat', text: 'Hi Priya,\n\nThursday at 3 is good. I will bring the signed lease, the original, not a scan. Could you ask about the lift for the 28th?\n\nIra' };
+let scene = null, st = 0, snap = null; const dawn = windowStart('SINCE_YESTERDAY', 0, Date.now()); const gone = new Set(), span01 = (a, b, t) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+/** which kinds of mail have been dealt with: exactly these are archived, whichever way the story is going */
+const cleared = (cats) => { const w = new Set(cats), k = [...w].sort().join(); if (snap && snap.k === k) return false; if (!snap) snap = { h: mail.all.map((h) => [h, h.box, h.seen, h.flagged, h.snoozed]) }; snap.k = k; snap.h.forEach(([h, box]) => { h.box = box === 'INBOX' && w.has(h.category) && h.acc === 1 && h.at >= dawn ? 'ARCHIVE' : box; }); return true; };
+const restore = () => { if (snap) snap.h.forEach(([h, box, seen, flagged, snoozed]) => Object.assign(h, { box, seen, flagged, snoozed })); if (snap) snap.k = null; };
+const LAST = ['promotions', 'social', 'updates', 'tickets', 'shipping', 'events', 'receipts', 'security', 'finance', 'travel', 'otp', 'people', 'replies'];
+const tabOf = (cat) => { S.tab = cat ? 'cat:' + cat : null; };
+const SCENES = {
+  inbox: { on() { tabOf(null); } },
+  find: { on() { tabOf(null); openFind(true); }, at(t) { const q = HUNT.slice(0, Math.round(span01(.1, .62, t) * HUNT.length)); if (S.text !== q) setText(q, true); } },
+  short: { on() { tabOf('people'); S.tldr = false; }, at(t) { setLen(t > .42); } },
+  sweep: {
+    on() { tabOf('newsletters'); },
+    at(t) { const done = t > .7, l = homeList, want = done ? 0 : t < .14 ? 0 : t < .5 ? 1 + Math.round(span01(.14, .46, t) * 5) : -1; if (cleared(done ? ['newsletters'] : [])) { if (done) { l.set(Sel()); this.n = 0; } changed(); if (done) bar(`<p>Archived · ${countPhrase(62, 'message')}</p><button type="button">Undo</button>`, 6000, () => { cleared([]); changed(); bars.classList.remove('up'); }); else bars.classList.remove('up'); } if (this.n === want) return; this.n = want; l.set(!want ? Sel() : want < 0 ? Sel(l.q) : Sel(null, new Set(l.items.slice(0, want).map((h) => h.id)))); },
+  },
+  write: { on() { tabOf('people'); cleared(['newsletters']); }, at(t) { const k = span01(.12, .6, t), sent = t > .72; if (t < .05) { pen.close(); pen.unsend(); return; } if (sent) { if (!pen.el.hidden || !this.sent) pen.send(LETTER, true); } else { if (this.sent) pen.unsend(); const n = Math.round(k * LETTER.text.length); if (this.k !== n || pen.el.hidden) pen.open({ ...LETTER, text: LETTER.text.slice(0, n) }); this.k = n; } this.sent = sent; } },
+  quiet: { on() { }, at(t) { const n = Math.round(span01(.06, .8, t) * LAST.length), next = LAST[n]; if (cleared(['newsletters', ...LAST.slice(0, n)])) { tabOf(next || null); changed(); } } },
+};
+const clean = () => { closeSheet(true); closeMenu(); if (reader.id !== null) { reader.id = null; reader.el.hidden = true; home.inert = find.inert = false; } pen.close(); pen.unsend(); bars.classList.remove('up'); homeList.set(Sel()); findList.set(Sel()); help = false; S.tldr = true; S.win = 'SINCE_YESTERDAY'; S.accounts = new Set([1]); if (S.text) setText('', true); document.body.classList.remove('finding', 'knows'); home.inert = false; find.inert = !wide(); homeList.box.scrollTop = 0; restore(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); };
+window.onset = (o) => {
+  if (typeof o.q === 'string') { stopIntro(); openFind(true); setText(o.q, true); }
+  if (o.scene && SCENES[o.scene]) { const s = SCENES[o.scene]; if (scene !== o.scene || o.fresh) { if (!begun) { begun = true; late.forEach((h) => { h.hidden = false; }); } stopIntro(); document.body.classList.add('staged'); live(false); scene = o.scene; clean(); snap = snap && { h: snap.h }; if (snap) snap.k = null; if (o.scene !== 'write' && o.scene !== 'quiet') cleared([]); s.n = s.k = s.sent = undefined; s.on(); if (o.scene === 'quiet') cleared(['newsletters']); drawLen(); changed(); } st = o.t || 0; if (s.at) s.at(st); }
+  if (o.hand && o.hand.length) { live(true); let e = document.elementFromPoint(...o.hand); e = e && (e.closest('button,input,textarea') || e); if (e) { if (/INPUT|TEXTAREA/.test(e.tagName)) e.focus(); else e.click(); } }
+};

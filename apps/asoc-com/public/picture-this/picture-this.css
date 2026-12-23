@@ -1,0 +1,48 @@
+/* Picture This: a leather lens case, a night by the water, and lettering cut the way park signs are. */
+@font-face{font-family:NationalPark;src:url(NationalPark.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--g:#1E1813;--s:#2B231C;--k:#F3EADB;--m:#CDBEA8;--a:#E4B363;--on-a:#1E1813;--text:NationalPark,system-ui,sans-serif;--disp:NationalPark,system-ui,sans-serif;--dw:700}
+body{font-size:18px}
+h2{line-height:1.02;letter-spacing:-.01em}
+.bar{transition:opacity .3s,visibility .3s}.bar.off{opacity:0;visibility:hidden}
+.bar .home{font-weight:600;font-size:17px;--bg:#1E1813;--bk:#F3EADB}
+
+.table{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.table>canvas{position:absolute;inset:0;width:100%;height:100%}
+.rig{position:relative}
+.rig>.hold{position:sticky;top:0;height:100vh;height:100svh;background:#131B33}
+.words>*{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lens{position:absolute;left:0;top:0;border-radius:50%;touch-action:none;cursor:grab}
+.lens:active{cursor:grabbing}.lens:focus-visible{outline:3px solid var(--a);outline-offset:3px}.lens[hidden]{display:none}
+.moon{position:absolute;left:0;top:0;width:88px;height:88px;border-radius:50%;touch-action:none;cursor:grab}.moon[hidden]{display:none}
+.case{position:absolute;left:0;right:0;bottom:0;height:var(--rack,92px);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+.case button{width:var(--slot,62px);padding-top:34px;font-weight:600;font-size:15px;color:#CDBEA8;text-align:center;position:relative;touch-action:manipulation}
+.case button[aria-pressed=true]{color:var(--a)}
+.case button:hover{color:#fff}.case button:focus-visible{outline-offset:-4px}
+
+.yours{padding-top:clamp(100px,17vh,190px)}
+.top,.under{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:18px 6vw;align-items:end}
+.top h2,.under h2,.cut h2,.have h2{font-size:clamp(42px,6.2vw,104px)}
+.top p,.under p{color:var(--m);font-size:clamp(17px,1.35vw,21px);text-wrap:pretty}
+.act{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;margin-top:20px!important}
+.own{height:min(82svh,68vw);margin-top:clamp(28px,6vh,64px);background:#0c0a08}
+.own.drop{outline:4px solid var(--a);outline-offset:-4px}
+.note{color:var(--m);margin-top:16px;min-height:3em;font-size:17px}
+
+.level{padding-top:clamp(90px,15vh,170px)}
+.level .table{height:min(86svh,64vw)}
+.under{align-items:start;margin-top:clamp(28px,5vh,56px)}
+
+.cut{padding-block:clamp(120px,20vh,230px) clamp(90px,14vh,170px)}
+.cut h2{max-width:12em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px 6vw;margin-top:clamp(40px,8vh,90px)}
+.cut h3{font-size:18px;font-weight:600;color:var(--m);margin-bottom:14px}
+.cut ul{list-style:none}
+.cut li{font-size:clamp(21px,2vw,32px);line-height:1.2;font-weight:500;display:flex;gap:.7em;align-items:center;padding:.36em 0}
+.cut li i{flex:none;width:1.5em;height:1.5em;border-radius:50%;background:radial-gradient(circle at 30% 26%,#fff 0 6%,transparent 15%),radial-gradient(circle at 70% 78%,rgb(255 226 170/.7),transparent 34%),radial-gradient(circle,rgb(120 150 220/.10) 56%,rgb(190 210 255/.5) 70%,transparent 72%);box-shadow:0 .2em .5em rgb(0 0 0/.5)}
+.blank li{color:var(--m)}
+.blank li i{background:repeating-linear-gradient(58deg,#8d8273 0 1.2px,#6d6458 1.2px 3px);box-shadow:none;opacity:.8}
+
+.have{padding-block:clamp(60px,10vh,120px) clamp(80px,13vh,150px)}
+.have h2{font-size:clamp(38px,4.8vw,80px);margin-bottom:34px}.qa{margin-left:auto}.qa summary{font-weight:600}
+.next{padding-bottom:80px}.next h2{font-size:30px;margin-bottom:28px}
+@media(max-width:860px){.top,.under,.two{grid-template-columns:1fr}.own{height:min(74svh,125vw)}.level .table{height:min(74svh,118vw)}}

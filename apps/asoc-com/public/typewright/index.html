@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-bits="canvas">
+<head>
+<meta charset="utf-8">
+<title>Typewright: 124 points. It needed 13.</title>
+<link rel="canonical" href="https://www.asystemofcells.com/typewright/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Typewright: 124 points. It needed 13.">
+<meta property="og:description" content="An app for making fonts from letters drawn by hand. Follow one real R from a ragged trace to a font file you can keep.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="An app for making fonts from letters drawn by hand. Follow one real R from a ragged trace to a font file you can keep.">
+<meta name="theme-color" content="#F4F2EC">
+<link rel="stylesheet" href="../kit/story.css">
+<link rel="stylesheet" href="typewright.css">
+<script src="../kit/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#alphabet">Skip the letter</a>
+<header class="bar pad"><a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/typewright.webp" alt=""><span>Typewright</span></a><span class="sp"></span><button class="go sm" type="button" data-get>Get Typewright</button></header>
+
+<main>
+<div class="rig" id="top">
+  <div class="hold">
+    <canvas class="sheet" aria-hidden="true"></canvas>
+    <div class="over"></div>
+    <p class="tally" aria-hidden="true"><b>124</b><span>points</span></p>
+    <div class="caps">
+      <section class="c on" data-s="hero"><h1>124 points. It needed 13.</h1>
+        <p>Typewright is an app for making fonts from letters you drew by hand. It is still being built, and this R is why it exists.</p></section>
+      <section class="c" data-s="close"><h2>Not one curve in it</h2>
+        <p>Every bend is a row of short straight lines. A tracing tool had followed the pixels and left a point at each step.</p></section>
+      <section class="c" data-s="back"><h2>Sent back</h2>
+        <p>The automatic checks passed it. The reviewer at Google Fonts did not. Typewright measures the outline itself, and has <b class="found">226</b> things to say about this one letter.<span class="i"><button type="button" aria-expanded="false" aria-label="About these checks">i</button><span>They are Google Fonts’ own published limits for outlines: short segments, small kinks, nearly straight lines, points just off a guide. This page runs the app’s code for them on the letter you see.</span></span></p></section>
+      <section class="c" data-s="fit"><h2>Loosen the line</h2>
+        <p>Let the curve stray <b class="tol">1 unit</b> from the trace, then a few more, and the points fall away. The letter stays.<span class="i"><button type="button" aria-expanded="false" aria-label="About the fit">i</button><span>This is the app’s fitting code, running here on the real trace. On a letter 700 units tall, the finished R strays about 4.5 of them at most.</span></span></p></section>
+      <section class="c" data-s="turn"><h2>A point where it turns</h2>
+        <p>The top, the bottom and the far side of each curve get a point, with its handles lying flat. Everything between them looks after itself.</p></section>
+      <section class="c" data-s="three"><h2>Three things left</h2>
+        <p class="ask">The machine stops here. <span class="t">Tap</span><span class="d">Press</span> each mark and put it right.</p>
+        <ul class="todo"><li>The shoulder sits 2 units above the capital line</li><li>The stem leans by 0.4 of a degree</li><li>The foot bulges by 1 unit</li></ul>
+        <p class="done" hidden>Nothing left to say about it.</p></section>
+      <section class="c" data-s="comb"><h2>Now it is a drawing</h2>
+        <p>The comb shows how hard the line is bending. Pull a handle and it answers, and so does every R on this page.</p>
+        <p class="live" role="status"></p><button class="txt" type="button" id="reset" hidden>Put it back</button></section>
+      <section class="c" data-s="many"><h2>Where yours stands</h2>
+        <p>Here are 248 faces from Google Fonts, by the points each one spends on an R. Typewright keeps that count for every letter.<span class="i"><button type="button" aria-expanded="false" aria-label="About the counts">i</button><span>Up to thirty well drawn families in each of ten styles, 62 characters each, counted from the font files. The app carries the whole table.</span></span></p></section>
+      <section class="c" data-s="space"><h2>The white counts too</h2>
+        <p>A letter is also the room on either side of it. Drag the red edges until the row looks even.</p>
+        <p class="live sb"></p><button class="txt" type="button" id="drawn">Use the spacing it was drawn with</button></section>
+      <section class="c" data-s="kern"><h2>Then the awkward pairs</h2>
+        <p>A and V are mostly air where they meet. Slide the V in until that gap looks like the others.</p>
+        <p class="live kv"></p></section>
+    </div>
+    <ol class="dots" aria-hidden="true"></ol>
+  </div>
+</div>
+
+<section class="alphabet pad" id="alphabet">
+  <h2>Then all the others</h2>
+  <p class="sum"><b>12,990</b> points went in and <b>724</b> came out. The T arrived with 1,763 of them, and needed eight. <span class="t">Tap</span><span class="d">Press</span> any letter to see what it was.</p>
+  <div class="chart" role="group" aria-label="The alphabet, with the points each letter had and has"></div>
+</section>
+
+<section class="pin eras" id="eras">
+  <div class="hold">
+    <canvas aria-hidden="true"></canvas>
+    <div class="told"><h2 class="sr">Five centuries of the same letter</h2><p class="yr"></p><p class="nm"></p><p class="tx"></p><p class="by"></p></div>
+    <div class="rail" role="group" aria-label="Style"></div>
+  </div>
+</section>
+
+<section class="pin scripts" id="scripts">
+  <div class="hold">
+    <canvas aria-hidden="true"></canvas>
+    <div class="told"><h2>Not every letter stands on a line</h2><p class="c on"><b>क</b> hangs from its headline. Devanagari has seven levels, and only the headline and the baseline are fixed.</p><p class="c"><b>ع</b> is measured from eye height, and drops below the baseline as far as the line called earth.</p><p class="c"><b>あ</b> fills a square body and is balanced on its center.<span class="i"><button type="button" aria-expanded="false" aria-label="About the scripts">i</button><span>The first version finishes fonts in Latin. Devanagari, Naskh and kana open as previews, with their own guides and template sheets. The letters shown are from the Noto fonts.</span></span></p></div>
+  </div>
+</section>
+
+<section class="yours" id="yours">
+  <div class="pad in2">
+    <div class="draw">
+      <h2>Put one of yours in</h2>
+      <p>Draw it in a stroke or two, the way you would write it. The page gives the line its weight, fits the curves and drops it into the font.</p>
+      <div class="which" role="group" aria-label="Letter to draw"></div>
+      <div class="pad2"><canvas class="slate" tabindex="0" role="img" aria-label="Template sheet. Draw the letter here."></canvas><p class="info" role="status"></p></div>
+      <p class="act"><button class="txt" type="button" id="undo">Take back a stroke</button><button class="txt" type="button" id="clear">Use the old one</button></p>
+    </div>
+    <div class="try">
+      <label for="say" class="sr">Type something in the font</label>
+      <textarea id="say" rows="3" spellcheck="false" autocapitalize="characters">RARE ORCHARD
+River Road
+124 to 13</textarea>
+      <div class="take">
+        <p><label for="fam">Name it</label><input id="fam" maxlength="28" value="Thirteen Points" spellcheck="false" autocomplete="off"></p>
+        <button class="go" type="button" id="make">Make the font file</button>
+        <p class="out" role="status">80 characters, with your R, your spacing and your letter in it.<span class="i"><button type="button" aria-expanded="false" aria-label="About the file">i</button><span>The file is written in this page and nothing is uploaded. It is built on Hyle Deco, so it carries the same open license, the SIL OFL. A font you make from your own letters is entirely yours.</span></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="now pad" id="now">
+  <h2>What works today</h2>
+  <div class="two">
+    <p><b>On a computer,</b> the web version makes a whole font now. Draw every letter with one line, space them, and download a font you can install.</p>
+    <p><b>In the app,</b> the drawing sheet, the spacing room and the lessons open. Bringing in a scan, saving a project and making the file are still being built, so you cannot finish a font in it yet.</p>
+    <p><a class="go" href="https://www.asystemofcells.com/tools/typewright/">Make a font on the web</a></p>
+  </div>
+</section>
+
+<section class="have pad">
+  <div class="qa">
+    <details><summary>Where do my drawings go?</summary><p>Nowhere. The app asks Android for no permissions at all, not even the internet. A project is a folder of plain files that other font editors can open.</p></details>
+    <details><summary>Do I need to know anything about type?</summary><p>No. The lessons begin with what a point is, using real typefaces on the drawing sheet, and each check says in a sentence what is wrong and why it matters.</p></details>
+    <details><summary>Will Google Fonts take my font?</summary><p>Nobody can promise that. Typewright runs the checks it can and then lists what no check can see, because this font passed them all and still came back.</p></details>
+    <details><summary>Which scripts does it know?</summary><p>Latin first, from start to finish. Devanagari, kana and Naskh have their guides, letter lists and template sheets, and open as previews.</p></details>
+    <details><summary>Can I read the code?</summary><p>All of it. The engine is open source under Apache 2.0. The app is source available and becomes Apache 2.0 two years after each release. Template sheets and data are free for any use, and Hyle Deco is under the SIL Open Font License.</p></details>
+  </div>
+</section>
+
+<section class="next pad">
+  <h2>If you like this one</h2>
+  <div class="near">
+    <a href="../alloy/"><img src="../logos/alloy.webp" alt="" width="52" height="52"><span><b>Alloy</b><span>A case, from one sentence</span></span></a>
+    <a href="../picture-this/"><img src="../logos/picture-this.webp" alt="" width="52" height="52"><span><b>Picture This</b><span>Every setting is a lens</span></span></a>
+    <a href="../clackpad/"><img src="../logos/clackpad.webp" alt="" width="52" height="52"><span><b>Clackpad</b><span>A keyboard with a trackpad in it</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/typewright/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/typewright/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
+
+<dialog class="get" aria-labelledby="gt"><div class="in">
+  <h2 id="gt">Get Typewright</h2><p>The web version works on a computer today. The Android app is still being built, for Android 12 and later.</p>
+  <ul>
+    <li><a href="https://www.asystemofcells.com/tools/typewright/">Web <small>computer only</small></a></li>
+    <li><a href="https://github.com/mbaliga/typewright">GitHub <small>source, no release yet</small></a></li>
+    <li><span>Google Play <span>not out yet</span></span></li>
+    <li><span>F-Droid <span>not out yet</span></span></li>
+  </ul>
+  <button class="txt" type="button" data-close>Close</button>
+</div></dialog>
+<script src="typewright.bundle.js" defer></script>
+</body>
+</html>

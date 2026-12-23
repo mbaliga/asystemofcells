@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-bits="accent">
+<head>
+<meta charset="utf-8">
+<title>Crocodyl: find the shot that broke the pattern</title>
+<link rel="canonical" href="https://www.asystemofcells.com/crocodyl/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Crocodyl: find the shot that broke the pattern">
+<meta property="og:description" content="An archery coach for Android. Your phone films you from the side, learns how you shoot, and tells you which arrow was different.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="An archery coach for Android. Your phone films you from the side, learns how you shoot, and tells you which arrow was different.">
+<meta name="theme-color" content="#DDDFC9">
+<link rel="stylesheet" href="../kit/story.css">
+<link rel="stylesheet" href="crocodyl.css">
+<link rel="preload" as="font" type="font/woff2" href="HylePrint.woff2" crossorigin>
+<script src="../kit/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#after">Skip the shot</a>
+<header class="bar pad"><a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/crocodyl.webp" alt=""><span>Crocodyl</span></a><span class="sp"></span><button class="go sm" type="button" data-get>Get Crocodyl</button></header>
+
+<div class="film" aria-hidden="true">
+  <picture class="first"><source media="(max-aspect-ratio:1/1)" srcset="img/t00.webp"><img src="img/w00.webp" width="1600" height="900" alt=""></picture>
+  <canvas class="gl"></canvas><canvas class="ink"></canvas>
+</div>
+
+<main id="top">
+<div class="shot">
+  <div class="hold">
+    <section class="c on" data-s="stance"><h1>Find the shot that broke the pattern</h1>
+      <p>Crocodyl is an archery coach for Android. It films you from the side and learns how you shoot.</p></section>
+    <section class="c" data-s="phone"><h2>Stand the phone beside you</h2>
+      <p>Waist height, your whole body in the frame. It finds 33 points on you and reads your form from eleven of them.</p></section>
+    <section class="c" data-s="draw"><h2>Draw</h2>
+      <p>It follows your drawing hand. The line below is how fast that hand is moving.</p></section>
+    <section class="c" data-s="hold"><h2>Hold</h2>
+      <p>The hand goes quiet beside your face. Half a second of that and it knows you are at anchor.<span class="i"><button type="button" aria-expanded="false" aria-label="About these numbers">i</button><span>The archer here is modelled. The points, the angles and the timing are worked out on this page by the app’s own code.</span></span></p></section>
+    <section class="c" data-s="loose"><h2>Release</h2>
+      <p>The hand jumps, and that ends the shot. You never press anything between arrows.</p></section>
+    <section class="c" data-s="fly"><h2>And then it is out of your hands</h2></section>
+    <section class="c" data-s="hit"><h2>Tap where it landed</h2>
+      <p>The app adds up the end, and each score stays with the shot it came from.</p></section>
+    <p class="sum" aria-live="polite"><b></b><button type="button" class="txt clear">Clear</button></p>
+    <button class="face" type="button" aria-label="Target face. Tap to place an arrow, or press Enter to add one near the middle."></button>
+  </div>
+</div>
+
+<div class="plate" id="after">
+  <div class="hold">
+    <canvas class="pc" role="img" aria-label="Eight shots laid over each other as see-through figures. One later shot stands out, its drawing elbow too high."></canvas>
+    <section class="c on" data-s="baseline"><h2>Eight good shots make your normal</h2>
+      <p>Pick the ones that felt right. Crocodyl compares you with those, never with a textbook archer.</p></section>
+    <section class="c" data-s="three"><h2>Then it notices</h2>
+      <p>Each new arrow gets a stability score. 100 is exactly your normal.</p></section>
+    <section class="c" data-s="yours"><h2>Now spoil one yourself</h2>
+      <p>Take hold of an elbow, a hand or the hips and move it.</p></section>
+    <div class="score"><ol></ol><p class="cue"></p><button type="button" class="txt back" hidden>Put it back</button></div>
+    <div class="grips"></div>
+  </div>
+</div>
+
+<div class="rig">
+  <div class="hold">
+    <section class="c on" data-s="whole"><h2>It knows your bow too</h2><p>Write the setup down once, and every session remembers which one you shot.</p></section>
+    <section class="c" data-s="limbs"><h2>Limbs</h2><p>Give it the weight printed on them, your draw length and the riser. It works out what your fingers are holding.</p></section>
+    <section class="c" data-s="string"><h2>String</h2><p>Strands, material, brace height, and where the arrow sits on it.</p></section>
+    <section class="c" data-s="hardware"><h2>Limb bolts</h2><p>Tiller, top and bottom. It speaks up when the two drift more than ten millimeters apart.</p></section>
+    <section class="c" data-s="rest"><h2>Button and clicker</h2><p>Plunger tension in steps, clicker position in millimeters.</p></section>
+    <section class="c" data-s="stabilisers"><h2>Stabilizers</h2><p>Rods in inches and weights in ounces, the way shops sell them.</p></section>
+    <section class="c" data-s="sight"><h2>Sight</h2><p>Your sight mark is kept with each round you score.</p></section>
+    <section class="c" data-s="open"><h2>Change one thing at a time</h2><p>Then you know what the change did.</p></section>
+  </div>
+</div>
+
+<section class="arrow" id="arrow">
+  <div class="pad top"><h2>Balance an arrow on your finger</h2>
+    <p>Slide the finger until the arrow lies level. Measure from the nock, and the app tells you how far forward the weight sits.<span class="i"><button type="button" aria-expanded="false" aria-label="About this arrow">i</button><span>A sample arrow, 720 mm long. The percentage and the warning are the app’s own.</span></span></p></div>
+  <div class="beam"><img src="img/arrow.webp" width="1600" height="80" alt="" draggable="false"><button class="finger" type="button" role="slider" aria-label="Finger under the arrow, millimeters from the nock" aria-valuemin="300" aria-valuemax="600" aria-valuenow="365"><i></i></button></div>
+  <div class="pad under"><p class="foc" aria-live="polite"><b></b><span></span></p><p class="pts" role="group" aria-label="Point weight"></p></div>
+</section>
+
+<section class="sports" id="sports">
+  <div class="pad"><h2>Not only archery</h2>
+    <p class="lead">The camera work is for archery. For three other sports it keeps the score or the diary, and leaves the judging to you.</p>
+    <p class="tabs" role="group" aria-label="Sport"><button type="button" data-k="fence" aria-pressed="true">Fencing</button><button type="button" data-k="climb" aria-pressed="false">Bouldering</button><button type="button" data-k="muay" aria-pressed="false">Muay Thai</button></p></div>
+  <div class="bout"></div>
+  <div class="diary pad" hidden></div>
+</section>
+
+<section class="keep" id="keep">
+  <figure><img src="img/keep.webp" width="900" height="900" loading="lazy" alt="The archer at full draw, seen by the phone."><canvas aria-hidden="true"></canvas></figure>
+  <div class="pad"><h2>The picture goes, nine numbers stay</h2>
+    <p>Every frame is read on the phone and then dropped. This is all that is left of the shot you just watched.<span class="i"><button type="button" aria-expanded="false" aria-label="About video">i</button><span>You can switch on raw video if you want to watch yourself. It is saved without sound, in the app’s private storage, and is never sent anywhere.</span></span></p>
+    <dl></dl></div>
+</section>
+
+<section class="have pad" id="have">
+  <div>
+    <!-- origin line: a sentence in Madhav's own words on why Crocodyl exists can go here -->
+    <h2>Still finding its range</h2>
+    <p>Crocodyl is free and early. The shot finding has not been checked properly at a real range yet, so treat its numbers as a second opinion.</p>
+    <button class="go" type="button" data-get>Get Crocodyl</button>
+  </div>
+  <div class="qa">
+    <details><summary>Do I need a sensor or a watch?</summary><p>No. You need a phone, and something to stand it on. Nothing goes on the bow.</p></details>
+    <details><summary>Does it use the internet?</summary><p>Only if you add a key of your own for the cloud coach. Then a short summary of your numbers goes to the company you chose. Video, photos and camera frames are never sent. The built-in coach works offline.</p></details>
+    <details><summary>Can it find arrow holes from a photo?</summary><p>It can suggest them. End Scan looks at a photo of the target and proposes where the arrows are. You confirm or correct each one.</p></details>
+    <details><summary>Is it a coach, or a doctor?</summary><p>Neither. It compares you with yourself. The soreness and injury pages are a diary, and no clinician has reviewed them.</p></details>
+    <details><summary>Which phones does it run on?</summary><p>Android 8.0 and later.</p></details>
+    <details><summary>Can I read the code?</summary><p>Yes, it is public to read. No license has been granted yet, so using it in something else needs permission.</p></details>
+  </div>
+</section>
+
+<section class="next pad">
+  <h2>If you like this one</h2>
+  <div class="near">
+    <a href="../ebbflow/"><img src="../logos/ebbflow.webp" alt="" width="52" height="52"><span><b>Ebbflow</b><span>See how far today is from your normal</span></span></a>
+    <a href="../bocal/"><img src="../logos/bocal.webp" alt="" width="52" height="52"><span><b>Bocal</b><span>Tune, finger and practice a wind instrument</span></span></a>
+    <a href="../picture-this/"><img src="../logos/picture-this.webp" alt="" width="52" height="52"><span><b>Picture This</b><span>Slide a lens and change the picture</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/crocodyl/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/crocodyl/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
+
+<dialog class="get" aria-labelledby="gt"><div class="in">
+  <h2 id="gt">Get Crocodyl</h2><p>For Android 8.0 and later. An early test build, for people who like trying things.</p>
+  <ul>
+    <li><a href="https://github.com/mbaliga/Form-analyser/releases">GitHub <small>APK, test build</small></a></li>
+    <li><span>Google Play <span>not out yet</span></span></li>
+    <li><span>F-Droid <span>not listed yet</span></span></li>
+  </ul>
+  <button class="txt" type="button" data-close>Close</button>
+</div></dialog>
+<script src="crocodyl.bundle.js" defer></script>
+</body>
+</html>

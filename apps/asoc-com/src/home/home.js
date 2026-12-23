@@ -27,11 +27,13 @@ const ART={
 const fixVars=(root)=>root.querySelectorAll('[stroke^="var"],[fill^="var"]').forEach(e=>{for(const a of['stroke','fill']){const v=e.getAttribute(a);if(v&&v.startsWith('var')){e.style[a]=v;e.removeAttribute(a)}}});
 
 /* ---------- content ---------- */
-const A=(slug,name,status,line,extra={})=>Object.assign({slug,name,status,line,href:`#/${slug}`,img:LOGO[slug]},extra);
+/* apps with a page of their own (public/<slug>/): cards, search and old #/slug links go straight there */
+const OWN='/',PAGE='/',OWNED=new Set('runout clackpad liftoff fylz fotoz brwzr youve-got-mail nooz typewright alloy orrery assay ping asom hafx crocodyl bocal clavis ebbflow picture-this odyssey argonautica'.split(' '));
+const A=(slug,name,status,line,extra={})=>Object.assign({slug,name,status,line,href:OWNED.has(slug)?OWN+slug+PAGE:`#/${slug}`,img:LOGO[slug]},extra);
 const ROWS=[
  {key:'apps',label:'Apps',k:'#7867E6',site:'asystemofcells.com',siteHref:SITE+'/',items:[
   A('animalcules','Animalcules','live','Real microscopic life, drawn live on your lock screen and never the same twice.',{href:'https://animalcules.app/'}),
-  A('fonebrew','Fonebrew™','beta','A fully phone-native, agentic IDE that uses your phone to the fullest.',{href:'https://fonebrew.app/'}),
+  A('fonebrew','Fonebrew™','beta','A coding agent for your phone that you can check.',{href:'https://fonebrew.app/'}),
   A('clackpad','Clackpad','beta','A keyboard you can make entirely your own, with a trackpad under your thumbs.'),
   A('nooz','Nooz','beta','News from only the sources you chose, and an honest view of what you read.',{web:['Read on the web',`${SITE}/nooz/read`]}),
   A('odyssey','Odyssey','beta','Homer’s Odyssey crosses your home screen, rowed by your own footsteps.'),
@@ -349,24 +351,24 @@ animalcules:{
 },
 fonebrew:{
  name:"Fonebrew™",
- promise:"Coding tools don’t reliably exist on phones. Fonebrew is a fully phone-native, agentic IDE that uses your phone to the fullest of its ability.",
- intro:"When the heavy compute is remote anyway, and the phone in your pocket is both handy and powerful, there is no good reason to go back to a desk to build software. Fonebrew brings an agent loop of the kind desktop developers now take for granted, built natively for Android, and then goes further than the desktop tools do.",
- why:["Fonebrew began as a tool for the founder of my last company, who did nearly all of his work from a phone. No Android app had a proper agent loop, so his phone stayed a place for reading and replying, never for making.",
-  "Coding tools don’t reliably exist on phones, and yet phones have quietly become serious computers. Put a modern Snapdragon chip next to a contemporary laptop processor and the gap is far smaller than people assume. USB-C on a phone can do far more than charge it and move a few photos. When compute is remote and phones are handy as well as powerful, why not use your phone to the fullest of its ability?",
-  "That is what Fonebrew is for: a fully phone-native, agentic IDE that leverages on-device intelligence to make the agent loop smarter, not just longer."],
+ promise:"Fonebrew is a coding agent for your phone that you can check. It shows what ran on the phone and what went to the cloud, and changes your code only after you approve it.",
+ intro:"The phone in your pocket is both handy and powerful, and much of the heavy compute is remote anyway. Fonebrew brings an agent loop of the kind desktop developers now take for granted to Android, and keeps you in charge of it.",
+ why:["Fonebrew began as a tool for the founder of my last company, who did nearly all of his work from a phone. Back then I couldn’t find an Android app with a proper agent loop, so his phone stayed a place for reading and replying, never for making.",
+  "Good coding tools are still rare on phones, and yet phones have quietly become serious computers. USB-C on a phone can do far more than charge it and move a few photos. When compute is remote and phones are handy as well as powerful, why not use your phone to the fullest of its ability?",
+  "There are other agents on Android now. What I want from mine is that I can see, question and undo what the machine did."],
  beats:[
-  {t:"On-device intelligence that runs the show",b:"A model on the phone itself arbitrates between tasks, deciding what goes where and which model should handle it. The cloud does the heavy lifting only when the work calls for it."},
-  {t:"Loop intelligence, not loop engineering",b:"Instead of you hand-tuning long chains of prompts, Fonebrew watches its own loops and notices drift as it happens, so an agent that wanders off course is caught early instead of burning through your budget."},
-  {t:"Agents you draw instead of describe",b:"Agent loops and sub-agents are laid out visually and edited like a diagram. You can see every step, what feeds it and what it hands on, instead of hoping a long paragraph of instructions gets followed."},
-  {t:"Every conversation is a tree",b:"Rewind to any message and branch from it. Each branch is a version you can compare, keep or throw away, and the whole history is stored in git format, so it stays readable and stays yours."},
-  {t:"Decide what the model remembers",b:"Flick a message to give it more or less weight in the context, and re-compact the conversation from any point. Per-token confidence shows you where the model was sure of itself and where it was guessing."},
-  {t:"A council of models",b:"Put one question to several models and let them deliberate before you get an answer. Fonebrew calls this Mixture-of-Agents, and you choose who sits on the council."},
-  {t:"Cost is part of the design",b:"Every loop carries its own spending limit, so a runaway agent stops long before your bill does. Bring your own keys for the providers you trust, or run a model on the phone itself from a catalogue sized like t-shirts."}
+  {t:"You approve every change",b:"The agent reads your repository on GitHub or Gitea and proposes changes. You go through them part by part, and only what you approve is committed."},
+  {t:"You can see where it ran",b:"Every answer shows whether it came from a model on the phone or one in the cloud. Nothing goes to a cloud model unless you choose it."},
+  {t:"Agents you draw instead of describe",b:"Agent loops are laid out visually and edited like a diagram. You can see every step, what feeds it and what it hands on, instead of hoping a long paragraph of instructions gets followed."},
+  {t:"Every conversation is a tree",b:"Rewind to any message and branch from it. Each branch is a version you can compare, keep or throw away. You can export the whole tree, or back it up to your own Git host as open files."},
+  {t:"Decide what the model remembers",b:"Give a message more or less weight in the context, and re-compact the conversation from any point. With a downloaded model on the phone, you can also see where it was sure of itself and where it was guessing."},
+  {t:"A council of models",b:"Put one question to several models and let them deliberate before you get an answer. You choose who sits on the council."},
+  {t:"Limits you set",b:"Give a loop a limit on steps, time or spending before you run it. Bring your own keys for the providers you trust, or run a model on the phone itself from a catalogue sized like t-shirts."}
  ],
- never:["There is no Fonebrew server. Your projects live on your phone or on storage you choose.","Your API keys stay in the phone’s Keystore and go only to the provider they belong to.","There is no telemetry of any kind."],
- today:"The first public beta is being prepared for Google Play and F-Droid, and it costs nothing. The core is open source under Apache 2.0. Search, a terminal and a command-line companion are next.",
- links:[["Visit fonebrew.app","https://fonebrew.app/"]],
- faq:[["Do I need my own API key?","You can bring keys for several providers, or download a model that runs on the phone with no key at all."],["Is a phone really fast enough?","For most of the work, yes. Modern Snapdragon chips hold their own against contemporary laptop processors, and when a task needs more, the heavy compute runs remotely while the phone stays in charge of the loop."]]
+ never:["There is no Fonebrew server. Your projects live on your phone or on storage you choose.","Your API keys stay in the phone’s Keystore and go only to the provider they belong to.","Fonebrew has no analytics of its own. The build you install directly still includes Google’s ML Kit for reading text in screenshots, and Google says it sends usage data to Google. It’s being removed."],
+ today:"The first public beta is being prepared for Google Play, and it costs nothing. The core’s source is open on GitHub. An F-Droid version needs a build with no Google libraries, which isn’t ready yet.",
+ links:[["Visit fonebrew.app","https://fonebrew.app/"],["Read the source","https://github.com/mbaliga/Android-IDE-core"]],
+ faq:[["Do I need my own API key?","You can bring keys for several providers, or download a model that runs on the phone with no key at all."],["Is a phone really fast enough?","For small steps, yes. Models that fit on a phone are still small, so bigger changes usually need a cloud model with your own key, while the phone stays in charge of the loop."],["Does it work offline?","Chat with a downloaded model does. The coding agent reads your repository from GitHub or Gitea, so today it needs the internet."]]
 },
 clackpad:{
  promise:"A keyboard you can make completely your own, from the layout and the key sounds to the way it feels under your thumbs.",
@@ -714,7 +716,7 @@ function closePage(fromHash){if(!ppOpen)return;ppOpen=false;pp.classList.remove(
  document.title='asystemofcells';
  if(!fromHash&&location.hash.startsWith('#/')){try{history.pushState('',document.title,location.pathname+location.search)}catch(_){location.hash=''}}
  setTimeout(()=>{if(!ppOpen)pp.innerHTML=''},400);ppBack&&ppBack.focus&&ppBack.focus({preventScroll:true});wake()}
-function route(){const m=location.hash.match(/^#\/([a-z0-9-]+)$/);if(m)openPage(m[1]);else closePage(true)}
+function route(){const m=location.hash.match(/^#\/([a-z0-9-]+)$/);if(m&&OWNED.has(m[1])){location.replace(OWN+m[1]+PAGE);return}if(m)openPage(m[1]);else closePage(true)}
 addEventListener('hashchange',route);
 pp.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closePage(false)});
 pp.addEventListener('scroll',()=>pp.classList.toggle('sc',pp.scrollTop>8),{passive:true});
