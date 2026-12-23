@@ -278,7 +278,7 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{color:var(--ink)}
 <body>
 <header class="hb">
   <a class="hb-mark" href="${house}/" aria-label="asystemofcells, home"><svg viewBox="0 0 60 56" aria-hidden="true"><path class="r" fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path class="n" d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg><span class="hb-name">asoc<b>.works</b></span></a>
-  <nav class="hb-bar" aria-label="asystemofcells sites"><a href="${house}/">Apps</a><a href="${self}/" aria-current="true">Work</a><a href="${tools}/">Tools</a></nav>
+  <nav class="hb-bar" aria-label="asystemofcells sites"><a href="${house}/">Apps</a><a href="${self}/" aria-current="true">Works</a><a href="${tools}/">Tools</a></nav>
 </header>
 <main>
 <section class="open rise" aria-labelledby="t">
