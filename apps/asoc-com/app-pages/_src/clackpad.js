@@ -30,7 +30,6 @@ const S = [
   { id: 'talk', w: 1.4, act: ['talk', ['slang', SLANG]], done: SLANG, engine: 1 },
   { id: 'learn', w: 1.5, act: ['teach', FIRST], done: [FIRST, FIRST, FIRST].join(' '), engine: 1 },
   { id: 'bao', w: 2, text: 'What a day', g: '#C3D8D0' },
-  { id: 'gifs', w: 1.5, act: ['gifs', 'You coming?'], done: 'You coming?', panel: 'gif', g: '#E5D3C1' },
   { id: 'layers', w: 1.4, text: 'One key changes all the others.' },
   { id: 'code', w: 1.7, text: PAIRS, done: PAIRED, how: 'code', ms: 62, dark: 1 },
   { id: 'land', w: 1.2, text: 'Turn the phone and it opens out.' },
@@ -59,7 +58,6 @@ const OPTS = {
   learn: [['jugaad', 'timepass', 'wahala', 'dreich'].map((w) => [w, w]), () => FIRST, (v) => { taught(v); send({ act: ['teach', v] }); }],
   mood: [['so tired', 'chai?', 'on it', 'ugh', 'high five', 'happy holi'].map((w) => [w, w]), () => '', (v) => { moods++; press($('.opts p[data-o=stick]'), 'shut'); speak(v); }],
   stick: [[['All of Bao', 'originals'], ['Bugs and birds', 'fauna'], ['Draw on one', 'draw'], ['Keys', 'shut']], () => 'shut', (v) => { moods++; send(v === 'draw' ? { draw: `../../clackpad/bao/${onStage}.webp` } : v === 'shut' ? { shut: 1 } : { sticker: v }); }],
-  gif: [[['Signing', 'signing-hands'], ['Arms out', 'arms-out'], ['Cheers', 'cheers-at-the-bar'], ['Thinking', 'scrolling-phone']], () => '', (v) => send({ gif: v + '.gif' })],
   dev: [[['Brackets', 'pairs'], ['Snippets', 'snip'], ['Macros', 'macro'], ['Sums', 'sums']], () => 'pairs', (v) => { say('code', DEV[v]); send({ act: [v, PAIRS] }); }]
 };
 /* the line above the choices says what the choice does */
@@ -76,7 +74,7 @@ const LOOKS = {
 Object.keys(LOOKS).forEach((k) => { OPTS[k] = [LOOKS[k], () => look[k], (v) => { picked = true; setLook({ [k]: v }); const T = window.siteTheme; if (k === 'colorway' && T) T.pick({ ...T.presets.find((p) => p.id === WEAR[v]), name: v[0].toUpperCase() + v.slice(1) }, { from: 'Clackpad' }); }]; });
 $$('.opts p').forEach((p) => {
   const [list, get, set] = OPTS[p.dataset.o];
-  list.forEach(([t, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.dataset.v = v; b.setAttribute('aria-pressed', v === get()); b.addEventListener('click', () => { if (!['combo', 'mood', 'gif'].includes(p.dataset.o)) press(p, v); set(v); }); p.append(b); });
+  list.forEach(([t, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.dataset.v = v; b.setAttribute('aria-pressed', v === get()); b.addEventListener('click', () => { if (!['combo', 'mood'].includes(p.dataset.o)) press(p, v); set(v); }); p.append(b); });
 });
 const press = (p, v) => $$('button', p).forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v));
 function setLook(o) { Object.assign(look, o); Object.keys(o).forEach((k) => press($(`.opts p[data-o=${k}]`), o[k])); send({ look: o, try: 1 }); ground(); }
@@ -134,13 +132,6 @@ function appear(n) {
   bt = setTimeout(() => (im.decode ? im.decode().then(up, up) : up()), was ? 170 : 0);
 }
 function speak(t) { send({ act: ['say', t] }); }
-/* ---------- GIFs: each one sent lands on the pile ---------- */
-const pile = $('.pile'), GIFS = ['signing-hands', 'arms-out', 'cheers-at-the-bar', 'scrolling-phone'], TILT = [[-6, -5, 2], [5, 6, -3], [-2, -2, -5], [8, 4, 4]]; let tossed = 0;
-const gifSrc = (n) => `gifs/${n}${RM.matches && !n.includes('phone') ? '-still' : ''}.webp`;
-function toss(n) {
-  n = n.replace('.gif', ''); if (S[now].id !== 'gifs' || !GIFS.includes(n)) return; const old = $(`img[data-n=${n}]`, pile), im = new Image(), [r, x, y] = TILT[tossed++ % 4]; im.alt = ''; im.dataset.n = n; im.src = gifSrc(n);
-  im.style.cssText = `--r:${r}deg;--x:${x}%;--y:${y}%`; const add = () => { if (S[now].id !== 'gifs') return; if (old) old.remove(); pile.append(im); }; im.decode ? im.decode().then(add, add) : add();
-}
 let warm = 0; const DAY = ['What a day', 'chai?', 'on it', 'Shipped it! high five'];
 function nextMood() { if (S[now].id !== 'bao' || moods || mine) return; turn++; if (turn < DAY.length) speak(DAY[turn]); }
 
@@ -154,7 +145,6 @@ addEventListener('message', (e) => {
   if (d.learnt) learnt(d);
   if (d.vol && S[now].id === 'thumbs') loud(vol + d.vol);
   if (d.sticker) appear(d.sticker);
-  if (d.gif) toss(d.gif);
   if (d.done && S[now].id === 'bao' && (d.done === 'bao' || d.done === 'say')) setTimeout(nextMood, 2300);
   if (d.done === 'macro' && S[now].id === 'code') say('code', 'Played back: three moves, one tap. The cursor even goes back inside the braces.');
   if (d.ring) ring(d.ring, n, d.mine);
@@ -181,7 +171,6 @@ function play(still) {
   if (s.id === 'learn') { taught(FIRST); press($('.opts p[data-o=learn]'), FIRST); }
   if (s.id === 'code') { say('code', DEV.pairs); press($('.opts p[data-o=dev]'), 'pairs'); }
   if (s.id === 'bao') { o.stk = STK.map((b) => b[0]); moods = turn = 0; press($('.opts p[data-o=mood]'), ''); press($('.opts p[data-o=stick]'), 'shut'); if (still || RM.matches) appear(find(s.text)[0]); }
-  if (s.id === 'gifs') { o.gifs = GIFS.map((n) => n + '.gif'); pile.textContent = ''; tossed = 0; if (still || RM.matches) { o.panel = s.panel; toss('scrolling-phone'); toss('cheers-at-the-bar'); } }
   if (s.id === 'layers') { o.layer = { rows: ROWS[lay.rows], kind: lay.kind }; o.hold = lay.rows === 'Numbers' ? row('123') : null; }
   if (s.id === 'clips') { o.clips = CLIPS; o.panel = 'clip'; press($('.opts p[data-o=panel]'), 'clip'); }
   send({ scene: o });
@@ -198,11 +187,10 @@ function onScroll() {
   if (was !== inRig) ground();
   if (prog > S[2].a) open('land');
   if (!warm && i >= 6) { warm = 1; DAY.forEach((t) => { const s = find(t); if (s) new Image().src = `bao/${s[0]}.webp`; }); }
-  if (warm === 1 && i >= 8) { warm = 2; GIFS.forEach((n) => { new Image().src = gifSrc(n); }); }
 }
 function go() {
   if (want === now) return; if (S[now].id === 'look' && !picked) { tour = -1; Object.assign(look, TOUR[0]); Object.keys(TOUR[0]).forEach((k) => press($(`.opts p[data-o=${k}]`), TOUR[0][k])); }
-  now = want; caps.forEach((c, j) => c.classList.toggle('on', j === now)); dots.forEach((d, j) => d.classList.toggle('on', j === now)); hold.classList.toggle('side', !!side()); hold.classList.toggle('withbao', ['bao', 'gifs'].includes(S[now].id)); hold.classList.toggle('withgifs', S[now].id === 'gifs'); if (S[now].id !== 'bao') { onStage = ''; stage.classList.remove('up'); }  $$('.i>button[aria-expanded=true]').forEach((b) => b.setAttribute('aria-expanded', 'false')); ground();
+  now = want; caps.forEach((c, j) => c.classList.toggle('on', j === now)); dots.forEach((d, j) => d.classList.toggle('on', j === now)); hold.classList.toggle('side', !!side()); hold.classList.toggle('withbao', S[now].id === 'bao'); if (S[now].id !== 'bao') { onStage = ''; stage.classList.remove('up'); }  $$('.i>button[aria-expanded=true]').forEach((b) => b.setAttribute('aria-expanded', 'false')); ground();
   if (side()) { open('land'); field.textContent = ''; if (ready.land) play(); } else if (ready.port) play();
 }
 dots[0].classList.add('on'); addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); open('port'); onScroll();

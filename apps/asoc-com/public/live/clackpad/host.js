@@ -13,13 +13,13 @@
   ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (e) { addEventListener(e, unlock, true); });
   function click(kind) { if (busy) return; if (ac && bufs[snd]) { var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = bufs[snd]; s.playbackRate.value = (kind === 'del' ? .86 : 1) * (.97 + Math.random() * .06); g.gain.value = .55; s.connect(g).connect(ac.destination); s.start(); } try { navigator.vibrate && navigator.vibrate(kind === 'key' ? 9 : 14); } catch (e) {} }
   var B = {
-    typeKey: put, commitText: put, commitPastedText: put, pressEnter: function () { put('\n'); }, insertGif: function (n) { window.tell({ gif: n }); }, insertSticker: function (n) { window.tell({ sticker: n }); }, volumeAdjust: function (d) { window.tell({ vol: d }); },
+    typeKey: put, commitText: put, commitPastedText: put, pressEnter: function () { put('\n'); }, insertGif: function () {}, insertSticker: function (n) { window.tell({ sticker: n }); }, volumeAdjust: function (d) { window.tell({ vol: d }); },
     deleteBack: function () { if (a === c) a = Math.max(0, c - 1); put(''); }, deleteForward: function () { if (a === c) a = Math.min(T.length, c + 1); put(''); }, deleteWord: function () { a = step(-1, 1); put(''); }, deleteLine: function () { a = 0; c = T.length; put(''); }, clearField: function () { a = 0; c = T.length; put(''); }, restoreChar: function (s) { put(s || ''); },
     moveCursor: function (d) { go(Math.abs(d) > 1 ? Math.max(0, Math.min(T.length, c + d)) : step(d)); }, moveCursorBy: function (g, d) { go(step(d, big(g))); }, wordJump: function (d) { go(step(d, 1)); }, moveCursorVert: function (d) { go(d > 0 ? Math.min(T.length, c + 24) : Math.max(0, c - 24)); }, moveCursorLine: function (d) { go(d > 0 ? T.length : 0); },
     selectStart: function () { a = c; }, selectExtend: function (d) { go(step(d), 1); }, extendSelection: function (g, d) { go(step(d, big(g)), 1); }, selectAll: function () { a = 0; c = T.length; say(); }, selectWord: function () { a = step(-1, 1); c = a; c = step(1, 1); say(); }, selectLine: function () { a = 0; c = T.length; say(); }, selectParagraph: function () { a = 0; c = T.length; say(); },
     keyCombo: function (k) { var s = T.slice(Math.min(a, c), Math.max(a, c)); if (k === 'c' || k === 'copy') clip = s; else if (k === 'x' || k === 'cut') { clip = s; put(''); } else if (k === 'v' || k === 'paste') put(clip); else if (k === 'z' || k === 'undo') { var u = undo.pop(); if (u) { redo.push([T, c]); T = u[0]; a = c = u[1]; say(); } } else if (k === 'y' || k === 'redo') { var f = redo.pop(); if (f) { undo.push([T, c]); T = f[0]; a = c = f[1]; say(); } } else if (k === 'a' || k === 'selectall') B.selectAll(); },
     copyToClipboard: function (s) { clip = String(s || ''); }, textBeforeCursor: function (n) { return T.slice(Math.max(0, c - (n || 50)), c); }, textAfterCursor: function (n) { return T.slice(c, c + (n || 50)); },
-    vibrate: function (k) { click(k); }, pointerReady: function () { return false; }, clipHistory: function () { return clips; }, gifList: function () { return JSON.stringify(window.GIFS || []); }, stickerList: function () { return JSON.stringify(window.STK || []); }, recoveryHistory: function () { return '[]'; }, learnedWords: function () { return '{}'; }, lastLang: function () { return ''; }
+    vibrate: function (k) { click(k); }, pointerReady: function () { return false; }, clipHistory: function () { return clips; }, gifList: function () { return '[]'; }, stickerList: function () { return JSON.stringify(window.STK || []); }, recoveryHistory: function () { return '[]'; }, learnedWords: function () { return '{}'; }, lastLang: function () { return ''; }
   };
   window.AndroidBridge = new Proxy(B, { get: function (t, p) { return typeof p !== 'string' ? undefined : t[p] || function () { return ''; }; } });
   var cfg = window.CPCFG = { colorway: 'black', layoutGeometry: 'staggered', swipeAcross: 'glide', keySound: 'thock', vibrate: true, proUnlocked: true, autocap: false, keyStyle: 'soft', popup: true, dictPacks: 'slang', localProofread: false, noCorrect: 'afaik,byee,deadass,gr8,gtg,hbd,heyy,hmu,hru,iykyk,ilu,l8r,lmk,okayy,omw,oml,ootd,otw,plzz,rizz,tmr,tmrw,tysm,thanx,ttyl,wassup,wbu,whatsup,wya,yesss,nooo,sooo,yaar,bhaiya,habibi,paneer', snippets: [{ k: '/log', v: 'console.log({cursor})' }, { k: '/today', v: '{date}' }] };
@@ -30,7 +30,6 @@
     [].forEach.call(document.querySelectorAll('button'), function (b) { if ((b.getAttribute('aria-label') || '').toLowerCase() !== n.toLowerCase()) return; b.classList.add('hit'); setTimeout(function () { b.classList.remove('hit'); }, 110); }); });
   addEventListener('load', function () { window.applyConfig(cfg); if (PAGE) window.pageReady(); say(); setTimeout(size, 80); setTimeout(size, 500); addEventListener('resize', function () { setTimeout(size, 120); }); });
 
-  window.gifUrl = function (n) { return '../../clackpad/gifs/' + n.replace('.gif', '') + (matchMedia('(prefers-reduced-motion:reduce)').matches && !/phone/.test(n) ? '-still' : '') + '.webp'; };
   window.stkUrl = function (n) { return '../../clackpad/bao/' + n + '.webp'; };
   // the app's full word list sits beside this file, so gliding knows the same words here
   var net = window.fetch; window.fetch = function (u, o) { u = String(u); if (/full_en\.txt$/.test(u)) return net.call(window, 'words.txt', o); var d = u.match(/dicts\/((?:lang|pack)_[a-z]+\.json)$/); if (d) return net.call(window, 'dicts/' + d[1], o); return new Promise(function () {}); };
@@ -140,7 +139,6 @@
     var n = Math.max(8, Math.round(ms / 16)); lay(0, from[0], from[1], 1); if (two) lay(1, from[0] + two, from[1] + 6, 1); await wait(170);
     for (var i = 1; i <= n; i++) { var u = i / n, e = u * u * (3 - 2 * u), x = from[0] + (to[0] - from[0]) * e, y = from[1] + (to[1] - from[1]) * e; lay(0, x, y, 1); if (two) lay(1, x + two, y + 6, 1); if (each) each(x, y, e); await wait(16); }
   }
-  function cellOf(n) { return document.querySelectorAll('.cpgif-cell')[(window.GIFS || []).indexOf(n)]; }
   function mid(el) { var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width, r.height]; }
   function rowBtn(ch) { return ch === 'emoji' ? emojiBtn : ch === 'ctrl' ? ctrlBtn : null; }
   async function pull(dx) { var el = keyEl(' '), p = mid(el), d = p[2] * .62 * dx; finger('touchstart', el, p[0], p[1]); dip(el, 420); await slide(p, [p[0] + d, p[1]], 420, function (x, y) { finger('touchmove', el, x, y); }); finger('touchend', el, p[0] + d, p[1]); lift(); await wait(420); }
@@ -158,9 +156,6 @@
     teach: async function (w) { engine = 1; for (var i = 0; i < 3; i++) { await real(w + ' ', 74); await wait(480); } },
     talk: async function (v) { engine = 1; oneTongue(); if (v[0] !== 'slang') { cfg._lastLang2 = v[0]; CFG._lastLang2 = v[0]; if ((CFG.lang2 || 'off') === 'off') { var el = keyEl(' '), p = mid(el); finger('touchstart', el, p[0], p[1]); await slide(p, [p[0], p[1] + p[3] * .8], 380, function (x, y) { finger('touchmove', el, x, y); }); finger('touchend', el, p[0], p[1] + Math.max(40, p[3] * .8)); lift(); await wait(700); } } await real(v[1], 54); },
     say: async function (v) { await type(v, 56); },
-    // the GIF tab, opened and tapped
-    gif: async function (n) { panel('gif'); var el = cellOf(n); if (!el) return; await wait(420); var im = el.querySelector('img'), i = 0; while (!im.complete && i++ < 40) await wait(80); el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); await wait(500); var p = mid(el); lay(0, p[0], p[1], 1); await wait(260); el.click(); lift(); },
-    gifs: async function (v) { await type(v, 60); await wait(500); await ACT.gif('scrolling-phone.gif'); await wait(1900); await ACT.gif('cheers-at-the-bar.gif'); await wait(1500); panel('gif'); },
     pairs: async function (v) { await type(v, 62, 1); },
     snip: async function () { engine = 1; await real('/log', 90); await wait(420); await real(' '); await wait(520); await type('"it works"', 46); },
     sums: async function () { engine = 1; await real('(84*3)+19', 90); await wait(420); await real('='); await wait(1100); await wipe(); sync(); await real('26 mi to km', 80); await wait(420); await real('='); },
@@ -179,7 +174,7 @@
       var s = o.scene; run++; busy = 0; shutPanels(); lift(); oneTongue(); if (ctrlOn) setCtrl(false); if (s.clips) clips = JSON.stringify(s.clips);
       Object.assign(cfg, s.cfg || {}); if (cfg.sound) { snd = cfg.sound; cfg.keySound = snd; } dress(!!s.layer);
       if (s.layer) { L.rows = s.layer.rows; L.kind = s.layer.kind; cells(); }
-      if (s.stk) window.STK = s.stk; if (s.gifs) window.GIFS = s.gifs; engine = 0;
+      if (s.stk) window.STK = s.stk; engine = 0;
       if (s.panel) { setTimeout(function () { panel(s.panel); }, 60); }
       if (s.act && speed() && !s.still) { undo = []; act(s.act[0], s.act[1]); } else play(s);
       if (s.engine) engine = 1; return 1;
@@ -188,7 +183,6 @@
     if (o.act) { act(o.act[0], o.act[1]); return 1; }
     if (o.combo) { hand(); ACT.ctrl(o.combo).catch(function () { setCtrl(false); }); return 1; }
     if (o.shut) { shutPanels(); return 1; }
-    if (o.gif) { hand(); lift(); if (speed()) ACT.gif(o.gif).catch(lift); else B.insertGif(o.gif); return 1; }
     if (o.sticker) { stkCat = o.sticker; panel('sticker'); return 1; }
     if (o.draw) { openStickerEditor(o.draw); return 1; }
     if (o.panel) { panel(o.panel); return 1; }
