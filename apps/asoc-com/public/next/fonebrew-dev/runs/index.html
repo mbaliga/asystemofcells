@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <title>Check a run / fonebrew.dev</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Open a Fonebrew run record, a Claude Code session or a Codex session and see what the agent did, what it was given and where it went wrong.">
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="light dark">
 <link rel="icon" href="../fonebrew.webp">
-<link rel="preload" href="../jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');if(localStorage.getItem('dev-font')==='sans')document.documentElement.dataset.font='sans'}catch(e){}</script>
+<link rel="stylesheet" href="../shell.css">
 <link rel="stylesheet" href="../site.css">
 </head>
-<body class="runs">
+<body class="sh runs">
 <a class="skip" href="#main">Skip to the page</a>
-<header class="top"><a class="home" href="../index.html"><img src="../fonebrew.webp" alt="" width="30" height="30"><b>fonebrew.dev</b></a><nav aria-label="Site"><a href="../runs/index.html" aria-current="page">Runs</a><a href="../loops/index.html">Loops</a><a href="../themes/index.html">Themes</a><a href="../docs/index.html">Docs</a><a href="../builds/index.html">Builds</a></nav></header>
+<header class="sh-top"><nav class="sh-path" aria-label="Path"><a href="../index.html" data-home>fonebrew.dev</a><i>/</i><a href="../runs/index.html">runs</a><i>/</i><b aria-current="page">check</b></nav><div class="sh-acts"><button type="button" data-mode-switch>light/dark</button></div></header>
+<nav class="sh-tree" id="sh-files" aria-label="Files"><ul><li><a href="../index.html">README</a></li></ul><p>tools</p><ul><li><a href="../runs/index.html" aria-current="page">runs/check</a></li><li><a href="../loops/index.html">loops/draw</a></li><li><a href="../themes/index.html">themes/make</a></li></ul><p>formats</p><ul><li><a href="../docs/index.html">docs/README</a></li><li><a href="../docs/run-record/index.html">docs/run-record.md</a></li><li><a href="../docs/loop/index.html">docs/loop.md</a></li><li><a href="../docs/theme/index.html">docs/theme.md</a></li><li><a href="../docs/network/index.html">docs/network.md</a></li></ul><p>the app</p><ul><li><a href="../builds/index.html">app/builds.md</a></li><li><a href="https://github.com/mbaliga/android-ide-core">source</a></li></ul></nav>
 <main id="main"><div id="drop" class="drop">
   <h1>Check a run</h1>
   <p class="big">Drop a file here.<span class="i"><button type="button" aria-expanded="false" aria-label="Where to find one">i</button><span>Claude Code keeps sessions in <code>~/.claude/projects</code>, and Codex in <code>~/.codex/sessions</code>, as files ending in .jsonl. In Fonebrew, open a run and choose Save as a file.</span></span></p>
@@ -32,7 +34,11 @@
 <dialog id="saver" aria-labelledby="sv"><h2 id="sv">Save as a run record</h2><p>With the words, the file holds what was asked, what the models wrote and parts of your files. Without them it says what ran, where, on which files and at what cost.</p><p class="do"><button type="button" class="go" data-save="without">Save without the words</button><button type="button" class="act" data-save="with">Save with them</button><button type="button" class="act" data-close>Close</button></p></dialog>
 <dialog id="paster" aria-labelledby="ps"><h2 id="ps">Paste a run</h2><textarea id="text" rows="10" spellcheck="false" aria-label="The run, one line of JSON after another"></textarea><p class="do"><button type="button" class="go" id="usetext">Open it</button><button type="button" class="act" data-close>Close</button></p></dialog>
 </main>
-<footer class="foot"><p>Everything here runs in this tab. No file you open is uploaded, and nothing is counted.</p><p><a href="https://github.com/mbaliga/android-ide-core">Source</a> <a href="../builds/index.html">Get the app</a> <a href="https://www.asystemofcells.com/">asystemofcells</a></p></footer>
+<footer class="sh-foot"><span>Everything here runs in this tab. No file you open is uploaded, and nothing is counted.</span><a href="https://www.asystemofcells.com/">asystemofcells</a><a href="https://github.com/mbaliga/android-ide-core">source</a></footer>
+<div class="sh-out" id="sh-out" hidden></div>
+<div class="sh-line" role="search"><button class="sh-ls" type="button" aria-expanded="false" aria-controls="sh-files">ls</button><label for="sh-in" aria-hidden="true">&gt;</label><input id="sh-in" type="text" role="combobox" aria-expanded="false" aria-controls="sh-list" aria-autocomplete="list" aria-label="Find a page, a file or a command" placeholder="find a page, a file or a word" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"><span class="sh-where"></span><button class="sh-help" type="button" aria-label="Commands">?</button></div>
+<script type="application/json" id="sh-config">{"index":"index.json","grep":"grep.json","prev":"index.html","next":"loops/index.html","themes":[{"name":"Tea"},{"name":"Fonebrew","colors":{"dark":{"primary":"#8E7BFF","secondary":"#8E7BFF","tertiary":"#8E7BFF","background":"#0E0F12","surface":"#16181D","surfaceVariant":"#20242B","onBackground":"#ECEDEF","onSurface":"#ECEDEF"},"light":{"primary":"#8E7BFF","secondary":"#8E7BFF","tertiary":"#8E7BFF","background":"#F9F9F9","surface":"#FFFFFF","surfaceVariant":"#EEF0F4","onBackground":"#1A1C1F","onSurface":"#1A1C1F"}}},{"name":"Abyss","colors":{"dark":{"primary":"#2DD4BF","secondary":"#4DA3FF","tertiary":"#4DA3FF","background":"#0E0F12","surface":"#16181D","surfaceVariant":"#20242B","onBackground":"#ECEDEF","onSurface":"#ECEDEF"},"light":{"primary":"#2DD4BF","secondary":"#4DA3FF","tertiary":"#4DA3FF","background":"#F9F9F9","surface":"#FFFFFF","surfaceVariant":"#EEF0F4","onBackground":"#1A1C1F","onSurface":"#1A1C1F"}}},{"name":"Ember","colors":{"dark":{"primary":"#FF7A66","secondary":"#F2B53B","tertiary":"#F2B53B","background":"#0E0F12","surface":"#16181D","surfaceVariant":"#20242B","onBackground":"#ECEDEF","onSurface":"#ECEDEF"},"light":{"primary":"#FF7A66","secondary":"#F2B53B","tertiary":"#F2B53B","background":"#F9F9F9","surface":"#FFFFFF","surfaceVariant":"#EEF0F4","onBackground":"#1A1C1F","onSurface":"#1A1C1F"}}},{"name":"Moss","colors":{"dark":{"primary":"#5BD16A","secondary":"#5BD16A","tertiary":"#5BD16A","background":"#0E0F12","surface":"#16181D","surfaceVariant":"#20242B","onBackground":"#ECEDEF","onSurface":"#ECEDEF"},"light":{"primary":"#5BD16A","secondary":"#5BD16A","tertiary":"#5BD16A","background":"#F9F9F9","surface":"#FFFFFF","surfaceVariant":"#EEF0F4","onBackground":"#1A1C1F","onSurface":"#1A1C1F"}}},{"name":"Paper","colors":{"dark":{"primary":"#9AA7B8","secondary":"#9AA7B8","tertiary":"#9AA7B8","background":"#0E0F12","surface":"#16181D","surfaceVariant":"#20242B","onBackground":"#ECEDEF","onSurface":"#ECEDEF"},"light":{"primary":"#9AA7B8","secondary":"#9AA7B8","tertiary":"#9AA7B8","background":"#F9F9F9","surface":"#FFFFFF","surfaceVariant":"#EEF0F4","onBackground":"#1A1C1F","onSurface":"#1A1C1F"}}}]}</script>
+<script type="module" src="../shell.js"></script>
 <script type="module" src="../js/runs.js"></script>
 </body>
 </html>

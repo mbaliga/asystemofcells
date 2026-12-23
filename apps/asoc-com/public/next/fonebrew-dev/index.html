@@ -1,40 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <title>fonebrew.dev: a bench for agent runs, loops and themes</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Look back over what a coding agent did, draw a loop, make a theme for Fonebrew. All in the browser, nothing uploaded.">
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="light dark">
 <link rel="icon" href="./fonebrew.webp">
-<link rel="preload" href="./jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');if(localStorage.getItem('dev-font')==='sans')document.documentElement.dataset.font='sans'}catch(e){}</script>
+<link rel="stylesheet" href="./shell.css">
 <link rel="stylesheet" href="./site.css">
 </head>
-<body class="home">
+<body class="sh home">
 <a class="skip" href="#main">Skip to the page</a>
-<header class="top"><a class="home" href="./index.html"><img src="./fonebrew.webp" alt="" width="30" height="30"><b>fonebrew.dev</b></a><nav aria-label="Site"><a href="./runs/index.html">Runs</a><a href="./loops/index.html">Loops</a><a href="./themes/index.html">Themes</a><a href="./docs/index.html">Docs</a><a href="./builds/index.html">Builds</a></nav></header>
-<main id="main"><section class="hero">
-  <h1>See what the agent did</h1>
-  <p class="big">Drop in a run from Fonebrew, Claude Code or Codex. It opens in this tab and goes nowhere else.</p>
-  <p class="do"><button type="button" class="go" id="pick">Open a run</button><button type="button" class="act" id="paste">Paste one</button><a class="act" href="./runs/index.html#sample">Look at this one</a></p>
-  <input type="file" id="file" hidden accept=".jsonl,.json,.txt,.log,application/x-ndjson">
-</section>
+<header class="sh-top"><nav class="sh-path" aria-label="Path"><a href="./index.html" data-home>fonebrew.dev</a><i>/</i><b aria-current="page">README</b></nav><div class="sh-acts"><button type="button" data-mode-switch>light/dark</button></div></header>
+<nav class="sh-tree" id="sh-files" aria-label="Files"><ul><li><a href="./index.html" aria-current="page">README</a></li></ul><p>tools</p><ul><li><a href="./runs/index.html">runs/check</a></li><li><a href="./loops/index.html">loops/draw</a></li><li><a href="./themes/index.html">themes/make</a></li></ul><p>formats</p><ul><li><a href="./docs/index.html">docs/README</a></li><li><a href="./docs/run-record/index.html">docs/run-record.md</a></li><li><a href="./docs/loop/index.html">docs/loop.md</a></li><li><a href="./docs/theme/index.html">docs/theme.md</a></li><li><a href="./docs/network/index.html">docs/network.md</a></li></ul><p>the app</p><ul><li><a href="./builds/index.html">app/builds.md</a></li><li><a href="https://github.com/mbaliga/android-ide-core">source</a></li></ul></nav>
+<main id="main"><h1>fonebrew.dev</h1>
+<p class="big">The files Fonebrew reads and writes, and tools for them that run in this tab. Drop a run anywhere on this page to open it.</p>
+<p class="do"><button type="button" class="go" id="pick">Open a run</button><button type="button" class="act" id="paste">Paste one</button></p>
+<input type="file" id="file" hidden accept=".jsonl,.json,.txt,.log,application/x-ndjson">
+<h2>Tools</h2>
+<ul class="list">
+  <li><a href="./runs/index.html"><b>runs/check</b><span>See what an agent did, from Fonebrew, Claude Code or Codex</span></a></li>
+  <li><a href="./loops/index.html"><b>loops/draw</b><span>Draw work that repeats, and try it before a model does</span></a></li>
+  <li><a href="./themes/index.html"><b>themes/make</b><span>Color the app, and hear about words too faint to read</span></a></li>
+</ul>
+<h2>A run, opened</h2>
 <figure class="strip" id="strip"><canvas role="img" aria-label="A run of 22 steps: how much the model was given at each step, where it was cut down, and two signs that something went wrong"></canvas><figcaption></figcaption></figure>
-<section class="line two">
-  <div><h2><a href="./loops/index.html">Draw a loop</a></h2><p>One step writes, another checks, and it goes round until the check holds. Try it with answers of your own before a model gets near it. Then take it to the app, or to any BPMN tool.</p></div>
-  <ul class="index small"><li><a href="./loops/index.html#answer-a-message"><b>Answer a message</b><span>Finds everything a message asks for, drafts an answer and checks that nothing was missed or promised. It only writes the draft; sending it is up to you.</span></a></li><li><a href="./loops/index.html#explain-it"><b>Explain it to someone</b><span>Writes a short explanation for the reader you describe, then reads it as they would and sends it back until it works.</span></a></li><li><a href="./loops/index.html#look-back"><b>Look back at a subject</b><span>Searches your own chats and notes on this phone and sums up what was decided, what is open and what to do next. It asks before it looks. Set a time for it and it can do this every week.</span></a></li><li><a href="./loops/index.html#proofread"><b>Proofread</b><span>Corrects a text and then checks that nothing in it changed meaning. Sends it back if something did.</span></a></li><li><a href="./loops/index.html#read-a-page"><b>Read a page for an answer</b><span>Gets one web page and answers a question from it. It shows the address and asks before it goes there. Set a time for it to ask the same question every day.</span></a></li><li><a href="./loops/index.html#weigh-options"><b>Weigh up a choice</b><span>Names what matters, makes an honest case for every option and then picks one, saying what would change the answer.</span></a></li></ul>
-</section>
-<section class="line two">
-  <div><h2><a href="./themes/index.html">Make a theme</a></h2><p>Pick the colors on a phone in front of you. If a word gets too faint to read, you hear about it here and not from someone squinting at it.</p></div>
-  <p class="sw" id="sw" aria-label="The themes that come with the app"></p>
-</section>
-<section class="line two">
-  <div><h2><a href="./docs/index.html">Build on the files</a></h2><p>Runs, loops and themes are plain files with written rules. Your own tool can read and write them, and the formats are Apache-2.0.</p></div>
-  <pre class="peek" tabindex="0" aria-label="Three lines of a run record"></pre>
-</section>
+<h2>Formats</h2>
+<ul class="list">
+  <li><a href="./docs/run-record/index.html"><b>docs/run-record.md</b><span>What an agent did, one line at a time, in a file anyone can check</span></a></li>
+  <li><a href="./docs/loop/index.html"><b>docs/loop.md</b><span>Steps, choices and tools, with a BPMN copy inside</span></a></li>
+  <li><a href="./docs/theme/index.html"><b>docs/theme.md</b><span>Colors and texture as data, checked before they are shown</span></a></li>
+  <li><a href="./docs/network/index.html"><b>docs/network.md</b><span>Every connection the app can make, when and to whom</span></a></li>
+</ul>
+<pre class="peek" tabindex="0" aria-label="Three lines of a run record"></pre>
+<h2>Loops to start from</h2>
+<ul class="list"><li><a href="./loops/index.html#answer-a-message"><b>answer-a-message</b><span>Finds everything a message asks for, drafts an answer and checks that nothing was missed or promised. It only writes the draft; sending it is up to you.</span></a></li><li><a href="./loops/index.html#explain-it"><b>explain-it</b><span>Writes a short explanation for the reader you describe, then reads it as they would and sends it back until it works.</span></a></li><li><a href="./loops/index.html#look-back"><b>look-back</b><span>Searches your own chats and notes on this phone and sums up what was decided, what is open and what to do next. It asks before it looks. Set a time for it and it can do this every week.</span></a></li><li><a href="./loops/index.html#proofread"><b>proofread</b><span>Corrects a text and then checks that nothing in it changed meaning. Sends it back if something did.</span></a></li><li><a href="./loops/index.html#read-a-page"><b>read-a-page</b><span>Gets one web page and answers a question from it. It shows the address and asks before it goes there. Set a time for it to ask the same question every day.</span></a></li><li><a href="./loops/index.html#weigh-options"><b>weigh-options</b><span>Names what matters, makes an honest case for every option and then picks one, saying what would change the answer.</span></a></li></ul>
+<h2>Themes in the app</h2>
+<p class="sw" id="sw" aria-label="The themes that come with the app"></p>
 </main>
-<footer class="foot"><p>Everything here runs in this tab. No file you open is uploaded, and nothing is counted.</p><p><a href="https://github.com/mbaliga/android-ide-core">Source</a> <a href="./builds/index.html">Get the app</a> <a href="https://www.asystemofcells.com/">asystemofcells</a></p></footer>
+<footer class="sh-foot"><span>Everything here runs in this tab. No file you open is uploaded, and nothing is counted.</span><a href="https://www.asystemofcells.com/">asystemofcells</a><a href="https://github.com/mbaliga/android-ide-core">source</a></footer>
+<div class="sh-out" id="sh-out" hidden></div>
+<div class="sh-line" role="search"><button class="sh-ls" type="button" aria-expanded="false" aria-controls="sh-files">ls</button><label for="sh-in" aria-hidden="true">&gt;</label><input id="sh-in" type="text" role="combobox" aria-expanded="false" aria-controls="sh-list" aria-autocomplete="list" aria-label="Find a page, a file or a command" placeholder="find a page, a file or a word" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"><span class="sh-where"></span><button class="sh-help" type="button" aria-label="Commands">?</button></div>
+<script type="application/json" id="sh-config">{"index":"index.json","grep":"grep.json","next":"runs/index.html","themes":[{"name":"Tea"},{"name":"Fonebrew","colors":{"dark":{"primary":"#8E7BFF","secondary":"#8E7BFF","tertiary":"#8E7BFF","background":"#0E0F12","surface":"#16181D","surfaceVariant":"#20242B","onBackground":"#ECEDEF","onSurface":"#ECEDEF"},"light":{"primary":"#8E7BFF","secondary":"#8E7BFF","tertiary":"#8E7BFF","background":"#F9F9F9","surface":"#FFFFFF","surfaceVariant":"#EEF0F4","onBackground":"#1A1C1F","onSurface":"#1A1C1F"}}},{"name":"Abyss","colors":{"dark":{"primary":"#2DD4BF","secondary":"#4DA3FF","tertiary":"#4DA3FF","background":"#0E0F12","surface":"#16181D","surfaceVariant":"#20242B","onBackground":"#ECEDEF","onSurface":"#ECEDEF"},"light":{"primary":"#2DD4BF","secondary":"#4DA3FF","tertiary":"#4DA3FF","background":"#F9F9F9","surface":"#FFFFFF","surfaceVariant":"#EEF0F4","onBackground":"#1A1C1F","onSurface":"#1A1C1F"}}},{"name":"Ember","colors":{"dark":{"primary":"#FF7A66","secondary":"#F2B53B","tertiary":"#F2B53B","background":"#0E0F12","surface":"#16181D","surfaceVariant":"#20242B","onBackground":"#ECEDEF","onSurface":"#ECEDEF"},"light":{"primary":"#FF7A66","secondary":"#F2B53B","tertiary":"#F2B53B","background":"#F9F9F9","surface":"#FFFFFF","surfaceVariant":"#EEF0F4","onBackground":"#1A1C1F","onSurface":"#1A1C1F"}}},{"name":"Moss","colors":{"dark":{"primary":"#5BD16A","secondary":"#5BD16A","tertiary":"#5BD16A","background":"#0E0F12","surface":"#16181D","surfaceVariant":"#20242B","onBackground":"#ECEDEF","onSurface":"#ECEDEF"},"light":{"primary":"#5BD16A","secondary":"#5BD16A","tertiary":"#5BD16A","background":"#F9F9F9","surface":"#FFFFFF","surfaceVariant":"#EEF0F4","onBackground":"#1A1C1F","onSurface":"#1A1C1F"}}},{"name":"Paper","colors":{"dark":{"primary":"#9AA7B8","secondary":"#9AA7B8","tertiary":"#9AA7B8","background":"#0E0F12","surface":"#16181D","surfaceVariant":"#20242B","onBackground":"#ECEDEF","onSurface":"#ECEDEF"},"light":{"primary":"#9AA7B8","secondary":"#9AA7B8","tertiary":"#9AA7B8","background":"#F9F9F9","surface":"#FFFFFF","surfaceVariant":"#EEF0F4","onBackground":"#1A1C1F","onSurface":"#1A1C1F"}}}]}</script>
+<script type="module" src="./shell.js"></script>
 <script type="module" src="./js/home.js"></script>
 </body>
 </html>

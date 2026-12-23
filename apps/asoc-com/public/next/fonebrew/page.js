@@ -4,7 +4,7 @@ import { SHIPPED, ratio } from './engine/theme.js';
 import { Desk, CODE, TEST, SKETCH, HEX, RHYTHMS } from './desk.js';
 import { Shell } from './shell.js';
 import { Board, Editor, Term } from './tools.js';
-import { Stage, mix, forget, cable, round } from './solids.js';
+import { shelf, Stage, mix, forget, cable, round } from './solids.js';
 import { things, state, PLACES, C } from './things.js';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
@@ -36,9 +36,10 @@ const PHONE = { 0: [.725, .5, .93, -7], edit: [.295, .5, 1, 0], find: [.795, .5,
 const A = things(), stage = new Stage($('.back'), $('.front')); stage.still = RM.matches; for (const [k, s] of Object.entries(A)) stage.add(s, PLACES[k] ?? {}); 
 const set = (o, ...names) => { Object.assign(state, o); names.forEach((n) => A[n]?.redo()); stage.awake = true; };
 const pose = { x: 0, y: 0, s: 1, r: 0 }, vel = { x: 0, y: 0, s: 0, r: 0 }; let box = { w: 376, h: 782 }, posed = false;
-function seat() { const [x, y, s, r] = stage.narrow ? [.5, 0, 1, 0] : PHONE[now ?? 0]; return stage.narrow ? { x: stage.W / 2, y: stage.H - box.h / 2 + 8, s, r } : { x: x * stage.W, y: y * stage.H + 22, s, r }; }
+const low = () => Math.max(120, box.h * .43); let handled = false; /* on a phone each part opens on its picture, and the phone comes up as the page moves or as soon as it is touched */
+function seat() { const [x, y, s, r] = stage.narrow ? [.5, 0, 1, 0] : PHONE[now ?? 0]; return stage.narrow ? { x: stage.W / 2, y: stage.H - box.h / 2 + 8 + (stage.big ? low() : 0), s, r } : { x: x * stage.W, y: y * stage.H + 22, s, r }; }
 function sit(dt) {
-  const w = seat(); let busy = false; if (!posed || stage.still || stage.narrow) { Object.assign(pose, w); Object.assign(vel, { x: 0, y: 0, s: 0, r: 0 }); posed = true; } else for (const k of ['x', 'y', 's', 'r']) { vel[k] += ((w[k] - pose[k]) * 70 - vel[k] * 15) * dt; pose[k] += vel[k] * dt; if (Math.abs(vel[k]) > .02 || Math.abs(w[k] - pose[k]) > .02) busy = true; }
+  const w = seat(); let busy = false; if (!posed || stage.still) { Object.assign(pose, w); Object.assign(vel, { x: 0, y: 0, s: 0, r: 0 }); posed = true; } else for (const k of ['x', 'y', 's', 'r']) { vel[k] += ((w[k] - pose[k]) * 70 - vel[k] * 15) * dt; pose[k] += vel[k] * dt; if (Math.abs(vel[k]) > .02 || Math.abs(w[k] - pose[k]) > .02) busy = true; }
   slabEl.style.transform = `translate(${(pose.x - box.w / 2).toFixed(2)}px,${(pose.y - box.h / 2).toFixed(2)}px) rotate(${pose.r.toFixed(3)}deg) scale(${pose.s.toFixed(4)})`; return busy;
 }
 const onPhone = (lx, ly) => { const a = pose.r * Math.PI / 180, x = lx * pose.s, y = ly * pose.s; return [pose.x + x * Math.cos(a) - y * Math.sin(a), pose.y + x * Math.sin(a) + y * Math.cos(a)]; };
@@ -50,14 +51,14 @@ wire(A.uno, -126, -30, ['usb'], C.cream); wire(A.gadget, -118, 0, ['flip'], C.cr
 /* ---- which part of the story ---- */
 let at = -1, now = null;
 function scene(i) {
-  if (i === at) return; at = i; const s = says[i]; now = keys[i] === '0' ? 0 : keys[i]; stage.scene = now; stage.awake = true; says.forEach((c) => { c.classList.toggle('on', c === s); c.inert = c !== s; });
+  if (i === at) return; at = i; handled = false; const s = says[i]; now = keys[i] === '0' ? 0 : keys[i]; stage.scene = now; stage.awake = true; says.forEach((c) => { c.classList.toggle('on', c === s); c.inert = c !== s; });
   $$('.i>button[aria-expanded=true]').forEach((b) => b.setAttribute('aria-expanded', 'false')); document.activeElement?.closest?.('.phone .scr')?.querySelectorAll('textarea,input').forEach((t) => t.blur());
   const g = GROUND[now], lite = ratio('#24101A', solid(g)) < ratio('#FFF3E6', solid(g)); hold.classList.toggle('lite', lite); dark = lite; bar();
   if (state.first !== (now === 0)) set({ first: now === 0 }, 'bl'); ENTER[now]?.(); if (s.dataset.at) brew.reach(s.dataset.at); phone.go(now === 'rooms' ? 'map' : 'chat'); phone.show(s.dataset.v); if (now === 'who') phone.drawWho(); if (now === 'loop') phone.drawLoop();
   tape.classList.toggle('on', now === 'file' && !!brew.writer); if (now !== 'file') unbend(); hold.dataset.scene = now;
 }
 const solid = (c) => { const v = T?.tint(c) ?? c; return v[0] === '#' ? v : '#' + v.match(/\d+/g).slice(0, 3).map((n) => (+n).toString(16).padStart(2, '0')).join(''); };
-let dark = false, inRig = true; const bar = () => document.documentElement.classList.toggle('lite', dark && inRig);
+let dark = false, over = 0; const benchEl = $('#bench'), bar = () => document.documentElement.classList.toggle('lite', over === 1 || (dark && over === 0));
 /* what has to be true when a part opens, done for anyone who hasn't done it */
 const ENTER = {
   0: () => { tools.q = ''; tools.files(); }, edit: () => { if (tools.editor.path !== CODE) tools.editor.open(CODE); desk.test(); }, find: () => { tools.q ||= 'shares'; tools.files(); hits(); }, term: () => { if (shell.on === 'flipper') shell.run('/phone'); if (!shell.lines.length) shell.run('ls'); },
@@ -68,7 +69,9 @@ const ENTER = {
 let level = 0, edge = null, under = 0;
 function place() {
   const r = rig.getBoundingClientRect(), n = says.length, pos = clamp(-r.top / (r.height - innerHeight)) * n * .99999, i = Math.min(n - 1, Math.floor(pos)), f = pos - i, w = i < n - 1 ? clamp((f - .74) / .26) : 0; level = f; under = i; edge = w > 0 ? sheet(w, i % 3) : null;
-  hold.classList.toggle('going', w > .1 && w < .5); scene(w >= .5 ? i + 1 : i); const y = r.bottom > innerHeight * .9; if (y !== inRig) { inRig = y; bar(); } $('.bar').classList.toggle('past', !y); stage.awake = true;
+  hold.classList.toggle('going', w > .1 && w < .5); scene(w >= .5 ? i + 1 : i);
+  const big = stage.narrow && !stage.still && now !== 0 && !handled && (w >= .5 || f < .2); if (big !== !!stage.big) { stage.big = big; hold.classList.toggle('big', big); } if (stage.narrow) stage.gap = [stage.H - box.h - 34, stage.H - box.h + 8 + low()];
+  const y = r.bottom > innerHeight * .9, b = benchEl.getBoundingClientRect(), o = r.bottom > 30 ? 0 : b.top < 30 && b.bottom > 30 ? 1 : 2; if (o !== over) { over = o; bar(); } $('.bar').classList.toggle('past', !y); stage.awake = true;
 }
 /* the next ground comes in as a sheet with a thick edge, never quite straight */
 function sheet(w, way) {
@@ -167,3 +170,9 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-get]')) $('dialog.get').showModal(); if (e.target.matches('dialog.get') || e.target.closest('[data-close]')) $('dialog.get').close();
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.i>button[aria-expanded=true]').forEach((o) => o.setAttribute('aria-expanded', 'false')); });
+
+/* on a phone, a touch on the phone or on a button brings the phone up to be used */
+const raise = () => { if (stage.narrow && !handled) { handled = true; place(); } };
+hold.addEventListener('pointerdown', (e) => { if (e.target.closest('.phone,.act')) raise(); }, true); hold.addEventListener('focusin', (e) => { if (e.target.closest('.phone')) raise(); });
+/* the pictures further down */
+const more = things(), shelves = $$('canvas.shelf').map((c) => { const [n, ...v] = c.dataset.put.split(' '); return shelf(c, more[n], v.map(Number)); }), put = () => shelves.forEach((f) => f()); addEventListener('scroll', put, { passive: true }); addEventListener('resize', put); document.addEventListener('sitetheme', () => { Object.values(more).forEach((s) => s.redo()); put(); }); put();
