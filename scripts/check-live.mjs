@@ -31,6 +31,7 @@ await pool(files, 24, async (f) => {
   const body = Buffer.from(await r.arrayBuffer()), want = readFileSync(join(DIST, f))
   if (body.equals(want)) exact++
   else if (isHtml(f)) changed++ // the zone may rewrite pages (email hiding, the page counter)
+  else if (f === 'robots.txt' && body.includes(want.toString().trim())) notes.push('robots.txt: Cloudflare adds its own lines about AI crawlers above ours')
   else bad.push(`${urlOf(f)} is not the built file (${body.length} bytes, built ${want.length})`)
 })
 
@@ -48,6 +49,12 @@ const headerOf = async (path, name) => (await get(base, path)).headers.get(name)
 const font = files.find((f) => f.startsWith('nooz/read/fonts/'))
 if (font && !/immutable/.test(await headerOf(urlOf(font), 'cache-control'))) bad.push('reader fonts lost their long cache')
 if (!/noindex/.test(await headerOf('/alloy/forge/', 'x-robots-tag'))) notes.push('/alloy/forge/ has no noindex header')
+
+// Cloudflare Web Analytics can add its script to pages by itself. The privacy page says the reader and the tools never carry it.
+const browser = { headers: { accept: 'text/html,application/xhtml+xml', 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' } }
+const counted = []
+for (const p of ['/', '/about/', '/clackpad/', '/nooz/read/', '/tools/viewer/', '/tools/cells-logo/', '/prints/slicer/', '/architecture/commission/']) if (/cloudflareinsights/.test(await (await get(base, p, browser)).text())) counted.push(p)
+notes.push(`pages of 8 asked that carry the page counter: ${counted.join(' ') || 'none'}`)
 
 const same = { headers: { referer: base + '/nooz/read/' } }
 const api = [['/api/feed?url=' + encodeURIComponent('https://hnrss.org/frontpage'), same, 200], ['/api/article?url=' + encodeURIComponent('https://example.com/'), same, 200],

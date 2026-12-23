@@ -1,6 +1,6 @@
 # Hosting asystemofcells.com on Cloudflare
 
-`asystemofcells.com` is deployed to **Cloudflare Workers static assets**, which Cloudflare's docs recommend for new sites in place of Pages. `vercel.json` stays until the move is finished.
+`asystemofcells.com` is deployed to **Cloudflare Workers static assets**, which Cloudflare's docs recommend for new sites in place of Pages. The site moved here from Vercel on 23 December 2026. Vercel no longer builds this repo (`git.deploymentEnabled` in `vercel.json`); its last build is kept as a way back.
 
 ## How the address reaches it
 
