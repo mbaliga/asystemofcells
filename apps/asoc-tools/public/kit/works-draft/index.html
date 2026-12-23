@@ -43,7 +43,7 @@ ul{list-style:none;margin:0;padding:0}
 .elev .gl{stroke:var(--ink);stroke-width:1;opacity:.45}
 .elev path{stroke-width:1;transition:fill .6s var(--ease),stroke .6s var(--ease),opacity .6s var(--ease);transition-delay:var(--d)}
 .elev .s{fill:none;stroke:#C4C2D0;stroke-dasharray:3 4}
-.elev .b{fill:var(--tile);stroke:rgb(120 103 230/.55)}
+.elev .b{fill:#ECEAF7;stroke:rgb(120 103 230/.55)}
 .elev .g{fill:var(--radium);stroke:#8DAA2A}
 .js .rise:not(.in) .elev .b{fill:transparent;stroke:var(--hair);opacity:.6}
 .in .elev .g{animation:breathe 3.2s ease-in-out 1.2s infinite;transform-box:fill-box;transform-origin:50% 100%}
@@ -94,9 +94,8 @@ ul{list-style:none;margin:0;padding:0}
 /* Apps: a tissue of cells, one per app, in its own colour */
 .tissue+.tissue{margin-top:clamp(36px,6vh,60px)}
 .tissue h3{font-size:15px;font-weight:500;letter-spacing:0;margin-bottom:12px;color:var(--mute)}
-.flow{display:flex;flex-wrap:wrap;gap:6px}
+.flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
 .flow,.plans,.cover{scrollbar-width:none}.flow::-webkit-scrollbar,.plans::-webkit-scrollbar,.cover::-webkit-scrollbar{display:none}
-.flow li{flex:0 1 220px}
 .app{position:relative;display:grid;align-content:start;gap:4px;width:100%;aspect-ratio:22/15;padding:22px 24px 18px;text-decoration:none;isolation:isolate}
 .app svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
 .app svg path{fill:color-mix(in srgb,var(--a) 11%,#fff);stroke:color-mix(in srgb,var(--a) 55%,#fff);stroke-width:1;transition:fill .3s var(--ease)}
@@ -107,7 +106,7 @@ ul{list-style:none;margin:0;padding:0}
 .apps-more{margin-top:28px}
 
 /* Product Design: big pictures in one row that scrolls sideways, like a coverflow */
-.cover{display:flex;gap:clamp(14px,2.4vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 5% 24px;margin:0 -5%}
+.cover{display:flex;gap:clamp(14px,2.4vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(5vw,calc(50vw - 620px)) 24px;margin:0 calc(50% - 50vw)}
 .case{flex:0 0 min(78vw,420px);scroll-snap-align:center}
 .pic svg{display:block;width:100%;height:auto}
 .pic svg path{fill:var(--tile);stroke:var(--hair);stroke-width:1}
@@ -124,15 +123,16 @@ ul{list-style:none;margin:0;padding:0}
 
 /* phone: each tissue of apps becomes a sideways row too */
 @media (max-width:620px){
-  .flow{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -5%;padding:4px 5% 10px}
+  .flow{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -5%;padding:4px 5% 10px}
   .flow li{flex:0 0 72vw;scroll-snap-align:center}
+  .app{aspect-ratio:auto;min-height:150px}
   .plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -5%;padding:0 5% 8px}
   .plans li{flex:0 0 78vw;scroll-snap-align:center}
 }
 
 /* the end: the finished building */
 .end{display:grid;justify-items:center;text-align:center;gap:22px;padding:clamp(70px,14vh,160px) 5% clamp(70px,12vh,130px);border-top:1px solid var(--hair)}
-.end .elev{width:min(760px,100%)}
+.end .elev{width:min(620px,100%)}
 .end h2{font-size:clamp(2.6rem,8vw,5.6rem);max-width:14ch}
 .end p{color:var(--mute);max-width:40ch}
 .end .go{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 0}
