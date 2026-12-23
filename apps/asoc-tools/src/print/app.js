@@ -1,9 +1,10 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Print: models on a plate, the settings that matter, and the sliced layers. The engine is behind engine.js.
 import { Stage, getGL } from './stage.js'
-import { grams } from './gcode.js'
-import { rail, scrub, flat } from './parts.js'
+import { rail, scrub, flat, portrait } from './parts.js'
 import * as G from './glyphs.js'
-import { slice, PROOF, SOURCE } from './engine.js'
+import { slice, stop as stopSlicing, kitFor, fileFor, setBase, PROOF, SOURCE } from './engine.js'
+import { SURFACES, surfaceOf, starting, nearest } from './presets.js'
 import { parseModel, ParseError } from '../../../asoc-com/src/scripts/prints/parse.js'
 import { cellVase } from './sample.js'
 import { bbox, rotateZ, scaled, layFlat } from '../../../asoc-com/src/scripts/prints/place.js'
@@ -14,26 +15,34 @@ const store = { get(k) { try { return JSON.parse(localStorage.getItem('asoc-prin
 const el = (tag, props = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(props)) k === 'html' ? n.innerHTML = v : k in n ? n[k] = v : n.setAttribute(k, v); n.append(...kids); return n }
 
 // ---- what can be chosen ----
-const MATERIALS = [
-  { id: 'PLA', nozzle: 220, bed: 60, density: 1.24, say: 'Easy to print. Softens near 60 °C.' },
-  { id: 'PETG', nozzle: 245, bed: 75, density: 1.27, say: 'Tougher than PLA, and fine outdoors.' },
-  { id: 'TPU', nozzle: 225, bed: 45, density: 1.21, say: 'Bends like rubber. Prints slowly.' },
-  { id: 'ABS', nozzle: 255, bed: 95, density: 1.04, say: 'Takes heat. Wants a closed printer and fresh air in the room.' },
-  { id: 'ASA', nozzle: 255, bed: 95, density: 1.07, say: 'Like ABS, and holds up in the sun.' },
-]
+const ABOUT = {
+  PLA: 'Easy to print. Softens near 60 °C.', PETG: 'Tougher than PLA, and fine outdoors.', TPU: 'Bends like rubber. Prints slowly.',
+  ABS: 'Takes heat. Wants a closed printer and fresh air in the room.', ASA: 'Like ABS, and holds up in the sun.', PC: 'Very strong and takes heat. Hard to print.',
+  PA: 'Nylon: tough and slippery. Must be dried first.', PVA: 'Dissolves in water. For supports.',
+}
+const COMMON = ['PLA', 'PETG', 'TPU', 'ABS', 'ASA']
 const COLOURS = [['Bone', '#eceef0'], ['Graphite', '#4a5058'], ['Moss', '#7d9b6a'], ['Clay', '#c4775a'], ['Marigold', '#e3a93c'], ['Sky', '#7ba7cf'], ['Violet', '#8e7bff'], ['Rose', '#d58aa0']]
-const PATTERNS = [['gyroid', 'Gyroid', 'Even strength in every direction.'], ['grid', 'Grid', 'Quick and simple.'], ['honeycomb', 'Honeycomb', 'Strong for its weight, slower.'], ['triangles', 'Triangles', 'Stiff when pushed from the side.'], ['lines', 'Lines', 'Fastest, for things that carry no load.']]
-const S = { printer: 'Bambu Lab A1 mini', nozzle: 0.4, material: 'PLA', colour: '#eceef0', temp: 220, bed: 60, layer: 0.2, walls: 2, infill: 15, pattern: 'gyroid', supports: 'auto', angle: 30, brim: 0, dark: null, coded: false, ...store.get('settings') }
-const keep = () => store.set('settings', S)
+const PATTERNS = [['crosshatch', 'Crosshatch', 'Strong all round, and quiet to print.'], ['gyroid', 'Gyroid', 'Even strength in every direction.'], ['grid', 'Grid', 'Quick and simple.'], ['cubic', 'Cubic', 'Strong all round, and light.'], ['honeycomb', 'Honeycomb', 'Strong for its weight, slower.'], ['triangles', 'Triangles', 'Stiff when pushed from the side.'], ['line', 'Lines', 'Fastest, for things that carry no load.'], ['lightning', 'Lightning', 'Only holds up the top. Uses the least.']]
+const pattern = (id) => PATTERNS.find((p) => p[0] === id) || [id, id.replace(/^./, (c) => c.toUpperCase()).replace(/-/g, ' '), 'What OrcaSlicer picks for this printer.']
+// S is what the person chose; `own` holds only the settings they changed, and everything else follows OrcaSlicer's presets.
+const S = { printer: 'Bambu Lab A1 mini', nozzle: '0.4', quality: null, filament: null, surface: null, colour: '#eceef0', dark: null, coded: false, ...store.get('settings2') }
+S.own = { ...S.own }
+let kit = null, preset = { layer: 0.2, walls: 2, infill: 15, pattern: 'crosshatch', supports: 'none', angle: 30, brim: 'auto', temp: 220, bed: 65, density: 1.24 }
+const V = (k) => S.own[k] ?? preset[k]
+const quality = () => kit.qualities.find((q) => q.name === S.quality) || kit.defaults.quality
+const filament = () => kit.filaments.find((f) => f.name === S.filament) || kit.defaults.filament
+const surface = () => (SURFACES[S.surface] ? S.surface : surfaceOf(kit, printer().surface))
+const resume = () => { if (kit) preset = starting(kit, quality(), filament(), surface()) }
+const keep = () => store.set('settings2', S)
 
 // ---- printers ----
 let PRINTERS = []
 const MAKER = { BBL: 'Bambu Lab', Custom: 'Any other printer', Ratrig: 'RatRig', Qidi: 'QIDI', 'Wanhao France': 'Wanhao' }
-function readPrinter([maker, name, bed, height, nozzles, kind]) {
+function readPrinter([maker, name, bed, height, presets, kind, surface, modelId]) {
   const round = bed[0] === 'o'
   const outline = round ? Array.from({ length: 64 }, (_, i) => [bed[1] + bed[3] * Math.cos(i / 32 * Math.PI), bed[2] + bed[3] * Math.sin(i / 32 * Math.PI)]) : Array.isArray(bed[0]) ? bed : [[bed[0], bed[1]], [bed[2], bed[1]], [bed[2], bed[3]], [bed[0], bed[3]]]
   const xs = outline.map((p) => p[0]), ys = outline.map((p) => p[1])
-  return { maker: MAKER[maker] || maker, name, bed: outline, round, height, nozzles, size: [Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)], kind: name === 'Bambu Lab A1 mini' ? 'cantilever' : { c: 'corexy', d: 'delta', i: 'i3', u: 'plain' }[kind] }
+  return { id: maker, maker: MAKER[maker] || maker, name, bed: outline, round, height, presets, nozzles: Object.keys(presets), surface, modelId, size: [Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)], kind: name === 'Bambu Lab A1 mini' ? 'cantilever' : { c: 'corexy', d: 'delta', i: 'i3', u: 'plain' }[kind] }
 }
 const printer = () => PRINTERS.find((p) => p.name === S.printer) || PRINTERS[0]
 const dims = (p) => p.round ? `${Math.round(p.size[0])} mm round, ${Math.round(p.height)} high` : `${Math.round(p.size[0])} × ${Math.round(p.size[1])} × ${Math.round(p.height)} mm`
@@ -127,13 +136,13 @@ function goPlate(i) { if (i === at) return; at = i; selected = plate().models[0]
 
 // ---- the settings strip ----
 const STRIP = [
-  { id: 'printer', glyph: () => G.volume(printer()), value: () => printer().name.replace('Bambu Lab ', ''), label: 'Printer' },
-  { id: 'material', glyph: () => G.spool(S.colour), value: () => S.material, label: () => `${S.temp} °C` },
-  { id: 'layer', glyph: () => G.layers(S.layer), value: () => `${S.layer} mm`, label: 'Layer' },
-  { id: 'walls', glyph: () => G.walls(S.walls), value: () => String(S.walls), label: 'Walls' },
-  { id: 'infill', glyph: () => G.infill(S.pattern, S.infill), value: () => `${S.infill}%`, label: () => PATTERNS.find((p) => p[0] === S.pattern)[1] },
-  { id: 'supports', glyph: () => G.supports(S.supports), value: () => ({ none: 'None', auto: 'Where needed', tree: 'Tree' })[S.supports], label: 'Supports' },
-  { id: 'brim', glyph: () => G.brim(S.brim), value: () => S.brim ? `${S.brim} mm` : 'None', label: 'Brim' },
+  { id: 'printer', glyph: () => G.volume(printer()), value: () => printer().name.replace('Bambu Lab ', ''), label: () => `${S.nozzle} mm nozzle` },
+  { id: 'material', glyph: () => G.spool(S.colour), value: () => (kit ? filament().type : 'PLA'), label: () => `${V('temp')} °C` },
+  { id: 'layer', glyph: () => G.layers(V('layer')), value: () => `${V('layer')} mm`, label: 'Layer' },
+  { id: 'walls', glyph: () => G.walls(V('walls')), value: () => String(V('walls')), label: 'Walls' },
+  { id: 'infill', glyph: () => G.infill(V('pattern'), V('infill')), value: () => `${V('infill')}%`, label: () => pattern(V('pattern'))[1] },
+  { id: 'supports', glyph: () => G.supports(V('supports')), value: () => ({ none: 'None', auto: 'Where needed', tree: 'Tree' })[V('supports')], label: 'Supports' },
+  { id: 'brim', glyph: () => G.brim(V('brim') === 'auto' ? 3 : V('brim')), value: () => (V('brim') === 'auto' ? 'Where needed' : V('brim') ? `${V('brim')} mm` : 'None'), label: 'Brim' },
 ]
 const call = (v) => typeof v === 'function' ? v() : v
 function drawStrip() {
@@ -142,26 +151,43 @@ function drawStrip() {
   STRIP.forEach((s, i) => { const b = n.children[i], h = `${s.glyph()}<b></b><span></span>`; b.innerHTML = h; b.querySelector('b').textContent = s.value(); b.querySelector('span').textContent = call(s.label); b.setAttribute('aria-label', `${call(s.label)}: ${s.value()}`); b.setAttribute('aria-expanded', String(open === s.id)) })
 }
 const change = (k, v) => {
-  S[k] = v
-  if (k === 'material') { const m = MATERIALS.find((q) => q.id === v); S.temp = m.nozzle; S.bed = m.bed; for (const q of ['temp', 'bed']) if ($('prn-' + q)) $('prn-' + q).value = S[q] }
-  keep(); stale(); drawStrip(); const h = $('prTray').querySelector('[data-say]'); if (h && TRAY[open]?.say) h.textContent = TRAY[open].say() }
+  if (k === 'layer' && kit) { const q = nearest(kit.qualities, v), same = quality().layer === v; if (!same) S.quality = q.name; resume(); if (quality().layer === v) delete S.own.layer; else S.own.layer = v } else if (v === preset[k]) delete S.own[k]; else S.own[k] = v
+  keep(); after()
+}
+const after = () => { stale(); drawStrip(); const h = $('prTray').querySelector('[data-say]'); if (h && TRAY[open]?.say) h.textContent = TRAY[open].say(); for (const i of $('prTray').querySelectorAll('[data-of]')) if (i !== document.activeElement) i.value = V(i.dataset.of) }
+/** A new quality, filament or surface: its own temperatures and layer take over from what was typed. */
+const choose = (what, name, clear) => { S[what] = name; for (const k of clear) delete S.own[k]; resume(); keep(); after() }
 // Numbers and sliders are the site's shared cell fields (/kit/cells-field.js): press and drag sideways, or click and type.
-const num = (label, key, min, max, step, unit) => el('label', {}, el('span', { className: 'cf-l', textContent: label }), el('input', { type: 'number', min, max, step, value: S[key], 'data-scrub': '', id: 'prn-' + key, oninput: (e) => { const v = +e.target.value; if (e.target.value !== '' && v >= min && v <= max) change(key, v) }, onchange: (e) => { e.target.value = S[key] } }), unit)
-const cells = (label, key, opts) => { const g = el('div', { className: 'cseg', 'aria-label': label, role: 'group' }); for (const [v, t] of opts) g.append(el('button', { type: 'button', textContent: t, className: S[key] === v ? 'active' : '', onclick: (e) => { for (const b of g.children) b.className = ''; e.currentTarget.className = 'active'; change(key, v) } })); return g }
-const slide = (key, { min, max, step, unit, label, count }) => { const i = el('input', { type: 'range', min, max, step, 'data-cells': count ? 'count' : '', 'data-unit': unit, id: 'prs-' + key }); i.value = S[key]; i.oninput = () => change(key, +i.value); return el('label', { className: 'cf' }, el('span', { className: 'cf-l', textContent: label }), i) }
+const num = (label, key, min, max, step, unit) => el('label', {}, el('span', { className: 'cf-l', textContent: label }), el('input', { type: 'number', min, max, step, value: V(key), 'data-scrub': '', 'data-of': key, id: 'prn-' + key, oninput: (e) => { const v = +e.target.value; if (e.target.value !== '' && v >= min && v <= max) change(key, v) }, onchange: (e) => { e.target.value = V(key) } }), unit)
+const cells = (label, key, opts) => { const g = el('div', { className: 'cseg', 'aria-label': label, role: 'group' }); for (const [v, t] of opts) g.append(el('button', { type: 'button', textContent: t, className: V(key) === v ? 'active' : '', onclick: (e) => { for (const b of g.children) b.className = ''; e.currentTarget.className = 'active'; change(key, v) } })); return g }
+const slide = (key, { min, max, step, unit, label, count }) => { const i = el('input', { type: 'range', min, max, step, 'data-cells': count ? 'count' : '', 'data-unit': unit, 'data-of': key, id: 'prs-' + key }); i.value = V(key); i.oninput = () => change(key, +i.value); return el('label', { className: 'cf' }, el('span', { className: 'cf-l', textContent: label }), i) }
+const select = (label, groups, value, on) => { const n = el('select', { onchange: (e) => on(e.target.value) }); for (const [name, opts] of groups) { const o = opts.map(([v, t]) => el('option', { value: v, textContent: t, selected: v === value })); n.append(...(name ? [el('optgroup', { label: name }, ...o)] : o)) } return el('label', {}, el('span', { className: 'cf-l', textContent: label }), n) }
+const redraw = () => tray(open)
+const ranked = (l) => { const own = printer().maker.split(' ')[0], k = (f) => (f.label.startsWith(own) ? 0 : f.label.startsWith('Generic') ? 1 : 2); return [...l].sort((a, b) => k(a) - k(b) || a.label.localeCompare(b.label)) }
+/** The filament to start from for a type: the printer maker's basic one, then a generic one, then any. */
+const firstOf = (type) => { const l = kit.filaments.filter((f) => f.type === type), own = printer().maker.split(' ')[0]; return l.find((f) => f.name === kit.defaults.filament.name) || l.find((f) => f.label.startsWith(own) && / Basic$/.test(f.label)) || l.find((f) => f.label === `Generic ${type}`) || l.find((f) => f.label.startsWith(own)) || l.find((f) => f.label.startsWith('Generic')) || l[0] }
+const types = () => { const t = [...new Set(kit.filaments.map((f) => f.type))]; return [...COMMON.filter((c) => t.includes(c)), ...t.filter((c) => !COMMON.includes(c)).sort()] }
+const surfaces = () => Object.entries(SURFACES).filter(([, k]) => +[].concat(filament().values[k])[0] > 0).map(([n]) => n)
+const layerRange = () => { const m = (k, d) => { const v = +[].concat(kit.machine[k] ?? 0)[0]; return v > 0 ? v : d }, z = +S.nozzle || 0.4; return [+m('min_layer_height', z * 0.2).toFixed(2), +m('max_layer_height', z * 0.75).toFixed(2)] }
 const TRAY = {
-  material: { title: 'Material', say: () => MATERIALS.find((m) => m.id === S.material).say, body: () => [
-    cells('Material', 'material', MATERIALS.map((m) => [m.id, m.id])),
-    el('div', { className: 'pr-dots', role: 'group', 'aria-label': 'Colour' }, ...COLOURS.map(([n, c]) => el('button', { type: 'button', title: n, 'aria-label': n, 'aria-pressed': String(c === S.colour), html: `<i style="--c:${c}"></i>`, onclick: (e) => { for (const b of e.currentTarget.parentElement.children) b.setAttribute('aria-pressed', 'false'); e.currentTarget.setAttribute('aria-pressed', 'true'); S.colour = c; keep(); colour(); drawStrip() } }))),
-    el('div', { className: 'fields' }, num('Nozzle', 'temp', 150, 320, 5, '°C'), num('Plate', 'bed', 0, 120, 5, '°C'))] },
-  layer: { title: 'Layer height', say: () => S.layer <= 0.12 ? 'Fine detail, and the longest print.' : S.layer <= 0.2 ? 'A good balance for most things.' : 'Quick, with layers you can see.', body: () => [slide('layer', { min: +(S.nozzle * 0.2).toFixed(2), max: +(S.nozzle * 0.7).toFixed(2), step: 0.02, unit: 'mm', label: 'Layer height' })] },
-  walls: { title: 'Walls', say: () => `${S.walls} ${S.walls === 1 ? 'line' : 'lines'} around every layer, about ${(S.walls * S.nozzle * 1.08).toFixed(1)} mm thick.`, body: () => [slide('walls', { min: 1, max: 10, step: 1, unit: '', label: 'Lines around each layer', count: true })] },
-  infill: { title: 'Infill', say: () => PATTERNS.find((p) => p[0] === S.pattern)[2], body: () => [cells('Pattern', 'pattern', PATTERNS.map((p) => [p[0], p[1]])), slide('infill', { min: 0, max: 100, step: 1, unit: '%', label: 'How full the inside is' })] },
-  supports: { title: 'Supports', say: () => ({ none: 'Nothing holds up the overhangs.', auto: `Under anything flatter than ${S.angle}°.`, tree: 'Branches that touch the part less.' })[S.supports], body: () => [cells('Supports', 'supports', [['none', 'None'], ['auto', 'Where needed'], ['tree', 'Tree']]), el('div', { className: 'fields' }, num('Hold up below', 'angle', 5, 80, 1, '°'))] },
-  brim: { title: 'Brim', say: () => S.brim ? 'A thin skirt joined to the part, to keep corners down.' : 'No brim.', body: () => [slide('brim', { min: 0, max: 15, step: 1, unit: 'mm', label: 'Width', count: true })] },
+  material: { title: 'Material', say: () => ABOUT[filament().type.replace(/-.*/, '')] || filament().label, body: () => {
+    const all = types(), f = filament(), few = all.filter((t) => COMMON.includes(t) || t === f.type), g = el('div', { className: 'cseg', 'aria-label': 'Material', role: 'group' }), to = (t) => { choose('filament', firstOf(t).name, ['temp', 'bed']); redraw() }
+    for (const t of few) g.append(el('button', { type: 'button', textContent: t, className: t === f.type ? 'active' : '', onclick: () => to(t) }))
+    const rows = [select('Filament', [['', ranked(kit.filaments.filter((q) => q.type === f.type)).map((q) => [q.name, q.label])]], f.name, (v) => { choose('filament', v, ['temp', 'bed']); redraw() })]
+    if (all.length > few.length) rows.push(select('Other kinds', [['', [['', 'Choose'], ...all.filter((t) => !few.includes(t)).map((t) => [t, t])]]], '', (v) => v && to(v)))
+    if (kit.machine.support_multi_bed_types === '1' || printer().id === 'BBL') rows.push(select('Plate', [['', surfaces().map((n) => [n, n])]], surface(), (v) => { choose('surface', v, ['bed']); redraw() }))
+    return [g, el('div', { className: 'pr-dots', role: 'group', 'aria-label': 'Colour' }, ...COLOURS.map(([n, c]) => el('button', { type: 'button', title: n, 'aria-label': n, 'aria-pressed': String(c === S.colour), html: `<i style="--c:${c}"></i>`, onclick: (e) => { for (const b of e.currentTarget.parentElement.children) b.setAttribute('aria-pressed', 'false'); e.currentTarget.setAttribute('aria-pressed', 'true'); S.colour = c; keep(); colour(); drawStrip() } }))),
+      el('div', { className: 'fields' }, ...rows), el('div', { className: 'fields' }, num('Nozzle', 'temp', 150, 350, 5, '°C'), num('Plate heat', 'bed', 0, 120, 5, '°C'))]
+  } },
+  layer: { title: 'Layer height', say: () => { const k = V('layer') / (+S.nozzle || 0.4); return k <= 0.31 ? 'Fine detail, and the longest print.' : k <= 0.52 ? 'A good balance for most things.' : 'Quick, with layers you can see.' }, body: () => { const [min, max] = layerRange(); return [slide('layer', { min, max, step: 0.01, unit: 'mm', label: 'Layer height' }), el('div', { className: 'fields' }, select('Preset', [['', kit.qualities.map((q) => [q.name, q.label])]], quality().name, (v) => { choose('quality', v, ['layer', 'walls', 'infill', 'pattern', 'supports', 'angle', 'brim']); redraw() }))] } },
+  walls: { title: 'Walls', say: () => `${V('walls')} ${V('walls') === 1 ? 'line' : 'lines'} around every layer, about ${(V('walls') * S.nozzle * 1.08).toFixed(1)} mm thick.`, body: () => [slide('walls', { min: 1, max: 10, step: 1, unit: '', label: 'Lines around each layer', count: true })] },
+  infill: { title: 'Infill', say: () => pattern(V('pattern'))[2], body: () => [cells('Pattern', 'pattern', [...(PATTERNS.some((p) => p[0] === V('pattern')) ? [] : [pattern(V('pattern'))]), ...PATTERNS].map((p) => [p[0], p[1]])), slide('infill', { min: 0, max: 100, step: 1, unit: '%', label: 'How full the inside is' })] },
+  supports: { title: 'Supports', say: () => ({ none: 'Nothing holds up the overhangs.', auto: `Under anything flatter than ${V('angle')}°.`, tree: 'Branches that touch the part less.' })[V('supports')], body: () => [cells('Supports', 'supports', [['none', 'None'], ['auto', 'Where needed'], ['tree', 'Tree']]), el('div', { className: 'fields' }, num('Hold up below', 'angle', 5, 80, 1, '°'))] },
+  brim: { title: 'Brim', say: () => (V('brim') === 'auto' ? 'A thin skirt, only where a corner may lift.' : V('brim') ? 'A thin skirt joined to the part, to keep corners down.' : 'No brim.'), body: () => [cells('Brim', 'brim', [['auto', 'Where needed'], [0, 'None'], [3, '3 mm'], [5, '5 mm'], [8, '8 mm']])] },
 }
 function tray(id) {
   if (id === 'printer') { pick(); return }
+  if (id && !kit) return
   open = id; const n = $('prTray'), t = TRAY[id]; n.hidden = !t; n.replaceChildren()
   if (t) n.append(el('h2', { textContent: t.title }), el('p', { className: 'say', 'data-say': '', textContent: t.say() }), ...t.body())
   drawStrip()
@@ -169,21 +195,27 @@ function tray(id) {
 function colour() { if (stage) { stage.colour = S.colour; stage.dirty = true } paint() }
 
 // ---- the printer list ----
+function nozzles() { const n = $('prNozzles'), g = el('div', { className: 'cseg', role: 'group', 'aria-label': 'Nozzle' }); for (const z of printer().nozzles) g.append(el('button', { type: 'button', textContent: `${z} mm`, className: z === S.nozzle ? 'active' : '', onclick: () => { S.nozzle = z; Object.assign(S, { quality: null, filament: null }); for (const k of ['layer', 'temp', 'bed']) delete S.own[k]; keep(); usePrinter(); nozzles() } })); n.replaceChildren(el('span', { textContent: `${printer().name}, nozzle` }), g) }
 function pick() {
-  const d = $('prPick'); $('prSearch').value = ''; list(); d.showModal(); if (matchMedia('(pointer:fine)').matches) $('prSearch').focus()
+  const d = $('prPick'); $('prSearch').value = ''; nozzles(); list(); d.showModal(); if (matchMedia('(pointer:fine)').matches) $('prSearch').focus()
 }
 function list() {
   const q = $('prSearch').value.toLowerCase().split(/\s+/).filter(Boolean), hit = PRINTERS.filter((p) => q.every((w) => (p.maker + ' ' + p.name).toLowerCase().includes(w)))
   const by = new Map(); for (const p of hit) { if (!by.has(p.maker)) by.set(p.maker, []); by.get(p.maker).push(p) }
   $('prPickN').textContent = q.length ? `${hit.length} ${hit.length === 1 ? 'printer' : 'printers'}` : `${PRINTERS.length} printers from ${by.size} makers, drawn to one scale`
-  const card = (p) => el('li', {}, el('button', { type: 'button', ...(p.name === S.printer ? { 'aria-current': 'true' } : {}), html: `${G.volume(p, { w: 148, h: 112, fit: 108, mm: Math.min(0.145, 104 / ((p.size[0] + p.size[1]) * 0.42 + Math.min(p.height, 700)), 140 / ((p.size[0] + p.size[1]) * 0.866)) })}<b></b><span></span>`, onclick: () => { S.printer = p.name; if (!p.nozzles.includes(S.nozzle)) S.nozzle = p.nozzles.includes(0.4) ? 0.4 : p.nozzles[0]; keep(); usePrinter(); $('prPick').close() } }))
+  const card = (p) => el('li', {}, el('button', { type: 'button', ...(p.name === S.printer ? { 'aria-current': 'true' } : {}), html: `${G.volume(p, { w: 148, h: 112, fit: 108, mm: Math.min(0.145, 104 / ((p.size[0] + p.size[1]) * 0.42 + Math.min(p.height, 700)), 140 / ((p.size[0] + p.size[1]) * 0.866)) })}<b></b><span></span>`, onclick: () => { S.printer = p.name; if (!p.nozzles.includes(S.nozzle)) S.nozzle = p.nozzles.includes('0.4') ? '0.4' : p.nozzles[0]; Object.assign(S, { quality: null, filament: null, surface: null }); for (const k of ['layer', 'temp', 'bed']) delete S.own[k]; keep(); usePrinter(); $('prPick').close() } }))
   const frag = document.createDocumentFragment()
   const section = (name, ps) => { const ul = el('ul'); for (const p of ps) { const li = card(p); li.querySelector('b').textContent = p.name; li.querySelector('span').textContent = dims(p); ul.append(li) } frag.append(el('h3', { textContent: name }), ul) }
   if (!q.length) { const used = PRINTERS.find((p) => p.name === S.printer); if (used) section('Yours', [used]) }
   for (const [name, ps] of [...by].sort((a, b) => (b[0] === 'Bambu Lab') - (a[0] === 'Bambu Lab') || (a[0] === 'Any other printer') - (b[0] === 'Any other printer') || a[0].localeCompare(b[0]))) section(name, ps)
   $('prPickList').replaceChildren(frag)
 }
-function usePrinter() { const p = printer(); if (stage) { stage.setPrinter({ bed: p.bed, height: p.height, kind: p.kind }); } for (const pl of plates) for (const m of pl.models) { if (pl === plate() && pl.models.length === 1) [m.x, m.y] = freeSpot({ ...m, box: m.box }) } for (const m of plate().models) place(m); size(); refresh() }
+function usePrinter() { const p = printer(); if (stage) { stage.setPrinter({ bed: p.bed, height: p.height, kind: p.kind }); } for (const pl of plates) for (const m of pl.models) { if (pl === plate() && pl.models.length === 1) [m.x, m.y] = freeSpot({ ...m, box: m.box }) } for (const m of plate().models) place(m); size(); refresh(); loadKit() }
+let kitWait = null
+function loadKit() { // the printer's own settings arrive a moment after it is chosen
+  const p = printer(), z = S.nozzle; kit = null; tray(null)
+  kitWait = kitFor(p, z).then((k) => { if (p !== printer() || z !== S.nozzle) return kitWait; kit = k; resume(); refresh(); return k }, () => { if (p === printer()) say('The settings for this printer did not load. Check your connection, then choose it again.'); return null })
+}
 
 // ---- slicing and the layers ----
 const railC = rail($('prRailC'), (i) => { plate().layer = i; plate().order = Infinity; moves.set(1, true); layerOut(); sync() })
@@ -191,16 +223,18 @@ let moves = null, playing = 0
 function layerOut() { const p = plate(), l = p.path.layers[p.layer]; $('prLayerOut').innerHTML = `<b>${p.layer + 1}</b>of ${p.path.layers.length}<br>${l.z.toFixed(2)} mm` }
 const reader = new Worker(new URL('./path.worker.js', import.meta.url), { type: 'module' })
 const read = (gcode, opts = {}) => new Promise((ok, no) => { const id = Math.random(); const on = (e) => { if (e.data.id !== id) return; reader.removeEventListener('message', on); e.data.error ? no(new Error(e.data.error)) : ok(e.data.path) }; reader.addEventListener('message', on); reader.postMessage({ id, gcode, ...opts }) })
+let busy = false
 async function go() {
-  const b = $('prGo'); if (b.dataset.busy) return
+  const b = $('prGo'); if (busy) return
   if (view === 'layers') { save(); return }
-  tray(null); b.dataset.busy = '1'; b.disabled = true
+  tray(null); busy = true; b.disabled = true; $('prBack').hidden = false; $('prBack').textContent = 'Stop'; root.classList.add('is-busy')
   const label = b.querySelector('span'), bar = b.querySelector('i'), p = plate()
   try {
-    const out = await slice({ printer: printer(), settings: { ...S }, models: p.models.map((m) => ({ name: m.name, pos: m.pos, x: m.x, y: m.y })), sample: !!p.sample }, (k, text) => { bar.style.setProperty('--p', k); label.textContent = text || 'Slicing' })
-    p.path = await read(out.gcode); p.gcode = out.gcode; p.report = out.report || {}; p.layer = p.path.layers.length - 1; p.order = Infinity
-    if (stage) stage.setPath(p.path); railC.load(p.path); setView('layers')
-  } catch (e) { say(e.message) } finally { delete b.dataset.busy; bar.style.setProperty('--p', 0); b.disabled = false; refresh.call(null) ; }
+    label.textContent = 'Slicing'; if (!(await kitWait)) throw new Error('The settings for this printer did not load. Check your connection, then choose it again.')
+    const out = await slice({ kit, quality: quality(), filament: filament(), surface: surface(), own: { ...S.own }, colour: S.colour, models: p.models.map((m) => ({ name: m.name, pos: m.pos, x: m.x, y: m.y })) }, (k, text) => { bar.style.setProperty('--p', k); label.textContent = `${text} ${Math.round(k * 100)}%` })
+    label.textContent = 'Reading layers'; p.path = await read(out.gcode); p.gcode = out.gcode; p.report = out.report; p.used = { kit, filament: filament(), printer: printer(), picture: portrait(p.models, S.colour) }; p.layer = p.path.layers.length - 1; p.order = Infinity
+    if (p === plate()) { if (stage) stage.setPath(p.path); railC.load(p.path); setView('layers') }
+  } catch (e) { if (e.message !== 'stopped') say(e.message) } finally { busy = false; root.classList.remove('is-busy'); $('prBack').textContent = 'Edit'; if (view === 'place') $('prBack').hidden = true; bar.style.setProperty('--p', 0); b.disabled = false; refresh() }
 }
 function setView(v) {
   view = v; root.dataset.view = v; stop(); const L = v === 'layers', p = plate()
@@ -209,19 +243,23 @@ function setView(v) {
   refresh(); sync()
 }
 function readout() {
-  const p = plate(), r = p.report, d = MATERIALS.find((m) => m.id === S.material).density, g = r.grams ?? grams(p.path.used.cm3, d), t = r.seconds ?? p.path.time
+  const p = plate(), r = p.report, g = r.grams, t = r.seconds ?? p.path.time
   const row = (v, l) => el('div', {}, el('dt', { textContent: l }), el('dd', { textContent: v })), c = el('canvas')
   const play = el('button', { type: 'button', textContent: 'Play', id: 'prPlay', onclick: () => playing ? stop() : start() })
   const tint = el('button', { type: 'button', textContent: S.coded ? 'Greys' : 'Colour by type', onclick: () => { S.coded = !S.coded; keep(); if (stage) { stage.coded = S.coded; stage.dirty = true } tint.textContent = S.coded ? 'Greys' : 'Colour by type'; paint() } })
-  $('prRead').replaceChildren(el('dl', {}, ...(t ? [row(mins(t), 'to print')] : []), row(`${g.toFixed(g < 100 ? 1 : 0)} g`, S.material), row(`${(p.path.used.mm / 1000).toFixed(2)} m`, 'filament')), el('div', { className: 'pr-play' }, play, c, ...(stage ? [tint] : [])), el('p', { className: 'pr-warn', innerHTML: r.warn || PROOF(printer()) }))
+  $('prRead').replaceChildren(el('dl', {}, ...(t ? [row(mins(t), 'to print')] : []), row(`${g.toFixed(g < 100 ? 1 : 0)} g`, p.used.filament.type), row(`${(p.path.used.mm / 1000).toFixed(2)} m`, 'filament')), el('div', { className: 'pr-play' }, play, c, ...(stage ? [tint] : [])), ...r.notes.slice(0, 3).map((t) => el('p', { className: 'pr-warn', textContent: t })), el('p', { className: 'pr-warn', innerHTML: PROOF }))
   moves = scrub(c, (k) => { const l = p.path.layers[p.layer]; p.order = k >= 1 ? Infinity : k * l.moves; sync() })
 }
 function start() { const p = plate(); if (p.layer === p.path.layers.length - 1 && p.order === Infinity) { p.layer = 0; railC.set(0, true); layerOut() } let k = p.order === Infinity ? 0 : moves.value, last = performance.now(); $('prPlay').textContent = 'Pause'; const step = (t) => { const dt = Math.min(60, t - last); last = t; k += dt / 900; if (k >= 1) { k = 0; if (p.layer >= p.path.layers.length - 1) { stop(); return } p.layer++; railC.set(p.layer, true); layerOut() } moves.set(k, true); p.order = k * p.path.layers[p.layer].moves; sync(); playing = requestAnimationFrame(step) }; playing = requestAnimationFrame(step) }
 function stop() { cancelAnimationFrame(playing); playing = 0; const b = $('prPlay'); if (b) b.textContent = 'Play' }
+const png = async (u) => (u ? new Uint8Array(await (await fetch(u)).arrayBuffer()) : null)
 async function save() {
-  const p = plate(), f = p.report.file || { name: `${(p.models[0]?.name || 'print').replace(/[^\w-]+/g, '_')}.gcode`, data: p.gcode, type: 'text/plain' }
-  if (window.PRINT_PREVIEW) { say(window.PRINT_PREVIEW.download); return }
-  const a = el('a', { href: URL.createObjectURL(new Blob([f.data], { type: f.type })), download: f.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+  const p = plate(), b = $('prGo'); b.disabled = true
+  try {
+    const f = await fileFor({ ...p.used, names: p.models.map((m) => m.name), gcode: p.gcode, report: p.report, picture: await png(p.used.picture).catch(() => null) }), blob = new Blob([f.data], { type: f.type })
+    if (window.PRINT_SAVE) { await window.PRINT_SAVE(blob, f.name); return }
+    const a = el('a', { href: URL.createObjectURL(blob), download: f.name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000)
+  } catch { say('The file could not be saved. Slice again, then download.') } finally { b.disabled = false }
 }
 
 // ---- hands on the stage ----
@@ -265,7 +303,7 @@ $('prCopy').onclick = () => { if (!selected) return; const s = selected; add(s.n
 const freeSpotFor = (m) => { const l = plate().models, i = l.indexOf(m); l.splice(i, 1); const s = freeSpot(m); l.splice(i, 0, m); return s }
 $('prRemove').onclick = () => selected && drop(selected)
 $('prScale').addEventListener('input', (e) => { const v = +e.target.value; if (selected && v >= 5 && v <= 1000) { selected.scale = v; shape(selected, scaled(selected.base, v / 100)); place(selected); facts(); $('prGo').disabled = plate().models.some((m) => !m.inside) } })
-$('prGo').onclick = go; $('prBack').onclick = () => setView('place')
+$('prGo').onclick = go; $('prBack').onclick = () => { if (busy) { stopSlicing(); return } setView('place') }
 $('prHome').onclick = () => { if (stage) { stage.frame(reduce); paint() } }
 $('prInfo').onclick = (e) => { const a = $('prAbout'); a.hidden = !a.hidden; e.currentTarget.setAttribute('aria-expanded', String(!a.hidden)) }
 document.addEventListener('pointerdown', (e) => { if (!$('prAbout').hidden && !e.target.closest('#prAbout,#prInfo')) { $('prAbout').hidden = true; $('prInfo').setAttribute('aria-expanded', 'false') } })
@@ -278,9 +316,10 @@ for (const ev of ['dragleave', 'drop']) root.addEventListener(ev, (e) => { e.pre
 root.addEventListener('drop', (e) => openFiles([...e.dataTransfer.files]))
 
 /** printers: rows from printers.json. The page opens with a sample part on the plate; the first model opened replaces it. */
-export function boot(printers) {
+export function boot(printers, base) {
+  if (base) setBase(base)
   PRINTERS = printers.map(readPrinter)
-  $('prProof').textContent = PROOF(printer()).replace(/<[^>]+>/g, ''); $('prSource').innerHTML = SOURCE
+  $('prProof').textContent = PROOF.replace(/<[^>]+>/g, ''); $('prSource').innerHTML = SOURCE
   if (stage) { stage.colour = S.colour; stage.coded = S.coded }
   theme(); usePrinter()
   add('Cell vase', cellVase()); plate().sample = true

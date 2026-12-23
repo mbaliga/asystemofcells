@@ -20,6 +20,5 @@ const related = [
 <script is:inline src="/kit/cells-field.js" defer></script>
 <script>
   import { boot } from '../print/app.js'
-  import printers from '../print/printers.json'
-  boot(printers)
+  fetch('/print/printers/printers.json').then((r) => r.json()).then((p) => boot(p)).catch(() => { document.getElementById('prFacts').textContent = 'The list of printers did not load. Reload the page to try again.' })
 </script>

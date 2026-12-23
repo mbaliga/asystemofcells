@@ -60,3 +60,20 @@ export function flat(canvas, s) {
   } else for (const m of s.models) { ring(m.hull.map((p) => [p[0] + m.x, p[1] + m.y])); x.fillStyle = m.inside ? s.colour : s.look.out; x.fill(); x.strokeStyle = m === s.selected ? s.accent : s.look.line; x.lineWidth = m === s.selected ? 2 : 1; x.stroke() }
   return { k, ox, oy }
 }
+
+/** The small picture a printer shows on its screen: the models from a corner, on a clear square. A data URL, or null. */
+export function portrait(models, colour, size = 512) {
+  try {
+    const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = size
+    const T = [], rgb = [1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16)), all = models.reduce((n, m) => n + m.pos.length / 9, 0), skip = Math.max(1, Math.ceil(all / 150000)); let lo = [1e9, 1e9], hi = [-1e9, -1e9]
+    for (const m of models) for (let i = 0, q = m.pos; i < q.length; i += 9 * skip) {
+      const p = []; let d = 0
+      for (let k = 0; k < 9; k += 3) { const a = q[i + k] + m.x, b = q[i + k + 1] + m.y, z = q[i + k + 2], X = (a + b) * 0.7071, Y = (a - b) * 0.4082 - z * 0.8165; p.push(X, Y); d += a - b + z; if (X < lo[0]) lo[0] = X; if (X > hi[0]) hi[0] = X; if (Y < lo[1]) lo[1] = Y; if (Y > hi[1]) hi[1] = Y }
+      const e = [q[i + 3] - q[i], q[i + 4] - q[i + 1], q[i + 5] - q[i + 2]], f = [q[i + 6] - q[i], q[i + 7] - q[i + 1], q[i + 8] - q[i + 2]], n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], l = Math.hypot(...n)
+      if (l) T.push([d, p, clamp((n[0] * 0.3 - n[1] * 0.45 + n[2] * 0.84) / l * 0.42 + 0.58, 0.3, 1)])
+    }
+    const k = size * 0.84 / Math.max(hi[0] - lo[0], hi[1] - lo[1]), ox = size / 2 - (lo[0] + hi[0]) / 2 * k, oy = size / 2 - (lo[1] + hi[1]) / 2 * k
+    for (const [, p, s] of T.sort((a, b) => a[0] - b[0])) { x.fillStyle = x.strokeStyle = `rgb(${rgb.map((v) => Math.round(v * s))})`; x.beginPath(); x.moveTo(ox + p[0] * k, oy + p[1] * k); x.lineTo(ox + p[2] * k, oy + p[3] * k); x.lineTo(ox + p[4] * k, oy + p[5] * k); x.closePath(); x.fill(); x.stroke() }
+    return c.toDataURL('image/png')
+  } catch { return null }
+}

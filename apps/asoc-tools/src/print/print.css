@@ -25,6 +25,9 @@ html.pr-dark body{--ground:#0a0b0d;--ink:#f0f2f4;--mute:#9aa3ae;--hair:#333941;-
 .pr-open{font-weight:500;cursor:pointer}
 .pr-open input{position:absolute;opacity:0;width:1px;height:1px}
 .pr-open:focus-within{outline:2px solid var(--v);outline-offset:-6px;border-radius:12px}
+.pr select{max-width:min(300px,64vw);border:0;border-bottom:1px solid var(--h);background:none;padding:4px 2px;border-radius:0;color:var(--i);text-overflow:ellipsis}
+.pr select option,.pr select optgroup{background:var(--g);color:var(--i)}
+.pr select:focus-visible{outline:0;border-color:var(--v)}
 .pr-num{gap:6px;color:var(--m)}
 .pr input[type=number]{width:4.2em;border:0;border-bottom:1px solid var(--h);background:none;padding:4px 2px;text-align:right;color:var(--i);font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield;border-radius:0}
 .pr input[type=number]::-webkit-inner-spin-button{display:none}
@@ -92,12 +95,15 @@ html.pr-dark body{--ground:#0a0b0d;--ink:#f0f2f4;--mute:#9aa3ae;--hair:#333941;-
 .pr-play button{min-height:44px;font-size:14.5px;white-space:nowrap}
 .pr-play button:hover{color:var(--v)}
 .pr-warn{margin:0;font-size:13.5px;color:var(--m);max-width:64ch}
+.pr.is-busy .pr-strip,.pr.is-busy .pr-acts,.pr.is-busy .pr-plates{opacity:.4;pointer-events:none}
 .pr-warn b{color:var(--i)}
 
 .pr-pick{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:22px 4%;background:rgb(var(--veil)/.97);color:var(--i);overflow:auto;overscroll-behavior:contain}
 .pr-pick::backdrop{background:none}
 .pr-pick-head{display:flex;gap:16px;align-items:center;position:sticky;top:-22px;padding:12px 0 6px;background:linear-gradient(rgb(var(--veil)) 78%,rgb(var(--veil)/0));z-index:2}
 .pr-pick input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--h);background:none;font-weight:200!important;font-size:clamp(1.7rem,4.6vw,3rem)!important;padding:6px 0;border-radius:0}
+.pr-noz{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:14.5px;color:var(--m)}
+.pr-noz .cseg{max-width:100%}
 .pr-pick-n{color:var(--m);font-size:14.5px;margin:6px 0 0}
 .pr-pick h3{font-weight:500;font-size:15px;margin:34px 0 6px}
 .pr-pick ul{list-style:none;margin:0 0 0 -10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px}
