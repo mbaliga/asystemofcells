@@ -1,30 +1,37 @@
 ---
 import ToolsLayout from '../layouts/ToolsLayout.astro'
+import ToolHead from '../components/ToolHead.astro'
 import { L } from '../lib/site.js'
-import ArchSite from '../../../asoc-com/src/components/ArchSite.astro'
-import '../../../asoc-com/src/styles/arch.css'
-const related = [{label:'All tools for architects', href:L('tools.architects')},{label:'Architecture work', href:L('work.home')},{label:'Commission a project', href:L('work.commission')}]
+import '../styles/architects.css'
+import '../styles/sheet.css'
+const related = [{ label: 'All tools for architects', href: L('tools.architects') }, { label: 'Architecture work', href: L('work.home') }, { label: 'Commission a project', href: L('work.commission') }]
 ---
-<ToolsLayout title="The Vastu grid" description="A traditional Vastu Purusha Mandala laid over a plan, with what the tradition places where." crumb={[{label:'For architects', href:L('tools.architects')},{label:'Vastu grid'}]} related={related}>
-  <div class="arch-tool">
-    <h1>The Vastu grid.</h1>
-    <p id="disclaimer" class="arch-note"></p>
-    <ArchSite />
-    <div class="arch-controls">
-      <label>A plan image, if you have one (it stays in your browser) <input id="planfile" type="file" accept="image/*" /><span id="planimg" hidden></span></label>
-      <label>Room <select id="func"></select></label>
-      <label>Entrance side <select id="eside"><option>N</option><option>E</option><option>S</option><option>W</option></select></label>
-      <label>Entrance pada (1 to 8) <input id="eidx" type="number" min="1" max="8" value="3" /></label>
+<ToolsLayout title="Vastu grid" description="Paint your rooms onto the Vastu Purusha Mandala and see what the tradition places where. Your plan stays in your browser." crumb={[{ label: 'For architects', href: L('tools.architects') }, { label: 'Vastu grid' }]} related={related} tool>
+  <div class="at sh" id="vs">
+    <ToolHead title="Vastu grid">
+      <p id="disclaimer"></p>
+      <p><b>The grid.</b> Nine by nine, 81 padas, with eight directions, a finer ring of sixteen, and the Brahmasthan in the middle. The 32 cells of the edge are the padas an entrance can stand on, named from the north-east corner clockwise.</p>
+      <p><b>The tables.</b> A practising architect's working set. The tradition differs from region to region and from text to text. This page repeats what these tables say and passes no verdict on a plan.</p>
+      <p><b>Your plan.</b> The picture is read in your browser and never sent.</p>
+    </ToolHead>
+    <div class="sh-bar vs-bar">
+      <label class="cf"><span class="cf-l">North on your plan</span><input type="range" id="north" min="0" max="359" step="1" value="0" data-cells="dial" /></label>
+      <div><label class="at-btn vs-file"><span id="fileSay">Lay a plan underneath</span><input type="file" id="planfile" accept="image/*" /></label><label class="cf" id="fadeRow" hidden><span class="cf-l">Strength of the plan</span><input type="range" id="fade" min="10" max="100" step="5" value="60" data-cells data-unit="%" /></label></div>
+      <p class="mx-row"><button class="at-btn" id="undo" type="button">Undo</button><button class="at-btn" id="clear" type="button">Clear the plan</button></p>
     </div>
-    <p class="arch-note">Choose a room, then press the cells of the grid it covers. Press a cell again to clear it. The plan's top edge is the page's top; set north above if it is not up.</p>
-    <div class="arch-figs">
-      <figure><svg id="grid" viewBox="-0.2 -0.2 1.4 1.4" role="group" aria-label="Nine by nine Vastu grid"></svg></figure>
-      <div><h2>What the tradition says</h2><ul id="report"></ul>
-        <p><a id="ask" class="cab-btn" href={L('work.commission')}>Ask Madhav about this plan</a></p>
-        <p><button class="cab-link" id="print" type="button">Print this report</button> · <button class="cab-link" id="clear" type="button">Clear the rooms</button></p>
+
+    <div class="sh-lead vs-lead">
+      <figure class="vs-fig" aria-label="Your plan">
+        <div><svg id="grid" viewBox="0 0 800 800" tabindex="0" role="application" aria-label="Nine by nine grid. Arrow keys move, Space paints the chosen room." aria-describedby="here"></svg></div>
+        <figcaption><h2>Your plan</h2><p>Paint the room in hand. Press the outer wall for the entrance.</p></figcaption>
+        <p id="here" class="sh-say vs-here" role="status"></p>
+        <p class="mx-row vs-out"><a class="at-btn vs-ask" id="ask" href={L('work.commission')}>Ask Madhav about this plan</a><button class="at-btn" id="svgOut" type="button">Save the plan (SVG)</button><button class="at-btn" id="print" type="button">Print</button></p>
+      </figure>
+      <div class="sh-side vs-side">
+        <section><h2>Room in hand</h2><div id="rooms" class="vs-rooms" role="radiogroup" aria-label="Room"></div></section>
+        <section><h2>What the tradition says</h2><p class="sh-say vs-sum" id="sum"></p><ul id="report" class="vs-report"></ul></section>
       </div>
     </div>
-    <details><summary>ⓘ About the tables</summary><p class="arch-note">The grid is nine by nine (81 padas), with eight directional zones, a finer sixteen-zone ring and a central Brahmasthan. The tables are the practitioner's working set and the owner corrects them as a licensed architect; they are a traditional system, not a physical model. The page quotes what the tradition says, and gives no verdict.</p></details>
   </div>
 </ToolsLayout>
-<script>import '../../../asoc-com/src/scripts/arch/vaastu-ui.js'</script>
+<script>import '../scripts/arch/vastu-ui.js'</script>

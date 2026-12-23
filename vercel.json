@@ -5,7 +5,8 @@
   "git": {
     "deploymentEnabled": {
       "claude/asoc-tools": false,
-      "claude/asoc-works-site": false
+      "claude/asoc-works-site": false,
+      "claude/architect-tools": false
     }
   },
   "cleanUrls": true,

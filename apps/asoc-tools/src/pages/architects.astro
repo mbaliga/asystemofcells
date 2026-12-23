@@ -2,20 +2,18 @@
 import ToolsLayout from '../layouts/ToolsLayout.astro'
 import { L } from '../lib/site.js'
 import { GROUPS } from '../lib/tools.js'
+import { picture } from '../lib/arch-art.js'
+import '../styles/architects.css'
+import '../styles/sheet.css'
 const tools = GROUPS.find((g) => g.key === 'architects').tools
 const related = [{ label: 'Architecture work', href: L('work.home') }, { label: 'Commission a project', href: L('work.commission') }, { label: 'Hyle Deco, a hairline face for drawings', href: L('house.fonts') }]
 ---
-<ToolsLayout title="Tools for architects" description="Free tools for architects that run in your browser: sun path and shadows, wind, the Mahoney tables and the Vastu grid. Nothing you enter is sent anywhere." crumb={[{ label: 'For architects' }]} related={related}>
-  <h1>Tools for architects.</h1>
-  <p class="tp-lede">They run in your browser. Nothing you enter is sent anywhere.</p>
-  <ul class="arch">
-    {tools.map((t) => <li><a href={L(t.id)}><b>{t.name}</b><span>{t.line}</span></a></li>)}
-  </ul>
+<ToolsLayout title="Tools for architects" description="Free tools for architects that run in your browser: massing with sun and heat, sun path and shadows, wind, tropical tables and the Vastu grid. Nothing you enter is sent anywhere." crumb={[{ label: 'For architects' }]} related={related} tool>
+  <div class="at sh">
+    <header class="hub-head"><h1>Tools for architects</h1><p class="sh-say">They run in your browser. Nothing you draw or type is sent anywhere.</p></header>
+    <ul class="hub">
+      {tools.map((t) => (<li><a href={L(t.id)}><Fragment set:html={picture(t.id)} /><div><b>{t.name}</b><span>{t.line}</span></div></a></li>))}
+    </ul>
+  </div>
 </ToolsLayout>
-<style>
-  .arch { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 28px; }
-  .arch a { text-decoration: none; display: grid; gap: 2px; }
-  .arch b { font-weight: 300; font-size: clamp(1.3rem, 2.4vw, 1.7rem); letter-spacing: -.01em; }
-  .arch span { color: var(--mute); }
-  .arch a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-</style>
+<script>import '../scripts/arch/hub-ui.js'</script>

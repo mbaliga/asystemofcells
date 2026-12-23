@@ -7,7 +7,8 @@ import { BAR, STUDIO, SIBLINGS, L } from '../lib/site.js'
 import '../styles/tools.css'
 
 // crumb: false for none, or [{ label, href? }] after the site's own home. Never crosses into another site.
-const { title, description, crumb = [], related = [], wide = false } = Astro.props
+// tool: the architects' tools: the cell segments, and a dark ground where the reader's device is dark.
+const { title, description, crumb = [], related = [], wide = false, tool = false } = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site).href
 const fullTitle = title ? `${title} · asoc.tools` : 'asoc.tools · free tools that run on your device'
 const jsonLd = {
@@ -19,7 +20,7 @@ const jsonLd = {
 }
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class={tool ? 'tone-auto' : undefined}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -35,6 +36,7 @@ const jsonLd = {
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <link rel="preload" href="/fonts/Poppins-300-latin.woff2" as="font" type="font/woff2" crossorigin />
+  {tool && <><link rel="stylesheet" href="/kit/cells-seg.css" /><script is:inline src="/kit/cells-seg.js" defer></script><meta name="theme-color" content="#0E0E14" media="(prefers-color-scheme: dark)" /></>}
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <link rel="stylesheet" href="/kit/cells-field.css" />
   <script is:inline src="/kit/cells-field.js" defer></script>

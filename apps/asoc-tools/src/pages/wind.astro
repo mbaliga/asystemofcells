@@ -1,32 +1,45 @@
 ---
 import ToolsLayout from '../layouts/ToolsLayout.astro'
+import ToolHead from '../components/ToolHead.astro'
+import PlaceLine from '../components/PlaceLine.astro'
 import { L } from '../lib/site.js'
-import ArchSite from '../../../asoc-com/src/components/ArchSite.astro'
-import '../../../asoc-com/src/styles/arch.css'
-const related = [{label:'All tools for architects', href:L('tools.architects')},{label:'Architecture work', href:L('work.home')},{label:'Commission a project', href:L('work.commission')}]
+import '../styles/architects.css'
+import '../styles/sheet.css'
+const related = [{ label: 'All tools for architects', href: L('tools.architects') }, { label: 'Tropical tables', href: L('tools.tropical') }, { label: 'Commission a project', href: L('work.commission') }]
 ---
-<ToolsLayout title="Wind rose and ventilation" description="A wind rose for twenty Indian cities from ten years of NASA data, and a rule-based read of which faces of your plan face the prevailing wind." crumb={[{label:'For architects', href:L('tools.architects')},{label:'Wind'}]} related={related}>
-  <div class="arch-tool">
-    <h1>Wind rose and ventilation.</h1>
-    <p class="arch-note">Where the wind comes from, by season, and whether the openings you mark make a through-path. This is a reading, not a simulation.</p>
-    <ArchSite north={false} />
-    <p id="norose" class="arch-note" hidden>Wind roses are baked for the twenty places in the list. Choose one; other places are in the plan.</p>
-    <div class="arch-controls">
-      <label>Season <select id="season"></select></label>
-      <label>The plan is turned from north by (°) <input id="prot" type="number" value="0" /></label>
-      <fieldset class="arch-site"><legend>Openings</legend>
-        <label><span><input id="open-front" type="checkbox" /> front</span></label><label><span><input id="open-right" type="checkbox" /> right</span></label>
-        <label><span><input id="open-back" type="checkbox" /> back</span></label><label><span><input id="open-left" type="checkbox" /> left</span></label>
-      </fieldset>
+<ToolsLayout title="Wind through a plan" description="Ten years of wind for twenty Indian cities around your plan. Turn the plan, open its walls, and see how many hours the air can cross it. Free, in your browser." crumb={[{ label: 'For architects', href: L('tools.architects') }, { label: 'Wind through a plan' }]} related={related} tool>
+  <div class="at sh" id="wd">
+    <ToolHead title="Wind through a plan">
+      <p><b>The wind.</b> Hourly wind 10 m above open ground, 2015 to 2024, from NASA POWER. Each petal points to where the wind comes from, and its length is the share of hours. Petals start at 2 m/s; anything slower counts as calm.</p>
+      <p><b>The site matters.</b> The figures describe a wide area. Trees, neighbours and hills near you will turn and slow the wind.</p>
+      <p><b>Crossing.</b> A wall faces the wind when it looks within 67.5° of it, and faces away beyond 112.5°. Air crosses when one open wall faces the wind and another faces away. This is a reading of the rose, not a simulation of the flow.</p>
+    </ToolHead>
+    <div class="sh-bar wd-bar">
+      <PlaceLine />
+      <div class="sh-when"><div id="months" aria-label="Month. Each bar is the average wind speed"></div><p class="sh-note">Bars: average wind speed</p></div>
+      <div><div class="cseg" id="season" role="group" aria-label="Season"><button type="button" data-v="year">Year</button><button type="button" data-v="summer">Summer</button><button type="button" data-v="monsoon">Monsoon</button><button type="button" data-v="after" aria-label="After the monsoon">After</button><button type="button" data-v="winter">Winter</button></div></div>
     </div>
-    <div class="arch-figs">
-      <figure><svg id="rose" viewBox="-1.15 -1.15 2.3 2.3" role="img" aria-label="Wind rose, sixteen sectors"></svg><figcaption class="arch-note" id="rose-note"></figcaption><ul id="legend" class="arch-note" style="list-style:none;padding:0"></ul></figure>
-      <figure><svg id="plan" viewBox="-1.15 -1.15 2.3 2.3" role="img" aria-label="Your plan with the prevailing wind arrow"></svg>
-        <table><thead><tr><th>Face</th><th>Faces</th><th>To the wind</th><th>Openings</th></tr></thead><tbody id="faces"></tbody></table>
-        <p id="through" role="status"></p>
+
+    <div class="sh-lead wd-lead">
+      <figure class="wd-rose">
+        <svg id="rose" viewBox="0 0 720 720" role="group" aria-label="Wind rose with your plan in the middle"></svg>
+        <figcaption><h2>Wind rose</h2><p>Turn the plan. Press a wall to open or shut it.</p><div class="wd-key" id="bands" aria-label="Wind speed"></div></figcaption>
       </figure>
+      <div class="sh-side">
+        <section aria-label="What it comes to">
+          <h2>Air can cross the plan</h2>
+          <p class="sh-big"><b id="share">0</b><span class="u">OF HOURS</span></p>
+          <p class="sh-say" id="say" role="status"></p>
+          <p class="mx-row"><button class="at-btn" id="turnBest" type="button">Turn it for the most wind</button></p>
+        </section>
+        <figure><div id="turn"></div><figcaption><h2>Every turn</h2><p>Share of hours, by where the front looks.</p></figcaption></figure>
+        <label class="cf"><span class="cf-l">Front looks to</span><input type="range" id="rot" min="0" max="359" step="1" value="180" data-cells="dial" /></label>
+      </div>
     </div>
-    <details><summary>ⓘ About this</summary><p class="arch-note">Roses come from ten years (2015 to 2024) of hourly 10 m wind from NASA POWER, grouped into sixteen sectors and four speed bands, and baked when the site is built. Nothing is fetched while you use this page. Bands are tones of one grey, and the fastest is hatched, so no colour is needed to read it. A face is windward within 67.5° of the wind, leeward beyond 112.5°.</p></details>
+
+    <section class="sh-moves"><h2>Hours each wall faces the wind</h2><ul id="walls" class="sh-four"></ul></section>
+
+    <section class="wd-here"><h2>The wind here</h2><dl id="facts" class="sh-facts"></dl><p class="mx-row"><button class="at-btn" id="svgOut" type="button">Save the rose (SVG)</button><button class="at-btn" id="csv" type="button">Save the figures (CSV)</button></p></section>
   </div>
 </ToolsLayout>
-<script>import '../../../asoc-com/src/scripts/arch/wind-ui.js'</script>
+<script>import '../scripts/arch/wind-ui.js'</script>

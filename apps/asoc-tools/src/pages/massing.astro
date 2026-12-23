@@ -1,0 +1,121 @@
+---
+import ToolsLayout from '../layouts/ToolsLayout.astro'
+import ToolHead from '../components/ToolHead.astro'
+import PlaceLine from '../components/PlaceLine.astro'
+import { L } from '../lib/site.js'
+import '../styles/architects.css'
+import '../styles/sheet.css'
+const related = [{ label: 'All tools for architects', href: L('tools.architects') }, { label: 'Architecture work', href: L('work.home') }, { label: 'Commission a project', href: L('work.commission') }]
+---
+<ToolsLayout title="Massing and heat" description="Place a building mass and see the sun on it, the heat that gets in, and the cooling it needs, hour by hour. Free, in your browser." crumb={[{ label: 'For architects', href: L('tools.architects') }, { label: 'Massing and heat' }]} related={related} tool>
+  <div class="at sh" id="mx">
+    <ToolHead title="Massing and heat">
+      <p><b>For early design.</b> It compares one mass with another. It is not a load calculation to size a plant from.</p>
+      <p><b>Walls and roofs.</b> The exact answer for heat moving through layers when each day repeats, the method of ISO 13786 carried to every half hour. It gives the real delay: a 230 mm brick wall passes the afternoon on nine hours later.</p>
+      <p><b>Sun.</b> NOAA's solar position. An average day uses radiation measured by the India Meteorological Department from 1985 to 2019. A hot, clear day uses ASHRAE's clear-sky constants, which run a little strong for hazy cities, and air 3 °C above the monthly average.</p>
+      <p><b>Temperatures.</b> Monthly averages from each city's weather station, 1991 to 2020 for most.</p>
+      <p><b>The building.</b> One space, floors of 150 mm concrete, cooling on all day. Neighbours cast shade but are not warm. Heat through the ground, thermal bridges and blinds are left out.</p>
+      <p><b>Comfort.</b> The band is the Indian model for buildings without cooling (Manu and others, 2016), nine people in ten content.</p>
+      <p><b>Materials.</b> Bricks and blocks as measured by CEPT for BMTPC, 2022. Concrete, plaster and mud phuska from SP 41.</p>
+    </ToolHead>
+
+    <div class="sh-bar">
+      <PlaceLine />
+      <div class="sh-when"><div id="months" aria-label="Month. Each bar is the cooling an average day needs"></div><p class="sh-note">Bars: cooling on an average day</p></div>
+      <label class="cf sh-time"><span class="cf-l">Hour</span><input type="range" id="time" min="0" max="1430" step="10" value="930" data-cells data-format="time" /></label>
+    </div>
+
+    <div class="sh-lead">
+      <figure class="sh-axo">
+        <canvas id="view" tabindex="0" role="application" aria-label="The site, drawn in three dimensions" aria-describedby="keys"></canvas>
+        <p id="keys" class="vh">Arrow keys move the chosen block, plus and minus change its height, square brackets turn it, N picks the next block, Delete removes it.</p>
+        <figcaption><h2>Axonometric</h2><p id="keySay"></p><div class="sh-key" id="key"></div></figcaption>
+        <div class="sh-opts">
+          <div><div class="cseg" id="layer" role="group" aria-label="What the strokes show"><button type="button" data-v="heat">Heat in</button><button type="button" data-v="sun">Sun</button><button type="button" data-v="skin">Surface</button></div></div>
+          <div><div class="cseg" id="span" role="group" aria-label="Over what time"><button type="button" data-v="now">This hour</button><button type="button" data-v="day">All day</button></div></div>
+          <div class="sh-acts" role="toolbar" aria-label="Blocks">
+            <button class="at-btn" id="addMass" type="button">Add block</button><button class="at-btn" id="addNear" type="button">Add neighbour</button><button class="at-btn" id="copy" type="button">Copy</button><button class="at-btn" id="drop" type="button">Remove</button>
+            <button class="at-btn" id="undo" type="button">Undo</button><button class="at-btn" id="redo" type="button">Redo</button>
+          </div>
+        </div>
+      </figure>
+      <div class="sh-side">
+        <section aria-label="What it comes to">
+          <h2>Cooling needed</h2>
+          <p class="sh-big"><b id="kw">0</b><span class="u">kW</span><span id="tr" class="u"></span></p>
+          <p class="sh-say" id="when" role="status"></p>
+          <p class="sh-say" id="delta" hidden></p>
+          <p class="mx-row"><button class="at-btn" id="keep" type="button">Keep to compare</button><button class="at-btn" id="back" type="button" hidden>Go back to it</button></p>
+        </section>
+        <figure class="sh-plan"><canvas id="plan" aria-hidden="true"></canvas><figcaption><h2>Site plan</h2><p id="planScale"></p></figcaption></figure>
+      </div>
+    </div>
+
+    <div id="section" class="sh-section"></div>
+
+    <div class="sh-two">
+      <figure><div id="inflow"></div><figcaption><h2>Ways in</h2><p id="inflowAt"></p></figcaption></figure>
+      <figure><div id="load" class="mx-chart"></div><figcaption><h2>Through the day</h2><p>Heat to take out, hour by hour. Drag it to change the hour.</p></figcaption></figure>
+    </div>
+
+    <section class="sh-moves"><h2>What would help most</h2><ol id="help"></ol></section>
+
+    <div class="sh-spec">
+      <section id="blockSet">
+        <h2 id="blockName">Block</h2>
+        <label class="cf"><span class="cf-l">Width</span><input type="range" id="bw" min="4" max="100" step="0.5" value="20" data-cells data-unit="m" /></label>
+        <label class="cf"><span class="cf-l">Depth</span><input type="range" id="bd" min="4" max="100" step="0.5" value="12" data-cells data-unit="m" /></label>
+        <label class="cf" id="flRow"><span class="cf-l">Floors</span><input type="range" id="fl" min="1" max="24" step="1" value="4" data-cells /></label>
+        <label class="cf" id="bhRow" hidden><span class="cf-l">Height</span><input type="range" id="bh" min="3" max="120" step="1" value="12" data-cells data-unit="m" /></label>
+        <label class="cf"><span class="cf-l">Floor to floor</span><input type="range" id="storey" min="2.6" max="6" step="0.1" value="3.6" data-cells data-unit="m" /></label>
+        <label class="cf"><span class="cf-l">Width runs along</span><input type="range" id="rot" min="0" max="359" step="1" value="0" data-cells="dial" /></label>
+      </section>
+      <section>
+        <h2>Glass and shade</h2>
+        <label class="cf-line"><span class="cf-l">Glass</span><select id="glass"></select></label>
+        <label class="cf"><span class="cf-l">Glass in the walls</span><input type="range" id="wwr" min="0" max="90" step="1" value="30" data-cells data-unit="%" data-band="20,40" data-band-label="usual" /></label>
+        <label class="cf"><span class="cf-l">Shade over the glass</span><input type="range" id="shade" min="0" max="3" step="0.1" value="0" data-cells data-unit="m" /></label>
+        <details class="at-more"><summary>Set each side</summary><div id="sides"></div></details>
+      </section>
+      <section>
+        <h2>Day</h2>
+        <div><div class="cseg" id="kind" role="group" aria-label="Kind of day"><button type="button" data-v="usual">Average day</button><button type="button" data-v="hot">Hot, clear day</button></div></div>
+        <label class="cf"><span class="cf-l">Warmest</span><input type="range" id="hi" min="0" max="50" step="0.5" value="40" data-cells data-unit="°C" /></label>
+        <label class="cf"><span class="cf-l">Coolest</span><input type="range" id="lo" min="-10" max="40" step="0.5" value="26" data-cells data-unit="°C" /></label>
+      </section>
+      <section>
+        <h2>Inside</h2>
+        <label class="cf-line"><span class="cf-l">Used as</span><select id="use"></select></label>
+        <label class="cf"><span class="cf-l">Kept at</span><input type="range" id="setpoint" min="18" max="30" step="0.5" value="25" data-cells data-unit="°C" data-band="24,27" data-band-label="usual" /></label>
+        <label class="cf"><span class="cf-l">Fresh air, cooling on</span><input type="range" id="air" min="0" max="6" step="0.1" value="1" data-cells data-unit="ACH" /></label>
+        <label class="cf"><span class="cf-l">Fresh air, windows open</span><input type="range" id="openAir" min="0" max="20" step="0.5" value="5" data-cells data-unit="ACH" /></label>
+      </section>
+    </div>
+
+    <div class="sh-two sh-build">
+      <section>
+        <h2>Wall</h2>
+        <div id="wallCut"></div>
+        <label class="cf-line"><span class="cf-l">Built of</span><select id="wall"></select></label><p class="sh-note" id="wallSay"></p>
+        <label class="cf"><span class="cf-l">Colour</span><input type="range" id="wallTone" min="20" max="90" step="5" value="60" data-cells /></label>
+      </section>
+      <section>
+        <h2>Roof</h2>
+        <div id="roofCut"></div>
+        <label class="cf-line"><span class="cf-l">Built of</span><select id="roof"></select></label><p class="sh-note" id="roofSay"></p>
+        <label class="cf"><span class="cf-l">Colour</span><input type="range" id="roofTone" min="20" max="90" step="5" value="70" data-cells /></label>
+      </section>
+    </div>
+
+    <div class="sh-two">
+      <figure><div id="free" class="mx-chart"></div><figcaption><h2>Without cooling</h2><p id="freeSay" role="status"></p></figcaption></figure>
+      <section>
+        <h2>Area schedule</h2>
+        <dl id="facts" class="sh-facts"></dl>
+        <p class="mx-row"><button class="at-btn" id="csv" type="button">Save the hours (CSV)</button><button class="at-btn" id="png" type="button">Save the picture</button><button class="at-btn" id="link" type="button">Copy a link</button></p>
+        <p class="sh-note" id="said" role="status"></p>
+      </section>
+    </div>
+  </div>
+</ToolsLayout>
+<script>import '../scripts/arch/massing-ui.js'</script>

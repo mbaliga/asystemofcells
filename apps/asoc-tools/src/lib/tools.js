@@ -34,10 +34,11 @@ export const GROUPS = [
   {
     key: 'architects', name: 'For architects',
     tools: [
-      { id: 'tools.sun', name: 'Sun path', line: 'Where the sun is, any day and hour, and the shadow a block casts.', marks: ['on device'] },
-      { id: 'tools.wind', name: 'Wind', line: 'Ten years of wind for twenty cities, by season, and which faces take it.', marks: ['on device'] },
-      { id: 'tools.tropical', name: 'Tropical tables', line: 'The Mahoney tables and a shadow-angle protractor, after Koenigsberger.', marks: ['on device'] },
-      { id: 'tools.vaastu', name: 'Vastu grid', line: 'The mandala over your plan, and what the tradition places where.', marks: ['on device'] },
+      { id: 'tools.massing', name: 'Massing and heat', line: 'Place a mass and see the sun on it, the heat that gets in and the cooling it needs.', marks: ['on device'] },
+      { id: 'tools.sun', name: 'Sun path and shadows', line: 'Drag the sun through the day or the year and watch the shadows move.', marks: ['on device'] },
+      { id: 'tools.wind', name: 'Wind', line: 'Ten years of wind for twenty cities. Turn your plan until the air crosses it.', marks: ['on device'] },
+      { id: 'tools.tropical', name: 'Tropical tables', line: 'A year of climate, what it asks of a building, and the shade a window needs.', marks: ['on device'] },
+      { id: 'tools.vaastu', name: 'Vastu grid', line: 'Paint rooms onto the mandala and see what the tradition places where.', marks: ['on device'] },
     ],
   },
 ]

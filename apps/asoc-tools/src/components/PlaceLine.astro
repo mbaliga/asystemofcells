@@ -1,0 +1,13 @@
+---
+// The one place line of every architects' tool. Coordinates show only for somewhere that is not in the list.
+---
+<div class="pl">
+  <label class="cf-line pl-city"><span class="cf-l">Place</span><select id="siteSel"></select></label>
+  <div id="own" class="pl-own" hidden>
+    <label class="cf-line"><span class="cf-l">Latitude</span><input id="lat" type="number" step="0.001" min="-66" max="66" data-scrub="0.1" /></label>
+    <label class="cf-line"><span class="cf-l">Longitude</span><input id="lon" type="number" step="0.001" min="-180" max="180" data-scrub="0.1" /></label>
+    <label class="cf-line"><span class="cf-l">Time zone</span><input id="tz" list="zones" autocomplete="off" /></label><datalist id="zones"></datalist>
+    <button class="at-btn" id="geo" type="button">Use where I am</button>
+  </div>
+  <p id="placeNote" class="at-small" role="status"></p>
+</div>
