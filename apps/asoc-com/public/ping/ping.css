@@ -1,0 +1,54 @@
+/* Ping: a sea chart. People write in a slanted hand, as water is named on charts; the app speaks in its own face. Land is an incident. */
+@font-face{font-family:'Crimson Pro';font-style:italic;font-weight:400;font-display:block;src:url(crimson.woff2) format('woff2')}
+:root{--g:#A6DADF;--s:#F9FDFB;--k:#08212F;--m:#244350;--a:#A80F63;--on-a:#fff;--text:'Hyle Grotesk','Ping Marks',system-ui,sans-serif;--disp:'Hyle Grotesk','Ping Marks',system-ui,sans-serif;--dw:500;--violet:#0B5C96;--hi:#08212F;--say:'Crimson Pro',Georgia,serif}
+.bar .home{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:inherit;font-size:19px}
+.bar{transition:opacity .3s,visibility .3s}.bar.off{opacity:0;visibility:hidden}
+.i>button{font-family:var(--text)}
+
+.rig{position:relative;height:1200svh}
+.hold{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--g)}
+.hold>canvas,.two>canvas{position:absolute;inset:0;width:100%;height:100%}
+.hold h1{position:absolute;left:clamp(20px,5vw,84px);right:clamp(20px,5vw,84px);top:78px;font-size:clamp(54px,min(9.4vw,17.5svh),190px);line-height:.93;letter-spacing:-.03em;max-width:8.6em;pointer-events:none}
+.sea{position:absolute;inset:0;pointer-events:none}
+.sea>*{position:absolute;left:0;top:0;transform-origin:0 0;white-space:pre}
+.w{font:italic 400 20px/1 var(--say);transform:translate(-999px,0)}
+.lab{font-size:15px;line-height:20px;color:var(--m);opacity:0}.gl{font-size:22px;line-height:44px;width:44px;text-align:center;opacity:0}
+.sea .ttl{opacity:0;white-space:normal;font-weight:500;line-height:1.08;text-wrap:balance}.ttl small{display:flex;align-items:center;gap:10px;font-size:max(15px,.42em);font-weight:400;margin-top:.6em;color:var(--m)}.ttl .mark{flex:none}
+.sea .rep{opacity:0;font-size:15px;line-height:24px}.rep div{transition:opacity .2s,color .2s}.rep div.by{opacity:.62}.rep div.hit{color:var(--a);font-weight:500}
+.sea .dr{opacity:0;white-space:normal;font:italic 400 22px/1.3 var(--say)}.dr b{display:block;font:400 15px/20px var(--text);color:var(--m);margin-bottom:10px}.dr mark{background:none;color:var(--a)}
+.dr>div{transition:transform .32s cubic-bezier(.3,.8,.3,1),opacity .24s}.dr.go>div{transform:translateY(-26px);opacity:0}
+.sea .nil{opacity:0;white-space:normal;font-weight:500;letter-spacing:-.03em;line-height:.95;font-size:clamp(54px,min(9.4vw,17.5svh),190px)}
+.crash{position:absolute;left:0;top:0;border-radius:40px;visibility:hidden;touch-action:pan-y}.crash.on{visibility:visible}
+
+.caps{position:absolute;left:clamp(20px,5vw,84px);right:clamp(20px,5vw,84px);bottom:max(26px,5svh)}
+.c{position:absolute;left:0;right:0;bottom:0;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}.c.on{opacity:1;visibility:visible}
+.c h2:not(.sr){font-size:clamp(31px,3.7vw,60px);line-height:1;letter-spacing:-.022em;margin-bottom:.3em}
+.c>p:not(.sr){font-size:clamp(17px,1.36vw,20px);line-height:1.42;max-width:42em;text-wrap:pretty}
+@media(min-width:900px){.c[data-s=top]>p{max-width:min(42em,44vw)}}
+.c .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:16px}
+.fix{display:flex;align-items:baseline;gap:14px;margin-top:14px;max-width:32em}.fix span{flex:none;color:var(--m)}.fix input{flex:1;min-height:44px;background:none;border:0;border-bottom:2px solid var(--k);border-radius:0;font:italic 400 21px/1.2 var(--say);padding:4px 2px}.fix input:focus{outline:none;border-color:var(--a)}
+.send{padding:0 22px 0 12px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.send svg{width:26px;height:26px;fill:none}.send.mail{padding-left:22px;touch-action:manipulation}.send.mail svg{display:none}.send[disabled]{opacity:.45}
+
+.two{position:relative;overflow:hidden;background:var(--g);padding-block:clamp(84px,13vh,150px)}
+.two>.pad{position:relative}.two h2,.app h2,.have h2,.next h2{font-size:clamp(35px,4.4vw,68px);letter-spacing:-.022em}
+.two h2+p{margin-top:16px;max-width:40em}
+.pair{display:flex;justify-content:center;gap:clamp(40px,7vw,120px);margin-top:clamp(54px,10vh,110px)}
+.pair label{display:block;width:min(440px,100%);transition:transform .7s cubic-bezier(.3,.8,.25,1)}
+.pair textarea{display:block;width:100%;resize:none;border:0;background:none;outline:none;color:inherit;font:italic 400 clamp(23px,2.1vw,31px)/1.24 var(--say);padding:0;min-height:3.8em}
+.pair label:focus-within{outline:2px solid var(--a);outline-offset:26px;border-radius:14px}
+.verdict{margin-top:clamp(50px,9vh,90px);min-height:5.4em;text-align:center;font-size:18px}.verdict b{display:block;font:500 clamp(30px,3.6vw,56px)/1.1 var(--disp);letter-spacing:-.02em;margin-bottom:10px}.verdict i{font-family:var(--say);font-size:1.25em;color:var(--a)}
+
+.app{background:#0E0F12;color:#ECEDEF;padding-top:clamp(76px,11vh,130px)}
+.app p{max-width:42em;margin-top:16px;color:#B9BEC6;font-size:clamp(17px,1.36vw,20px)}
+.live{position:relative;height:clamp(580px,84vh,780px);margin-top:clamp(20px,4vh,44px)}.live iframe{display:block;width:100%;height:100%;border:0;background:#0E0F12;color-scheme:normal}
+.veil{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:84px;touch-action:pan-y}.veil[hidden]{display:none}.veil span{background:#8E7BFF;color:#160F2E;font-weight:500;padding:13px 22px;border-radius:24px}
+@media(hover:hover) and (pointer:fine){.veil{display:none}}
+.have,.next,.foot{background:#E3F5F3}
+.have{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px clamp(40px,7vw,120px);padding-block:clamp(84px,13vh,150px) clamp(50px,8vh,90px)}
+.have p{color:var(--m);max-width:34em}.have>div:first-child p{margin-top:18px}
+.next{padding-block:clamp(40px,7vh,80px) 40px}.next .near{margin-top:28px}.foot{color:var(--m)}.near b,.go{font-weight:500}
+@media(max-width:899px){.have{grid-template-columns:1fr}}
+@media(max-width:699px){.hold h1,.sea .nil{font-size:clamp(50px,15.6vw,74px)}.c>p:not(.sr){font-size:16.5px;line-height:1.38}.c h2:not(.sr){font-size:30px}.c .acts{margin-top:12px}
+ .pair{flex-direction:column;align-items:center;gap:74px;padding-inline:8px}.pair textarea{min-height:2.6em}.veil{padding-bottom:70px}}
+@media(max-height:680px) and (max-width:699px){.c h2:not(.sr){font-size:27px}.c>p:not(.sr){font-size:16px;line-height:1.33}.caps{bottom:18px}.hold h1,.sea .nil{font-size:52px}}
+@media(max-height:760px) and (min-width:700px){.c h2:not(.sr){font-size:clamp(31px,3.1vw,46px)}.c>p:not(.sr){font-size:17.5px}}

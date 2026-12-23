@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-bits="canvas">
+<head>
+<meta charset="utf-8">
+<title>ASOM: follow one question out of your phone</title>
+<link rel="canonical" href="https://www.asystemofcells.com/asom/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="ASOM: follow one question out of your phone">
+<meta property="og:description" content="ASOM sits between the apps on your Android phone and the AI they ask. It holds your keys, picks who answers, and writes down everything that leaves.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="ASOM sits between the apps on your Android phone and the AI they ask. It holds your keys, picks who answers, and writes down everything that leaves.">
+<meta name="theme-color" content="#0D0A18">
+<link rel="preload" href="hyle-light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../kit/story.css">
+<link rel="stylesheet" href="asom.css">
+<script src="../kit/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#ledger">Skip the journey</a>
+<header class="bar pad"><a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/asom.webp" alt=""><span>ASOM</span></a><span class="sp"></span><button class="go sm" type="button" data-get>Get ASOM</button></header>
+
+<main>
+<div class="world">
+  <div class="stage" aria-hidden="true"><canvas></canvas></div>
+
+  <section class="s hero pad" id="top">
+    <div class="t" data-knot>
+      <h1>Follow one question out of your phone</h1>
+      <p>ASOM stands between your apps and the AI they ask. It holds your keys, picks who answers, and keeps a record of what left.</p>
+      <p class="opt apps" role="group" aria-label="Who is asking"><button type="button">Ping</button><button type="button">Fonebrew</button><button type="button">A sample app</button></p>
+      <p class="ask-q"></p>
+    </div>
+  </section>
+
+  <section class="s pad" id="points">
+    <div class="t" data-knot>
+      <h2>One word sets the points</h2>
+      <p>The app names what it wants, and ASOM lines up everybody who may answer.<span class="i"><button type="button" aria-expanded="false" aria-label="About these services">i</button><span>The rules here are the app’s own, running on this page. The services come from its sample list, and their speeds are made up for the page.</span></span></p>
+      <p class="opt words" role="group" aria-label="The app asks for"><button type="button" data-w="auto">auto</button><button type="button" data-w="cheapest">cheapest</button><button type="button" data-w="fastest">fastest</button><button type="button" data-w="best-reasoning">best-reasoning</button><button type="button" data-w="local-only">local-only</button></p>
+      <p class="law" aria-live="polite"></p>
+    </div>
+    <div class="lanes"><div class="signs"></div></div>
+  </section>
+
+  <section class="s pad" id="edge">
+    <div class="t" data-knot>
+      <h2></h2><p class="x"></p>
+      <p class="stays">Which app asked stays here. So do your other keys.</p>
+    </div>
+    <div class="gap g1"><div class="lab"></div></div>
+  </section>
+
+  <section class="s pad" id="over">
+    <div class="t" data-knot><h2></h2><p class="x"></p><button class="txt busy" type="button"></button></div>
+    <div class="gap g2"><div class="lab"></div></div>
+  </section>
+
+  <section class="s pad" id="back">
+    <div class="t r" data-knot><h2></h2><p class="x"></p><div class="slip"></div></div>
+  </section>
+
+  <section class="s pad" id="stay">
+    <div class="t r" data-knot><h2>Or it never leaves</h2><p class="x"></p></div>
+    <div class="knot"><div class="lab in"><b>Qwen3 1.7B</b><span>on this phone</span></div></div>
+  </section>
+</div>
+
+<section class="led pale pad" id="ledger">
+  <h2>Everything it tried, written down</h2>
+  <ul class="rows" aria-label="Ledger"></ul>
+  <p>There is no server of ours in the middle and no account, so this list exists in one place. It leaves when you export it.<span class="i"><button type="button" aria-expanded="false" aria-label="What the ledger keeps">i</button><span>The ledger keeps who asked, who answered, how big it was and how long it took. It does not keep the words, unless you switch that on. Then they stay on the phone and are wiped after a day.</span></span></p>
+</section>
+
+<section class="pair pad" id="pair">
+  <h2>Nobody asks without your say</h2>
+  <p class="lead">An app has to be let in once. Android itself tells ASOM who is knocking, so an app cannot pass itself off as another.</p>
+  <div class="prs">
+    <div class="pr"><b>Ping</b><span class="st"></span><span class="bt"><button class="txt try" type="button">Let it ask</button><button class="txt do" type="button"></button></span><span class="re" aria-live="polite"></span></div>
+    <div class="pr"><b>Fonebrew</b><span class="st"></span><span class="bt"><button class="txt try" type="button">Let it ask</button><button class="txt do" type="button"></button></span><span class="re" aria-live="polite"></span></div>
+    <div class="pr"><b>A sample app</b><span class="st"></span><span class="bt"><button class="txt try" type="button">Let it ask</button><button class="txt do" type="button"></button></span><span class="re" aria-live="polite"></span></div>
+  </div>
+</section>
+
+<section class="addr pad" id="line">
+  <h2>If an app can talk to OpenAI, it can talk to this</h2>
+  <p class="url">http://127.0.0.1:11435/v1</p>
+  <div class="low"><p>Give it this address in place of the old one. 127.0.0.1 is the phone talking to itself, and ASOM listens nowhere else.</p><button class="go cp" type="button">Copy the address</button></div>
+</section>
+
+<section class="have pad" id="questions">
+  <div><h2>Free, and still being built</h2><p>There is nothing to install yet. The code is public, and the first release will be listed there.</p><button class="go" type="button" data-get>Get ASOM</button></div>
+  <div class="qa">
+    <details><summary>Does a model really run on the phone?</summary><p>That part is written, and it runs on an Android emulator. It has not been confirmed on a real phone yet, so treat it as a promise until the first release.</p></details>
+    <details><summary>Does it fall back to the phone by itself?</summary><p>No. When a question is allowed out and nobody can be reached, the app gets an error. Only a question marked local-only goes to the model on the phone, and it never goes anywhere else.</p></details>
+    <details><summary>Who pays for the answers?</summary><p>You use your own keys, so each service bills you as it does now. ASOM shows an estimate beside every answer and takes nothing.</p></details>
+    <details><summary>Can an app see my keys?</summary><p>No. You type a key into ASOM once and Android’s own key store locks it. No app can ask for it back.</p></details>
+    <details><summary>Which phones will it run on?</summary><p>Android 10 and later. Models on the phone need room: the one shown here is a 1.8 GB download.</p></details>
+    <details><summary>Can I read the code?</summary><p>Yes, and you can reuse it. It is under the Apache 2.0 license.</p></details>
+  </div>
+</section>
+
+<section class="next pad">
+  <h2>If you like this one</h2>
+  <div class="near">
+    <a href="../ping/"><img src="../logos/ping.webp" alt="" width="52" height="52" loading="lazy"><span><b>Ping</b><span>Every complaint about your app in one queue</span></span></a>
+    <a href="../brwzr/"><img src="../logos/brwzr.webp" alt="" width="52" height="52" loading="lazy"><span><b>Brwzr</b><span>A browser that keeps itself to itself</span></span></a>
+    <a href="../assay/"><img src="../logos/assay.webp" alt="" width="52" height="52" loading="lazy"><span><b>Assay</b><span>Checks an app before anybody else does</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/asom/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/asom/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
+
+<div class="box pad" role="group" aria-label="Pull a key or cut the network">
+  <p class="now" aria-live="off"></p>
+  <div class="lv"><button type="button" data-key="groq" aria-pressed="true"><svg viewBox="0 0 22 26" aria-hidden="true"><path class="l" d="M11 21V5"/><circle class="k" cx="11" cy="5" r="3.6"/><path class="b" d="M4 23h14"/></svg><span>Groq</span></button><button type="button" data-key="openrouter" aria-pressed="true"><svg viewBox="0 0 22 26" aria-hidden="true"><path class="l" d="M11 21V5"/><circle class="k" cx="11" cy="5" r="3.6"/><path class="b" d="M4 23h14"/></svg><span>OpenRouter</span></button><button type="button" data-key="anthropic" aria-pressed="true"><svg viewBox="0 0 22 26" aria-hidden="true"><path class="l" d="M11 21V5"/><circle class="k" cx="11" cy="5" r="3.6"/><path class="b" d="M4 23h14"/></svg><span>Anthropic</span></button><button type="button" data-net aria-pressed="true"><svg viewBox="0 0 22 26" aria-hidden="true"><path class="l" d="M11 21V5"/><circle class="k" cx="11" cy="5" r="3.6"/><path class="b" d="M4 23h14"/></svg><span>Network</span></button></div>
+</div>
+
+<dialog class="get" aria-labelledby="gt"><div class="in">
+  <h2 id="gt">Get ASOM</h2><p>For Android 10 and later. No release yet.</p>
+  <ul>
+    <li><a href="https://github.com/mbaliga/asystemofmodels">GitHub <small>source code, no app file yet</small></a></li>
+    <li><span>Google Play <span>not out yet</span></span></li>
+    <li><span>F-Droid <span>not out yet</span></span></li>
+  </ul>
+  <button class="txt" type="button" data-close>Close</button>
+</div></dialog>
+<script src="asom.bundle.js" defer></script>
+</body>
+</html>

@@ -3,11 +3,11 @@ import SimplePageLayout from '../layouts/SimplePageLayout.astro'
 ---
 <SimplePageLayout
   title="Privacy policy: asystemofcells"
-  description="No cookies, no cross-site tracking, no profiles. Cookieless page counts on the pages that describe the house, and nothing at all in the reader or the tools. A plain-language privacy policy for asystemofcells.com."
+  description="No cross-site tracking, no profiles. Page counts on the pages that describe the house, and nothing at all in the reader or the tools. A plain-language privacy policy for asystemofcells.com."
 >
   <p class="eyebrow">Privacy policy</p>
   <h1>Short version: page counts here, nothing where you work.</h1>
-  <p class="meta-line">Last updated November 2026.</p>
+  <p class="meta-line">Last updated December 2026.</p>
 
   <h2>The line</h2>
   <p>There is one rule, and everything below follows from it: <strong>pages that describe this house are counted, and pages where you make, read, or run something are not.</strong></p>
@@ -28,12 +28,12 @@ import SimplePageLayout from '../layouts/SimplePageLayout.astro'
   <p>The counter does not use cookies, and nothing on those pages is counted. Server logs carry order numbers only, not names, addresses or email.</p>
 
   <h2>What the counting is</h2>
-  <p>Vercel Web Analytics, on the counted pages only. It records the page URL, the referring site, a coarse location (city and country level), and your browser, operating system, and device type. It sets no cookies of ours, uses no third-party cookies, and stores no identifier that follows you between sites or between days: visitors are distinguished by a hash our host derives from the request, which is discarded after 24 hours.</p>
-  <p>What we get from this is a count of how many people looked at a page, and roughly where they came from. That is the whole purpose: to know whether writing this is worth continuing. There is no session recording, no scroll or click tracking, no A/B testing, no ad network, and no profile of you.</p>
-  <p>Being precise about the limits of that: our host receives your IP address in order to serve the request and to derive the coarse location, as any web server does. Their documentation states the stored records are not associated with it. It does not state how long the address itself is retained, so we are not going to claim it is discarded.</p>
+  <p>Cloudflare Web Analytics, on the counted pages only. Its script, loaded from Cloudflare, reports the page URL, the referring site, a coarse location, your browser, operating system and device type, and timing measurements of the page itself: how long it took to load and the Core Web Vitals (loading speed, responsiveness and layout stability). We add no cookies of our own and no identifier that follows you between sites. Cloudflare's documentation says it does not track individual end users across its customers' sites. It does not say how it tells one visitor from another, so we are not going to claim that either.</p>
+  <p>What we get from this is a count of how many people looked at a page, and roughly where they came from. That is the whole purpose: to know whether writing this is worth continuing. There is no session recording, no scroll or click tracking, no A/B testing, no ad network, and no profile of you. The timing measurements are about the page, and we do not use them for anything but noticing a page that has become slow.</p>
+  <p>Being precise about the limits of that: our host receives your IP address in order to serve the request, as any web server does, and Cloudflare derives the coarse location from it. Cloudflare's documentation does not state how long the address itself is retained, so we are not going to claim it is discarded.</p>
 
   <h2>Who handles a request</h2>
-  <p>This site is served by Vercel, behind Cloudflare. Both see your request, including your IP address, because that is how a page reaches you. Vercel also produces the page counts described above. Links from here to Instagram, LinkedIn, GitHub and Ko-fi leave the site for services with their own policies, and we do not control what they collect.</p>
+  <p>This site is served by Cloudflare, which sees your request, including your IP address, because that is how a page reaches you. Cloudflare also produces the page counts described above. Links from here to Instagram, LinkedIn, GitHub and Ko-fi leave the site for services with their own policies, and we do not control what they collect.</p>
 
   <h2>The apps</h2>
   <p>Every app in this house is built the same way: on-device by default, with no telemetry wired in. Where an app offers an optional cloud feature, that's opt-in per use, clearly marked, and never a hidden default. Specifics vary a little app to app - check an individual app's own listing for details on what it does when you turn a cloud feature on.</p>
