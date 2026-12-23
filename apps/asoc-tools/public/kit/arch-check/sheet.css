@@ -26,7 +26,7 @@
 .sh .cseg>button{font-size:17px;line-height:1.2;min-height:44px;padding:6px 16px!important}
 .sh .cf,.sh .cf-line{color:var(--ink)}.sh .cf-l{font-size:17px;line-height:1.25}
 .sh .cf-v input{font-size:25px;--tk:.015em;max-width:10ch;font-variant-numeric:normal}.sh .cf-v i{font-size:16px}
-.sh .cf-dial .cf-v input{font-size:29px;width:3.1ch;field-sizing:content;min-width:0}@supports (field-sizing:content){.sh .cf-dial .cf-v input{width:auto}}.sh .cf-p{font:400 13px var(--hand);fill:var(--ink)}
+.sh .cf-dial .cf-v input{font-size:29px;width:3.1ch;field-sizing:content;min-width:0}@supports (field-sizing:content){.sh .cf-dial .cf-v input{width:auto!important}}.sh .cf-p{font:400 13px var(--hand);fill:var(--ink)}
 .sh .cf-band{border-color:var(--ink);border-radius:0;opacity:1}.sh .cf-band span{font-size:15px;top:6px;color:var(--ink)}
 .sh .cf-line :is(input,select){font-size:21px;line-height:1.3;--tk:.03em;border-bottom:2px solid var(--ink)}
 .sh .at-more>summary{font-size:17px}.sh #sides{display:grid;gap:10px;padding-top:8px}
@@ -49,7 +49,7 @@
 .sh-lead{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(340px,1fr);gap:clamp(28px,3.4vw,60px);align-items:stretch}
 .sh canvas{display:block;width:100%;touch-action:pan-y;outline:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .sh canvas:focus-visible{box-shadow:0 0 0 3px var(--cf-focus)}
-.sh-axo{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:16px;min-width:0}#view{height:clamp(420px,74vh,780px)}
+.sh-axo{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:16px;min-width:0}#view{height:clamp(420px,68vh,720px)}
 .sh figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;border-top:3.4px solid var(--ink);padding-top:12px}
 .sh-key{margin-left:auto;width:168px}.sh-key svg{display:block;width:100%;height:auto}.sh figcaption .sh-key p{display:flex;justify-content:space-between;font-size:16px}
 .sh-opts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}.sh-acts{display:flex;flex-wrap:wrap;gap:0 20px}
@@ -58,7 +58,7 @@
 .sh-big b{font-weight:400;font-size:clamp(5.4rem,10.4vw,10rem);line-height:1.02;--tk:0em}
 .sh-big #tr{margin-left:auto}
 .sh-say{font-size:17px;max-width:38ch}#delta{color:var(--cf-fill)}
-#plan{height:clamp(300px,31vw,460px)}
+#plan{height:clamp(280px,26vw,390px)}
 .sh-plan{display:grid;gap:10px}
 
 /* the section runs the whole width of the sheet, on solid ground */
