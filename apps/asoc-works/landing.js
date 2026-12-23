@@ -31,7 +31,8 @@ const MASSES = [
   { x: 420, w: 144, storeys: 3, cells: [2, 3] },
 ]
 
-export function building() {
+// every cell of the building: its outline, which mass and storey it belongs to, and its centre
+export function geometry() {
   const rand = rng(23122026)
   const cells = []
   MASSES.forEach((m, mi) => {
@@ -52,6 +53,11 @@ export function building() {
       }
     }
   })
+  return cells
+}
+
+export function building() {
+  const cells = geometry()
   // a few nuclei, placed off-centre and unevenly; one cell, high on the tallest mass, is still growing
   const nuclei = new Set([3, 9, 17, 26, 31].filter((i) => i < cells.length))
   const growing = cells.reduce((best, c, i) => (c.mi === 1 && (best < 0 || c.s > cells[best].s || (c.s === cells[best].s && c.i === 1)) ? i : best), -1)
