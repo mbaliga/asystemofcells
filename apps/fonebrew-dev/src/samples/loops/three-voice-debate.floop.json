@@ -1,0 +1,257 @@
+{
+  "packageFormat": "fonebrew-loop-package-document",
+  "packageFormatVersion": "1.0.0",
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "packageIdentity": {
+      "loopId": "fonebrew.oss.three-voice-debate",
+      "semanticVersion": "1.0.0"
+    },
+    "capabilityRequests": [],
+    "compatibilityDeclaration": {
+      "engineVersionRange": ">=1.0.0 <2.0.0"
+    },
+    "license": "Apache-2.0",
+    "provenance": {
+      "producer": {
+        "name": "fonebrew.dev",
+        "version": "1.0.0",
+        "instanceId": null
+      },
+      "sourceDraftRevision": null,
+      "createdAtUtc": "2026-12-23T00:00:00.000Z",
+      "authorName": "mbaliga"
+    },
+    "signatureRef": null,
+    "packageInventory": [
+      {
+        "path": "definition.json",
+        "byteLength": 2583,
+        "sha256": "276a3e03b4a7820dae288208e7b2ed33ea4d8aa472196ccae27a406bdb2247ed",
+        "classification": "semanticFile"
+      },
+      {
+        "path": "docs/README.md",
+        "byteLength": 146,
+        "sha256": "ad0ee6fd305da1503055a5da62e081c1de2153b0df6e3f63b05833e103d80c92",
+        "classification": "semanticFile"
+      },
+      {
+        "path": "compatibility.json",
+        "byteLength": 63,
+        "sha256": "d886f5f28e3f3a6a7dd0e547f146b2ab3178414670181d58326b5417072f1bb8",
+        "classification": "semanticFile"
+      },
+      {
+        "path": "provenance.json",
+        "byteLength": 100,
+        "sha256": "3275474f8d058b8e57f8d9aa45bbe214ccd29cd06b7a186d56432f798e8f9175",
+        "classification": "semanticFile"
+      },
+      {
+        "path": "definition.bpmn",
+        "byteLength": 6364,
+        "sha256": "9241fe6aed1abc4acbfd7c05de4dd5a567e24f6c5c0db02f1967be04fed89324",
+        "classification": "derivedFile"
+      }
+    ],
+    "packageContentDigest": {
+      "algorithm": "SHA-256",
+      "digestHex": "cae45fcd43e81659c112d6e230754a0c00494840a722cb42b95f8d5ff8daece0",
+      "byteLength": 483
+    }
+  },
+  "definition": {
+    "id": "three-voice-debate",
+    "name": "Three-voice debate",
+    "objective": "${question}",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "START_EVENT",
+        "name": "Objective",
+        "x": 40,
+        "y": 140,
+        "width": 36,
+        "height": 36,
+        "ext": {}
+      },
+      {
+        "id": "fork",
+        "kind": "PARALLEL_GATEWAY",
+        "name": "Open",
+        "x": 160,
+        "y": 133,
+        "width": 50,
+        "height": 50,
+        "ext": {}
+      },
+      {
+        "id": "d0",
+        "kind": "SERVICE_TASK",
+        "name": "Debater 1",
+        "x": 320,
+        "y": 20,
+        "width": 130,
+        "height": 64,
+        "ext": {
+          "role": "Debater",
+          "systemPrompt": "Argue your answer in full. After seeing the others, revise or defend it explicitly.",
+          "diversity": "encouraged"
+        }
+      },
+      {
+        "id": "d1",
+        "kind": "SERVICE_TASK",
+        "name": "Debater 2",
+        "x": 320,
+        "y": 110,
+        "width": 130,
+        "height": 64,
+        "ext": {
+          "role": "Debater",
+          "systemPrompt": "Argue your answer in full. After seeing the others, revise or defend it explicitly.",
+          "diversity": "encouraged"
+        }
+      },
+      {
+        "id": "d2",
+        "kind": "SERVICE_TASK",
+        "name": "Debater 3",
+        "x": 320,
+        "y": 200,
+        "width": 130,
+        "height": 64,
+        "ext": {
+          "role": "Debater",
+          "systemPrompt": "Argue your answer in full. After seeing the others, revise or defend it explicitly.",
+          "diversity": "encouraged"
+        }
+      },
+      {
+        "id": "join",
+        "kind": "PARALLEL_GATEWAY",
+        "name": "Exchange",
+        "x": 480,
+        "y": 133,
+        "width": 50,
+        "height": 50,
+        "ext": {}
+      },
+      {
+        "id": "more",
+        "kind": "EXCLUSIVE_GATEWAY",
+        "name": "Settled?",
+        "x": 760,
+        "y": 133,
+        "width": 50,
+        "height": 50,
+        "ext": {}
+      },
+      {
+        "id": "judge",
+        "kind": "SERVICE_TASK",
+        "name": "Judge",
+        "x": 568,
+        "y": 200,
+        "width": 130,
+        "height": 64,
+        "ext": {
+          "role": "Judge",
+          "systemPrompt": "Read the whole exchange. If one answer now stands, start your reply with APPROVE, give that answer in full and say which argument moved you. If not, start with REFINE and name the one point each voice must answer next."
+        }
+      },
+      {
+        "id": "end",
+        "kind": "END_EVENT",
+        "name": "Verdict",
+        "x": 896,
+        "y": 140,
+        "width": 36,
+        "height": 36,
+        "ext": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_in",
+        "sourceId": "start",
+        "targetId": "fork",
+        "name": null,
+        "condition": null
+      },
+      {
+        "id": "e_f0",
+        "sourceId": "fork",
+        "targetId": "d0",
+        "name": null,
+        "condition": null
+      },
+      {
+        "id": "e_j0",
+        "sourceId": "d0",
+        "targetId": "join",
+        "name": null,
+        "condition": null
+      },
+      {
+        "id": "e_f1",
+        "sourceId": "fork",
+        "targetId": "d1",
+        "name": null,
+        "condition": null
+      },
+      {
+        "id": "e_j1",
+        "sourceId": "d1",
+        "targetId": "join",
+        "name": null,
+        "condition": null
+      },
+      {
+        "id": "e_f2",
+        "sourceId": "fork",
+        "targetId": "d2",
+        "name": null,
+        "condition": null
+      },
+      {
+        "id": "e_j2",
+        "sourceId": "d2",
+        "targetId": "join",
+        "name": null,
+        "condition": null
+      },
+      {
+        "id": "e_judge",
+        "sourceId": "join",
+        "targetId": "judge",
+        "name": null,
+        "condition": null
+      },
+      {
+        "id": "e_gate",
+        "sourceId": "judge",
+        "targetId": "more",
+        "name": null,
+        "condition": null
+      },
+      {
+        "id": "yes",
+        "sourceId": "more",
+        "targetId": "end",
+        "name": "yes",
+        "condition": "approved"
+      },
+      {
+        "id": "no",
+        "sourceId": "more",
+        "targetId": "fork",
+        "name": "another round",
+        "condition": "!approved"
+      }
+    ]
+  },
+  "definitionBpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\" xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\" xmlns:di=\"http://www.omg.org/spec/DD/20100524/DI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:fonebrew=\"https://fonebrew.dev/bpmn\" id=\"defs_three-voice-debate\" targetNamespace=\"https://fonebrew.dev/loops\">\n  <bpmn:process id=\"three-voice-debate\" name=\"Three-voice debate\" isExecutable=\"false\">\n    <bpmn:startEvent id=\"start\" name=\"Objective\">\n      <bpmn:outgoing>e_in</bpmn:outgoing>\n    </bpmn:startEvent>\n    <bpmn:parallelGateway id=\"fork\" name=\"Open\">\n      <bpmn:incoming>e_in</bpmn:incoming>\n      <bpmn:incoming>no</bpmn:incoming>\n      <bpmn:outgoing>e_f0</bpmn:outgoing>\n      <bpmn:outgoing>e_f1</bpmn:outgoing>\n      <bpmn:outgoing>e_f2</bpmn:outgoing>\n    </bpmn:parallelGateway>\n    <bpmn:serviceTask id=\"d0\" name=\"Debater 1\">\n      <bpmn:extensionElements><fonebrew:meta role=\"Debater\" systemPrompt=\"Argue your answer in full. After seeing the others, revise or defend it explicitly.\" diversity=\"encouraged\"/></bpmn:extensionElements>\n      <bpmn:incoming>e_f0</bpmn:incoming>\n      <bpmn:outgoing>e_j0</bpmn:outgoing>\n    </bpmn:serviceTask>\n    <bpmn:serviceTask id=\"d1\" name=\"Debater 2\">\n      <bpmn:extensionElements><fonebrew:meta role=\"Debater\" systemPrompt=\"Argue your answer in full. After seeing the others, revise or defend it explicitly.\" diversity=\"encouraged\"/></bpmn:extensionElements>\n      <bpmn:incoming>e_f1</bpmn:incoming>\n      <bpmn:outgoing>e_j1</bpmn:outgoing>\n    </bpmn:serviceTask>\n    <bpmn:serviceTask id=\"d2\" name=\"Debater 3\">\n      <bpmn:extensionElements><fonebrew:meta role=\"Debater\" systemPrompt=\"Argue your answer in full. After seeing the others, revise or defend it explicitly.\" diversity=\"encouraged\"/></bpmn:extensionElements>\n      <bpmn:incoming>e_f2</bpmn:incoming>\n      <bpmn:outgoing>e_j2</bpmn:outgoing>\n    </bpmn:serviceTask>\n    <bpmn:parallelGateway id=\"join\" name=\"Exchange\">\n      <bpmn:incoming>e_j0</bpmn:incoming>\n      <bpmn:incoming>e_j1</bpmn:incoming>\n      <bpmn:incoming>e_j2</bpmn:incoming>\n      <bpmn:outgoing>e_judge</bpmn:outgoing>\n    </bpmn:parallelGateway>\n    <bpmn:exclusiveGateway id=\"more\" name=\"Settled?\">\n      <bpmn:incoming>e_gate</bpmn:incoming>\n      <bpmn:outgoing>yes</bpmn:outgoing>\n      <bpmn:outgoing>no</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n    <bpmn:serviceTask id=\"judge\" name=\"Judge\">\n      <bpmn:extensionElements><fonebrew:meta role=\"Judge\" systemPrompt=\"Read the whole exchange. If one answer now stands, start your reply with APPROVE, give that answer in full and say which argument moved you. If not, start with REFINE and name the one point each voice must answer next.\"/></bpmn:extensionElements>\n      <bpmn:incoming>e_judge</bpmn:incoming>\n      <bpmn:outgoing>e_gate</bpmn:outgoing>\n    </bpmn:serviceTask>\n    <bpmn:endEvent id=\"end\" name=\"Verdict\">\n      <bpmn:incoming>yes</bpmn:incoming>\n    </bpmn:endEvent>\n    <bpmn:sequenceFlow id=\"e_in\" sourceRef=\"start\" targetRef=\"fork\"/>\n    <bpmn:sequenceFlow id=\"e_f0\" sourceRef=\"fork\" targetRef=\"d0\"/>\n    <bpmn:sequenceFlow id=\"e_j0\" sourceRef=\"d0\" targetRef=\"join\"/>\n    <bpmn:sequenceFlow id=\"e_f1\" sourceRef=\"fork\" targetRef=\"d1\"/>\n    <bpmn:sequenceFlow id=\"e_j1\" sourceRef=\"d1\" targetRef=\"join\"/>\n    <bpmn:sequenceFlow id=\"e_f2\" sourceRef=\"fork\" targetRef=\"d2\"/>\n    <bpmn:sequenceFlow id=\"e_j2\" sourceRef=\"d2\" targetRef=\"join\"/>\n    <bpmn:sequenceFlow id=\"e_judge\" sourceRef=\"join\" targetRef=\"judge\"/>\n    <bpmn:sequenceFlow id=\"e_gate\" sourceRef=\"judge\" targetRef=\"more\"/>\n    <bpmn:sequenceFlow id=\"yes\" sourceRef=\"more\" targetRef=\"end\" name=\"yes\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">approved</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"no\" sourceRef=\"more\" targetRef=\"fork\" name=\"another round\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">!approved</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n  </bpmn:process>\n  <bpmndi:BPMNDiagram id=\"diagram_three-voice-debate\">\n    <bpmndi:BPMNPlane id=\"plane_three-voice-debate\" bpmnElement=\"three-voice-debate\">\n      <bpmndi:BPMNShape id=\"shape_start\" bpmnElement=\"start\">\n        <dc:Bounds x=\"40.0\" y=\"140.0\" width=\"36.0\" height=\"36.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_fork\" bpmnElement=\"fork\">\n        <dc:Bounds x=\"160.0\" y=\"133.0\" width=\"50.0\" height=\"50.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_d0\" bpmnElement=\"d0\">\n        <dc:Bounds x=\"320.0\" y=\"20.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_d1\" bpmnElement=\"d1\">\n        <dc:Bounds x=\"320.0\" y=\"110.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_d2\" bpmnElement=\"d2\">\n        <dc:Bounds x=\"320.0\" y=\"200.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_join\" bpmnElement=\"join\">\n        <dc:Bounds x=\"480.0\" y=\"133.0\" width=\"50.0\" height=\"50.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_more\" bpmnElement=\"more\">\n        <dc:Bounds x=\"760.0\" y=\"133.0\" width=\"50.0\" height=\"50.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_judge\" bpmnElement=\"judge\">\n        <dc:Bounds x=\"568.0\" y=\"200.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_end\" bpmnElement=\"end\">\n        <dc:Bounds x=\"896.0\" y=\"140.0\" width=\"36.0\" height=\"36.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNEdge id=\"edge_e_in\" bpmnElement=\"e_in\"/>\n      <bpmndi:BPMNEdge id=\"edge_e_f0\" bpmnElement=\"e_f0\"/>\n      <bpmndi:BPMNEdge id=\"edge_e_j0\" bpmnElement=\"e_j0\"/>\n      <bpmndi:BPMNEdge id=\"edge_e_f1\" bpmnElement=\"e_f1\"/>\n      <bpmndi:BPMNEdge id=\"edge_e_j1\" bpmnElement=\"e_j1\"/>\n      <bpmndi:BPMNEdge id=\"edge_e_f2\" bpmnElement=\"e_f2\"/>\n      <bpmndi:BPMNEdge id=\"edge_e_j2\" bpmnElement=\"e_j2\"/>\n      <bpmndi:BPMNEdge id=\"edge_e_judge\" bpmnElement=\"e_judge\"/>\n      <bpmndi:BPMNEdge id=\"edge_e_gate\" bpmnElement=\"e_gate\"/>\n      <bpmndi:BPMNEdge id=\"edge_yes\" bpmnElement=\"yes\"/>\n      <bpmndi:BPMNEdge id=\"edge_no\" bpmnElement=\"no\"/>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n",
+  "readme": "Three-voice debate\n\nThree voices answer on their own, read each other, answer again, and a judge decides.\n\nYou fill in:\n- question: what to settle"
+}

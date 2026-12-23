@@ -1,0 +1,2 @@
+The scripts in this folder and in engine/ follow code from the Fonebrew app and are under GPL-3.0-or-later.
+engine/ is a copy of apps/fonebrew-dev/src/engine. Plus Jakarta Sans is under the SIL Open Font License 1.1, see jakarta-OFL.txt.

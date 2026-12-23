@@ -1,0 +1,8 @@
+{
+  // fonebrew.dev on Cloudflare Workers: static files only, no code, no bindings, no secrets.
+  // Build (repo root):  FONEBREW_DEV_LIVE=1 node apps/fonebrew-dev/build.mjs   ->  apps/fonebrew-dev/dist   (nothing to install)
+  // Deploy (repo root): npx wrangler@4 deploy --config apps/fonebrew-dev/wrangler.jsonc
+  "name": "fonebrew-dev",
+  "compatibility_date": "2026-12-09",
+  "assets": { "directory": "./dist", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+}

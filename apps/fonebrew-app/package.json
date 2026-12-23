@@ -1,18 +1,7 @@
 {
   "name": "@asoc/fonebrew",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
-  },
-  "dependencies": {
-    "@asoc/kit": "workspace:*",
-    "@asoc/loops": "workspace:*",
-    "@astrojs/sitemap": "3.2.1",
-    "@vercel/analytics": "^2.0.1",
-    "astro": "^4.16.0"
-  }
+  "scripts": { "build": "node build.mjs", "test": "node --test test/*.test.mjs" }
 }

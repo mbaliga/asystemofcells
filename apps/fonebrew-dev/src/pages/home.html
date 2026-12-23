@@ -1,0 +1,24 @@
+<h1>fonebrew.dev</h1>
+<p class="big">Help for building with <a href="https://fonebrew.app/">Fonebrew</a>: the files it reads and writes, and tools for them that run in this tab. Drop a run anywhere on this page to open it.</p>
+<p class="do"><button type="button" class="go" id="pick">Open a run</button><button type="button" class="act" id="paste">Paste one</button></p>
+<input type="file" id="file" hidden accept=".jsonl,.json,.txt,.log,application/x-ndjson">
+<h2>Tools</h2>
+<ul class="list">
+  <li><a href="{{up}}runs/index.html"><b>runs/check</b><span>See what an agent did, from Fonebrew, Claude Code or Codex</span></a></li>
+  <li><a href="{{up}}loops/index.html"><b>loops/draw</b><span>Draw work that repeats, and try it before a model does</span></a></li>
+  <li><a href="{{up}}themes/index.html"><b>themes/make</b><span>Color the app, and hear about words too faint to read</span></a></li>
+</ul>
+<h2>A run, opened</h2>
+<figure class="strip" id="strip"><canvas role="img" aria-label="A run of 22 steps: how much the model was given at each step, where it was cut down, and two signs that something went wrong"></canvas><figcaption></figcaption></figure>
+<h2>Formats</h2>
+<ul class="list">
+  <li><a href="{{up}}docs/run-record/index.html"><b>docs/run-record.md</b><span>What an agent did, one line at a time, in a file anyone can check</span></a></li>
+  <li><a href="{{up}}docs/loop/index.html"><b>docs/loop.md</b><span>Steps, choices and tools, with a BPMN copy inside</span></a></li>
+  <li><a href="{{up}}docs/theme/index.html"><b>docs/theme.md</b><span>Colors and texture as data, checked before they are shown</span></a></li>
+  <li><a href="{{up}}docs/network/index.html"><b>docs/network.md</b><span>Every connection the app can make, when and to whom</span></a></li>
+</ul>
+<pre class="peek" tabindex="0" aria-label="Three lines of a run record"></pre>
+<h2>Loops to start from</h2>
+<ul class="list">{{loops}}</ul>
+<h2>Themes in the app</h2>
+<p class="sw" id="sw" aria-label="The themes that come with the app"></p>

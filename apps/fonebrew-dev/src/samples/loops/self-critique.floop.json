@@ -1,0 +1,187 @@
+{
+  "packageFormat": "fonebrew-loop-package-document",
+  "packageFormatVersion": "1.0.0",
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "packageIdentity": {
+      "loopId": "fonebrew.oss.self-critique",
+      "semanticVersion": "1.0.0"
+    },
+    "capabilityRequests": [],
+    "compatibilityDeclaration": {
+      "engineVersionRange": ">=1.0.0 <2.0.0"
+    },
+    "license": "Apache-2.0",
+    "provenance": {
+      "producer": {
+        "name": "fonebrew.dev",
+        "version": "1.0.0",
+        "instanceId": null
+      },
+      "sourceDraftRevision": null,
+      "createdAtUtc": "2026-12-23T00:00:00.000Z",
+      "authorName": "mbaliga"
+    },
+    "signatureRef": null,
+    "packageInventory": [
+      {
+        "path": "definition.json",
+        "byteLength": 1646,
+        "sha256": "1f3c7c813f1186f325e4b6a116ab0bebb958017861c63e5fb57de30286360fe4",
+        "classification": "semanticFile"
+      },
+      {
+        "path": "docs/README.md",
+        "byteLength": 147,
+        "sha256": "0fe2ceec5638de091038668e744599133dc24eae2058f51d6d22ff9830bd3757",
+        "classification": "semanticFile"
+      },
+      {
+        "path": "compatibility.json",
+        "byteLength": 63,
+        "sha256": "d886f5f28e3f3a6a7dd0e547f146b2ab3178414670181d58326b5417072f1bb8",
+        "classification": "semanticFile"
+      },
+      {
+        "path": "provenance.json",
+        "byteLength": 100,
+        "sha256": "3275474f8d058b8e57f8d9aa45bbe214ccd29cd06b7a186d56432f798e8f9175",
+        "classification": "semanticFile"
+      },
+      {
+        "path": "definition.bpmn",
+        "byteLength": 4326,
+        "sha256": "5eb1eb1aa0ac5c93ea31306c3653658633cf87e588f7091c99320d15707a0390",
+        "classification": "derivedFile"
+      }
+    ],
+    "packageContentDigest": {
+      "algorithm": "SHA-256",
+      "digestHex": "3e5e327fc9fb51e9a7e4598c3bdaa6aadc160305dc69a13eb570a7a9bd94d941",
+      "byteLength": 483
+    }
+  },
+  "definition": {
+    "id": "self-critique",
+    "name": "Self-critique",
+    "objective": "${task}",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "START_EVENT",
+        "name": "Objective",
+        "x": 40,
+        "y": 140,
+        "width": 36,
+        "height": 36,
+        "ext": {}
+      },
+      {
+        "id": "actor",
+        "kind": "SERVICE_TASK",
+        "name": "Actor",
+        "x": 160,
+        "y": 110,
+        "width": 130,
+        "height": 64,
+        "ext": {
+          "role": "Actor",
+          "systemPrompt": "Attempt the task. Produce a complete answer, not a plan."
+        }
+      },
+      {
+        "id": "eval",
+        "kind": "SERVICE_TASK",
+        "name": "Evaluator",
+        "x": 320,
+        "y": 110,
+        "width": 130,
+        "height": 64,
+        "ext": {
+          "role": "Evaluator",
+          "systemPrompt": "Hold the attempt against the task. Name what is wrong before what is right. If it does the whole task, start your reply with APPROVE and then give it in full. If not, start with REFINE.",
+          "diversity": "encouraged"
+        }
+      },
+      {
+        "id": "gw",
+        "kind": "EXCLUSIVE_GATEWAY",
+        "name": "Succeeded?",
+        "x": 480,
+        "y": 133,
+        "width": 50,
+        "height": 50,
+        "ext": {}
+      },
+      {
+        "id": "reflect",
+        "kind": "SERVICE_TASK",
+        "name": "Reflector",
+        "x": 320,
+        "y": 200,
+        "width": 130,
+        "height": 64,
+        "ext": {
+          "role": "Reflector",
+          "systemPrompt": "Write one paragraph of verbal feedback the Actor can act on next attempt."
+        }
+      },
+      {
+        "id": "end",
+        "kind": "END_EVENT",
+        "name": "Solution",
+        "x": 640,
+        "y": 140,
+        "width": 36,
+        "height": 36,
+        "ext": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_in",
+        "sourceId": "start",
+        "targetId": "actor",
+        "name": null,
+        "condition": null
+      },
+      {
+        "id": "e_ev",
+        "sourceId": "actor",
+        "targetId": "eval",
+        "name": null,
+        "condition": null
+      },
+      {
+        "id": "e_gw",
+        "sourceId": "eval",
+        "targetId": "gw",
+        "name": null,
+        "condition": null
+      },
+      {
+        "id": "e_yes",
+        "sourceId": "gw",
+        "targetId": "end",
+        "name": "yes",
+        "condition": "approved"
+      },
+      {
+        "id": "e_no",
+        "sourceId": "gw",
+        "targetId": "reflect",
+        "name": "no",
+        "condition": "!approved"
+      },
+      {
+        "id": "e_loop",
+        "sourceId": "reflect",
+        "targetId": "actor",
+        "name": "retry",
+        "condition": null
+      }
+    ]
+  },
+  "definitionBpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\" xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\" xmlns:di=\"http://www.omg.org/spec/DD/20100524/DI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:fonebrew=\"https://fonebrew.dev/bpmn\" id=\"defs_self-critique\" targetNamespace=\"https://fonebrew.dev/loops\">\n  <bpmn:process id=\"self-critique\" name=\"Self-critique\" isExecutable=\"false\">\n    <bpmn:startEvent id=\"start\" name=\"Objective\">\n      <bpmn:outgoing>e_in</bpmn:outgoing>\n    </bpmn:startEvent>\n    <bpmn:serviceTask id=\"actor\" name=\"Actor\">\n      <bpmn:extensionElements><fonebrew:meta role=\"Actor\" systemPrompt=\"Attempt the task. Produce a complete answer, not a plan.\"/></bpmn:extensionElements>\n      <bpmn:incoming>e_in</bpmn:incoming>\n      <bpmn:incoming>e_loop</bpmn:incoming>\n      <bpmn:outgoing>e_ev</bpmn:outgoing>\n    </bpmn:serviceTask>\n    <bpmn:serviceTask id=\"eval\" name=\"Evaluator\">\n      <bpmn:extensionElements><fonebrew:meta role=\"Evaluator\" systemPrompt=\"Hold the attempt against the task. Name what is wrong before what is right. If it does the whole task, start your reply with APPROVE and then give it in full. If not, start with REFINE.\" diversity=\"encouraged\"/></bpmn:extensionElements>\n      <bpmn:incoming>e_ev</bpmn:incoming>\n      <bpmn:outgoing>e_gw</bpmn:outgoing>\n    </bpmn:serviceTask>\n    <bpmn:exclusiveGateway id=\"gw\" name=\"Succeeded?\">\n      <bpmn:incoming>e_gw</bpmn:incoming>\n      <bpmn:outgoing>e_yes</bpmn:outgoing>\n      <bpmn:outgoing>e_no</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n    <bpmn:serviceTask id=\"reflect\" name=\"Reflector\">\n      <bpmn:extensionElements><fonebrew:meta role=\"Reflector\" systemPrompt=\"Write one paragraph of verbal feedback the Actor can act on next attempt.\"/></bpmn:extensionElements>\n      <bpmn:incoming>e_no</bpmn:incoming>\n      <bpmn:outgoing>e_loop</bpmn:outgoing>\n    </bpmn:serviceTask>\n    <bpmn:endEvent id=\"end\" name=\"Solution\">\n      <bpmn:incoming>e_yes</bpmn:incoming>\n    </bpmn:endEvent>\n    <bpmn:sequenceFlow id=\"e_in\" sourceRef=\"start\" targetRef=\"actor\"/>\n    <bpmn:sequenceFlow id=\"e_ev\" sourceRef=\"actor\" targetRef=\"eval\"/>\n    <bpmn:sequenceFlow id=\"e_gw\" sourceRef=\"eval\" targetRef=\"gw\"/>\n    <bpmn:sequenceFlow id=\"e_yes\" sourceRef=\"gw\" targetRef=\"end\" name=\"yes\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">approved</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"e_no\" sourceRef=\"gw\" targetRef=\"reflect\" name=\"no\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">!approved</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"e_loop\" sourceRef=\"reflect\" targetRef=\"actor\" name=\"retry\"/>\n  </bpmn:process>\n  <bpmndi:BPMNDiagram id=\"diagram_self-critique\">\n    <bpmndi:BPMNPlane id=\"plane_self-critique\" bpmnElement=\"self-critique\">\n      <bpmndi:BPMNShape id=\"shape_start\" bpmnElement=\"start\">\n        <dc:Bounds x=\"40.0\" y=\"140.0\" width=\"36.0\" height=\"36.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_actor\" bpmnElement=\"actor\">\n        <dc:Bounds x=\"160.0\" y=\"110.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_eval\" bpmnElement=\"eval\">\n        <dc:Bounds x=\"320.0\" y=\"110.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_gw\" bpmnElement=\"gw\">\n        <dc:Bounds x=\"480.0\" y=\"133.0\" width=\"50.0\" height=\"50.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_reflect\" bpmnElement=\"reflect\">\n        <dc:Bounds x=\"320.0\" y=\"200.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_end\" bpmnElement=\"end\">\n        <dc:Bounds x=\"640.0\" y=\"140.0\" width=\"36.0\" height=\"36.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNEdge id=\"edge_e_in\" bpmnElement=\"e_in\"/>\n      <bpmndi:BPMNEdge id=\"edge_e_ev\" bpmnElement=\"e_ev\"/>\n      <bpmndi:BPMNEdge id=\"edge_e_gw\" bpmnElement=\"e_gw\"/>\n      <bpmndi:BPMNEdge id=\"edge_e_yes\" bpmnElement=\"e_yes\"/>\n      <bpmndi:BPMNEdge id=\"edge_e_no\" bpmnElement=\"e_no\"/>\n      <bpmndi:BPMNEdge id=\"edge_e_loop\" bpmnElement=\"e_loop\"/>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n",
+  "readme": "Self-critique\n\nTries, scores its own try, and tries again with that feedback until it passes or runs out of tries.\n\nYou fill in:\n- task: what to do"
+}

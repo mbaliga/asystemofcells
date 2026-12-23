@@ -1,0 +1,6 @@
+/* The two text pages: the front page's type and colors, and nothing that moves. */
+.text{padding-block:132px 72px;max-width:calc(760px + 2*clamp(20px,5vw,84px))}
+.text h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em}
+.text h2{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.02em;margin:52px 0 12px}
+.text p,.text li{color:var(--k);max-width:66ch}.text p+p{margin-top:14px}.text .lead{margin-top:18px;color:var(--m)}
+.text ul{padding-left:1.1em}.text li+li{margin-top:12px}.text a{text-underline-offset:4px}

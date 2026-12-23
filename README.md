@@ -7,17 +7,16 @@ the shared packages they consume.
 ```
 apps/asoc-com       asystemofcells.com - the product house / marketing surface
 apps/asoc-dev       asystemofcells.dev - the builder/engineering surface
-apps/fonebrew-app   fonebrew.app       - the Fonebrew product site + loop gallery
+apps/fonebrew-app   fonebrew.app       - Fonebrew's main site, with its privacy and terms pages
+apps/fonebrew-dev   fonebrew.dev       - help for building with Fonebrew: formats, tools, loops
+packages/dev-shell  the terminal-style frame the .dev sites share
 packages/kit        shared Astro components, layout, SEO, design tokens (from Hyle)
 packages/roster     the single roster.public.json + a typed loader
-packages/loops      the single loops.public.json + a loader (the Fonebrew gallery)
 ```
 
-Fonebrew is a hub cell: it has its own authoritative site rather than a product
-page on `.com`, the same relationship `animalcules.app` has. A `fonebrew.dev`
-mirroring the `.com`/`.dev` split is the natural next step and does not exist
-yet. `packages/roster`'s `hubUrl` for the `fonebrew` entry points at
-`fonebrew.app`, matching this app.
+Fonebrew has two sites of its own. `fonebrew.app` is its main site and
+`fonebrew.dev` is developer support for it. `packages/roster`'s `hubUrl` for the
+`fonebrew` entry points at `fonebrew.app`.
 
 ## The analytics boundary
 
@@ -53,10 +52,9 @@ where `{analytics && <Analytics />}` is false. Moving it behind a dynamic
 
 This is not currently a live leak: every Astro page in `.com` and `.dev` opts
 in, so neither has an opted-out page shipping the script. It becomes one the
-day either grows a page that opts out. `fonebrew.app`, where nothing opts in,
-handles it the only way that works — the module is not imported in that app at
-all, and `apps/fonebrew-app/src/layouts/BaseLayout.astro` carries the two
-commented lines that turn it on plus the full note.
+day either grows a page that opts out. `fonebrew.app` and `fonebrew.dev` are
+plain files with no analytics in them, and their `_headers` tell the browser to
+refuse a script from anywhere else.
 
 `mdhv.xyz` is a separate repo entirely.
 
@@ -66,40 +64,28 @@ commented lines that turn it on plus the full note.
 pnpm install
 pnpm dev            # asoc-com      -> asystemofcells.com
 pnpm dev:dev        # asoc-dev      -> asystemofcells.dev
-pnpm dev:fonebrew   # fonebrew-app  -> fonebrew.app
 pnpm build          # asoc-com      -> apps/asoc-com/dist
 pnpm build:dev      # asoc-dev      -> apps/asoc-dev/dist
-pnpm build:fonebrew # fonebrew-app  -> apps/fonebrew-app/dist
+pnpm build:fonebrew # both Fonebrew sites -> apps/fonebrew-app/dist, apps/fonebrew-dev/dist
 ```
 
 `pnpm-workspace.yaml` already globs `apps/*` and `packages/*`, so a new app or
 package needs no registration there — only its own `package.json` and, by
 convention, a pair of root scripts like the ones above.
 
-### Deploying the second and third sites
+### Deploying the other sites
 
-**Cloudflare.** The `.com` site deploys to Cloudflare Workers, on each push to `main` (`wrangler.jsonc`, `workers/asoc/`, `apps/asoc-com/public/_redirects` and `_headers`); see `docs/CLOUDFLARE.md`. `.dev` and `fonebrew.app` are not moved yet.
+**Cloudflare.** The `.com` site deploys to Cloudflare Workers on each push to
+`main` (`wrangler.jsonc`, `workers/asoc/`, `apps/asoc-com/public/_redirects` and
+`_headers`); see `docs/CLOUDFLARE.md`. `vercel.json` at the repo root configures
+the older `.com` project on Vercel only.
 
-`vercel.json` at the repo root configures the `.com` project only: it pins
-`outputDirectory` to `apps/asoc-com/dist`, and the root `api/*.js` functions
-behind the Nooz reader require that project's Root Directory to stay `/`.
-
-`.dev` and `fonebrew.app` therefore each need their **own Vercel project pointed
-at this same repo**, rather than a change to that file. In each new project's
-settings:
-
-- Root Directory: `/` (leave it, so the pnpm workspace resolves)
-- Install Command: `pnpm install`
-- Build Command: `pnpm run build:dev` / `pnpm run build:fonebrew`
-- Output Directory: `apps/asoc-dev/dist` / `apps/fonebrew-app/dist`
-- Domain: `asystemofcells.dev` / `fonebrew.app`
-
-Nothing about the `.com` project changes. The builds share the workspace and the
-lockfile, and each one only builds its own app.
+The two Fonebrew sites are static files on Cloudflare Workers too. Each has a
+`wrangler.jsonc` in its own folder whose first lines give its build and deploy
+commands, and neither needs anything installed to build.
 
 See `packages/roster/README.md` for what's confirmed vs. still needs an owner
-confirm in the product roster, and `packages/loops/README.md` plus
-`apps/fonebrew-app/CONTRIBUTING.md` for how a loop joins the gallery.
+confirm in the product roster.
 
 Multi-platform porting plan (a plan only, nothing in it is built): `docs/PORTING_PLAN.md`.
 
