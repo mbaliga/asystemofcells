@@ -28,12 +28,28 @@ for (const f of ['package.json', 'vercel.json', 'api']) rmSync(join(pub, 'nooz',
 // The two generators become /texture/ and /cells/. Each gets the house's way home in a small corner link, added
 // here rather than in the source so the copies on the house stay byte-identical to what they are today.
 const back = (name) => `\n<a href="/" style="position:fixed;left:14px;bottom:12px;z-index:9999;font:12px/1 ui-monospace,Menlo,monospace;color:#55555e;background:rgb(255 255 255/.8);padding:8px 10px;border-radius:999px;text-decoration:none;border:1px solid #dadadf" aria-label="All tools">asoc.tools / ${name}</a>\n`
+// asoc cell segments (public/kit/cells-seg.*): every segmented control on this site drawn as neighbouring cells.
+// Added to the copies here, so the house's own files stay as they are. The generators are dark, so they take the
+// dark set.
+function cellSegs(html, dark) {
+  const tags = '<link rel="stylesheet" href="/kit/cells-seg.css" />\n<script src="/kit/cells-seg.js" defer></script>\n'
+  const h = html.indexOf('</head>')
+  if (h < 0) throw new Error('cell segments: no </head>')
+  html = html.slice(0, h) + tags + html.slice(h)
+  if (dark) html = html.replace(/<body([^>]*)>/, (m, a) => (/class=/.test(a) ? `<body${a.replace(/class="/, 'class="cseg-dark ')}>` : `<body${a} class="cseg-dark">`))
+  return html
+}
 for (const [src, dir, name] of [['tools/texture-background.html', 'texture', 'texture'], ['tools/cells-logo.html', 'cells', 'cells']]) {
   const html = readFileSync(join(com, src), 'utf8')
   const i = html.lastIndexOf('</body>')
   if (i < 0) throw new Error(`${src}: no </body>`)
   mkdirSync(join(pub, dir), { recursive: true })
-  writeFileSync(join(pub, dir, 'index.html'), html.slice(0, i) + back(name) + html.slice(i))
+  writeFileSync(join(pub, dir, 'index.html'), cellSegs(html.slice(0, i) + back(name) + html.slice(i), true))
+}
+// Nooz's grouping control gets the same cells.
+{
+  const f = join(pub, 'nooz', 'index.html')
+  writeFileSync(f, cellSegs(readFileSync(f, 'utf8'), false))
 }
 // _redirects: the house's old tool addresses, arriving here (the short domain forwarded /tools/... while it was a
 // redirect rule), land on the tool's own address. From the registry, so no address is typed twice.

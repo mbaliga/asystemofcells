@@ -64,3 +64,21 @@ input,select,textarea,button{font-family:inherit}
 .tp .arch-controls>fieldset{margin:0}
 .tp .arch-controls input[type=file]{padding:6px 8px}
 .tp .arch-site>button{justify-self:start;align-self:end;min-height:40px}
+
+/* the Apps / Work / Tools bar as cells inside one membrane (asoc.tools only; the shared component is untouched).
+   Each link is a cell of its own shape with space around it; the site you are on has the violet line, a pale fill
+   and its nucleus. The link itself stays 44 px tall, so the drawn cell is a little smaller than what you can press. */
+.hb.hb .hb-bar.hb-bar{gap:4px;padding:0 7px}
+.hb.hb .hb-bar.hb-bar a{padding:0 14px 0 20px;z-index:0}
+.hb.hb .hb-bar.hb-bar a::before{content:"";position:absolute;inset:6px 0;z-index:-1;border:1px solid rgb(120 103 230/.32);
+  border-radius:47% 53% 44% 56%/58% 46% 54% 42%;transition:border-color .22s var(--ease),background-color .22s var(--ease),transform .28s var(--ease)}
+.hb.hb .hb-bar.hb-bar a:nth-child(2)::before{border-radius:55% 45% 52% 48%/44% 58% 42% 56%}
+.hb.hb .hb-bar.hb-bar a:nth-child(3)::before{border-radius:42% 58% 57% 43%/52% 40% 60% 48%}
+.hb.hb .hb-bar.hb-bar a::after{content:"";position:absolute;left:9px;right:auto;top:44%;bottom:auto;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;
+  background:rgb(120 103 230/.4);transition:transform .28s var(--ease),background-color .22s,top .28s var(--ease)}
+.hb.hb .hb-bar.hb-bar a:nth-child(2)::after{top:57%;left:10px}
+.hb.hb .hb-bar.hb-bar a:nth-child(3)::after{top:50%;left:8px}
+.hb.hb .hb-bar.hb-bar a:hover::before{border-color:#7867E6}
+.hb.hb .hb-bar.hb-bar a[aria-current]::before{border-color:#7867E6;background:rgb(120 103 230/.10);transform:scale(1.04)}
+.hb.hb .hb-bar.hb-bar a[aria-current]::after{background:#7867E6;transform:scale(1.5);top:50%}
+@media (prefers-reduced-motion:reduce){.hb.hb .hb-bar.hb-bar a::before,.hb.hb .hb-bar.hb-bar a::after{transition:none}.hb.hb .hb-bar.hb-bar a[aria-current]::before{transform:none}}
