@@ -4,7 +4,7 @@
 @media (prefers-color-scheme:dark){
   html.tone-auto{color-scheme:dark;--ground:#0E0E14;--ink:#F1F1F6;--mute:#A6A6B6;--hair:#33333F;--glass:rgb(18 18 26/.72);--site:#16161F;--lit:#2C2C39;--dim:#242430;--dim2:#1B1B25;--cast:rgb(0 0 0/.5);--sun:#FFB627;--ember:#F2703F;--ember2:#5A2A1B;
     --cf-wall:rgb(162 155 254/.38);--cf-cell:rgb(162 155 254/.08);--cf-fill:#A29BFE;--cf-focus:#B9B2FF;
-    --cseg-line:rgb(162 155 254/.45);--cseg-line-on:#A29BFE;--cseg-nuc:rgb(162 155 254/.45);--cseg-nuc-on:#B9B2FF;--cseg-fill-on:rgb(162 155 254/.16);--cseg-ink:#A6A6B6;--cseg-ink-on:#F1F1F6}
+    --cseg-tile:rgb(255 255 255/.045);--cseg-wall:rgb(255 255 255/.18);--cseg-wall-hover:rgb(255 255 255/.42);--cseg-on:#A29BFE;--cseg-ink:#A6A6B6;--cseg-ink-hover:#F1F1F6}
 }
 .tone-auto body{background:var(--ground);color:var(--ink)}
 .tp:has(.at){width:min(1360px,92vw)}
@@ -29,7 +29,7 @@
 .at-more>summary::-webkit-details-marker{display:none}
 .at-more>summary::before{content:"";width:9px;height:9px;border-right:1.5px solid var(--cf-fill);border-bottom:1.5px solid var(--cf-fill);transform:rotate(-45deg);transition:transform .18s;margin-left:2px}
 .at-more[open]>summary::before{transform:rotate(45deg)}
-.at .cseg{display:inline-flex!important}
+.at .cseg{display:inline-flex!important;max-width:100%}.at .cseg>button{flex:1 1 auto}
 .at a.go{color:inherit;text-underline-offset:4px;text-decoration-color:var(--cf-fill)}
 
 /* place */

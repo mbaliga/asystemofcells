@@ -1,65 +1,48 @@
-/* asoc cell segments: a segmented control drawn as neighbouring cells of one organism, not a row of boxes.
-   Thin violet outlines with space between them, no two cells the same shape, a nucleus in each. The chosen cell
-   takes a pale fill, a solid nucleus and grows a little; its label stays dark on a light ground.
-   Used by every segmented control on asoc.tools: .seg (Texture, Cells), .nooz-seg (Nooz) and .cseg (anything new).
-   Load cells-seg.js beside it for aria-pressed. Light by default; .cseg-dark, or a page that sets
-   --cseg-ground dark, gets the dark set. */
+/* asoc cell segments: a segmented choice drawn as cells packed into one tissue. Each option is a rounded polygon;
+   neighbours share a wall that leans by its own amount, either way, and sometimes bends, with a thin even strip of
+   ground between them, so the row reads as cell walls rather than a cut bar. Rows of one choice fit into each other
+   along a shared, gently uneven wall. The shapes come from a fixed seed, so they are the same on every visit. The chosen option is its name in violet
+   with an underline, and its wall in violet: no filled box.
+   cells-seg.js draws the walls (an SVG behind the buttons, redrawn when the row resizes) and mirrors the chosen
+   state into aria-pressed. Used by .seg (Texture, Cells), .nooz-seg (Nooz) and .cseg (anything new).
+   Light by default; .cseg-dark on a dark page. */
 :root{
-  --cseg-line:rgb(120 103 230/.55);   /* Hyle deep violet #7867E6 */
-  --cseg-line-on:#7867E6;
-  --cseg-nuc:rgb(120 103 230/.45);
-  --cseg-nuc-on:#7867E6;
-  --cseg-fill-on:rgb(120 103 230/.10);
-  --cseg-ink:#55555E;
-  --cseg-ink-on:#07070A;
-  --cseg-ease:cubic-bezier(.2,.7,.2,1);
+  --cseg-tile:#F5F4FA; --cseg-wall:rgb(7 7 10/.16); --cseg-wall-hover:rgb(7 7 10/.38);
+  --cseg-on:#7867E6;   /* Hyle deep violet */
+  --cseg-ink:#55555E;  --cseg-ink-hover:#07070A;
 }
 .cseg-dark{
-  --cseg-line:rgb(162 155 254/.45);
-  --cseg-line-on:#A29BFE;
-  --cseg-nuc:rgb(162 155 254/.45);
-  --cseg-nuc-on:#B9B2FF;
-  --cseg-fill-on:rgb(162 155 254/.14);
-  --cseg-ink:#9A9AAB;
-  --cseg-ink-on:#F1F1F6;
+  --cseg-tile:rgb(255 255 255/.045); --cseg-wall:rgb(255 255 255/.16); --cseg-wall-hover:rgb(255 255 255/.4);
+  --cseg-on:#A29BFE;
+  --cseg-ink:#9A9AAB; --cseg-ink-hover:#F1F1F6;
 }
-
 :is(.seg,.nooz-seg,.cseg){
-  display:flex!important;flex-wrap:wrap;gap:6px 5px!important;
-  background:none!important;border:0!important;border-radius:0!important;padding:2px!important;overflow:visible!important;
+  position:relative;display:flex!important;flex-wrap:nowrap!important;gap:0!important;
+  background:none!important;border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important;
 }
+:is(.seg,.nooz-seg,.cseg):has(+ :is(.seg,.nooz-seg,.cseg)){margin-bottom:3px!important}
+:is(.seg,.nooz-seg,.cseg)+:is(.seg,.nooz-seg,.cseg){margin-top:0!important}
+:is(.seg,.nooz-seg,.cseg)>.cseg-walls{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.cseg-walls path{fill:var(--cseg-tile);stroke:var(--cseg-wall);stroke-width:1;vector-effect:non-scaling-stroke;transition:stroke .18s}
+.cseg-walls path.is-hover{stroke:var(--cseg-wall-hover)}
+.cseg-walls path.is-on{stroke:var(--cseg-on)}
+.cseg-walls path.is-off{opacity:.45}
 :is(.seg,.nooz-seg,.cseg)>button{
-  position:relative;flex:1 1 auto;min-width:0;min-height:38px;
-  padding:6px 9px 6px 19px!important;margin:0;
-  background:transparent!important;color:var(--cseg-ink)!important;
-  border:1px solid var(--cseg-line)!important;
-  border-radius:47% 53% 44% 56%/58% 46% 54% 42%!important;
-  font:inherit;font-size:12.5px;font-weight:500;line-height:1.2;white-space:nowrap;cursor:pointer;
-  transition:border-color .22s var(--cseg-ease),background-color .22s var(--cseg-ease),transform .28s var(--cseg-ease),color .22s;
+  position:relative;z-index:1;flex:1 1 0;min-width:0;min-height:40px;margin:0;
+  padding:6px 12px!important;background:transparent!important;border:0!important;border-radius:6px!important;
+  color:var(--cseg-ink)!important;font:inherit;font-size:12.5px;font-weight:500;line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:color .18s;
 }
-:is(.seg,.nooz-seg,.cseg)>button:nth-child(3n+2){border-radius:55% 45% 52% 48%/44% 58% 42% 56%!important}
-:is(.seg,.nooz-seg,.cseg)>button:nth-child(3n){border-radius:42% 58% 57% 43%/52% 40% 60% 48%!important}
-/* the nucleus: placed a little differently in each cell, so a row never reads as evenly spaced dots */
-:is(.seg,.nooz-seg,.cseg)>button::before{
-  content:"";position:absolute;left:8px;top:42%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;
-  background:var(--cseg-nuc);
-  transition:transform .28s var(--cseg-ease),background-color .22s,left .28s var(--cseg-ease),top .28s var(--cseg-ease);
-}
-:is(.seg,.nooz-seg,.cseg)>button:nth-child(3n+2)::before{left:9px;top:58%}
-:is(.seg,.nooz-seg,.cseg)>button:nth-child(3n)::before{left:7px;top:50%}
-:is(.seg,.nooz-seg,.cseg)>button:hover{border-color:var(--cseg-line-on)!important;color:var(--cseg-ink-on)!important}
+:is(.seg,.nooz-seg,.cseg)>button:hover{color:var(--cseg-ink-hover)!important}
 :is(.seg,.nooz-seg,.cseg)>button:is(.active,.is-active,[aria-pressed="true"],[aria-checked="true"]){
-  background:var(--cseg-fill-on)!important;color:var(--cseg-ink-on)!important;border-color:var(--cseg-line-on)!important;
-  transform:scale(1.04);z-index:1;
+  color:var(--cseg-on)!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;
 }
-:is(.seg,.nooz-seg,.cseg)>button:is(.active,.is-active,[aria-pressed="true"],[aria-checked="true"])::before{
-  background:var(--cseg-nuc-on);transform:scale(1.5);top:50%;
-}
-:is(.seg,.nooz-seg,.cseg)>button:focus-visible{outline:2px solid var(--cseg-line-on);outline-offset:2px}
+:is(.seg,.nooz-seg,.cseg)>button:focus-visible{outline:2px solid var(--cseg-on);outline-offset:-5px}
+:is(.seg,.nooz-seg,.cseg)>button:disabled{opacity:.45;cursor:default}
 @media (pointer:coarse){:is(.seg,.nooz-seg,.cseg)>button{min-height:44px;font-size:13px}}
-@media (prefers-reduced-motion:reduce){
-  :is(.seg,.nooz-seg,.cseg)>button,:is(.seg,.nooz-seg,.cseg)>button::before{transition:none}
-  :is(.seg,.nooz-seg,.cseg)>button:is(.active,.is-active,[aria-pressed="true"],[aria-checked="true"]){transform:none}
-}
+@media (prefers-reduced-motion:reduce){.cseg-walls path,:is(.seg,.nooz-seg,.cseg)>button{transition:none}}
 /* Nooz keeps its own paper inks for the labels */
-.nooz-seg{--cseg-ink:var(--paper-ink-dim,#55555E);--cseg-ink-on:var(--paper-ink,#07070A);margin-left:auto!important;margin-right:auto!important}
+.nooz-seg{--cseg-ink:var(--paper-ink-dim,#55555E);--cseg-ink-hover:var(--paper-ink,#07070A);margin-left:auto!important;margin-right:auto!important;min-width:min(420px,100%)}
+/* How to use it on a new page: <link rel="stylesheet" href="/kit/cells-seg.css"> and <script src="/kit/cells-seg.js" defer>,
+   then <div class="cseg" aria-label="What it chooses"><button class="active">One</button><button>Two</button></div>.
+   Mark the chosen button with .active (or aria-pressed="true"); add .cseg-dark on a dark page. */
