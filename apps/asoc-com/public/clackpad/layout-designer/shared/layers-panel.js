@@ -51,7 +51,7 @@ window.ClackpadLayersPanel = (function () {
   ];
   const SYMBOLS = '! @ # $ % ^ & * ( ) - _ = + [ ] { } \\ | ; : \' " , . / ? < > ` ~ € £ ¥ • ° ©'.split(' ');
 
-  let stylesDone = false;
+  let stylesDone = true;   // dressed by studio-look/studio.css
   function injectStyles() {
     if (stylesDone) return; stylesDone = true;
     const s = document.createElement('style');
@@ -381,6 +381,7 @@ window.ClackpadLayersPanel = (function () {
     const hostTop = el('div');
     const statusBar = el('div', 'km-statusbar');
     const hostMain = el('div');
+    const hostFile = el('div', 'km-file');
 
     // Persistent status bar: created once, never recreated, so screen readers keep one live region.
     const statusEl = tx('div', 'km-status', '');
@@ -417,7 +418,7 @@ window.ClackpadLayersPanel = (function () {
     exitBtn.addEventListener('click', fixExit);
     onBtn.addEventListener('click', () => { setVal('keymap_on', true); paint('act:on'); });
     statusBar.appendChild(statusEl); statusBar.appendChild(showBtn); statusBar.appendChild(exitBtn); statusBar.appendChild(onBtn); statusBar.appendChild(undoBtn); statusBar.appendChild(redoBtn); statusBar.appendChild(revertBtn);
-    root.appendChild(modeLive); root.appendChild(resLive); root.appendChild(hostTop); root.appendChild(statusBar); root.appendChild(hostMain);
+    root.appendChild(modeLive); root.appendChild(resLive); root.appendChild(hostTop); root.appendChild(statusBar); root.appendChild(hostMain); root.appendChild(hostFile);
 
     // Keep keyboard focus clear of the docked phone sheet: controls outside it scroll above it.
     root.addEventListener('focusin', e => {
@@ -589,9 +590,9 @@ window.ClackpadLayersPanel = (function () {
       const free = !ae || ae === document.body;   // nothing focused (e.g. a browser that does not focus buttons on click)
       const oldStrip = hostTop.querySelector('.km-chips');
       const stripX = oldStrip ? oldStrip.scrollLeft : 0;
-      hostTop.innerHTML = '';
+      hostTop.innerHTML = ''; hostFile.innerHTML = '';
       hostMain.innerHTML = '';
-      hostTop.appendChild(paintTop());
+      (S.draft ? hostFile : hostTop).appendChild(paintTop());
       if (S.draft) {
         hostTop.appendChild(paintChips());
         hostMain.appendChild(paintLayer());
@@ -688,7 +689,7 @@ window.ClackpadLayersPanel = (function () {
     function paintTop() {
       const box = el('div');
       if (!S.draft) {
-        box.appendChild(el('p', 'field-note', 'No keymap yet. Start from an example or import one.'));
+        box.appendChild(el('p', 'field-note', 'Hold one key and the rest become something else: numbers, symbols, whatever you put there.'));
         const b = el('button', 'btn primary', 'Start from an example');
         b.type = 'button'; b.setAttribute('data-km-act', 'example'); b.setAttribute('data-fk', 'act:example');
         b.addEventListener('click', () => commit('New keymap', () => { S.draft = starterDraft(); S.li = 0; S.sel = null; }, { structural: true }));
@@ -717,7 +718,7 @@ window.ClackpadLayersPanel = (function () {
       nm.value = S.draft.name || '';
       typing(nm, 'Rename keymap', v => { S.draft.name = v; });
       const nbox = el('div', 'km-namebox'); nbox.appendChild(nmLbl); nbox.appendChild(nm); bar.appendChild(nbox);
-      const exp = el('button', 'btn small', 'Export'); exp.type = 'button';
+      const exp = el('button', 'btn small', 'Save the keymap'); exp.type = 'button';
       exp.setAttribute('aria-label', 'Export keymap file');
       exp.setAttribute('data-km-act', 'export'); exp.setAttribute('data-fk', 'act:export');
       exp.addEventListener('click', exportFile);
@@ -756,7 +757,7 @@ window.ClackpadLayersPanel = (function () {
     function importButton() {
       const input = document.createElement('input'); input.type = 'file'; input.accept = '.json,application/json'; input.style.display = 'none';
       input.setAttribute('aria-label', 'Keymap file'); input.setAttribute('data-km', 'importfile');
-      const btn = el('button', 'btn small', 'Import'); btn.type = 'button'; btn.setAttribute('aria-label', 'Import keymap file');
+      const btn = el('button', 'btn small', 'Open a keymap'); btn.type = 'button'; btn.setAttribute('aria-label', 'Import keymap file');
       btn.setAttribute('data-km-act', 'import'); btn.setAttribute('data-fk', 'act:import');
       btn.addEventListener('click', () => input.click());
       input.addEventListener('change', () => {
@@ -834,7 +835,7 @@ window.ClackpadLayersPanel = (function () {
         wrap.appendChild(b);
       });
       const open = addOpen && !full;
-      const add = tx('button', 'km-chip', '+ Layer'); add.type = 'button'; add.disabled = full;
+      const add = tx('button', 'km-chip', 'Add a layer'); add.type = 'button'; add.disabled = full;
       add.setAttribute('data-km', 'addlayer'); add.setAttribute('data-fk', 'chip:add');
       add.setAttribute('aria-label', 'Add a layer'); add.setAttribute('aria-expanded', open ? 'true' : 'false');
       add.addEventListener('click', () => { addOpen = !addOpen; if (addOpen) menuOpen = false; paint('chip:add'); });
@@ -973,8 +974,8 @@ window.ClackpadLayersPanel = (function () {
       const L = layer();
 
       // name + layer actions
-      const meta = el('div', 'km-bar');
-      const nmLbl = tx('label', 'km-lbl', 'Name'); nmLbl.htmlFor = 'km-layer-name';
+      const mine = el('div', 'km-mine'), meta = el('div', 'km-bar');
+      const nmLbl = tx('label', 'km-lbl', 'Layer name'); nmLbl.htmlFor = 'km-layer-name';
       const nmIn = document.createElement('input'); nmIn.type = 'text'; nmIn.className = 'km-in'; nmIn.id = 'km-layer-name'; nmIn.maxLength = 24; nmIn.value = L.name || '';
       nmIn.setAttribute('data-fk', 'in:label');
       const follow = () => {
@@ -985,14 +986,14 @@ window.ClackpadLayersPanel = (function () {
       // No rebuild on change: the blur that fires it may be the mousedown of a click on a cell, which a rebuild would swallow.
       nmIn.addEventListener('change', follow);
       meta.appendChild(nmLbl); meta.appendChild(nmIn);
-      const mb = tx('button', 'btn small', 'Layer ⋯'); mb.type = 'button';
+      const mb = tx('button', 'btn small', 'More for this layer'); mb.type = 'button';
       mb.setAttribute('data-km-act', 'layermenu'); mb.setAttribute('data-fk', 'act:layermenu');
       mb.setAttribute('aria-label', 'Layer actions'); mb.setAttribute('aria-expanded', menuOpen ? 'true' : 'false');
       mb.addEventListener('click', () => { menuOpen = !menuOpen; if (menuOpen) addOpen = false; paint('act:layermenu'); });
       if (menuOpen) mb.addEventListener('keydown', escKey('menu'));
       meta.appendChild(mb);
-      box.appendChild(meta);
-      if (menuOpen) box.appendChild(paintLayerMenu(L));
+      mine.appendChild(meta);
+      if (menuOpen) mine.appendChild(paintLayerMenu(L));
 
       if (L.rows === null) {
         box.appendChild(el('p', 'field-note', 'Home is your live keyboard. Make it a grid to place layer keys on it.'));
@@ -1001,6 +1002,7 @@ window.ClackpadLayersPanel = (function () {
         b.addEventListener('click', () => commit('Edit the home layer as a grid', () => { layer().rows = liveHomeRows(); S.sel = null; }, { structural: true }));
         box.appendChild(b);
         if (S.mode) box.appendChild(paintModeBar());
+        box.appendChild(mine);
         return box;
       }
 
@@ -1017,8 +1019,8 @@ window.ClackpadLayersPanel = (function () {
       const grid = el('div', 'km-grid');
       grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', (L.name || L.id) + ' keys');
       const stop = selCell() || { r: 0, c: 0 };   // roving tabindex: the one tab stop
-      grid.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(44px, 1fr))';
-      grid.style.maxWidth = 'calc(' + cols + ' * 76px)';
+      grid.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0, 1fr))';
+      grid.style.maxWidth = 'calc(' + cols + ' * 92px)';
       const srcHere = (r, c) => S.mode && S.mode.kind === 'swap' && S.mode.from.li === S.li && S.mode.from.r === r && S.mode.from.c === c;
       let dead = false;
       L.rows.forEach((row, r) => {
@@ -1031,7 +1033,7 @@ window.ClackpadLayersPanel = (function () {
             const pl = c > 0 && row[c - 1] === 'space', nx = c + 1 < row.length && row[c + 1] === 'space';
             sp = pl ? (nx ? ' sp-m' : ' sp-r') : (nx ? ' sp-l' : '');
           }
-          const b = el('button', 'km-cell' + (g.cls ? ' ' + g.cls : '') + sp + (isSel ? ' sel' : '') + (srcHere(r, c) ? ' src' : '') + (bad[r + ':' + c] ? ' err' : '') + (S.repaired && S.repaired.some(x => x.li === S.li && x.r === r && x.c === c) ? ' rep' : ''));
+          const b = el('button', 'km-cell' + (c >= cols / 2 ? ' r' : '') + (g.cls ? ' ' + g.cls : '') + sp + (isSel ? ' sel' : '') + (srcHere(r, c) ? ' src' : '') + (bad[r + ':' + c] ? ' err' : '') + (S.repaired && S.repaired.some(x => x.li === S.li && x.r === r && x.c === c) ? ' rep' : ''));
           b.setAttribute('data-v', v);
           if (bad[r + ':' + c]) b.setAttribute('aria-invalid', 'true');
           if (g.cap) b.appendChild(tx('span', 'km-cap', g.cap));
@@ -1062,7 +1064,7 @@ window.ClackpadLayersPanel = (function () {
       grid.addEventListener('keydown', onGridKey);
       board.appendChild(grid);
       box.appendChild(board);
-      const nt = tx('p', 'field-note', '▽ transparent   ✕ disabled   dashed = no key'); nt.style.whiteSpace = 'pre-wrap'; box.appendChild(nt);
+      // the three special keys in the picker say what they do, so no line of signs here
       if (dead) box.appendChild(tx('p', 'field-note', 'Some transparent keys have nothing under them on the home layer.'));
       if (ADV && !homeRows() && S.li > 0 && ADV.transOverLive(S.draft).some(x => x.li === S.li)) {
         box.appendChild(tx('p', 'field-note warn', 'Transparent keys do nothing while Home is your live keyboard. Convert it to a grid and they will use its keys.'));
@@ -1093,27 +1095,27 @@ window.ClackpadLayersPanel = (function () {
         b.addEventListener('click', () => commit(label, fn, opts)); ctl.appendChild(b);
         return b;
       };
-      mk('Key +', 'keyadd', 'Add a key after the selected key', 'Add key',
+      mk('Add key', 'keyadd', 'Add a key after the selected key', 'Add key',
         () => { L.rows[sc.r].splice(sc.c + 1, 0, fillFor()); S.sel = { r: sc.r, c: sc.c + 1 }; },
         !sc || L.rows[sc.r].length >= K.MAX_COLS);
-      mk('Key −', 'keydel', 'Remove the selected key', 'Remove key',
+      mk('Remove key', 'keydel', 'Remove the selected key', 'Remove key',
         () => { const row = L.rows[sc.r]; row.splice(sc.c, 1); S.sel = { r: sc.r, c: Math.min(sc.c, row.length - 1) }; },
         !sc || L.rows[sc.r].length <= 1);
-      mk('Row +', 'rowadd', 'Add a row below', 'Add row',
+      mk('Add row', 'rowadd', 'Add a row below', 'Add row',
         () => { const at = sc ? sc.r : L.rows.length - 1; L.rows.splice(at + 1, 0, newRow(L.rows[at].length, fillFor())); },
         L.rows.length >= K.MAX_ROWS);
-      mk('Row −', 'rowdel', 'Remove this row', 'Remove row',
+      mk('Remove row', 'rowdel', 'Remove this row', 'Remove row',
         () => { L.rows.splice(sc ? sc.r : L.rows.length - 1, 1); S.sel = null; },
         L.rows.length <= 1);
       const adv = el('label', 'km-advance');
       const advIn = document.createElement('input'); advIn.type = 'checkbox'; advIn.checked = S.advance !== false;
       advIn.setAttribute('data-km-act', 'advance'); advIn.setAttribute('data-fk', 'act:advance');
       advIn.addEventListener('change', () => { S.advance = advIn.checked; });
-      adv.appendChild(advIn); adv.appendChild(tx('span', '', 'Advance after each key'));
+      adv.appendChild(advIn); adv.appendChild(tx('span', '', 'Go to the next key by itself'));
       ctl.appendChild(adv);
-      box.appendChild(ctl);
-
       box.appendChild(paintPalette());
+      box.appendChild(ctl);
+      box.appendChild(mine);
       return box;
     }
 
@@ -1314,9 +1316,9 @@ window.ClackpadLayersPanel = (function () {
 
       // pinned row
       const pin = el('div', 'km-pin'); pin.setAttribute('role', 'group'); pin.setAttribute('aria-label', 'Special keys');
-      pin.appendChild(textKey('trans', 'Transparent ▽', 'Transparent', 'pin:trans'));
-      pin.appendChild(textKey('none', 'Disabled ✕', 'Disabled', 'pin:none'));
-      pin.appendChild(textKey('', 'No key', 'No key', 'pin:'));
+      pin.appendChild(textKey('trans', '▽ Key below', 'Transparent, uses the key below', 'pin:trans'));
+      pin.appendChild(textKey('none', '✕ Does nothing', 'Does nothing', 'pin:none'));
+      pin.appendChild(textKey('', 'Empty', 'No key', 'pin:'));
       box.appendChild(pin);
 
       // tabs
@@ -1505,7 +1507,7 @@ window.ClackpadLayersPanel = (function () {
     paint();
 
     return [section('Layers', [
-      el('p', 'field-note', 'Layers for the Clackpad keyboard. The preview on the left does not show them.'),
+      el('p', 'field-note', 'Up to eight layers, each its own set of keys. The board here is the picture of them: the live keyboard in the other sections does not draw layers. They work upright, and sideways when they are small enough to fit.'),
       root,
     ])];
   }

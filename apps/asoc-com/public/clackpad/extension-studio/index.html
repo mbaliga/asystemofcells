@@ -1,66 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme-bits="all">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Clackpad Extension Studio</title>
-<style>
-:root{
-  --bg:#0f0f14; --bg2:#16161d; --panel:#1c1c26; --panel2:#22222e;
-  --line:#2c2c3a; --text:#eceef2; --sub:#9497a6; --accent:#8e7bff;
-  --accent2:#5aa0ff; --good:#36c58f; --bad:#ff6b7a; --warn:#ffd166;
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px}
-a{color:var(--accent2)}
-header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(15,15,20,.9);position:sticky;top:0;z-index:5;flex-wrap:wrap}
-header h1{font-size:16px;margin:0}
-header .sp{flex:1}
-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;padding:16px;max-width:1400px;margin:0 auto}
-@media (max-width:900px){main{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
-.card h2{font-size:14px;margin:0 0 8px}
-.note{color:var(--sub);font-size:12.5px;margin:4px 0 8px;line-height:1.45}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.tab,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
-.tab{color:var(--sub);border-radius:999px}
-.tab.on{color:#fff;border-color:var(--accent);background:rgba(142,123,255,.18)}
-.btn:hover,.tab:hover{border-color:var(--accent)}
-.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff}
-.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
-.btn.small{padding:5px 9px;font-size:12px;min-height:30px}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-label.f{display:block;margin:8px 0 2px;font-size:12px;color:var(--sub)}
-input[type=text],input[type=number],select,textarea{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;min-height:36px}
-textarea{min-height:84px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1 1 140px}
-.row>.btn,.row>.fix{flex:0 0 auto}
-.item{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:var(--bg2)}
-.chk{display:flex;gap:8px;align-items:center;margin:6px 0;min-height:32px}
-.chk input{width:18px;height:18px}
-.problems{margin:0;padding:0;list-style:none}
-.problems li{padding:6px 8px;border-radius:8px;margin:4px 0;font-size:12.5px;border:1px solid var(--bad);color:var(--bad);word-break:break-word}
-.okbox{padding:8px 10px;border-radius:8px;border:1px solid var(--good);color:var(--good);font-size:13px}
-.pv-ui{border:1px solid var(--line);border-radius:10px;padding:10px;background:#000}
-.pv-title{font-weight:700;font-size:15px;margin:4px 0}.pv-body{margin:4px 0}.pv-cap{margin:4px 0;font-size:11.5px;color:var(--sub)}
-.pv-btn{display:inline-block;border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:10px 12px;min-height:44px;margin:3px}
-.pv-btn.p{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none}
-.pv-field{padding:8px 0;color:var(--sub)}
-.pv-div{border-top:1px solid var(--line);margin:8px 0}
-.pv-row{display:flex;gap:6px}
-.pv-list .pv-btn{display:block}
-code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:11.5px;color:var(--sub);margin:2px}
-.pill.amber{border-color:var(--warn);color:var(--warn)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;opacity:0;pointer-events:none;transition:opacity .2s}
-.toast.show{opacity:1}
-</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../kit/story.css">
+<link rel="stylesheet" href="../studio-look/extension.css">
+<script src="../../kit/theme.js"></script>
 </head>
 <body>
-<header>
-  <h1>Clackpad Extension Studio</h1>
+<header class="bar pad">
+  <a class="home" href="../"><img src="../../logos/clackpad.webp" alt=""><h1>Clackpad <span class="thin">Extension Studio</span></h1></a>
   <a href="/clackpad/layout-designer/">Keyboard Studio</a>
   <span class="sp"></span>
   <label style="color:var(--sub);font-size:12px">Host version <input id="hostVersion" type="number" value="50" style="width:90px;display:inline-block;margin-left:6px" aria-label="Clackpad versionCode to check minClackpad against"></label>

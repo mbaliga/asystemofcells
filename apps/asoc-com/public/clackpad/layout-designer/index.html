@@ -1,431 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme-bits="all">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clackpad Studio</title>
-<style>
-/* Design tokens + a handful of component classes (.btn, .section*, .toast,
-   .status, the toggle switch, the range slider, the color swatches) copied
-   verbatim from web-config/index.html's <style> block, per the Phase 1 spec's
-   "reuse index.html's header.top/.wrap CSS tokens verbatim" instruction. */
-:root{
-  --bg:#0f0f14; --bg2:#16161d; --panel:#1c1c26; --panel2:#22222e;
-  --line:#2c2c3a; --text:#eceef2; --sub:#9497a6; --accent:#8e7bff;
-  --accent2:#5aa0ff; --good:#36c58f; --bad:#ff6b7a; --shadow:rgba(0,0,0,.35);
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{
-  background:radial-gradient(1200px 600px at 20% -10%, #201e33 0%, var(--bg) 55%) fixed, var(--bg);
-  color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  min-height:100vh;
-}
-a{color:var(--accent2)}
-.wrap{max-width:1320px;margin:0 auto;padding:18px 18px 60px}
-
-header.top{
-  position:sticky; top:0; z-index:30; backdrop-filter:blur(10px);
-  background:rgba(15,15,20,.86); border-bottom:1px solid var(--line);
-}
-.top-inner{max-width:1320px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:.2px}
-.brand .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 14px var(--accent)}
-.brand small{color:var(--sub);font-weight:500;font-size:12px;margin-left:4px}
-.brand a.swap{color:var(--sub);font-size:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 9px;margin-left:6px}
-.brand a.swap:hover{border-color:var(--accent);color:var(--text)}
-
-select, input[type=text]{
-  background:var(--panel2); color:var(--text); border:1px solid var(--line);
-  border-radius:9px; padding:8px 10px; font-size:13.5px; outline:none;
-}
-select:focus, input[type=text]:focus{border-color:var(--accent)}
-
-.btn{
-  border:1px solid var(--line); background:var(--panel2); color:var(--text);
-  border-radius:9px; padding:8px 12px; font-size:13px; font-weight:600;
-  cursor:pointer; transition:.15s; white-space:nowrap;
-}
-.btn:hover{border-color:var(--accent); color:#fff}
-.btn:active{transform:translateY(1px)}
-.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff}
-.btn.primary:hover{filter:brightness(1.08)}
-.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
-.btn.ghost{background:transparent}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.btn:disabled:hover{border-color:var(--line);color:var(--text)}
-.btn.small{padding:5px 9px;font-size:12px}
-input[type=file]{display:none}
-
-.toolrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-
-.status{
-  font-size:12.5px;color:var(--sub);display:flex;align-items:center;gap:8px;min-height:18px;
-}
-.status.ok{color:var(--good)}
-.status.err{color:var(--bad)}
-
-.section{
-  background:var(--panel); border:1px solid var(--line); border-radius:14px;
-  margin:14px 0; overflow:hidden;
-}
-.studio-wrap.tab-layers .section{overflow:clip} /* clip, not hidden: the Layers key picker sticks to the viewport bottom on phones */
-.section-head{
-  padding:13px 16px; display:flex; align-items:center; justify-content:space-between;
-}
-.section-head h2{font-size:13.5px;margin:0;font-weight:700;letter-spacing:.2px}
-.section-body{padding:4px 16px 16px;display:flex;flex-direction:column;gap:12px}
-
-.row{
-  display:flex; align-items:center; justify-content:space-between; gap:18px;
-  padding:11px 0; border-top:1px solid var(--line);
-}
-.row:first-child{border-top:none}
-.row .lbl{font-size:13px;font-weight:600}
-.row .lbl .key{display:block;color:var(--sub);font-weight:500;font-size:10.5px;margin-top:2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.ctl{display:flex;align-items:center;gap:10px;flex-shrink:0}
-
-/* toggle switch */
-.switch{position:relative;width:44px;height:26px;flex-shrink:0}
-.switch input{opacity:0;width:0;height:0;position:absolute}
-.switch .track{
-  position:absolute;inset:0;background:#33333f;border-radius:999px;cursor:pointer;transition:.18s;
-  border:1px solid var(--line);
-}
-.switch .knob{
-  position:absolute;top:2px;left:2px;width:20px;height:20px;background:#cfd0d8;border-radius:50%;
-  transition:.18s;box-shadow:0 1px 3px var(--shadow);
-}
-.switch input:checked + .track{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent}
-.switch input:checked + .track .knob{transform:translateX(18px);background:#fff}
-
-.slider-ctl{display:flex;align-items:center;gap:10px;min-width:170px}
-input[type=range]{
-  -webkit-appearance:none;appearance:none;width:120px;height:4px;border-radius:99px;
-  background:var(--line);outline:none;
-}
-input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));cursor:pointer;border:2px solid #16161d;
-}
-input[type=range]::-moz-range-thumb{
-  width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));
-  cursor:pointer;border:2px solid #16161d;
-}
-.slider-val{font-size:12px;color:var(--sub);width:36px;text-align:right;font-variant-numeric:tabular-nums}
-
-.swatches{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.swatch{
-  width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer;
-  position:relative;transition:.15s;flex-shrink:0;
-}
-.swatch:hover{transform:scale(1.1)}
-.swatch.on{border-color:#fff;box-shadow:0 0 0 2px var(--accent)}
-
-.toast{
-  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);
-  background:var(--panel2);border:1px solid var(--line);color:var(--text);
-  padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;
-  box-shadow:0 8px 30px var(--shadow); opacity:0; pointer-events:none; transition:.25s; z-index:100;
-  max-width:calc(100vw - 32px);width:max-content;
-}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.toast.err{border-color:var(--bad);color:var(--bad)}
-.toast.ok{border-color:var(--good);color:var(--good)}
-
-/* ── Studio-specific layout (new, not from index.html) ───────────────── */
-.studio-wrap{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:18px;align-items:start}
-
-.preview-pane{
-  position:sticky; top:78px;
-  background:var(--panel); border:1px solid var(--line); border-radius:16px;
-  padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center;
-}
-.preview-det{display:flex;flex-direction:column;gap:10px;align-items:center;width:100%}
-.preview-det>summary{display:none}
-.preview-frame-shell{
-  width:100%; max-width:360px; aspect-ratio:9/16.4; border-radius:14px; overflow:hidden;
-  border:1px solid var(--line); background:#000; position:relative;
-}
-#kbPreview{ width:100%; height:100%; border:0; display:block; background:#000; }
-.preview-hint{font-size:11.5px;color:var(--sub);text-align:center;line-height:1.5}
-
-/* item10-k — the honesty banner. Amber, not red/error-colored: this is a
-   documented fact about what's being previewed, not something broken. */
-.engine-banner{
-  width:100%; box-sizing:border-box; text-align:left; font-size:11.5px; line-height:1.55;
-  background:rgba(255,164,61,.10); border:1px solid rgba(255,164,61,.38); border-radius:11px;
-  padding:10px 12px; color:var(--text);
-}
-.engine-banner strong.eb-head{ color:#ffb35e; font-size:12px; }
-.engine-banner .eb-gaps{ margin-top:6px; color:var(--sub); }
-.badge-native-gap{
-  display:inline-block; font-size:10px; font-weight:700; letter-spacing:.2px;
-  background:rgba(255,107,122,.16); color:#ff8b96; border:1px solid rgba(255,107,122,.4);
-  border-radius:5px; padding:1px 5px; margin:0 2px; white-space:nowrap;
-}
-.preview-loading{
-  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-  color:var(--sub); font-size:12.5px; background:#000; transition:opacity .2s;
-}
-.preview-loading.hide{opacity:0; pointer-events:none}
-
-/* item16-gap8 — a badge burned directly onto the preview frame itself, not
-   just the paragraph banner below it (which a user can easily scroll past
-   without reading). Placed LAST in preview-frame-shell's markup so it always
-   sits above both #kbPreview and #previewLoading regardless of the loading
-   fade — the caveat is visible from the very first rendered frame, not only
-   once the legacy engine finishes booting. aria-hidden because the same
-   disclosure already reaches assistive tech via #kbPreview's own title
-   attribute below; this tag is a purely visual reinforcement of it. */
-.engine-tag{
-  position:absolute; top:8px; right:8px; z-index:2; pointer-events:none;
-  background:rgba(255,164,61,.94); color:#241800; font-weight:800; font-size:9.5px;
-  letter-spacing:.4px; padding:3px 7px; border-radius:999px;
-  box-shadow:0 1px 3px rgba(0,0,0,.4);
-}
-
-.tabbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.tabbtn{
-  border:1px solid var(--line); background:var(--panel2); color:var(--sub);
-  border-radius:9px; padding:8px 13px; font-size:12.5px; font-weight:700;
-  cursor:pointer; transition:.15s;
-}
-.tabbtn:hover{color:var(--text)}
-.tabbtn.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--accent),var(--accent2))}
-.tabpanel{display:none}
-.tabpanel.on{display:block}
-.tabbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media (max-width:900px){
-  .studio-wrap{grid-template-columns:1fr}
-  .preview-pane{position:static}
-  .studio-right{min-width:0}
-  .studio-wrap.tab-layers .studio-right{order:-1}
-  .preview-det>summary{display:flex;align-items:center;min-height:44px;font-size:12.5px;font-weight:700;color:var(--sub);cursor:pointer}
-  .preview-det[open]>summary{margin-bottom:6px}
-  .preview-det .preview-frame-shell{max-height:200px;margin:0 auto}
-  .preview-det .preview-hint,.preview-det .engine-banner{display:none} /* the LEGACY ENGINE tag stays on the frame */
-  .studio-wrap.tab-layers .preview-pane{display:none}
-  .tabbar{flex-wrap:wrap;padding:5px} /* wrap: every tab visible, none behind a swipe */
-  .tabbtn{flex:1 1 auto;min-height:44px}
-}
-@media (prefers-reduced-motion: reduce){
-  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
-  .toast{transform:translateX(-50%)!important}
-}
-
-/* visual picker: cards, not <select> dropdowns */
-.pickrow{display:flex;flex-wrap:wrap;gap:8px}
-.pickcard{
-  border:1.5px solid var(--line); background:var(--panel2); color:var(--text);
-  border-radius:11px; padding:9px 12px; font-size:12.5px; font-weight:600;
-  cursor:pointer; transition:.15s; min-width:74px; text-align:center;
-}
-.pickcard:hover{border-color:var(--accent2)}
-.pickcard.on{border-color:var(--accent);background:linear-gradient(135deg,rgba(142,123,255,.22),rgba(90,160,255,.16));color:#fff;box-shadow:0 0 0 1px var(--accent) inset}
-.pickcard .sw{width:20px;height:20px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:7px;border:1px solid rgba(255,255,255,.25)}
-
-.field-note{font-size:11.5px;color:var(--sub);line-height:1.5;margin:0}
-
-/* chip list (function row editor) */
-.chiplist{display:flex;flex-wrap:wrap;gap:8px;min-height:38px;padding:8px;border:1px dashed var(--line);border-radius:11px}
-.chip{
-  display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);
-  border-radius:999px;padding:6px 10px 6px 12px;font-size:12.5px;font-weight:600;cursor:grab;user-select:none;
-}
-.chip.dragging{opacity:.4}
-.chip.invalid{border-color:var(--bad);color:var(--bad)}
-.chip .x{cursor:pointer;color:var(--sub);font-weight:700;line-height:1;padding:2px}
-.chip .x:hover{color:var(--bad)}
-.addtoks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.addtok{
-  border:1px dashed var(--line);background:transparent;color:var(--sub);border-radius:999px;
-  padding:5px 10px;font-size:12px;cursor:pointer;
-}
-.addtok:hover{border-color:var(--accent2);color:var(--text)}
-.addtok:disabled{opacity:.35;cursor:not-allowed}
-
-/* ctrl-map grid */
-.ctrlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.ctrlrow{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:6px 8px}
-.ctrlrow .ltr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;width:16px;text-align:center;color:var(--sub)}
-.ctrlrow select{flex:1;min-width:0;font-size:12px;padding:5px 6px}
-
-/* snippets table */
-.snippet-row{display:grid;grid-template-columns:1fr 1.6fr auto;gap:8px;align-items:center;margin-bottom:8px}
-.snippet-row input[type=text]{width:100%}
-.appprofile-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;margin-bottom:8px}
-.appprofile-row input[type=text]{width:100%}
-.appprofile-color{width:40px;height:32px;border-radius:7px;border:1px solid var(--line);background:none;padding:2px;cursor:pointer}
-
-/* sticker position pad */
-.stickerpad{
-  position:relative; width:100%; aspect-ratio:1637/220; background:var(--panel2);
-  border:1px solid var(--line); border-radius:10px; overflow:hidden; touch-action:none;
-}
-.stickerpad .dot{
-  position:absolute; transform:translate(-50%,-50%); font-size:22px; line-height:1;
-  cursor:grab; user-select:none; filter:drop-shadow(0 1px 2px rgba(0,0,0,.6));
-}
-.stickerpad .dot:active{cursor:grabbing}
-.sticker-row{display:grid;grid-template-columns:34px 1fr 1fr 1fr 1fr auto;gap:6px;align-items:center;margin-top:6px;font-size:11.5px}
-.sticker-row input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:4px 5px;font-size:11.5px}
-.sticker-emoji{font-size:20px;text-align:center}
-
-/* Phase 4 — Grid Editor (custom row/column layout) */
-.gridwrap{display:flex;flex-direction:column;gap:12px}
-.gridsize-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.gridsize-row label{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px;font-weight:600}
-.gridsize-row input[type=number]{width:58px}
-.gridtable{display:inline-flex;flex-direction:column;gap:4px;background:var(--panel2);padding:10px;border-radius:10px;border:1px solid var(--line);overflow-x:auto;max-width:100%}
-.gridtable .gridr{display:flex;gap:4px}
-.gridcell{
-  width:30px;height:30px;flex-shrink:0;border-radius:6px;border:1.5px solid var(--line);background:var(--bg2);
-  color:var(--text);font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;
-  cursor:pointer;user-select:none;transition:.12s;
-}
-.gridcell:hover{border-color:var(--accent2)}
-.gridcell.filled{background:var(--panel);border-color:var(--accent);color:#fff}
-.gridcell.blank{color:var(--sub)}
-.gridpal{display:flex;flex-wrap:wrap;gap:6px}
-.palkey{
-  width:28px;height:28px;flex-shrink:0;border-radius:7px;border:1.5px solid var(--line);background:var(--panel2);
-  color:var(--text);font-weight:700;font-size:12px;cursor:pointer;transition:.12s;
-}
-.palkey:hover{border-color:var(--accent2)}
-.palkey.placed{opacity:.35}
-.palkey.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;background:linear-gradient(135deg,rgba(142,123,255,.3),rgba(90,160,255,.22));color:#fff}
-.gridfeedback{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px}
-.gridfeedback.ok{color:var(--good)}
-.gridfeedback.bad{color:var(--bad)}
-.gridstate{font-size:11.5px;color:var(--sub);font-weight:600}
-.gridstate.active{color:var(--good)}
-.gridstate.warn{color:var(--bad)}
-
-.profile-list{display:flex;flex-direction:column;gap:8px}
-.profile-item{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.profile-item.active{border-color:var(--accent)}
-.profile-item input[type=text]{flex:1;min-width:0;background:transparent;border:none;font-size:13px;font-weight:600;padding:4px 2px}
-.profile-item input[type=text]:focus{outline:none}
-
-.uploadbox{
-  border:1.5px dashed var(--line); border-radius:11px; padding:16px; text-align:center; cursor:pointer;
-  color:var(--sub); font-size:12.5px;
-}
-.uploadbox:hover{border-color:var(--accent2);color:var(--text)}
-.uploadbox.has-image{padding:0;overflow:hidden}
-.uploadbox img{display:block;width:100%;max-height:120px;object-fit:cover}
-
-@media (max-width:640px){
-  .row{flex-direction:column;align-items:flex-start;gap:8px}
-  .ctl{align-self:stretch;justify-content:flex-end}
-}
-</style>
+<meta name="description" content="Design your own Clackpad keyboard in the browser: colors, key shapes, light, layers and shortcuts, on the live keyboard.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../kit/story.css">
+<link rel="stylesheet" href="../studio-look/field.css">
+<link rel="stylesheet" href="../studio-look/studio.css">
+<script src="../../kit/theme.js"></script>
 </head>
 <body>
 
-<header class="top">
-  <div class="top-inner">
-    <div class="brand"><span class="dot"></span>Clackpad<small>Studio</small><a class="swap" href="classic.html">Classic list view</a><a class="swap" href="/clackpad/extension-studio/">Extension Studio</a></div>
-    <div class="toolrow" style="flex:1;justify-content:flex-end">
-      <label class="btn" for="fileImport">Import file&hellip;</label>
-      <input type="file" id="fileImport" accept="application/json,.json">
-      <button class="btn primary" id="btnExport">Export &amp; Download</button>
-    </div>
-  </div>
+<a class="skip" href="#tabpanels">Skip to the controls</a>
+<header class="bar pad">
+  <a class="home" href="../"><img src="../../logos/clackpad.webp" alt=""><span>Clackpad <span class="thin">Studio</span></span></a>
+  <span class="sp"></span>
+  <label class="txt" for="fileImport">Open<span class="lg"> a file</span></label>
+  <input type="file" id="fileImport" class="sr" accept="application/json,.json" aria-label="Open a Clackpad settings file">
+  <button class="go sm" id="btnExport" type="button" aria-label="Save the settings as a file">Save<span class="lg"> the file</span></button>
 </header>
 
-<div class="wrap">
-  <div class="status" id="status" style="margin:10px 0 4px"></div>
-
-  <div class="studio-wrap">
-    <div class="preview-pane">
-     <details class="preview-det" open>
-      <summary>Live preview</summary>
-      <div class="preview-frame-shell">
-        <iframe id="kbPreview" title="Live Clackpad preview — runs keyboard.html, Clackpad's legacy WebView engine. Most installs run a separate native Canvas engine instead, which this preview cannot show."></iframe>
-        <div class="preview-loading" id="previewLoading">Loading live keyboard&hellip;</div>
-        <div class="engine-tag" aria-hidden="true">LEGACY ENGINE</div>
-      </div>
-      <p class="preview-hint">Left pane driven live by <code>applyConfig()</code> &mdash; every change on the right updates it instantly.</p>
-      <!-- item10-k — Studio's honesty banner. keyboard.html is Clackpad's
-           LEGACY WebView renderer, kept only as a one-release fallback
-           (native_keyboard defaults to true, KbConfig.kt:17) — since Wave F
-           the installed app renders with a SEPARATE native (WebView-free)
-           engine by default, and this preview cannot show that engine (it
-           has no DOM/CSS to drive; see STUDIO.md's "Native-engine parity"
-           section for the real fix, a shared Kotlin/JS geometry module
-           drawn on a <canvas>). Every layout/skin/effects pref on the right
-           DOES drive both engines identically (same SharedPreferences keys,
-           read by the same Kotlin code that resolves the native painters) —
-           except the ONE exception named below.
-
-           studio-banner-stale-exceptions — this list must be RE-DERIVED
-           against the current tree, not restated from memory: grep the
-           native engine's call sites for the pref key before claiming it
-           has no effect. "Auto-close brackets" (auto_pair) used to be
-           listed here too; it is fully wired now (NativeTypingEngine.kt
-           reads auto_pair, calls AutoPair.autoPairHandle, reached from
-           NativeKeyboardView's onAutoPairKey via HorizKeebService) and was
-           removed from this banner as soon as that landed — an unverified
-           restatement of this list is worse than no banner at all, since
-           its whole purpose is honesty.
-
-           item16-gap8 re-verification (this round): a migration-completeness
-           audit flagged this banner as possibly stale, naming "Custom Grid
-           Geometry" and "glyph effects" as examples of WYSIWYG features that
-           preview as working but might be silent native no-ops. Re-derived
-           against the current tree per the rule above — BOTH are fully wired
-           natively as of this pass:
-             - layout_geometry=="custom": NativeKeyboardView.kt sets
-               customGridRows from KbConfig.customGridRows(p) whenever
-               layoutGeometryName=="custom", and PortraitKeyPlan.plan()'s
-               customRows branch lays the saved grid out for real.
-             - primary_effect/alt_effect/key_light_effect: NativeKeyboardView.kt
-               reads all three via KbConfig and feeds them into KeycapPainter /
-               KeyLightFx (see NativeKeyboardView.kt's own item16-g6 comment).
-           Neither belongs in the exceptions list below — added here instead of
-           there, since that's what actually happened (nothing to add) — and
-           the same swipe_across/"Wipe to delete" case that was ALREADY the
-           sole listed exception was re-checked too: NativeKeyboardView.kt's
-           `glideEnabled = (...swipe_across...) == "glide"` is still the only
-           branch the portrait board's touch path reads, so it's still real.
-           Also added since this round: an always-on `.engine-tag` badge burned
-           directly onto the preview frame (not just this paragraph, which is
-           easy to scroll past) plus the same disclosure in #kbPreview's own
-           `title` for assistive tech. See tests/studio-preview-honesty.test.js
-           for the regression guard tying this comment's claims to the actual
-           Kotlin source, so a future silent fix/regression on either side
-           gets caught instead of this banner quietly going stale again. -->
-      <div class="engine-banner" role="note">
-        <strong class="eb-head">Heads up &mdash; this previews the legacy engine, not the one most users run.</strong>
-        This live pane boots <code>keyboard.html</code>, Clackpad's WebView-based renderer. Since Wave&nbsp;F the installed
-        app draws with a separate <strong>native</strong> (WebView-free) engine by default
-        (<code>native_keyboard</code> defaults to <code>true</code>) &mdash; this iframe can't show that engine, because it
-        has no DOM for the preview to drive.
-        <div class="eb-gaps">
-          Every layout, skin, keycap/legend, lighting, chin and cursor setting on the right applies to the native engine
-          too, from the same saved preference. One value is not yet applied there: on
-          <span class="badge-native-gap">Horizontal Swipe</span>, the native engine only ever captures the
-          <strong>Glide-type</strong> option &mdash; setting it to <strong>Wipe to delete</strong> has no effect on a
-          device running the native engine (Glide-type itself works, and Off works by simply not gliding).
-        </div>
-      </div>
-      <div id="activeProfileLabel" style="font-size:12.5px;font-weight:700;color:var(--sub)"></div>
-     </details>
-    </div>
-
-    <div class="studio-right">
-      <div class="tabbar" id="tabbar"></div>
-      <div id="tabpanels"></div>
-    </div>
+<main class="studio-wrap pad">
+  <h1 class="sr">Clackpad Studio: design your own Clackpad keyboard</h1>
+  <div class="side">
+    <div id="tabbar"></div>
+    <p class="others"><a href="classic.html">Settings as a list</a><a href="/clackpad/extension-studio/">Extension Studio</a></p>
   </div>
-</div>
-
-<p class="house-line" style="max-width:1080px;margin:18px auto 28px;padding:0 18px;color:var(--sub);font-size:12.5px">Clackpad is a daily cell by <a href="https://asystemofcells.com/clackpad" rel="noopener" style="color:var(--text)">asystemofcells</a>: small, quiet apps, on your device.</p>
+  <div class="work">
+    <div class="board">
+      <iframe id="kbPreview" title="Your keyboard, live. It is drawn by Clackpad's older engine, so the installed app can look slightly different."></iframe>
+      <div class="preview-loading" id="previewLoading">Loading the keyboard</div>
+    </div>
+    <p class="cap"><b id="activeProfileLabel"></b><span>Drawn by Clackpad’s older engine<span class="i"><button type="button" aria-expanded="false" aria-label="About this picture">i</button><span>The installed app draws its keys with a newer engine that cannot run in a browser, so small details can look different on your phone. Your settings mean the same in both, with one exception: the newer engine ignores Wipe to delete, a choice under Horizontal Swipe in the list of every setting.</span></span></span></p>
+    <div id="tabpanels"></div>
+  </div>
+</main>
+<p class="status" id="status" hidden></p>
+<footer class="foot pad"><a href="../../">asystemofcells</a><nav aria-label="Clackpad"><a href="../privacy/">privacy</a><span>/</span><a href="../terms/">terms</a><span>/</span><a href="../../contact/">contact</a></nav></footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="../studio-look/cells.js"></script>
+<script src="../studio-look/field.js"></script>
 <script src="shared/profiles.js"></script>
 <script src="shared/field-map.js"></script>
 <script src="shared/keymap.js"></script>
@@ -583,7 +201,7 @@ kbFrame.addEventListener('load', ()=>{
     pushConfigToPreview();
   }
 });
-bootPreviewFrame();
+try { bootPreviewFrame(); } catch (e) { previewLoadingEl.textContent = 'This browser cannot show the live keyboard here. Your changes are still kept.'; }
 
 /* ---------- tabs ---------- */
 const TABS = [
@@ -1601,5 +1219,6 @@ function showToast(msg, cls){
 /* ---------- init ---------- */
 renderApp();
 </script>
+<script src="../studio-look/studio.js"></script>
 </body>
 </html>

@@ -7,10 +7,12 @@
 //   layout-designer/   Studio (index.html), classic list view (classic.html), shared/, keyboard.html (the live preview engine)
 //   extension-studio/  Extension Studio (index.html)
 //   sdk/               validate-core.mjs, zip-core.mjs, templates/ (what Extension Studio imports)
+// The site's look is put on here, from clackpad-studio-look.mjs and public/clackpad/studio-look/ (which a sync leaves alone).
 // Re-run after changing web-config/ or clackpad/extensions-sdk/ in the Clackpad repo and commit the result.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { dressStudio, dressClassic, dressLayers, dressExtension } from './clackpad-studio-look.mjs'
 
 const src = path.resolve(process.argv[2] || '')
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -31,19 +33,20 @@ fs.rmSync(path.join(out, 'layout-designer'), { recursive: true, force: true })
 fs.rmSync(path.join(out, 'extension-studio'), { recursive: true, force: true })
 fs.rmSync(path.join(out, 'sdk'), { recursive: true, force: true })
 
-put('layout-designer/index.html', rewrite(read(path.join(wc, 'studio.html')), [
+put('layout-designer/index.html', dressStudio(rewrite(read(path.join(wc, 'studio.html')), [
   ["'../clackpad/app/src/main/assets/keyboard.html'", "'keyboard.html'"],
   ['href="index.html"', 'href="classic.html"'],
   ['href="extension-studio.html"', 'href="/clackpad/extension-studio/"'],
-], 'studio.html'))
-put('layout-designer/classic.html', read(path.join(wc, 'index.html')))
+], 'studio.html')))
+put('layout-designer/classic.html', dressClassic(read(path.join(wc, 'index.html'))))
 fs.cpSync(need(path.join(wc, 'shared')), path.join(out, 'layout-designer/shared'), { recursive: true })
+put('layout-designer/shared/layers-panel.js', dressLayers(read(path.join(wc, 'shared/layers-panel.js'))))
 fs.copyFileSync(need(path.join(src, 'clackpad/app/src/main/assets/keyboard.html')), path.join(out, 'layout-designer/keyboard.html'))
 
-put('extension-studio/index.html', rewrite(read(path.join(wc, 'extension-studio.html')), [
+put('extension-studio/index.html', dressExtension(rewrite(read(path.join(wc, 'extension-studio.html')), [
   ["const SDK = '../clackpad/extensions-sdk/';", "const SDK = '/clackpad/sdk/';"],
   ['href="studio.html"', 'href="/clackpad/layout-designer/"'],
-], 'extension-studio.html'))
+], 'extension-studio.html')))
 
 const sdk = path.join(src, 'clackpad/extensions-sdk')
 for (const f of ['validate-core.mjs', 'zip-core.mjs']) { put(`sdk/${f}`, read(path.join(sdk, f))) }
