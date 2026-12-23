@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fonebrew.dev: a bench for agent runs, loops and themes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Look back over what a coding agent did, draw a loop, make a theme for Fonebrew. All in the browser, nothing uploaded.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="./fonebrew.webp">
+<link rel="preload" href="./jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="home" href="./index.html"><img src="./fonebrew.webp" alt="" width="30" height="30"><b>fonebrew.dev</b></a><nav aria-label="Site"><a href="./runs/index.html">Runs</a><a href="./loops/index.html">Loops</a><a href="./themes/index.html">Themes</a><a href="./docs/index.html">Docs</a><a href="./builds/index.html">Builds</a></nav></header>
+<main id="main"><section class="hero">
+  <h1>See what the agent did</h1>
+  <p class="big">Drop in a run from Fonebrew, Claude Code or Codex. It opens in this tab and goes nowhere else.</p>
+  <p class="do"><button type="button" class="go" id="pick">Open a run</button><button type="button" class="act" id="paste">Paste one</button><a class="act" href="./runs/index.html#sample">Look at this one</a></p>
+  <input type="file" id="file" hidden accept=".jsonl,.json,.txt,.log,application/x-ndjson">
+</section>
+<figure class="strip" id="strip"><canvas role="img" aria-label="A run of 22 steps: how much the model was given at each step, where it was cut down, and two signs that something went wrong"></canvas><figcaption></figcaption></figure>
+<section class="line two">
+  <div><h2><a href="./loops/index.html">Draw a loop</a></h2><p>One step writes, another checks, and it goes round until the check holds. Try it with answers of your own before a model gets near it. Then take it to the app, or to any BPMN tool.</p></div>
+  <ul class="index small"><li><a href="./loops/index.html#answer-a-message"><b>Answer a message</b><span>Finds everything a message asks for, drafts an answer and checks that nothing was missed or promised. It only writes the draft; sending it is up to you.</span></a></li><li><a href="./loops/index.html#explain-it"><b>Explain it to someone</b><span>Writes a short explanation for the reader you describe, then reads it as they would and sends it back until it works.</span></a></li><li><a href="./loops/index.html#look-back"><b>Look back at a subject</b><span>Searches your own chats and notes on this phone and sums up what was decided, what is open and what to do next. It asks before it looks. Set a time for it and it can do this every week.</span></a></li><li><a href="./loops/index.html#proofread"><b>Proofread</b><span>Corrects a text and then checks that nothing in it changed meaning. Sends it back if something did.</span></a></li><li><a href="./loops/index.html#read-a-page"><b>Read a page for an answer</b><span>Gets one web page and answers a question from it. It shows the address and asks before it goes there. Set a time for it to ask the same question every day.</span></a></li><li><a href="./loops/index.html#weigh-options"><b>Weigh up a choice</b><span>Names what matters, makes an honest case for every option and then picks one, saying what would change the answer.</span></a></li></ul>
+</section>
+<section class="line two">
+  <div><h2><a href="./themes/index.html">Make a theme</a></h2><p>Pick the colors on a phone in front of you. If a word gets too faint to read, you hear about it here and not from someone squinting at it.</p></div>
+  <p class="sw" id="sw" aria-label="The themes that come with the app"></p>
+</section>
+<section class="line two">
+  <div><h2><a href="./docs/index.html">Build on the files</a></h2><p>Runs, loops and themes are plain files with written rules. Your own tool can read and write them, and the formats are Apache-2.0.</p></div>
+  <pre class="peek" tabindex="0" aria-label="Three lines of a run record"></pre>
+</section>
+</main>
+<footer class="foot"><p>Everything here runs in this tab. No file you open is uploaded, and nothing is counted.</p><p><a href="https://github.com/mbaliga/android-ide-core">Source</a> <a href="./builds/index.html">Get the app</a> <a href="https://www.asystemofcells.com/">asystemofcells</a></p></footer>
+<script type="module" src="./js/home.js"></script>
+</body>
+</html>

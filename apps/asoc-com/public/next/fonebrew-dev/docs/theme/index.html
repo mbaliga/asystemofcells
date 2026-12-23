@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Theme file / fonebrew.dev</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Colors and texture as data, checked before they are shown.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../fonebrew.webp">
+<link rel="preload" href="../../jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="home" href="../../index.html"><img src="../../fonebrew.webp" alt="" width="30" height="30"><b>fonebrew.dev</b></a><nav aria-label="Site"><a href="../../runs/index.html">Runs</a><a href="../../loops/index.html">Loops</a><a href="../../themes/index.html">Themes</a><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../builds/index.html">Builds</a></nav></header>
+<main id="main"><nav class="other" aria-label="Docs"><a href="../../docs/run-record/index.html">Run record</a><a href="../../docs/loop/index.html">Loop file</a><a href="../../docs/theme/index.html" aria-current="page">Theme file</a><a href="../../docs/network/index.html">What leaves the phone</a></nav><article><h1 id="theme-file-version-1">Theme file, version 1</h1>
+<p>A theme file changes how Fonebrew looks. It is one JSON object in UTF-8, named <code>something.theme.json</code>, at most 64 KB. It holds data only: no code, no links, no pictures. Anyone may read, write and implement this format under Apache-2.0. The schema is <a href="../../schemas/theme.schema.json"><code>theme.schema.json</code></a>, an example is <a href="../../schemas/example.theme.json"><code>example.theme.json</code></a>.</p>
+<h2 id="what-is-in-it">What is in it</h2>
+<div class="tbl" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">What it says</th></tr></thead><tbody><tr><th scope="row"><code>format</code>, <code>formatVersion</code></th><td><code>"fonebrew-extension"</code> and <code>1</code></td></tr><tr><th scope="row"><code>id</code></th><td>Small letters, digits, dots and hyphens, like <code>org.example.sea</code>. Adding a file with an id you already have replaces it. Ids starting <code>dev.fonebrew.</code> are kept for the themes that ship.</td></tr><tr><th scope="row"><code>name</code>, <code>version</code>, <code>author</code>, <code>license</code>, <code>description</code></th><td>Shown before the theme is added. <code>version</code> is like <code>1.0.0</code>. <code>license</code> is an SPDX id, or <code>NOASSERTION</code> when nobody said.</td></tr><tr><th scope="row"><code>kind</code>, <code>capabilities</code></th><td><code>"theme"</code> and <code>["appearance.write"]</code>, the only thing a theme may do</td></tr><tr><th scope="row"><code>theme.mode</code></th><td><code>DARK</code>, <code>LIGHT</code> or <code>SYSTEM</code></td></tr><tr><th scope="row"><code>theme.accent</code></th><td><code>#RRGGBB</code>. Buttons and selections. Lightened or darkened as needed to stay visible.</td></tr><tr><th scope="row"><code>theme.texture</code></th><td>0 to 1, the grain of the page</td></tr><tr><th scope="row"><code>theme.gradient</code></th><td>Optional <code>#RRGGBB</code>. The page is tinted from the accent to this, at 16%.</td></tr><tr><th scope="row"><code>theme.colors</code></th><td>Optional. The page's own grounds and words, all seven: <code>background</code>, <code>surface</code> (a raised card), <code>field</code> (an input), <code>outline</code>, <code>line</code>, <code>text</code>, <code>quiet</code>. Needs <code>mode</code> to be <code>DARK</code> or <code>LIGHT</code>.</td></tr></tbody></table></div>
+<p>A reader ignores fields it doesn't know.</p>
+<h2 id="what-a-theme-can-t-change">What a theme can't change</h2>
+<p>The colors that say something: on this phone, in the cloud, a warning, a mistake, done. Fonebrew also says each of these with a shape or a word, so none depends on telling two hues apart.</p>
+<h2 id="when-a-file-is-refused">When a file is refused</h2>
+<p>Fonebrew checks a file before it shows it, and says why when it refuses. The numbers are WCAG 2 AA.</p>
+<ul><li><code>text</code> and <code>quiet</code> need 4.5 to 1 on the background, a raised surface and a field, and on the tinted page when there is a gradient.</li><li>With <code>colors</code>, the colors that say something need 4.5 to 1 on those three, the edge of a control 3 to 1, and the accent 3 to 1 on the background and a raised surface. On a tinted page the colors that say something need 3 to 1.</li><li>It is larger than 64 KB, isn't UTF-8 JSON, is nested more than 8 deep, or has hidden or direction-changing characters in its words.</li></ul>
+<p>What those colors are:</p>
+<div class="tbl" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">dark</th><th scope="col">light</th></tr></thead><tbody><tr><th scope="row">on this phone</th><td><code>#CCEC75</code></td><td><code>#35600F</code></td></tr><tr><th scope="row">in the cloud</th><td><code>#3ED4FF</code></td><td><code>#00786A</code></td></tr><tr><th scope="row">a warning</th><td><code>#E0941A</code></td><td><code>#7D5200</code></td></tr><tr><th scope="row">a mistake</th><td><code>#F0786E</code></td><td><code>#B3261E</code></td></tr><tr><th scope="row">done</th><td><code>#5BBF7A</code></td><td><code>#17652F</code></td></tr><tr><th scope="row">the edge of a control</th><td><code>#6F737B</code></td><td><code>#80848C</code></td></tr></tbody></table></div>
+<h2 id="in-the-app">In the app</h2>
+<p>Settings, Look: add a theme from a file, see it before anything changes, remove one, or save the look that is on now as a file.</p></article><aside class="on" aria-label="On this page"><a href="#what-is-in-it">What is in it</a><a href="#what-a-theme-can-t-change">What a theme can't change</a><a href="#when-a-file-is-refused">When a file is refused</a><a href="#in-the-app">In the app</a><a class="tool" href="../../themes/index.html">Make a theme</a><a class="tool" href="https://github.com/mbaliga/android-ide-core">Kept in the app’s repository</a></aside></main>
+<footer class="foot"><p>Everything here runs in this tab. No file you open is uploaded, and nothing is counted.</p><p><a href="https://github.com/mbaliga/android-ide-core">Source</a> <a href="../../builds/index.html">Get the app</a> <a href="https://www.asystemofcells.com/">asystemofcells</a></p></footer>
+<script type="module" src="../../js/common.js"></script>
+</body>
+</html>

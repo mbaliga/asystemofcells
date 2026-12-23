@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What leaves the phone / fonebrew.dev</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Every connection the app can make, when, to whom and with what.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../fonebrew.webp">
+<link rel="preload" href="../../jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="home" href="../../index.html"><img src="../../fonebrew.webp" alt="" width="30" height="30"><b>fonebrew.dev</b></a><nav aria-label="Site"><a href="../../runs/index.html">Runs</a><a href="../../loops/index.html">Loops</a><a href="../../themes/index.html">Themes</a><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../builds/index.html">Builds</a></nav></header>
+<main id="main"><nav class="other" aria-label="Docs"><a href="../../docs/run-record/index.html">Run record</a><a href="../../docs/loop/index.html">Loop file</a><a href="../../docs/theme/index.html">Theme file</a><a href="../../docs/network/index.html" aria-current="page">What leaves the phone</a></nav><article><h1 id="what-leaves-this-phone">What leaves this phone</h1>
+<p>Fonebrew has no server and no analytics. Each of these starts only when you do what it says.</p>
+<p>This file is written from <code>domain/privacy/NetworkUses.kt</code>, the same list the app shows under Settings, About. <code>NetworkUsesTest</code> fails the build when code that can open a connection isn't on it, and <code>NothingLeavesTest</code> starts the app on an Android emulator, uses it, and reads Android's own count of what it sent.</p>
+<h2 id="to-the-internet">To the internet</h2>
+<h3 id="a-cloud-model-answers">A cloud model answers</h3>
+<ul><li>When: You send a message, or start a loop or the agent, with a cloud model picked. A loop you gave a time and a spending limit starts by itself.</li><li>To: The provider you added, at its address in Settings, Models.</li><li>What: Your message, the earlier messages and files the answer needs, and your key for that provider.</li></ul>
+<h3 id="a-cloud-model-makes-a-picture">A cloud model makes a picture</h3>
+<ul><li>When: You ask for a picture with a cloud picture model picked.</li><li>To: The picture provider you added.</li><li>What: What you asked for, and your key for that provider.</li></ul>
+<h3 id="a-cloud-model-makes-a-3d-object">A cloud model makes a 3D object</h3>
+<ul><li>When: You ask for an object with a cloud 3D provider picked.</li><li>To: The 3D provider you added. The finished file is only taken from that provider's own address.</li><li>What: What you asked for, and your key for that provider.</li></ul>
+<h3 id="a-cloud-provider-makes-a-video">A cloud provider makes a video</h3>
+<ul><li>When: You ask for a video and tap the button with its price. Fonebrew then asks how it is going until it is done, also after you reopen the app.</li><li>To: The video provider you added, and the address it gives for the finished file, which doesn't get your key.</li><li>What: What you asked for, the picture it starts from if you chose one, and your key for that provider.</li></ul>
+<h3 id="which-models-a-provider-has">Which models a provider has</h3>
+<ul><li>When: You tap to see a provider's models while adding it.</li><li>To: That provider.</li><li>What: Your key for it.</li></ul>
+<h3 id="a-model-downloads">A model downloads</h3>
+<ul><li>When: You tap Download or Resume.</li><li>To: The address shown for that model, mostly huggingface.co and the file servers it points to, or an address you typed.</li><li>What: The name of the file. Nothing about you.</li></ul>
+<h3 id="a-newer-list-of-models">A newer list of models</h3>
+<ul><li>When: You ask for it under Models and tap Go online.</li><li>To: raw.githubusercontent.com, or the address you set.</li><li>What: Nothing about you.</li></ul>
+<h3 id="a-newer-list-of-free-tiers">A newer list of free tiers</h3>
+<ul><li>When: You ask for it, or open that page after turning on automatic updates there.</li><li>To: raw.githubusercontent.com, or the address you set.</li><li>What: Nothing about you.</li></ul>
+<h3 id="your-git-host">Your Git host</h3>
+<ul><li>When: You connect one, then browse, clone, pull, push, publish, back up, bring your chats and loops back, run its builds or get a build from it. Backing up can also run by itself once a day or week, if you turn that on for the host. The agent asks you before it pulls or pushes.</li><li>To: The host you added.</li><li>What: Your sign-in for that host, and the files and messages you push.</li></ul>
+<h3 id="a-computer-you-connect-to">A computer you connect to</h3>
+<ul><li>When: You open a remote session or run something on a computer you added.</li><li>To: That computer.</li><li>What: What you type and run there. Its identity is checked before any sign-in.</li></ul>
+<h3 id="a-page-you-point-to">A page you point to</h3>
+<ul><li>When: You give a web address to make a loop from.</li><li>To: That address.</li><li>What: Only the request for the page.</li></ul>
+<h3 id="a-loop-with-a-web-step">A loop with a web step</h3>
+<ul><li>When: You start a loop that has one. Its sites are listed before it starts, and it can reach no others. One that runs by itself stops and asks you first.</li><li>To: The sites on that list.</li><li>What: What that step says it sends. Never a key or a cookie.</li></ul>
+<h2 id="to-your-own-devices">To your own devices</h2>
+<h3 id="a-paired-kindle">A paired Kindle</h3>
+<ul><li>When: You set one up, or turn on Workdeck for it.</li><li>To: The Kindle, over your own Wi-Fi. Its setup files come from the address shown.</li><li>What: What Workdeck shows there.</li></ul>
+<h3 id="your-watch">Your watch</h3>
+<ul><li>When: You ask something from the watch app.</li><li>To: The watch paired with this phone, through Google Play services.</li><li>What: Your question, the answer, and the task and loop lists the watch shows.</li></ul>
+<h2 id="stays-on-this-phone">Stays on this phone</h2>
+<h3 id="pages-drawn-inside-fonebrew">Pages drawn inside Fonebrew</h3>
+<ul><li>When: You open the chat map or a 3D object, or preview a page your project serves.</li><li>To: This phone only. A preview is your own page, so if it opens a live connection itself, it does here too.</li><li>What: Nothing from Fonebrew.</li></ul>
+<h2 id="handed-to-another-app">Handed to another app</h2>
+<h3 id="commands-that-run-on-this-phone">Commands that run on this phone</h3>
+<ul><li>When: You, the agent or a loop runs one. The agent asks you first.</li><li>To: Whatever that command itself connects to.</li><li>What: Whatever that command itself sends.</li></ul>
+<h3 id="copies-kept-in-a-folder">Copies kept in a folder</h3>
+<ul><li>When: You make a copy, or turn on copies by themselves, and pick the folder.</li><li>To: The app that owns the folder. If that is a cloud drive, it uploads the copy.</li><li>What: The copy you chose to keep there.</li></ul>
+<h3 id="links-and-sharing">Links and sharing</h3>
+<ul><li>When: You tap a link or share something.</li><li>To: The browser or app you pick.</li><li>What: The link, or what you shared.</li></ul>
+<h3 id="the-phone-s-own-speech">The phone's own speech</h3>
+<ul><li>When: You dictate, talk, have an answer read aloud, or attach a video with sound.</li><li>To: Android's speech on this phone. Fonebrew asks for the offline kind only. Android may fetch a language pack itself.</li><li>What: Nothing from Fonebrew.</li></ul>
+<h3 id="gemini-nano-built-into-some-phones">Gemini Nano, built into some phones</h3>
+<ul><li>When: You ask whether this phone has it, or pick it to answer.</li><li>To: Android's own service on this phone. Android may fetch the model itself.</li><li>What: Your message, to that service on this phone.</li></ul>
+<h2 id="what-isn-t-here">What isn't here</h2>
+<p>No analytics, crash reports, advertising, account or update check. If Fonebrew crashes, the report stays on the phone unless you share it. The foss build has no Google library, so it has no watch link and no Gemini Nano.</p></article><aside class="on" aria-label="On this page"><a href="#to-the-internet">To the internet</a><a href="#to-your-own-devices">To your own devices</a><a href="#stays-on-this-phone">Stays on this phone</a><a href="#handed-to-another-app">Handed to another app</a><a href="#what-isn-t-here">What isn't here</a><a class="tool" href="https://github.com/mbaliga/android-ide-core">Kept in the app’s repository</a></aside></main>
+<footer class="foot"><p>Everything here runs in this tab. No file you open is uploaded, and nothing is counted.</p><p><a href="https://github.com/mbaliga/android-ide-core">Source</a> <a href="../../builds/index.html">Get the app</a> <a href="https://www.asystemofcells.com/">asystemofcells</a></p></footer>
+<script type="module" src="../../js/common.js"></script>
+</body>
+</html>

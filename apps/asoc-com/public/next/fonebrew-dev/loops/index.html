@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Draw a loop / fonebrew.dev</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Draw an agent loop, try it with answers of your own, and save it as a Fonebrew loop or as BPMN 2.0.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../fonebrew.webp">
+<link rel="preload" href="../jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="loops">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="home" href="../index.html"><img src="../fonebrew.webp" alt="" width="30" height="30"><b>fonebrew.dev</b></a><nav aria-label="Site"><a href="../runs/index.html">Runs</a><a href="../loops/index.html" aria-current="page">Loops</a><a href="../themes/index.html">Themes</a><a href="../docs/index.html">Docs</a><a href="../builds/index.html">Builds</a></nav></header>
+<main id="main"><div class="bench">
+  <header class="tools"><input id="name" class="title" aria-label="The loop’s name" spellcheck="false"><p class="do"><button type="button" class="act" id="open">Open</button><button type="button" class="act" id="start">Start from</button><button type="button" class="act" id="undo" disabled>Undo</button><button type="button" class="act" id="redo" disabled>Redo</button><button type="button" class="act" id="try">Try it</button><button type="button" class="go" id="save">Save</button></p><input type="file" id="file" hidden accept=".json,.bpmn,.xml"></header>
+  <label class="purpose"><span>Purpose</span><textarea id="objective" rows="2" placeholder="What should it do? Put ${a blank} where the person fills something in."></textarea></label>
+  <div class="map" id="map"><svg aria-label="The loop’s map" tabindex="0"></svg><p class="zoom"><button type="button" id="fit">Fit</button><button type="button" id="in" aria-label="Closer">+</button><button type="button" id="out" aria-label="Further">−</button></p><p class="add"><button type="button" data-add="TASK">Step</button><button type="button" data-add="EXCLUSIVE_GATEWAY">Choice</button><button type="button" data-add="SERVICE_TASK">Tool</button><button type="button" data-add="END_EVENT">End</button></p></div>
+  <section class="side" id="side" aria-live="polite"></section>
+</div>
+<dialog id="saver" aria-labelledby="sv"><form method="dialog"><h2 id="sv">Save this loop</h2><label>Made by<input id="author" autocomplete="name"></label><label>Version<input id="version" value="1.0.0" inputmode="decimal"></label><label>License<input id="license" list="lic" placeholder="Apache-2.0"><datalist id="lic"><option>Apache-2.0<option>MIT<option>CC0-1.0<option>CC-BY-4.0<option>GPL-3.0-or-later</datalist></label><label>Notes<textarea id="readme" rows="3"></textarea></label><p class="says" id="why" role="alert"></p><p class="do"><button type="button" class="go" id="floop">For Fonebrew</button><button type="button" class="act" id="bpmn">As BPMN</button><button type="submit" class="act">Close</button></p></form></dialog>
+<dialog id="starts" aria-labelledby="st"><h2 id="st">Start from</h2><ul class="index small" id="list"></ul><p class="do"><button type="button" class="act" data-close>Close</button></p></dialog>
+</main>
+<footer class="foot"><p>Everything here runs in this tab. No file you open is uploaded, and nothing is counted.</p><p><a href="https://github.com/mbaliga/android-ide-core">Source</a> <a href="../builds/index.html">Get the app</a> <a href="https://www.asystemofcells.com/">asystemofcells</a></p></footer>
+<script type="module" src="../js/loops.js"></script>
+</body>
+</html>
