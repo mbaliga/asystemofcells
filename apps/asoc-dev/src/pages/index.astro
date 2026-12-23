@@ -2,90 +2,93 @@
 import DevLayout from '../layouts/DevLayout.astro'
 import Sketches from '../components/Sketches.astro'
 import { APPS, STATE } from '../data/apps.js'
-import { PRESETS } from '../lib/theme-maker.js'
+import { HOUSE, PRESETS } from '../lib/theme-maker.js'
 
 const taking = APPS.filter((a) => a.takes && a.takes.some((t) => t.state !== 'plan'))
+const PALETTES = [HOUSE, ...PRESETS]
 const WAYS = [
-  { href: '/themes/maker/', name: 'Make a theme', line: 'Pick eight colours. Save a file for each app.' },
-  { href: '/extensions/', name: 'Make an extension', line: 'Add buttons to a keyboard or shapes to a CAD tool.' },
-  { href: '/asom/', name: 'Connect your app', line: 'Talk to ours on the phone, with no server between.' },
+  { href: '/themes/maker/', cmd: 'open themes/maker', line: 'Make a theme. Pick eight colours, save a file for each app.' },
+  { href: '/clackpad/extensions/', cmd: 'open clackpad/extensions.md', line: 'Put your own buttons on a keyboard. Fifteen minutes, no code.' },
+  { href: '/alloy/first-plugin/', cmd: 'open alloy/first-plugin.md', line: 'Add a shape and a check to a CAD tool, in JavaScript.' },
+  { href: '/asom/', cmd: 'open asom.md', line: 'Connect your app to ours on the phone, with no server between.' },
 ]
 ---
 <DevLayout
   title="asystemofcells.dev: themes and extensions for the apps"
   description="Make themes and extensions for Clackpad, Alloy Forge, Liftoff, Fotoz, Runout and more. Formats, working examples, permissions and how to publish."
 >
-  <div class="home">
-    <section class="hero">
-      <h1>Change our apps.<br />We’ll show you how.</h1>
-      <p>Themes, extensions and file formats, each with an example that works.</p>
-    </section>
+  <article class="doc home">
+    <h1>Change our apps. We’ll show you how.</h1>
+    <p>Themes, extensions and file formats, each with an example that works.</p>
 
-    <section class="try" aria-label="Try a palette">
+    <section aria-labelledby="palettes">
+      <h2 class="cmd" id="palettes"><span class="vh">Try a palette on this site and five apps</span><span aria-hidden="true">theme</span></h2>
       <div class="picks" role="group" aria-label="Palette">
-        {PRESETS.map((p, i) => <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}><svg width="34" height="14" viewBox="0 0 34 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill={p.colors.dark.primary} /><circle cx="17" cy="7" r="7" fill={p.colors.dark.secondary} /><circle cx="27" cy="7" r="7" fill={p.colors.dark.tertiary} /></svg>{p.name}</button>)}
-        <a class="quiet" href="/themes/maker/">Make your own</a>
+        {PALETTES.map((p, i) => <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}><svg width="34" height="14" viewBox="0 0 34 14" aria-hidden="true">{['primary', 'secondary', 'tertiary'].map((k, n) => <circle cx={7 + n * 10} cy="7" r="6.5" fill={p.colors.dark[k]} stroke="var(--bg)" />)}</svg>{p.name.toLowerCase()}</button>)}
       </div>
       <Sketches />
     </section>
 
-    <section class="ways">
-      {WAYS.map((w) => <a href={w.href}><strong>{w.name} <span aria-hidden="true">&gt;</span></strong><span>{w.line}</span></a>)}
+    <section class="ways" aria-label="Where to start">
+      {WAYS.map((w) => <div><a class="cmd" href={w.href}>{w.cmd}</a><p>{w.line}</p></div>)}
     </section>
 
-    <section class="list" aria-labelledby="apps-h">
-      <h2 id="apps-h">What each app takes</h2>
-      <ul>
+    <section aria-labelledby="apps-h">
+      <h2 class="cmd" id="apps-h"><span class="vh">What each app takes</span><span aria-hidden="true">ls -l apps</span></h2>
+      <ul class="ll">
         {taking.map((a) => (
-          <li><a href={a.page}><strong>{a.name}</strong> <span>{a.what}</span></a><span class="takes">{a.takes!.map((t) => <span class="st"><i class={t.state} title={STATE[t.state].label}></i>{t.kind}<span class="vh"> ({STATE[t.state].label})</span></span>)}</span></li>
+          <li><a href={a.page}><b>{a.name}</b><span>{a.what}</span><span class="takes">{a.takes!.map((t) => <span class="st"><i class={t.state} title={STATE[t.state].label}></i>{t.kind}<span class="vh"> ({STATE[t.state].label})</span></span>)}</span></a></li>
         ))}
       </ul>
-      <p class="key">{Object.values(STATE).map((s) => <span class="st"><i class={s.key}></i>{s.label}</span>)} <a class="quiet" href="/apps/">All the apps</a></p>
+      <p class="key">{Object.values(STATE).map((s) => <span class="st"><i class={s.key}></i>{s.label.toLowerCase()}</span>)}</p>
     </section>
-  </div>
+
+    <section aria-labelledby="line-h">
+      <h2 class="cmd" id="line-h"><span class="vh">The command line at the foot of every page</span><span aria-hidden="true">help</span></h2>
+      <dl class="rows">
+        <div><dt><button type="button" data-run="ls">ls</button></dt><dd>every page and file. Or just type a few letters of one</dd></div>
+        <div><dt><button type="button" data-cat="examples/clackpad/signoff/extension.json">cat</button></dt><dd>read a sample here, copy it or download it</dd></div>
+        <div><dt><button type="button" data-run="grep permission">grep</button></dt><dd>search the words in every guide</dd></div>
+        <div><dt><button type="button" data-run="theme">theme</button></dt><dd>light, dark, a palette, or the theme you made</dd></div>
+        <div><dt>curl</dt><dd>every guide is plain markdown too: <code>curl asystemofcells.dev/start.md</code></dd></div>
+      </dl>
+    </section>
+  </article>
 </DevLayout>
 <script>
-  import { PRESETS } from '../lib/theme-maker.js'
+  import { HOUSE, PRESETS } from '../lib/theme-maker.js'
   import { repaint } from '../lib/sketches.js'
-  const root = document.documentElement, box = document.getElementById('sketches')!, picks = [...document.querySelectorAll<HTMLButtonElement>('.picks button')]
-  let i = 0
-  const draw = () => repaint(box, PRESETS[i], root.dataset.theme === 'light' ? 'light' : 'dark')
-  picks.forEach((b) => b.addEventListener('click', () => { i = Number(b.dataset.i); picks.forEach((p) => p.setAttribute('aria-pressed', String(p === b))); draw() }))
-  new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['data-theme'] })
+  import { wear, wearing } from '../../../../packages/dev-shell/shell.js'
+  const all = [HOUSE, ...PRESETS], root = document.documentElement
+  const box = document.getElementById('sketches')!, picks = [...document.querySelectorAll<HTMLButtonElement>('.picks button')]
+  const draw = () => {
+    const on: any = wearing() ?? HOUSE
+    repaint(box, on, root.dataset.theme === 'light' ? 'light' : 'dark')
+    picks.forEach((b, i) => b.setAttribute('aria-pressed', String(all[i].name === on.name)))
+  }
+  picks.forEach((b, i) => b.addEventListener('click', () => wear(i ? all[i] : null)))
+  document.addEventListener('sh:colours', draw)
   draw()
 </script>
 <style>
-  .home { max-width: 78rem; margin: 0 auto; padding: clamp(2.5rem, 8vw, 6.5rem) var(--pad) 5rem; }
-  h1 { font-size: clamp(2.2rem, 7.2vw, 5rem); font-weight: 500; letter-spacing: -0.055em; line-height: 1.02; margin: 0 0 1.6rem; text-wrap: balance; }
-  .hero p { font: 1.2rem/1.55 var(--text); color: var(--ink-muted); margin: 0; max-width: 34rem; }
-  .try { margin-top: clamp(3rem, 7vw, 5.5rem); }
-  .picks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 2rem; margin-bottom: 1.8rem; }
-  .picks button { font: 0.9rem/1 var(--font-mono); background: none; border: 0; padding: 0; min-height: 48px; color: var(--ink-faint); cursor: pointer; display: inline-flex; align-items: center; gap: 0.65rem; }
-  .picks button:hover { color: var(--ink); }
-  .picks button[aria-pressed='true'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--go); text-decoration-thickness: 2px; text-underline-offset: 8px; }
-  .picks .quiet { margin-left: auto; }
-  .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; margin-top: clamp(4.5rem, 10vw, 8.5rem); }
-  .ways a { text-decoration: none; display: block; }
-  .ways strong { display: block; font-size: 1.3rem; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 0.7rem; }
-  .ways strong span { color: var(--go); display: inline-block; transition: transform var(--motion-fast) var(--ease); }
-  .ways a:hover strong span { transform: translateX(5px); }
-  .ways a > span { font: 1.0625rem/1.55 var(--text); color: var(--ink-muted); }
-  .list { margin-top: clamp(4.5rem, 10vw, 8.5rem); }
-  h2 { font-size: 1.3rem; font-weight: 500; letter-spacing: -0.03em; margin: 0 0 1.6rem; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 0.2rem 2rem; align-items: baseline; }
-  li > a { text-decoration: none; min-height: 48px; display: flex; align-items: center; gap: 0.8rem; font-size: 1rem; }
-  li strong { font-weight: 500; }
-  li a span { font-size: 0.8125rem; color: var(--ink-faint); }
-  li a:hover strong { color: var(--go); }
-  .takes, .key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.8rem; font-size: 0.875rem; color: var(--ink-muted); }
-  .takes .st { white-space: normal; }
-  .key { margin: 2.2rem 0 0; font-size: 0.8125rem; color: var(--ink-faint); align-items: center; }
-  .key .quiet { margin-left: auto; }
-  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .home { max-width: 100ch; }
+  h1 { font-size: clamp(1.35rem, 3.4vw, 2rem) !important; margin-top: clamp(1rem, 5vw, 3.4rem) !important; }
+  section { margin-top: clamp(3rem, 7vw, 5rem); }
+  h2.cmd { margin: 0 0 0.6rem; font-weight: 400; } h2.cmd::before { content: '> '; content: '> ' / ''; margin: 0; }
+  .picks { display: flex; flex-wrap: wrap; gap: 0 3.5ch; margin-bottom: 1.2rem; }
+  .picks button { min-height: 44px; display: inline-flex; align-items: center; gap: 1.2ch; color: var(--dim); }
+  .picks button:hover, .picks button[aria-pressed='true'] { color: var(--ink); }
+  .picks button[aria-pressed='true'] { text-decoration: underline; text-decoration-color: var(--go); text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+  .ways { display: grid; gap: 1.1rem; }
+  .ways p { margin: 0; padding-left: 2ch; }
+  .ways .cmd { min-height: 1.75rem; }
+  .ll { padding: 0 !important; } .ll li { margin: 0; } .ll li::before { content: none !important; }
+  .ll a { display: grid; grid-template-columns: 13ch 25ch minmax(0, 1fr); gap: 0 2ch; padding: 0.3rem 1.5ch; margin: 0 -1.5ch; text-decoration: none; color: var(--dim); }
+  .ll b { font-weight: 400; color: var(--ink); } .ll a:hover { background: var(--sunk); } .ll a:hover b { color: var(--go); }
+  .takes { display: flex; flex-wrap: wrap; gap: 0 3ch; color: var(--mute); }
+  .rows > div { grid-template-columns: 8ch minmax(0, 1fr); } .rows button { color: var(--go); min-height: 1.75rem; text-align: left; } .rows button:hover { text-decoration: underline; }
   @media (max-width: 760px) {
-    .ways { grid-template-columns: 1fr; gap: 2.2rem; }
-    li { grid-template-columns: 1fr; margin-bottom: 1.2rem; }
-    .picks .quiet, .key .quiet { margin-left: 0; }
+    .ll a { grid-template-columns: auto 1fr; padding-block: 0.55rem; } .takes { grid-column: 1 / -1; font-size: 0.875rem; }
+    .rows > div { grid-template-columns: 8ch minmax(0, 1fr); } .rows button { min-height: 44px; } .rows > div { align-items: baseline; }
   }
 </style>

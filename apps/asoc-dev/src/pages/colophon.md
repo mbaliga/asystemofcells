@@ -16,13 +16,23 @@ Where something is on a branch or only planned, the page says so.
 
 ## What runs in your browser
 
-The menu, the light and dark switch, a copy button on code, the filter on the roster and the theme maker. The theme maker keeps your last palette in this browser so you don't lose it. Nothing is sent anywhere.
+The command line, the shortcuts, the copy buttons, the filter on the roster and the theme maker. This browser remembers light or dark, the theme you put on the site, the face you read in and your last palette in the maker. Nothing is sent anywhere.
 
 There are no cookies, no page counts and no third-party scripts or fonts.
 
 ## Type
 
-Headings, menus and code are JetBrains Mono. Running text is Hyle Grotesk, the house face, because pages of instructions in a fixed-width face are slow to read. Both are served from here.
+Everything is JetBrains Mono. If long guides are easier for you in a proportional face, type `font sans` and the running text turns to Hyle Grotesk, the house face. Both are served from here.
+
+## Without a browser
+
+Every guide is also plain markdown at the address its path shows. [llms.txt](/llms.txt) lists them.
+
+```sh
+curl https://asystemofcells.dev/clackpad/extensions.md
+```
+
+The shortcuts are single keys. If they get in the way of your own tools, `keys off` stops them.
 
 ## Mistakes
 

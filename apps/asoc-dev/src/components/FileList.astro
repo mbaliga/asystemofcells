@@ -1,0 +1,10 @@
+---
+// The files, as they are addressed. A folder opens when you are in it, and the page you are on lists its sections.
+import { FILES } from '../lib/nav.js'
+import Files from './Files.astro'
+const { here, headings } = Astro.props
+---
+<nav class="sh-tree" id="files" aria-label="Files">
+  <a class="root" href="/">asystemofcells<b>.dev</b></a>
+  {FILES.map((g) => <Fragment><p>{g.name}</p><Files files={g.files} here={here} headings={headings} /></Fragment>)}
+</nav>

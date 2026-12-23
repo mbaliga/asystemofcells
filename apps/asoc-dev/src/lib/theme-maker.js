@@ -163,3 +163,6 @@ export function writeAll(theme) {
   for (const app of APPS) for (const mode of app.both ? ['both'] : ['light', 'dark']) out.push({ app: app.id, mode, ...app.write(theme, mode) })
   return out
 }
+
+/** The site's own colours, as a theme like any other. Keep in step with the two blocks at the top of packages/dev-shell/shell.css. */
+export const HOUSE = { name: 'House', colors: { light: { primary: '#0B6B38', secondary: '#4B36C4', tertiary: '#7D5200', background: '#FBFAF7', surface: '#F3F1EB', surfaceVariant: '#E8E5DC', onBackground: '#17160F', onSurface: '#17160F' }, dark: { primary: '#3DDC84', secondary: '#A394FF', tertiary: '#E8A33D', background: '#0B0B0C', surface: '#141416', surfaceVariant: '#1F1F23', onBackground: '#F0EDE6', onSurface: '#F0EDE6' } } }

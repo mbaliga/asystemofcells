@@ -7,8 +7,8 @@ if (!app) throw new Error(`no app "${Astro.props.app}" in src/data/apps.js`)
 const cell = getCell(app.slug)
 ---
 <dl class="facts">
-  <dt>Takes</dt>
-  <dd>{app.takes.map((t) => <span><span class="st" style="display:inline"><i class={t.state} aria-hidden="true"></i></span>{t.kind}{t.file && `, ${t.file}`}{t.state !== 'in' && ` (${STATE[t.state].label.toLowerCase()})`}</span>)}</dd>
-  <dt>The app</dt><dd>{cell.status}. {STATUS_MEANING[cell.status].split(':')[0].replace(/\.$/, '')}.</dd>
-  <dt>Checked</dt><dd>against the app's code, {READ_ON}</dd>
+  <dt>takes</dt>
+  <dd>{app.takes.map((t) => <span><span class="st"><i class={t.state} aria-hidden="true"></i></span>{t.kind}{t.file && <code>{t.file}</code>}{t.state !== 'in' && ` ${STATE[t.state].label.toLowerCase()}`}</span>)}</dd>
+  <dt>app</dt><dd>{cell.status}. {STATUS_MEANING[cell.status].split(':')[0].replace(/\.$/, '')}.</dd>
+  <dt>read</dt><dd>from the app's code, {READ_ON}</dd>
 </dl>

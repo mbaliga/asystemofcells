@@ -1,87 +1,94 @@
 ---
-import DevLayout from '../../layouts/DevLayout.astro'
+import DocLayout from '../../layouts/DocLayout.astro'
 import Sketches from '../../components/Sketches.astro'
 import { PRESETS, KEYS } from '../../lib/theme-maker.js'
-const LABEL: Record<string, string> = { primary: 'Accent', secondary: 'Second', tertiary: 'Third', background: 'Background', surface: 'Surface', surfaceVariant: 'Raised surface', onBackground: 'Text', onSurface: 'Text on surface' }
+// The palette is edited in place, in the file it will be saved as.
+const LABEL: Record<string, string> = { primary: 'accent', secondary: 'second', tertiary: 'third', background: 'background', surface: 'surface', surfaceVariant: 'raised surface', onBackground: 'text', onSurface: 'text on a surface' }
 ---
-<DevLayout title="Theme maker: asystemofcells.dev" description="Pick eight colours and save a theme file for Clackpad, Liftoff, Fotoz, Runout, Fonebrew and Typewright. Runs in your browser.">
+<DocLayout title="Theme maker" description="Pick eight colours and save a theme file for Clackpad, Liftoff, Fotoz, Runout, Fonebrew and Typewright. Runs in your browser." headings={[]}>
   <div class="mk">
-    <nav class="sib" aria-label="In this section"><a href="/themes/">Themes</a><a href="/themes/maker/" aria-current="page">Theme maker</a></nav>
-    <header>
-      <h1>Theme maker</h1>
-      <p>One set of colours, a file for each app. It all happens in this page.</p>
-    </header>
+    <h1>Theme maker</h1>
+    <p>Edit eight colours, save a file for each app. It all happens in this page.</p>
 
-    <div class="row">
-      <div class="modes" role="group" aria-label="Which half to edit"><button type="button" data-mode="dark" aria-pressed="true">Dark</button><button type="button" data-mode="light" aria-pressed="false">Light</button></div>
-      <div class="presets" role="group" aria-label="Start from">{PRESETS.map((p, i) => <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>{p.name}</button>)}<button type="button" id="open">Open a file</button><input id="file" type="file" accept=".json,application/json" hidden /></div>
-    </div>
-
+    <div class="opts" role="group" aria-label="Start from">{PRESETS.map((p, i) => <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>{p.name.toLowerCase()}</button>)}<button type="button" id="open">open a file</button><input id="file" type="file" accept=".json,application/json" hidden /></div>
     <Sketches />
 
-    <form class="cols8" id="colours" autocomplete="off">
-      {KEYS.map((k) => (
-        <div class="c"><input type="color" id={`p-${k}`} data-k={k} value={PRESETS[0].colors.dark[k]} aria-label={LABEL[k]} /><label for={`t-${k}`}>{LABEL[k]}</label><input type="text" id={`t-${k}`} data-k={k} value={PRESETS[0].colors.dark[k]} maxlength="7" spellcheck="false" /></div>
-      ))}
-    </form>
-    <p class="msg" id="msg" role="status"></p>
+    <div class="desk">
+      <form id="colours" autocomplete="off" aria-label="The palette">
+        <div class="tabs" role="group" aria-label="Which half to edit"><button type="button" data-mode="dark" aria-pressed="true">dark</button><button type="button" data-mode="light" aria-pressed="false">light</button></div>
+        <div class="ed">
+          <div aria-hidden="true">{'{'}</div>
+          <div class="in1" aria-hidden="true"><s>"version"</s>: <u>1</u>,</div>
+          <div class="in1"><label for="name"><s>"name"</s></label>: <q><input id="name" value={PRESETS[0].name} maxlength="32" aria-label="Name" spellcheck="false" /></q>,</div>
+          <div class="in1" aria-hidden="true"><s>"colors"</s>: {'{'} <s>"<span id="half">dark</span>"</s>: {'{'}</div>
+          {KEYS.map((k, i) => (
+            <div class="in2"><input type="color" id={`p-${k}`} data-k={k} value={PRESETS[0].colors.dark[k]} aria-label={`${LABEL[k]}, pick`} /><label for={`t-${k}`}><s>"{k}"</s></label>: <q><input type="text" id={`t-${k}`} data-k={k} value={PRESETS[0].colors.dark[k]} maxlength="7" spellcheck="false" aria-label={LABEL[k]} /></q>{i < KEYS.length - 1 ? ',' : ''}<em>{LABEL[k]}</em></div>
+          ))}
+          <div class="in1" aria-hidden="true">{'} }'}</div>
+          <div aria-hidden="true">{'}'}</div>
+        </div>
+        <p class="msg" id="msg" role="status"></p>
+        <div class="who">
+          <label>made by <input id="author" placeholder="your name" maxlength="60" /></label>
+          <label>licence <input id="license" value="CC0-1.0" maxlength="40" /></label>
+        </div>
+        <p><button type="button" class="cmd" id="wear">theme mine</button><span class="small" id="worn">Puts it on this site.</span></p>
+      </form>
 
-    <form class="who" id="who" autocomplete="off">
-      <label>Name<input id="name" value={PRESETS[0].name} maxlength="32" /></label>
-      <label>Made by<input id="author" placeholder="Your name" maxlength="60" /></label>
-      <label>Licence<input id="license" value="CC0-1.0" maxlength="40" /></label>
-    </form>
-
-    <section class="out" aria-labelledby="save-h">
-      <h2 id="save-h">Save</h2>
-      <ul id="files"></ul>
-      <p class="after"><a class="quiet" href="/themes/">How themes work</a></p>
-    </section>
+      <section class="outs" aria-labelledby="save-h">
+        <h2 id="save-h" class="vh">Files to save</h2>
+        <ul id="files"></ul>
+        <div id="view" aria-live="off"></div>
+      </section>
+    </div>
+    <p class="small"><a href="/themes/">How themes work</a></p>
     <noscript><p>The maker needs JavaScript. The <a href="/formats/">formats page</a> has files you can edit by hand.</p></noscript>
   </div>
-</DevLayout>
+</DocLayout>
 
 <script>
   import { PRESETS, KEYS, APPS, readHouse, readableNotes } from '../../lib/theme-maker.js'
   import { isHex } from '../../lib/color.js'
   import { repaint } from '../../lib/sketches.js'
+  import { wear, numbered, copy } from '../../../../../packages/dev-shell/shell.js'
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
   const KEY = 'theme-maker'
   const theme: any = structuredClone(PRESETS[0])
-  let mode: 'light' | 'dark' = 'dark', timer = 0
+  let mode: 'light' | 'dark' = 'dark', timer = 0, open = 'house-both'
   try { const kept = readHouse(localStorage.getItem(KEY) ?? ''); if (kept.theme) Object.assign(theme, kept.theme) } catch {}
 
   const name = $<HTMLInputElement>('name'), author = $<HTMLInputElement>('author'), license = $<HTMLInputElement>('license')
-  const inputs = [...document.querySelectorAll<HTMLInputElement>('#colours input')], box = $('sketches'), list = $('files')
-  const PAGE: Record<string, string> = { house: '/themes/#the-shared-colour-file', clackpad: '/clackpad/themes/', liftoff: '/liftoff/', fonebrew: '/fonebrew/', typewright: '/typewright/' }
+  const inputs = [...document.querySelectorAll<HTMLInputElement>('#colours [data-k]')], box = $('sketches'), list = $('files'), view = $('view')
+  const make = (tag: string, props: any = {}, ...kids: any[]) => { const n: any = Object.assign(document.createElement(tag), props); n.append(...kids); return n }
 
-  const home = document.querySelector('.bar .home')!.getAttribute('href')! // '/' on the site, a relative path in a preview
-
-  function fields() { for (const i of inputs) { i.value = theme.colors[mode][i.dataset.k!]; i.removeAttribute('aria-invalid') } name.value = theme.name }
+  function fields() { for (const i of inputs) { i.value = theme.colors[mode][i.dataset.k!]; i.removeAttribute('aria-invalid') } name.value = theme.name; $('half').textContent = mode }
   function save(file: string, text: string) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = file
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000)
   }
-  const make = (tag: string, props: any = {}, ...kids: any[]) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n }
 
   function files() {
-    const t = { ...theme, author: author.value, license: license.value }, open = new Set([...list.querySelectorAll('details[open]')].map((d: any) => d.dataset.id))
-    list.replaceChildren(...APPS.map((app: any) => {
-      const outs = (app.both ? ['both'] : ['dark', 'light']).map((m) => ({ m, ...app.write(t, m) }))
-      const btns = outs.map((o) => o.problem ? null : make('button', { type: 'button', className: 'get', textContent: o.m === 'both' ? 'Save file' : o.m === 'dark' ? 'Save dark' : 'Save light', onclick: () => save(o.file, o.text) })).filter(Boolean)
-      const notes = outs.flatMap((o) => o.problem ? [`${o.m === 'light' ? 'Light' : 'Dark'}: ${o.problem}`] : app.both ? o.notes : o.notes.map((n: string) => `${o.m === 'light' ? 'Light' : 'Dark'}: ${n}`))
-      const shown = outs.find((o) => o.m === mode) ?? outs[0]
-      const d: any = make('details', { open: open.has(app.id) }, make('summary', { textContent: 'See the file' }), make('pre', { textContent: shown.text ?? shown.problem, tabIndex: 0 })); d.dataset.id = app.id
-      return make('li', {},
-        make('div', { className: 'who1' }, make('a', { href: PAGE[app.id].replace('/', home), textContent: app.apps.join(' and ') }), make('span', { textContent: app.where })),
-        make('div', { className: 'btns' }, ...btns),
-        ...(notes.length ? [make('ul', { className: 'notes' }, ...notes.map((n: string) => make('li', { textContent: n })))] : []), d)
+    const t = { ...theme, author: author.value, license: license.value }, had = document.activeElement?.id
+    const outs = (APPS as any[]).flatMap((app) => (app.both ? ['both'] : ['dark', 'light']).map((m) => ({ app, id: `${app.id}-${m}`, m, ...app.write(t, m) })))
+    list.replaceChildren(...outs.map((o) => {
+      const who = o.app.apps.join(', ') + (o.m === 'both' ? '' : `, ${o.m}`)
+      const pick = make('button', { type: 'button', id: `f-${o.id}`, className: 'pick', onclick: () => { open = o.id; files() } }, make('b', { textContent: o.file ?? 'no file' }), make('span', { textContent: who }))
+      pick.setAttribute('aria-pressed', String(o.id === open))
+      const get = o.problem ? make('span', { className: 'no', textContent: 'can’t' }) : make('button', { type: 'button', id: `s-${o.id}`, className: 'get', textContent: 'save', onclick: () => save(o.file, o.text) })
+      if (!o.problem) get.setAttribute('aria-label', `Save ${o.file}`)
+      return make('li', {}, pick, get)
     }))
+    const o = outs.find((x) => x.id === open)!, notes: string[] = o.problem ? [o.problem] : o.notes
+    const b = make('button', { type: 'button', textContent: 'copy' }); b.onclick = () => copy(o.text, b)
+    view.replaceChildren(
+      make('div', { className: 'snip-h' }, make('span', { textContent: `import it in ${o.app.where}` }), ...(o.problem ? [] : [b])),
+      ...notes.map((n) => make('p', { className: 'warn', textContent: n })), ...(o.problem ? [] : [numbered(o.text)]))
+    if (had) document.getElementById(had)?.focus()
   }
   function draw() {
     repaint(box, theme, mode)
-    document.querySelectorAll<HTMLButtonElement>('.presets [data-i]').forEach((b) => b.setAttribute('aria-pressed', String(JSON.stringify(PRESETS[Number(b.dataset.i)].colors) === JSON.stringify(theme.colors))))
+    document.querySelectorAll<HTMLButtonElement>('.opts [data-i]').forEach((b) => b.setAttribute('aria-pressed', String(JSON.stringify(PRESETS[Number(b.dataset.i)].colors) === JSON.stringify(theme.colors))))
     clearTimeout(timer); timer = window.setTimeout(() => {
       files()
       $('msg').textContent = readableNotes(theme).filter((n: string) => n.startsWith(mode === 'dark' ? 'Dark' : 'Light')).join(' ')
@@ -96,7 +103,7 @@ const LABEL: Record<string, string> = { primary: 'Accent', secondary: 'Second', 
     draw()
   })
   document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode as any; document.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fields(); draw() }))
-  document.querySelectorAll<HTMLButtonElement>('.presets [data-i]').forEach((b) => b.addEventListener('click', () => { Object.assign(theme, structuredClone(PRESETS[Number(b.dataset.i)])); fields(); draw() }))
+  document.querySelectorAll<HTMLButtonElement>('.opts [data-i]').forEach((b) => b.addEventListener('click', () => { Object.assign(theme, structuredClone(PRESETS[Number(b.dataset.i)])); fields(); draw() }))
   $('open').addEventListener('click', () => $<HTMLInputElement>('file').click())
   $<HTMLInputElement>('file').addEventListener('change', async (e) => {
     const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return
@@ -104,53 +111,42 @@ const LABEL: Record<string, string> = { primary: 'Accent', secondary: 'Second', 
     (e.target as HTMLInputElement).value = ''
     if (r.theme) { Object.assign(theme, r.theme); fields(); draw() } else $('msg').textContent = r.problem!
   })
+  $('wear').addEventListener('click', () => { $('worn').textContent = wear(structuredClone({ name: theme.name, colors: theme.colors })) ? 'On. "theme house" takes it off.' : 'Not this one: the text would be too faint to read on this site.' })
   name.addEventListener('input', () => { theme.name = name.value || 'My theme'; draw() })
   author.addEventListener('input', draw); license.addEventListener('input', draw)
-  document.querySelectorAll('form').forEach((f) => f.addEventListener('submit', (e) => e.preventDefault()))
+  $('colours').addEventListener('submit', (e) => e.preventDefault())
   fields(); draw()
 </script>
 
 <style is:global>
-  .mk { max-width: 78rem; margin: 0 auto; padding: 3.2rem var(--pad) 6rem; }
-  .mk h1 { font-size: clamp(1.9rem, 5.2vw, 2.7rem); font-weight: 500; letter-spacing: -0.035em; margin: 0 0 0.9rem; line-height: 1.2; }
-  .mk h2 { font-size: 1.3rem; font-weight: 500; letter-spacing: -0.02em; margin: 0 0 1rem; }
-  .mk header p { font: 1.2rem/1.55 var(--text); color: var(--ink-muted); margin: 0; }
-  .mk .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 3rem; margin: 2.8rem 0 1.6rem; }
-  .mk .row div { display: flex; flex-wrap: wrap; gap: 0 1.8rem; }
-  .mk .row button { font: 0.9rem/1 var(--font-mono); background: none; border: 0; padding: 0; min-height: 48px; color: var(--ink-faint); cursor: pointer; }
-  .mk .row button:hover { color: var(--ink); }
-  .mk .row button[aria-pressed='true'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--go); text-decoration-thickness: 2px; text-underline-offset: 8px; }
-  .cols8 { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1.6rem 1.2rem; margin: 3.2rem 0 0; }
-  .c { display: grid; gap: 0.35rem; min-width: 0; }
-  .c input[type='color'] { appearance: none; -webkit-appearance: none; width: 100%; height: 56px; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer; box-shadow: 0 0 0 1px var(--hairline); }
-  .c input[type='color']::-webkit-color-swatch-wrapper { padding: 0; }
-  .c input[type='color']::-webkit-color-swatch { border: 0; border-radius: 14px; }
-  .c input[type='color']::-moz-color-swatch { border: 0; border-radius: 14px; }
-  .c label { font: 0.8125rem/1.3 var(--font-mono); color: var(--ink-muted); margin-top: 0.4rem; }
-  .c input[type='text'], .who input { font: 0.875rem/1 var(--font-mono); color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--hairline-strong); border-radius: 0; padding: 0; height: 40px; width: 100%; min-width: 0; }
-  .c input[aria-invalid] { text-decoration: underline wavy; border-bottom-style: dashed; }
-  .msg { font: 1rem/1.55 var(--text); color: var(--ink-muted); min-height: 1.6em; margin: 1.4rem 0 0; }
-  .who { display: grid; grid-template-columns: repeat(3, minmax(0, 14rem)); gap: 1.4rem 2rem; margin: 1.6rem 0 0; }
-  .who label { font: 0.8125rem/1.3 var(--font-mono); color: var(--ink-muted); }
-  .who input::placeholder { color: var(--ink-faint); opacity: 1; }
-  .out { margin-top: 4.5rem; }
-  #files { list-style: none; margin: 0; padding: 0; }
-  #files > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 2rem; padding: 1.3rem 0; align-items: center; }
-  .who1 a { font-size: 1rem; color: var(--ink); text-decoration: none; display: inline-block; min-height: 32px; }
-  .who1 a:hover { color: var(--go); }
-  .who1 span { display: block; font: 1rem/1.5 var(--text); color: var(--ink-faint); }
-  .btns { display: flex; gap: 0.7rem; }
-  .get { font: 500 0.875rem/1 var(--font-mono); min-height: 46px; padding: 0 1.2rem; border-radius: 999px; border: 0; background: var(--ink); color: var(--bg); cursor: pointer; }
-  .get:hover { background: var(--go); }
-  .notes { grid-column: 1 / -1; margin: 0; padding: 0 0 0 1.1rem; font: 0.95rem/1.55 var(--text); color: var(--ink-muted); max-width: 46rem; }
-  #files details { grid-column: 1 / -1; }
-  #files summary { font: 0.8125rem/1 var(--font-mono); color: var(--ink-faint); cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; }
-  #files summary:hover { color: var(--ink); }
-  #files pre { background: var(--bg-sunken); border-radius: 10px; padding: 1.2rem 1.35rem; font-size: 0.8125rem; line-height: 1.6; overflow: auto; max-height: 26rem; margin: 0.4rem 0 0; }
-  @media (max-width: 860px) { .cols8 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  @media (max-width: 560px) {
-    .cols8 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .who { grid-template-columns: 1fr; }
-    #files > li { grid-template-columns: 1fr; } .btns { margin-top: 0.5rem; }
-    .c input[type='text'], .who input { font-size: 16px; }
+  .doc:has(.mk) { max-width: 116ch; }
+  .opts, .tabs { display: flex; flex-wrap: wrap; gap: 0 3ch; }
+  .opts { margin: 1.6rem 0 0.8rem; }
+  :is(.opts, .tabs) button { min-height: 44px; color: var(--dim); } :is(.opts, .tabs) button:hover, :is(.opts, .tabs) [aria-pressed='true'] { color: var(--ink); }
+  :is(.opts, .tabs) [aria-pressed='true'] { text-decoration: underline; text-decoration-color: var(--go); text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+  .desk { display: grid; grid-template-columns: minmax(0, 52ch) minmax(0, 1fr); gap: 2rem 5ch; margin: 2.4rem 0 1.5rem; }
+  .ed { counter-reset: e; font: 0.875rem/1.7 var(--mono); }
+  .ed > div { counter-increment: e; position: relative; padding-left: 5ch; min-height: 2rem; display: flex; align-items: center; white-space: pre; }
+  .ed > div::before { content: counter(e); content: counter(e) / ''; position: absolute; left: 0; width: 3ch; text-align: right; color: var(--dim); opacity: 0.75; }
+  .ed .in1 { padding-left: 7ch; } .ed .in2 { padding-left: 9ch; }
+  .ed s { text-decoration: none; color: var(--key); } .ed u { text-decoration: none; color: var(--num); }
+  .ed q { quotes: '"' '"'; color: var(--go); } .ed em { font-style: normal; color: var(--dim); margin-left: auto; padding-left: 2ch; } .ed em::before { content: '// '; }
+  .ed input[type='text'], .ed #name { background: none; border: 0; padding: 0; height: 2rem; width: 7.2ch; color: var(--go); border-radius: 0; } .ed #name { width: 18ch; }
+  .ed input[aria-invalid] { text-decoration: underline wavy var(--bad); color: var(--bad); }
+  .ed input[type='color'] { appearance: none; -webkit-appearance: none; width: 1.35rem; height: 1.35rem; margin-right: 1.4ch; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; flex: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent); }
+  .ed input::-webkit-color-swatch-wrapper { padding: 0; } .ed input::-webkit-color-swatch { border: 0; border-radius: 50%; } .ed input::-moz-color-swatch { border: 0; border-radius: 50%; }
+  .msg { min-height: 1.75em; margin: 0.6rem 0 !important; color: var(--num); } .warn { color: var(--num); margin: 0 0 0.6rem !important; } .msg:not(:empty)::before, .warn::before { content: 'warning: '; }
+  .who { display: grid; color: var(--dim); font-size: 0.875rem; margin-bottom: 1rem; } .who input { background: none; border: 0; height: 2.75rem; color: var(--ink); width: 22ch; padding: 0 0 0 1ch; } .who input::placeholder { color: var(--dim); opacity: 1; }
+  .mk button.cmd { display: inline-flex; min-height: 44px; align-items: center; margin-right: 2ch; }
+  #files { padding: 0; margin: 0 0 1.4rem; font-size: 0.875rem; } #files li { display: flex; align-items: center; gap: 2ch; margin: 0; } #files li::before { content: none; }
+  #files .pick { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 32ch) minmax(0, 1fr); gap: 0 2ch; text-align: left; min-height: 2.1rem; align-items: center; color: var(--dim); }
+  #files .pick b { font-weight: 400; color: var(--mute); overflow-wrap: anywhere; } #files .pick[aria-pressed='true'] b { color: var(--go); } #files .pick:hover b { color: var(--ink); }
+  #files .get { color: var(--ink); min-height: 2.1rem; min-width: 44px; text-decoration: underline; text-decoration-color: var(--go); text-underline-offset: 0.28em; } #files .get:hover { color: var(--go); } #files .no { min-width: 44px; color: var(--dim); }
+  #view pre { max-height: 30rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--lift) transparent; }
+  @media (max-width: 1240px) { .desk { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .ed > div { padding-left: 4ch; min-height: 2.75rem; } .ed .in1 { padding-left: 5ch; } .ed .in2 { padding-left: 5ch; } .ed em { display: none; } .ed input[type='color'] { width: 1.8rem; height: 1.8rem; }
+    .ed input[type='text'], .ed #name, .who input { font-size: 16px; height: 2.75rem; } .ed input[type='text'] { width: 7.4ch; }
+    #files .pick { grid-template-columns: 1fr; padding: 0.35rem 0; min-height: 44px; } #files .get { min-height: 44px; }
   }
 </style>

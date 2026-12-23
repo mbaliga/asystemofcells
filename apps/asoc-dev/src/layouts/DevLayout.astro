@@ -1,76 +1,79 @@
 ---
 /*
- * The shell for asystemofcells.dev: the head, the menu and the footer.
+ * The shell for asystemofcells.dev: the path, the file list, the page and the command line. The look and the behaviour are
+ * packages/dev-shell, which fonebrew.dev shares; this file only fills it in.
  *
  * No analytics. This site has a theme maker on it, and pages where someone makes something are not counted
  * (README, "Analytics boundary"). One rule for the whole site is easier to keep than one per page.
  */
 import '@fontsource-variable/jetbrains-mono'
-import '@asoc/kit/tokens.css'
-import '../styles/terminal.css'
+import '../../../../packages/dev-shell/shell.css'
 import '../styles/dev.css'
 import Seo from '@asoc/kit/Seo.astro'
-import SiteFooter from '@asoc/kit/SiteFooter.astro'
-import { MENU, menuFor } from '../lib/nav.js'
+import FileList from '../components/FileList.astro'
+import { pageAt, rawOf, sourceOf, around, PAGES } from '../lib/nav.js'
 import { LINKS } from '../lib/links.js'
+import { HOUSE, PRESETS } from '../lib/theme-maker.js'
 
-const { title, description, canonical, jsonLd } = Astro.props
+const { title, description, canonical, jsonLd, headings = [] } = Astro.props
 const here = Astro.url.pathname.replace(/([^/])$/, '$1/')
-const current = menuFor(here)
-
-const FOOTER_COLS = [
-  { title: 'Make', links: [
-    { label: 'Theme maker', href: '/themes/maker/' },
-    { label: 'First extension', href: '/clackpad/extensions/' },
-    { label: 'First plugin', href: '/alloy/first-plugin/' },
-    { label: 'Extension store', href: LINKS.store },
-  ] },
-  { title: 'House', links: [
-    { label: 'Roster', href: '/roster/' },
-    { label: 'Hyle', href: '/hyle/' },
-    { label: 'Rules', href: '/rules/' },
-    { label: 'Colophon', href: '/colophon/' },
-  ] },
-  { title: 'Elsewhere', links: [
-    { label: 'asystemofcells.com', href: LINKS.house },
-    { label: 'Source', href: LINKS.repo },
-    { label: 'Privacy', href: LINKS.privacy },
-    { label: 'Contact', href: LINKS.contact },
-  ] },
-]
+const page = pageAt(here), raw = rawOf(page), { prev, next } = around(here)
+const source = page ? `${LINKS.repo}/blob/main/apps/asoc-dev/src/pages/${sourceOf(page)}` : null
+// the path: every folder on the way is a link when it is a page
+const parts = here.split('/').filter(Boolean)
+const crumbs = parts.map((part, i) => { const href = `/${parts.slice(0, i + 1).join('/')}/`, last = i === parts.length - 1; return { part: last && page ? page.name.replace(/\/$/, '') : part, href: !last && pageAt(href) ? href : null, last } })
+const config = { index: 'index.json', grep: 'grep.json', raw, source, prev: prev ? prev.href.slice(1) : page ? '' : null, next: here === '/' ? PAGES[0].href.slice(1) : next?.href.slice(1), themes: [HOUSE, ...PRESETS] }
+if (config.prev === '') config.prev = './'
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0b0c" />
+  <meta name="color-scheme" content="dark light" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  {raw && <link rel="alternate" type="text/markdown" href={`/${raw}`} />}
   <Seo title={title} description={description} canonical={canonical} jsonLd={jsonLd} />
   <script is:inline>
-    // Before first paint. Follows the device until someone presses the switch.
-    (function () { var t; try { t = localStorage.getItem('theme') } catch (e) {} if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t })()
+    // Before first paint: light or dark, the face for reading, and the theme file this site was last asked to wear.
+    (function () {
+      var d = document.documentElement, g = function (k) { try { return localStorage.getItem(k) } catch (e) { return null } }, t = g('theme')
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+      d.dataset.theme = t; if (g('dev-font') === 'sans') d.dataset.font = 'sans'
+      try { var c = JSON.parse(g('dev-colours')).colors[t]; for (var k in c) if (/^#[0-9a-f]{6}$/i.test(c[k])) d.style.setProperty('--' + k, c[k]) } catch (e) {}
+    })()
   </script>
 </head>
-<body>
+<body class="sh">
   <a class="skip" href="#main">Skip to the page</a>
-  <header class="bar">
-    <a class="home" href="/" aria-label="asystemofcells.dev, home">asystemofcells<b>.dev</b></a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <button id="theme" type="button" aria-label="Switch between light and dark"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M9 1.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor" /></svg></button>
-    <nav id="menu" aria-label="Main">
-      {MENU.map((m) => <a href={m.href} aria-current={current === m.href ? (here === m.href ? 'page' : 'true') : undefined}>{m.label}</a>)}
+  <header class="sh-top">
+    <nav class="sh-path" aria-label="Path">
+      <a href="/" data-home aria-label="asystemofcells.dev, home" aria-current={here === '/' ? 'page' : undefined}>asystemofcells.dev</a>{crumbs.map((c) => <Fragment><i aria-hidden="true">/</i>{c.href ? <a href={c.href}>{c.part}</a> : c.last ? <b aria-current="page">{c.part}</b> : <span>{c.part}</span>}</Fragment>)}{(page?.dir || here === '/') && <i aria-hidden="true">/</i>}
     </nav>
+    <div class="sh-acts">
+      {raw && <a href={`/${raw}`}>raw</a>}
+      {raw && <button type="button" data-copy-page>copy</button>}
+      {source && <a href={source}>source</a>}
+      <button type="button" data-mode-switch aria-label="Switch between light and dark">light/dark</button>
+    </div>
   </header>
+  <FileList here={here} headings={headings} />
   <main id="main"><slot /></main>
-  <SiteFooter cols={FOOTER_COLS} motto="cells interlinked within one stem" note="No cookies. No page counts. Nothing you make here leaves your browser." />
+  <footer class="sh-foot">
+    <span>cells interlinked within one stem. No cookies, no page counts. What you make here stays in your browser.</span>
+    <a href={LINKS.house}>asystemofcells.com</a><a href={LINKS.store}>extension store</a><a href={LINKS.repo}>source</a><a href={LINKS.privacy}>privacy</a><a href={LINKS.contact}>contact</a>
+  </footer>
+  <div class="sh-out" id="sh-out" hidden></div>
+  <div class="sh-line" role="search">
+    <button class="sh-ls" type="button" aria-expanded="false" aria-controls="files" aria-label="Files">ls</button>
+    <label for="sh-in" aria-hidden="true">&gt;</label>
+    <input id="sh-in" type="text" role="combobox" aria-expanded="false" aria-controls="sh-list" aria-autocomplete="list" aria-label="Find a page, a file or a command" placeholder="find a page, an app or a file" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" />
+    <span class="sh-where" aria-hidden="true"></span>
+    <button class="sh-help" type="button" aria-label="Commands">?</button>
+  </div>
+  <script type="application/json" id="sh-config" set:html={JSON.stringify(config).replace(/</g, '\\u003c')} />
   <script>
-    const root = document.documentElement, menu = document.querySelector<HTMLButtonElement>('.menu')!, nav = document.getElementById('menu')!
-    document.getElementById('theme')!.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'
-      try { localStorage.setItem('theme', root.dataset.theme) } catch {}
-    })
-    menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open'))))
+    import '../../../../packages/dev-shell/shell.js'
   </script>
 </body>
 </html>

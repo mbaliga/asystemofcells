@@ -1,0 +1,12 @@
+---
+const { files, here, headings } = Astro.props
+---
+<ul>
+  {files.map(([href, name, title, , kids]) => (
+    <li>
+      <a href={href} title={title} aria-current={href === here ? 'page' : undefined}>{name}</a>
+      {href === here && headings.length > 1 && <ul class="heads">{headings.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>}
+      {kids && here.startsWith(href) && <Astro.self files={kids} here={here} headings={headings} />}
+    </li>
+  ))}
+</ul>

@@ -67,3 +67,19 @@ test('the app list matches the roster', () => {
   const roster = JSON.parse(fs.readFileSync(at('../../../packages/roster/roster.public.json'), 'utf8')).cells.map((c) => c.slug)
   for (const a of APPS) assert.ok(roster.includes(a.slug), a.slug)
 })
+
+test('every page in the file list has a source, and every source is in the list', async () => {
+  const { PAGES, sourceOf } = await import('../src/lib/nav.js')
+  const pages = at('../src/pages')
+  for (const p of PAGES) assert.ok(fs.existsSync(`${pages}/${sourceOf(p)}`), `${p.path}: ${sourceOf(p)}`)
+  const listed = new Set(PAGES.map(sourceOf)), other = new Set(['index.astro', '404.astro', 'roster/[slug].astro'])
+  for (const f of walk(pages).map((f) => f.slice(pages.length).replace(/^\//, '')).filter((f) => /\.(md|astro)$/.test(f))) assert.ok(listed.has(f) || other.has(f), `${f} is not in src/lib/nav.js`)
+})
+
+test("the site's own theme is the one its stylesheet starts from, and reads well", async () => {
+  const { HOUSE } = await import('../src/lib/theme-maker.js')
+  const css = fs.readFileSync(at('../../../packages/dev-shell/shell.css'), 'utf8')
+  const [, dark] = /^:root \{([\s\S]*?)\n\}/m.exec(css), [, light] = /^:root\[data-theme='light'\] \{([\s\S]*?)\n\}/m.exec(css)
+  for (const [mode, block] of [['dark', dark], ['light', light]]) for (const k of KEYS) assert.equal(new RegExp(`--${k}: (#\\w{6})`).exec(block)?.[1].toUpperCase(), HOUSE.colors[mode][k], `${mode} ${k}`)
+  assert.deepEqual(readableNotes(HOUSE), [])
+})
