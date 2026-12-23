@@ -92,7 +92,7 @@ const COMMANDS = {
   cat: { does: 'read a sample file or a schema here', with: (q) => rank(files(), q, (f) => [f.p]).map(sample) },
   grep: { does: 'search the words on every page', with: grep },
   theme: { does: 'put a theme on this site: light, dark, or one of the palettes', with: (q) => rank([
-    { label: 'light', note: 'light', run: () => mode('light'), stay: true }, { label: 'dark', note: 'dark', run: () => mode('dark'), stay: true },
+    { label: 'light', note: 'for daylight', run: () => mode('light'), stay: true }, { label: 'dark', note: 'for the night', run: () => mode('dark'), stay: true },
     ...themes().map((t, i) => ({ label: t.name.toLowerCase(), note: i ? 'a theme file' : 'how the site comes', run: () => wear(i ? t : null), stay: true })), ...mine()], q, (o) => [o.label]) },
   font: { does: 'read in a fixed or a proportional face', with: (q) => rank([{ label: 'mono', note: 'fixed width', run: () => font('mono'), stay: true }, { label: 'sans', note: 'proportional, for long reads', run: () => font('sans'), stay: true }], q, (o) => [o.label]) },
   copy: { does: 'copy this page as markdown', if: () => cfg.raw, run: async () => copy(await (await fetch(url(cfg.raw))).text()) },
