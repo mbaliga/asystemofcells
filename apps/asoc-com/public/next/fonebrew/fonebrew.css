@@ -160,7 +160,7 @@ section.now,.why,.have,.next,.bench{padding-block:clamp(74px,12vh,140px)}
 .probs{padding:16px 20px;background:var(--fd);display:flex;flex-direction:column}.probs ul{flex:1;overflow:auto;margin-top:8px}.probs li button{text-align:left;min-height:44px;padding:5px 0}.probs li b{display:block;font-size:13.5px;font-weight:600;color:var(--bad);line-height:1.35}.probs li span{font-size:12px;color:var(--qt)}
 .lamp{display:flex;align-items:center;gap:11px;font-size:13px;flex-wrap:wrap}.lamp span{flex:1}.lamp i{width:22px;height:22px;background:var(--ol);clip-path:polygon(50% 0,64% 22%,90% 12%,80% 38%,100% 50%,80% 62%,90% 88%,64% 78%,50% 100%,36% 78%,10% 88%,20% 62%,0 50%,20% 38%,10% 12%,36% 22%)}.lamp.on i{background:hsl(28 98% 62%)}
 
-canvas.shelf{display:block;width:calc(100% + 40px);height:clamp(190px,17vw,250px);margin:0 -20px 14px}canvas.shelf.tall{height:clamp(230px,24vw,340px)}.have .shelf{margin-top:30px}
+canvas.shelf{display:block;width:calc(100% + 40px);height:clamp(230px,20vw,300px);margin:0 -20px -6px}canvas.shelf.tall{height:clamp(290px,28vw,400px)}.have .shelf{margin-top:30px}
 section.now{position:relative;background:var(--g)}
 .cols{display:grid;grid-template-columns:1.15fr 1.15fr .8fr;gap:30px 5vw;margin-top:44px}.cols h3{font-size:26px;margin-bottom:14px;letter-spacing:-.01em}.cols ul{list-style:none}.cols li{padding:8px 0;line-height:1.4;font-weight:500}.cols div+div li{color:var(--m)}
 .plain{margin-top:34px;font-weight:700;max-width:44em}

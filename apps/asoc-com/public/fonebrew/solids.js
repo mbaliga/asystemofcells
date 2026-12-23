@@ -95,10 +95,10 @@ export class Stage {
 /** A cable from one place to another, hanging a little. */
 export function cable(x, a, b, w, color, sag = 60, bend = 0) { const p = () => { x.beginPath(); x.moveTo(a[0], a[1]); x.bezierCurveTo(a[0] + (a[2] ?? 0), a[1] + (a[3] ?? sag), b[0] + (b[2] ?? 0), b[1] + (b[3] ?? sag), b[0], b[1]); }; x.lineCap = 'butt'; x.lineJoin = 'round'; x.save(); x.translate(w * .32, w * .42); x.strokeStyle = mix(color, DEEP, .5); x.lineWidth = w; p(); x.stroke(); x.restore(); x.strokeStyle = plain(color); x.lineWidth = w; p(); x.stroke(); x.strokeStyle = mix(color, '#FFFFFF', .22); x.lineWidth = w * .2; x.setLineDash([w * .9, w * .7]); p(); x.stroke(); x.setLineDash([]); }
 /** A thing on a shelf: one picture that stands still in the page and turns a little as it goes by. */
-export function shelf(cv, solid, [x, y, s, yaw, pitch, roll], tall = 230) {
+export function shelf(cv, solid, [x, y, s, yaw, pitch, roll], tall = 285) {
   const c = cv.getContext('2d'); solid.p = { x, y, s, yaw, pitch, roll };
   return () => {
     const r = cv.getBoundingClientRect(); if (!r.width || r.bottom < -60 || r.top > innerHeight + 60) return; const d = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(r.width * d) || cv.height !== Math.round(r.height * d)) { cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
-    c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, r.width, r.height); solid.eye = [((r.top + r.height / 2) / innerHeight - .5) * -34, 0]; const k = r.height / tall; solid.place(x * r.width, y * r.height, k); c.fillStyle = 'rgb(26 10 18/.24)'; solid.shadow(c, 26 * k, 35 * k); solid.draw(c);
+    c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, r.width, r.height); solid.eye = [((r.top + r.height / 2) / innerHeight - .5) * -34, 0]; const k = r.height / tall; solid.place(x * r.width, y * r.height, k); c.fillStyle = 'rgb(26 10 18/.24)'; solid.shadow(c, 24 * k, 32 * k); solid.draw(c);
   };
 }
