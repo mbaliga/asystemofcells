@@ -80,7 +80,9 @@ export async function showModel(host, { name, bytes, ext }) {
   const object = await loadModel(bytes, ext)
   const { meshes, triangles, vertices, size, centre } = describeModel(object)
   object.position.sub(centre)
-  const radius = Math.max(size.x, size.y, size.z) / 2 || 1
+  // fit the whole model: the camera stands far enough back for its bounding sphere to fill the view
+  const radius = size.length() / 2 || 1
+  const home = new THREE.Vector3(1.6, 1.2, 2.2).normalize().multiplyScalar((radius / Math.sin(THREE.MathUtils.degToRad(20))) * 1.08)
 
   // scene: WebGL where the browser has it; otherwise three's SVG renderer, which needs no graphics chip
   // (some phones, locked-down or privacy browsers, and machines with graphics acceleration turned off)
@@ -93,19 +95,24 @@ export async function showModel(host, { name, bytes, ext }) {
     const { SVGRenderer } = await import('three/examples/jsm/renderers/SVGRenderer.js')
     renderer = new SVGRenderer()
     renderer.setQuality('low')
+    renderer.setClearColor(new THREE.Color(0x282828))
     simple = true
     // the SVG renderer shades Lambert materials only, and slows down past some tens of thousands of faces
     object.traverse((o) => { if (o.isMesh) o.material = new THREE.MeshLambertMaterial({ color: 0xc9c6cf, side: THREE.DoubleSide }) })
   }
   const scene = new THREE.Scene()
   scene.background = new THREE.Color(0x282828)
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3a40, 1.6))
-  const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(1, 2, 1.5); scene.add(sun)
+  const sun = new THREE.DirectionalLight(0xffffff, simple ? 0.75 : 1.8); sun.position.set(1, 2, 1.5); scene.add(sun)
+  if (!simple) scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3a40, 1.6))
   if (!simple) { const grid = new THREE.GridHelper(radius * 4, 20, 0x555555, 0x3a3a3a); grid.position.y = -size.y / 2; scene.add(grid) }
-  else scene.add(new THREE.AmbientLight(0xffffff, 0.6))
+  else {
+    // the SVG renderer ignores hemisphere lights and takes an ambient light's colour at full strength
+    scene.add(new THREE.AmbientLight(0x4a4a4a))
+    const fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(-1, -0.5, -1); scene.add(fill)
+  }
   scene.add(object)
   const camera = new THREE.PerspectiveCamera(40, 1, radius / 100, radius * 100)
-  camera.position.set(radius * 1.6, radius * 1.2, radius * 2.2)
+  camera.position.copy(home)
   const controls = new OrbitControls(camera, renderer.domElement)
   controls.enableDamping = !simple
   host.replaceChildren(renderer.domElement)
@@ -124,7 +131,7 @@ export async function showModel(host, { name, bytes, ext }) {
   let wire = false
   const tools = {
     wireframe() { wire = !wire; object.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { if ('wireframe' in m) m.wireframe = wire }) }); if (simple) draw() },
-    reset() { camera.position.set(radius * 1.6, radius * 1.2, radius * 2.2); controls.target.set(0, 0, 0); controls.update(); if (simple) draw() },
+    reset() { camera.position.copy(home); controls.target.set(0, 0, 0); controls.update(); if (simple) draw() },
     async stl() { const { STLExporter } = await import('three/examples/jsm/exporters/STLExporter.js'); return new STLExporter().parse(object, { binary: true }) },
     async glb() { const { GLTFExporter } = await import('three/examples/jsm/exporters/GLTFExporter.js'); return new GLTFExporter().parseAsync(object, { binary: true }) },
     png() {

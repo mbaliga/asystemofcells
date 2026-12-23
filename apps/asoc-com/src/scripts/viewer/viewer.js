@@ -157,13 +157,15 @@ function media({ name, bytes, ext }, kind) {
     const d = isFinite(p.duration) ? `${Math.floor(p.duration / 60)}:${String(Math.round(p.duration % 60)).padStart(2, '0')}` : 'length unknown'
     info.textContent = kind === 'video' && p.videoWidth ? `${p.videoWidth} × ${p.videoHeight} · ${d}` : d
   }, { once: true })
+  const playNote = note('Played by your browser, on this device. Which codecs play depends on the browser.')
+  const frameBtn = kind === 'video' ? btn('Save this frame as PNG', () => { if (!p.videoWidth) return; const c = document.createElement('canvas'); c.width = p.videoWidth; c.height = p.videoHeight; c.getContext('2d').drawImage(p, 0, 0); c.toBlob((b) => b && save(`${stem(name)}-${Math.round(p.currentTime * 1000)}ms.png`, b, 'image/png'), 'image/png') }) : null
   p.addEventListener('error', () => {
-    p.remove(); info.remove()
+    p.remove(); info.remove(); playNote.remove(); if (frameBtn) frameBtn.remove()
     stage.prepend(note(`Your browser cannot play this ${ext.toUpperCase()} file: it has no decoder for what is inside. Browsers differ (Chrome and Firefox play most MKV, Safari plays MOV and HEVC; few play AVI, WMV or FLV). Here is what the file holds.`))
     details({ name, bytes }, 'media')
   }, { once: true })
-  stage.append(p, info, note('Played by your browser, on this device. Which codecs play depends on the browser.'))
-  if (kind === 'video') bar.append(btn('Save this frame as PNG', () => { if (!p.videoWidth) return; const c = document.createElement('canvas'); c.width = p.videoWidth; c.height = p.videoHeight; c.getContext('2d').drawImage(p, 0, 0); c.toBlob((b) => b && save(`${stem(name)}-${Math.round(p.currentTime * 1000)}ms.png`, b, 'image/png'), 'image/png') }))
+  stage.append(p, info, playNote)
+  if (frameBtn) bar.append(frameBtn)
 }
 
 function pdf({ name, bytes }) {
