@@ -173,6 +173,6 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.i>but
 
 /* on a phone, a touch on the phone or on a button brings the phone up to be used */
 const raise = () => { if (stage.narrow && !handled) { handled = true; place(); } };
-hold.addEventListener('pointerdown', (e) => { if (e.target.closest('.phone,.act')) raise(); }, true); hold.addEventListener('focusin', (e) => { if (e.target.closest('.phone')) raise(); });
+hold.addEventListener('pointerdown', (e) => { if (e.target.closest('.phone') || (e.target.closest('.act') && now !== 'usb' && now !== 'flip')) raise(); }, true); hold.addEventListener('focusin', (e) => { if (e.target.closest('.phone')) raise(); });
 /* the pictures further down */
 const more = things(), shelves = $$('canvas.shelf').map((c) => { const [n, ...v] = c.dataset.put.split(' '); return shelf(c, more[n], v.map(Number)); }), put = () => shelves.forEach((f) => f()); addEventListener('scroll', put, { passive: true }); addEventListener('resize', put); document.addEventListener('sitetheme', () => { Object.values(more).forEach((s) => s.redo()); put(); }); put();
