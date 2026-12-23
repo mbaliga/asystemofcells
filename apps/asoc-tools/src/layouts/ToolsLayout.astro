@@ -36,6 +36,9 @@ const jsonLd = {
   <meta property="og:url" content={canonical} />
   <link rel="preload" href="/fonts/Poppins-300-latin.woff2" as="font" type="font/woff2" crossorigin />
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <link rel="stylesheet" href="/kit/cells-field.css" />
+  <script is:inline src="/kit/cells-field.js" defer></script>
+  <script is:inline src="/kit/scrub-all.js" defer></script>
 </head>
 <body>
   <HouseBar items={BAR} home={L('house.home')} name="tools" />

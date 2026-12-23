@@ -40,7 +40,8 @@ function head({ title, lede, crumb }) {
   return hb() + `<div class="gen-head"><p class="gen-crumb"><a href="/">asoc.tools</a><i>&gt;</i>${esc(crumb)}</p><h1>${esc(title)}</h1><p>${esc(lede)}</p></div>\n`
 }
 function cellSegs(html, gen) {
-  const tags = '<link rel="stylesheet" href="/kit/bar.css" />\n' + (gen ? '<link rel="stylesheet" href="/kit/generator.css" />\n' : '') + '<link rel="stylesheet" href="/kit/cells-seg.css" />\n<script src="/kit/cells-seg.js" defer></script>\n'
+  const tags = '<link rel="stylesheet" href="/kit/bar.css" />\n' + (gen ? '<link rel="stylesheet" href="/kit/generator.css" />\n' : '') + '<link rel="stylesheet" href="/kit/cells-seg.css" />\n<script src="/kit/cells-seg.js" defer></script>\n' +
+    (gen ? '<link rel="stylesheet" href="/kit/cells-field.css" />\n<script src="/kit/cells-field.js" defer></script>\n<script src="/kit/scrub-all.js" defer></script>\n' : '')
   const h = html.indexOf('</head>')
   if (h < 0) throw new Error('cell segments: no </head>')
   html = html.slice(0, h) + tags + html.slice(h)
