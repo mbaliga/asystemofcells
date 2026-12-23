@@ -13,7 +13,9 @@
   --sans:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
   --ground:#FFFFFF;--ink:#07070A;--mute:#55555E;--hair:#DADADF;--glass:rgb(255 255 255/.72);
-  --vio:#8E7BFF;--radium:#CCEC75;--ease:cubic-bezier(.2,.7,.2,1);
+  --vio:#7867E6;--ease:cubic-bezier(.2,.7,.2,1);
+  /* line weights from the tools look (tools-look.md): cut, outline, edge, line */
+  --cut:3.4px;--outline:2.4px;--edge:1.2px;--line-w:.8px;
   /* names the house's tool pages already use */
   --line:var(--hair);--muted:var(--mute);--font-ui:var(--sans);
   color-scheme:light;
@@ -28,12 +30,12 @@ b,strong{font-weight:500}
 
 /* a tool page */
 .tp{width:min(980px,92vw);margin:28px auto 0}
-.tp-head{margin:0 0 28px}
+.tp-head{margin:0 0 28px;padding-bottom:22px;border-bottom:var(--cut) solid var(--ink)}
 .tp-crumb{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin:0 0 14px}
 .tp-crumb a{text-decoration:none}.tp-crumb a:hover{color:var(--ink)}
 .tp-crumb i{font-style:normal;margin:0 8px;opacity:.6}
 .tp h1{font-weight:200;font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px}
-.tp h2{font-weight:500;font-size:1.05rem;margin:40px 0 10px}
+.tp h2{font-weight:500;font-size:1.05rem;margin:44px 0 12px;padding-top:12px;border-top:var(--outline) solid var(--ink)}
 .tp-lede{max-width:62ch;color:var(--mute);margin:0}
 .tp-body{max-width:none}
 .tp-body ul{padding-left:1.1em}
@@ -43,7 +45,10 @@ b,strong{font-weight:500}
 
 /* the classes the house's tool pages use, restyled here */
 .eyebrow{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin:0 0 10px}
-.cab-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--ground)!important;font:inherit;font-weight:500;text-decoration:none;cursor:pointer}
+/* plain buttons: lettering over a 2 px ink line, no fill, no pill */
+.cab-btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 2px 4px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:var(--ink)!important;font:inherit;font-size:17px;font-weight:500;text-decoration:none;cursor:pointer;transition:padding .18s var(--ease)}
+.cab-btn:hover{padding-left:8px}
+.cab-btn:disabled{opacity:.45;cursor:default;padding-left:2px}
 .cab-link{font:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:3px;cursor:pointer}
 .cab-link:hover{text-decoration-color:var(--ink)}
 details>summary{cursor:pointer;color:var(--mute);font-size:14px}
@@ -64,3 +69,10 @@ input,select,textarea,button{font-family:inherit}
 .tp .arch-controls>fieldset{margin:0}
 .tp .arch-controls input[type=file]{padding:6px 8px}
 .tp .arch-site>button{justify-self:start;align-self:end;min-height:40px}
+
+/* the file viewer's drop area: solid ink, square, no dashed edge (the look: black and line weight separate things,
+   no boxes drawn round them) */
+.viewer .v-drop{border:0;border-radius:0;background:var(--ink);color:#fff;min-height:260px}
+.viewer .v-drop:hover,.viewer .v-drop:focus-within{background:#17171D}
+.viewer .v-drop.is-over{background:#17171D;box-shadow:inset 0 0 0 var(--outline) var(--vio)}
+.viewer .v-drop-title{font-weight:300;font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.01em}

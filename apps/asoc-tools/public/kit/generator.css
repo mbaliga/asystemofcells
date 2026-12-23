@@ -1,11 +1,13 @@
 /* asoc.tools: the two image generators (Texture, Cells) in the site's own look. Their pages are copied in from the
    house as they are (scripts/sync-static.mjs), so this file restyles them from outside, keeping every control and
-   every id their scripts use: white ground, Poppins and JetBrains Mono, hairlines instead of boxes, violet and radium,
+   every id their scripts use: white ground, Poppins and JetBrains Mono, hairlines instead of boxes, violet,
    the cell-wall segmented buttons (cells-seg.*). The picture leads: on a laptop it fills the left, the controls run
    down the right; on a phone it stays pinned at the top while the controls scroll under it. */
 :root{
   --sans:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
-  --ground:#fff;--ink:#07070A;--mute:#55555E;--hair:#DADADF;--vio:#7867E6;--radium:#CCEC75;--ease:cubic-bezier(.2,.7,.2,1);
+  --ground:#fff;--ink:#07070A;--mute:#55555E;--hair:#DADADF;--vio:#7867E6;--ease:cubic-bezier(.2,.7,.2,1);
+  /* line weights from the tools look (tools-look.md): cut, outline, edge, line, hair */
+  --cut:3.4px;--outline:2.4px;--edge:1.2px;--line-w:.8px;
   /* the generators' own names, pointed at the site's */
   --bg:var(--ground);--panel:var(--ground);--panel-2:var(--ground);--line:var(--hair);--text:var(--ink);--muted:var(--mute);
   --accent:var(--vio);--accent-soft:var(--vio);
@@ -19,7 +21,7 @@ html body{
   -webkit-font-smoothing:antialiased;
 }
 body>.hb{grid-area:hb}
-body>.gen-head{grid-area:head;padding:8px 4% 18px}
+body>.gen-head{grid-area:head;padding:8px 4% 18px;margin:0 4% 18px;padding-left:0;padding-right:0;border-bottom:var(--cut) solid var(--ink)}
 .gen-crumb{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin:0 0 12px}
 .gen-crumb a{text-decoration:none;color:inherit}.gen-crumb a:hover{color:var(--ink)}.gen-crumb i{font-style:normal;margin:0 8px;opacity:.6}
 .gen-head h1{font-weight:200;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
@@ -28,13 +30,13 @@ body>.gen-head{grid-area:head;padding:8px 4% 18px}
 /* the picture */
 html body .stage{
   grid-area:stage;position:sticky;top:76px;align-self:start;height:calc(100vh - 96px);min-height:320px;
-  margin:0 0 20px 4%;padding:28px;border:1px solid var(--hair);border-radius:18px;
+  margin:0 0 20px 4%;padding:28px;border:0;border-radius:0;
   background-color:#fff;background-image:
     linear-gradient(45deg,#F3F3F6 25%,transparent 25%),linear-gradient(-45deg,#F3F3F6 25%,transparent 25%),
     linear-gradient(45deg,transparent 75%,#F3F3F6 75%),linear-gradient(-45deg,transparent 75%,#F3F3F6 75%);
   background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;
 }
-html body .canvas-wrap{box-shadow:0 18px 50px -24px rgb(7 7 10/.45),0 1px 2px rgb(7 7 10/.08);border-radius:6px}
+html body .canvas-wrap{box-shadow:0 0 0 var(--edge) var(--ink);border-radius:0}
 html body canvas{max-height:calc(100vh - 160px)}
 html body .hint{position:static;grid-area:auto;font-family:var(--mono);font-size:11.5px;color:var(--mute);padding:0 4% 24px}
 
@@ -43,8 +45,9 @@ html body .sidebar{
   grid-area:side;height:auto;overflow:visible;background:none;border:0;padding:0 4% 40px 28px;
 }
 html body .sidebar>h1,html body .sidebar>.sub{display:none}
-html body .group{margin:0;padding:16px 0 18px;border-top:1px solid var(--hair)}
-html body .group-label{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--mute);margin:0 0 12px}
+html body .group{margin:0;padding:14px 0 22px;border-top:var(--outline) solid var(--ink)}
+html body .group:first-of-type{border-top:0}
+html body .group-label{font-family:var(--mono);font-size:12.5px;font-weight:400;letter-spacing:.04em;text-transform:none;color:var(--ink);margin:0 0 12px}
 html body .row{margin:12px 0 0}
 html body .row label{font-size:14px;color:var(--ink)}
 html body .val{font-family:var(--mono);font-size:12px;color:var(--mute)}
@@ -67,18 +70,20 @@ html body :is(.add-color,.ghost-btn){width:auto;display:inline-flex;align-items:
 html body :is(.add-color,.ghost-btn):hover{color:var(--ink);text-decoration-color:var(--ink)}
 html body .dims{gap:14px}
 html body .dim-field span{font-family:var(--mono);font-size:12px;color:var(--mute)}
-html body .dim-field input{background:#fff;border:1px solid var(--hair);border-radius:10px;padding:9px 10px;color:var(--ink);font-family:var(--mono);font-size:13px}
-html body .dim-field input:focus{border-color:var(--vio)}
-html body :is(.export-btn,.primary-btn){width:100%;min-height:48px;margin-top:18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:15px;border:1px solid var(--ink)}
-html body :is(.export-btn,.primary-btn):hover{background:#26262c}
-html body .rand-btn{width:100%;min-height:44px;margin-top:10px;border-radius:999px;background:#fff;color:var(--ink);border:1px solid var(--hair);font-weight:400;font-size:14px}
-html body .rand-btn:hover{border-color:var(--ink)}
+/* a number field is the figure itself, no box: press and drag it sideways, or type */
+html body .dim-field input{background:none;border:0;border-bottom:var(--line-w) solid var(--hair);border-radius:0;padding:4px 0;color:var(--ink);font:300 20px/1.2 var(--sans);font-variant-numeric:tabular-nums;cursor:ew-resize}
+html body .dim-field input:focus{border-bottom-color:var(--vio);cursor:text;outline:0}
+/* plain buttons: lettering over a 2 px ink line, no fill, no pill */
+html body :is(.export-btn,.primary-btn,.rand-btn){display:block;width:100%;min-height:48px;margin-top:14px;padding:12px 0 8px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:500 17px/1.2 var(--sans);text-align:left;cursor:pointer;transition:padding .18s var(--ease)}
+html body .rand-btn{font-weight:400;border-bottom-width:var(--edge)}
+html body :is(.export-btn,.primary-btn,.rand-btn):hover{padding-left:8px}
+html body :is(.export-btn,.primary-btn,.rand-btn):disabled{opacity:.45;cursor:default;padding-left:0}
 html body :focus-visible{outline:2px solid var(--vio);outline-offset:3px}
 
 @media (max-width:820px){
   html body{grid-template-columns:1fr;grid-template-rows:auto auto auto auto auto;grid-template-areas:"hb" "head" "stage" "side"}
-  body>.gen-head{padding:4px 5% 30px}
-  html body .stage{position:sticky;top:70px;z-index:5;height:38vh;min-height:220px;margin:0 3%;padding:12px;border-radius:14px;box-shadow:0 -14px 0 10px #fff,0 10px 0 10px #fff}
+  body>.gen-head{padding:4px 0 18px;margin:0 5% 22px}
+  html body .stage{position:sticky;top:70px;z-index:5;height:38vh;min-height:220px;margin:0 3%;padding:12px;border-radius:0;box-shadow:0 -14px 0 10px #fff,0 10px 0 10px #fff}
   html body canvas{max-height:calc(38vh - 24px)}
   html body .sidebar{padding:8px 5% 40px}
   html body .hint{padding:8px 5% 0}
