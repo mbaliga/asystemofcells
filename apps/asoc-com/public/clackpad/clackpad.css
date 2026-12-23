@@ -54,6 +54,11 @@
 .bao.down img{transition:translate .16s ease-in;translate:-50% 106%}
 .bao.up img{animation:popup .62s cubic-bezier(.2,1.35,.4,1) both,sway 5s 1s ease-in-out infinite}
 @keyframes popup{0%{translate:-50% 106%;rotate:-7deg}55%{rotate:2deg}100%{translate:-50% 0;rotate:0deg}}
+/* GIFs come up from behind the board and settle on a pile */
+.pile{position:absolute;z-index:0;left:calc(50% + var(--W)*.5 - var(--bh)*.98);bottom:calc(var(--ph,calc(var(--W)/2.044)) + max(24px,3.4svh) + 14px);--bh:clamp(220px,calc(100svh - var(--ph,calc(var(--W)/2.044)) - 132px),400px);height:var(--bh);width:var(--bh);visibility:hidden;pointer-events:none}
+.withgifs .pile{visibility:visible}
+.pile img{position:absolute;inset:7%;width:86%;height:86%;rotate:var(--r);translate:var(--x) var(--y);filter:drop-shadow(0 8px 14px rgb(12 14 20/.26));animation:toss .56s cubic-bezier(.2,1.2,.4,1)}
+@keyframes toss{0%{translate:var(--x) 96%;rotate:calc(var(--r)*-2);scale:.7}100%{translate:var(--x) var(--y);rotate:var(--r);scale:1}}
 @keyframes sway{0%,100%{rotate:0deg}30%{rotate:-1.1deg}70%{rotate:1.1deg}}
 .withbao .field,.withbao .caps .c>p,.withbao .caps .opts{max-width:calc(100% - var(--bw,min(46%,380px)))}
 
@@ -83,6 +88,7 @@
  .hold::after{content:"";position:absolute;inset:auto 0 0;height:env(safe-area-inset-bottom);background:#000}
  .withbao .field{min-height:1.04em;max-width:none}.withbao .caps .c>p,.withbao .caps .opts{max-width:none}
  .bao{--bh:clamp(150px,calc(100svh - var(--ph,49vw) - 372px),300px);left:auto;right:18px;bottom:calc(var(--ph,49vw) - 10px)}
+ .pile{--bh:clamp(150px,calc(100svh - var(--ph,49vw) - 384px),300px);left:auto;right:22px;bottom:calc(var(--ph,49vw) + 6px)}
  .withbao .caps{margin-bottom:calc(clamp(150px,calc(100svh - var(--ph,49vw) - 372px),300px) + 6px)}
  .dots{right:9px;gap:9px;top:42%}.dots li{width:5px;height:5px}
  /* the phone stays upright, so the board lies on its side along the edge */
@@ -107,4 +113,4 @@
 .have h2{font-size:clamp(38px,4.4vw,66px)}.have>div>p{color:var(--m);margin:18px 0 28px;max-width:28em}
 .next{padding-bottom:70px}.next h2{font-size:28px;margin-bottom:28px}
 @media(max-width:860px){.have,.stay{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.field i,.strokes path,.field .k3,.also .more.in{animation:none}.bao.up img{animation:none;translate:-50% 0}}
+@media(prefers-reduced-motion:reduce){.field i,.strokes path,.field .k3,.also .more.in{animation:none}.bao.up img,.pile img{animation:none}.bao.up img{translate:-50% 0}}
