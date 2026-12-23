@@ -35,7 +35,7 @@
         <section class="c on" data-s="hero"><h2 class="sr">The real keyboard</h2>
           <p>Clackpad is a keyboard for Android, and this is the real one. <span class="t">Tap the keys, or slide through a whole word.</span><span class="d">Press its keys, drag through a whole word, or type on your own.</span></p></section>
         <section class="c" data-s="why"><h2 class="sr">Why it exists</h2>
-          <p>It began as a wish for gestures that feel natural, with symbols, the clipboard and undo always in reach. It has grown a good deal since.</p></section>
+          <p>It began as a wish for gestures that feel natural, with symbols, the clipboard and undo always in reach. It has grown a good deal since, so keep going.</p></section>
         <section class="c" data-s="glide"><h2 class="sr">Glide typing</h2>
           <p class="g-ask">Every word has a shape. Draw it across the letters and Clackpad knows which one you meant. Your turn: slide through <b>coconut</b>.<span class="i"><button type="button" aria-expanded="false" aria-label="About glide typing">i</button><span>Your stroke is measured against 118,708 words, here and in the app. The list and the matching both stay on the device.</span></span></p>
           <p class="g-won" hidden aria-live="polite"></p>
@@ -43,6 +43,21 @@
         <section class="c" data-s="pad"><h2 class="sr">The trackpad</h2>
           <p class="ask">There is a mistake up there. Slide on the small square in the middle of the keyboard, and the cursor walks to it.</p>
           <p class="won" hidden>Fixed, and nobody had to poke at the text.</p></section>
+        <section class="c" data-s="thumbs"><h2 class="sr">Thumb gestures</h2>
+          <p><span class="say">The space bar goes sideways too. Pull it right for a comma, left for a period.</span><span class="i"><button type="button" aria-expanded="false" aria-label="About gestures">i</button><span>Two-finger swipes, three-finger swipes and pinches can each be given a different job: undo, redo, copy, paste, select all, emoji, or put the keyboard away.</span></span></p>
+          <div class="opts"><p role="group" aria-label="Gesture" data-o="thumb"></p></div></section>
+        <section class="c" data-s="ctrl"><h2 class="sr">Ctrl</h2>
+          <p>Yes, a Ctrl key. Tap it and the letters that do something light up. Which letters is up to you.<span class="i"><button type="button" aria-expanded="false" aria-label="About Ctrl">i</button><span>Double tap Ctrl and it stays on for several in a row. Ctrl with Shift is a second set, empty until you fill it.</span></span></p>
+          <div class="opts"><p role="group" aria-label="Ctrl and a letter" data-o="combo"></p></div></section>
+        <section class="c" data-s="talk"><h2 class="sr">Slang and a second language</h2>
+          <p>It can tell slang from a typo. Pull the space bar down and a second language joins in, with no switching back and forth.<span class="i"><button type="button" aria-expanded="false" aria-label="About languages">i</button><span>Eleven can ride along with English: Hindi, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Turkish, Indonesian and Romanian. Slang suggestions come in a word pack that you turn on.</span></span></p>
+          <div class="opts"><p role="group" aria-label="How you talk" data-o="talk"></p></div></section>
+        <section class="c" data-s="learn"><h2 class="sr">Your own words</h2>
+          <p class="l-ask"><span class="say">Then there are the words only your people use. Type one three times and Clackpad takes your word for it.</span><span class="i"><button type="button" aria-expanded="false" aria-label="About learning">i</button><span>A learned word is no longer corrected, and it is offered back to you after a letter or two. Words used in one app count for more in that app, and pulling up on the space bar pauses learning there. Nothing is learned in password fields. You can read the list and forget any of it.</span></span></p>
+          <div class="opts"><p role="group" aria-label="A word to teach it" data-o="learn"></p></div></section>
+        <section class="c" data-s="bao"><h2 class="sr">Bao, and the other stickers</h2>
+          <p>Meet Bao, who has 105 moods and answers to a word. Say how it’s going.<span class="i"><button type="button" aria-expanded="false" aria-label="About stickers">i</button><span>In the app you type the word into the sticker tab, and Bao is sent as a picture. The tab also has a set of insects and birds, your own pictures, and an editor for drawing on any of them.</span></span></p>
+          <div class="opts"><p role="group" aria-label="Say it" data-o="mood"></p><p role="group" aria-label="Stickers" data-o="stick"></p></div></section>
         <section class="c" data-s="layers"><h2 class="sr">Layers</h2>
           <p><span class="t">Hold fn with one thumb and type with the other.</span><span class="d">Press fn and the letters become something else.</span> What they become is up to you.<span class="i"><button type="button" aria-expanded="false" aria-label="About layers">i</button><span>You can have up to eight. They are drawn in the layout designer on the web and loaded into the app as one small file.</span></span></p>
           <div class="opts"><p role="group" aria-label="Layer" data-o="rows"></p><p role="group" aria-label="What fn does" data-o="kind"></p></div></section>
@@ -52,12 +67,14 @@
           <p><span class="t">On an Android phone you feel every press as well as hear it.</span><span class="d">You can hear it here. On a phone you feel it too.</span></p>
           <div class="opts"><p role="group" aria-label="Keys" data-o="keyStyle"></p><p role="group" aria-label="Color" data-o="colorway"></p><p role="group" aria-label="Light" data-o="keyLightEffect"></p><p role="group" aria-label="Sound" data-o="sound"></p></div></section>
         <section class="c" data-s="code"><h2 class="sr">Code</h2>
-          <p>In a code editor it closes your brackets, keeps your indent, and turns the word strip into symbols. Ctrl works too, so undo is where you expect it.</p></section>
+          <p><span class="say">Open a code editor and it closes your brackets, keeps your indent and puts symbols where the words were.</span><span class="i"><button type="button" aria-expanded="false" aria-label="About code">i</button><span>It notices code editors and terminals by itself. A pack of programming words is there to turn on, so kubernetes stops being a mistake.</span></span></p>
+          <div class="opts"><p role="group" aria-label="Help with code" data-o="dev"></p></div></section>
         <section class="c" data-s="clips"><h2 class="sr">Clipboard and tools</h2>
           <p>Tap a card to paste it. Codes and card numbers stay hidden until you ask for them.</p>
           <div class="opts"><p role="group" aria-label="Tools" data-o="panel"></p></div></section>
       </div>
     </div>
+    <div class="bao" aria-hidden="true"><img alt=""></div>
     <div class="board port"></div>
     <div class="board land"></div>
     <ol class="dots" aria-hidden="true"></ol>
@@ -70,6 +87,12 @@
     <p>No account, no ads, no tracking. In a password field it does not even learn.</p>
     <p>There is one exception, and you have to switch it on. Connect an AI service of your own, and the words you ask it about go there.<span class="i"><button type="button" aria-expanded="false" aria-label="About what goes online">i</button><span>Online GIF search works the same way. With your own key, the words you search for go to Tenor. Both are off until you turn them on.</span></span></p>
   </div>
+</section>
+
+<section class="also pad">
+  <h2 class="sr">And the small things</h2>
+  <p class="lead">It also <button type="button" data-k="define">looks words up</button>, <button type="button" data-k="note">keeps your notes</button>, <button type="button" data-k="voice">takes dictation</button>, <button type="button" data-k="lost">saves what you lost</button>, <button type="button" data-k="pass">invents passwords</button>, <button type="button" data-k="sign">lets you sign with a finger</button>, <button type="button" data-k="float">floats</button> and <button type="button" data-k="hand">moves over for one hand</button>.</p>
+  <p class="more" aria-live="polite"></p>
 </section>
 
 <section class="have pad">
