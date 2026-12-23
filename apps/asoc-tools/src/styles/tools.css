@@ -50,3 +50,17 @@ details>summary{cursor:pointer;color:var(--mute);font-size:14px}
 details[open]>summary{color:var(--ink)}
 input,select,textarea,button{font-family:inherit}
 .tp .arch-tool{width:auto;left:auto;transform:none;margin:0}
+
+/* the architect tools' field grids: fields keep to their column (a long Place name or a file picker no longer
+   runs into the next field), rows stay as tall as their own fields, and a group of checkboxes or a file picker takes
+   a whole row */
+.tp .arch-site,.tp .arch-controls{align-items:start}
+.tp .arch-site>*,.tp .arch-controls>*{min-width:0}
+.tp .arch-site label,.tp .arch-controls label{align-content:start}
+.tp .arch-site :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select),
+.tp .arch-controls :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select){width:100%;min-width:0;box-sizing:border-box}
+.tp .arch-controls input[type=range]{width:100%;min-width:0}
+.tp .arch-controls>fieldset,.tp .arch-controls>label:has(input[type=file]){grid-column:1/-1}
+.tp .arch-controls>fieldset{margin:0}
+.tp .arch-controls input[type=file]{padding:6px 8px}
+.tp .arch-site>button{justify-self:start;align-self:end;min-height:40px}
