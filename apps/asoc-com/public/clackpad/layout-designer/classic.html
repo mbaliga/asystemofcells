@@ -1,244 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme-bits="all">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clackpad Config Builder</title>
-<style>
-:root{
-  --bg:#0f0f14; --bg2:#16161d; --panel:#1c1c26; --panel2:#22222e;
-  --line:#2c2c3a; --text:#eceef2; --sub:#9497a6; --accent:#8e7bff;
-  --accent2:#5aa0ff; --good:#36c58f; --bad:#ff6b7a; --shadow:rgba(0,0,0,.35);
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{
-  background:radial-gradient(1200px 600px at 20% -10%, #201e33 0%, var(--bg) 55%) fixed, var(--bg);
-  color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  min-height:100vh;
-}
-a{color:var(--accent2)}
-.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 80px}
-
-header.top{
-  position:sticky; top:0; z-index:30; backdrop-filter:blur(10px);
-  background:rgba(15,15,20,.86); border-bottom:1px solid var(--line);
-}
-.top-inner{max-width:1080px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:.2px}
-.brand .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 14px var(--accent)}
-.brand small{color:var(--sub);font-weight:500;font-size:12px;margin-left:4px}
-
-.profile-bar{display:flex;align-items:center;gap:8px;flex:1;min-width:280px;flex-wrap:wrap}
-select, input[type=text]{
-  background:var(--panel2); color:var(--text); border:1px solid var(--line);
-  border-radius:9px; padding:8px 10px; font-size:13.5px; outline:none;
-}
-select:focus, input[type=text]:focus{border-color:var(--accent)}
-#profileSelect{min-width:150px}
-#profileName{width:150px}
-
-.btn{
-  border:1px solid var(--line); background:var(--panel2); color:var(--text);
-  border-radius:9px; padding:8px 12px; font-size:13px; font-weight:600;
-  cursor:pointer; transition:.15s; white-space:nowrap;
-}
-.btn:hover{border-color:var(--accent); color:#fff}
-.btn:active{transform:translateY(1px)}
-.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff}
-.btn.primary:hover{filter:brightness(1.08)}
-.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
-.btn.ghost{background:transparent}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.btn:disabled:hover{border-color:var(--line);color:var(--text)}
-input[type=file]{display:none}
-
-.toolrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-
-.hero{padding:22px 0 6px}
-.hero h1{font-size:22px;margin:0 0 6px;font-weight:800}
-.hero p{color:var(--sub);margin:0;font-size:14px;line-height:1.55;max-width:760px}
-
-/* item10-k — same honesty banner as studio.html's preview pane, reworded:
-   this page has no live preview to mislabel, but it shares Studio's export
-   schema and the same "which engine actually reads this" question, so the
-   same disclosure belongs here too. */
-.engine-banner{
-  max-width:760px; box-sizing:border-box; font-size:12px; line-height:1.55; margin:14px 0 0;
-  background:rgba(255,164,61,.10); border:1px solid rgba(255,164,61,.38); border-radius:11px;
-  padding:10px 14px; color:var(--text);
-}
-.engine-banner strong.eb-head{ color:#ffb35e; }
-.engine-banner .eb-gaps{ margin-top:6px; color:var(--sub); }
-.badge-native-gap{
-  display:inline-block; font-size:10px; font-weight:700; letter-spacing:.2px;
-  background:rgba(255,107,122,.16); color:#ff8b96; border:1px solid rgba(255,107,122,.4);
-  border-radius:5px; padding:1px 5px; margin:0 2px; white-space:nowrap;
-}
-.status{
-  margin-top:12px;font-size:12.5px;color:var(--sub);display:flex;align-items:center;gap:8px;min-height:18px;
-}
-.status.ok{color:var(--good)}
-.status.err{color:var(--bad)}
-
-.searchbar{margin:18px 0 8px;position:relative}
-.searchbar input{width:100%;padding:11px 14px 11px 38px;font-size:14px;border-radius:11px}
-.searchbar svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5}
-
-.section{
-  background:var(--panel); border:1px solid var(--line); border-radius:14px;
-  margin:14px 0; overflow:hidden;
-}
-.section-head{
-  padding:14px 18px; display:flex; align-items:center; justify-content:space-between;
-  cursor:pointer; user-select:none;
-}
-.section-head:hover{background:rgba(255,255,255,.02)}
-.section-head h2{font-size:14.5px;margin:0;font-weight:700;letter-spacing:.2px}
-.section-head .count{color:var(--sub);font-size:12px;font-weight:600}
-.chev{transition:.2s;color:var(--sub)}
-.section.collapsed .chev{transform:rotate(-90deg)}
-.section.collapsed .section-body{display:none}
-.section-body{padding:4px 18px 16px;display:flex;flex-direction:column}
-
-.row{
-  display:flex; align-items:center; justify-content:space-between; gap:18px;
-  padding:12px 0; border-top:1px solid var(--line);
-}
-.row:first-child{border-top:none}
-.row .lbl{font-size:13.5px;font-weight:600}
-.row .lbl .key{display:block;color:var(--sub);font-weight:500;font-size:11px;margin-top:2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.ctl{display:flex;align-items:center;gap:10px;flex-shrink:0}
-
-/* toggle switch */
-.switch{position:relative;width:44px;height:26px;flex-shrink:0}
-.switch input{opacity:0;width:0;height:0;position:absolute}
-.switch .track{
-  position:absolute;inset:0;background:#33333f;border-radius:999px;cursor:pointer;transition:.18s;
-  border:1px solid var(--line);
-}
-.switch .knob{
-  position:absolute;top:2px;left:2px;width:20px;height:20px;background:#cfd0d8;border-radius:50%;
-  transition:.18s;box-shadow:0 1px 3px var(--shadow);
-}
-.switch input:checked + .track{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent}
-.switch input:checked + .track .knob{transform:translateX(18px);background:#fff}
-
-/* select control */
-.ctl select{min-width:150px}
-
-/* float slider */
-.slider-ctl{display:flex;align-items:center;gap:10px;min-width:190px}
-input[type=range]{
-  -webkit-appearance:none;appearance:none;width:130px;height:4px;border-radius:99px;
-  background:var(--line);outline:none;
-}
-input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));cursor:pointer;border:2px solid #16161d;
-}
-input[type=range]::-moz-range-thumb{
-  width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));
-  cursor:pointer;border:2px solid #16161d;
-}
-.slider-val{font-size:12px;color:var(--sub);width:38px;text-align:right;font-variant-numeric:tabular-nums}
-
-/* color swatches */
-.swatches{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:280px}
-.swatch{
-  width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer;
-  position:relative;transition:.15s;flex-shrink:0;
-}
-.swatch:hover{transform:scale(1.1)}
-.swatch.on{border-color:#fff;box-shadow:0 0 0 2px var(--accent)}
-.swatch.empty{background:
-  linear-gradient(45deg, transparent 46%, var(--bad) 48%, var(--bad) 52%, transparent 54%),
-  var(--panel2);
-}
-.swatch-custom{
-  width:26px;height:26px;border-radius:50%;border:2px dashed var(--sub);cursor:pointer;
-  background:transparent;padding:0;position:relative;flex-shrink:0;
-}
-.swatch-custom input[type=color]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-
-footer{max-width:1080px;margin:36px auto 0;padding:0 18px;color:var(--sub);font-size:12.5px;line-height:1.7}
-footer h3{color:var(--text);font-size:13.5px;margin:0 0 6px}
-footer code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:11.5px}
-.no-results{color:var(--sub);text-align:center;padding:30px;font-size:13.5px}
-
-.toast{
-  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);
-  background:var(--panel2);border:1px solid var(--line);color:var(--text);
-  padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;
-  box-shadow:0 8px 30px var(--shadow); opacity:0; pointer-events:none; transition:.25s; z-index:100;
-}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.toast.err{border-color:var(--bad);color:var(--bad)}
-.toast.ok{border-color:var(--good);color:var(--good)}
-
-@media (max-width:640px){
-  .row{flex-direction:column;align-items:flex-start;gap:8px}
-  .ctl{align-self:stretch;justify-content:flex-end}
-  .swatches{max-width:none}
-}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clackpad: every setting</title>
+<meta name="description" content="Every Clackpad setting in one list. Change it here, save a file, open it on your phone.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../kit/story.css">
+<link rel="stylesheet" href="../studio-look/field.css">
+<link rel="stylesheet" href="../studio-look/studio.css">
+<script src="../../kit/theme.js"></script>
 </head>
 <body>
 
-<header class="top">
-  <div class="top-inner">
-    <div class="brand"><span class="dot"></span>Clackpad<small>Config Builder</small></div>
-    <div class="profile-bar">
-      <select id="profileSelect" aria-label="Profile"></select>
-      <input type="text" id="profileName" placeholder="Profile name" aria-label="Rename profile">
-      <button class="btn" id="btnNew" title="New profile">+ New</button>
-      <button class="btn" id="btnDup" title="Duplicate profile">Duplicate</button>
-      <button class="btn danger" id="btnDel" title="Delete profile">Delete</button>
-    </div>
-    <div class="toolrow">
-      <label class="btn" for="fileImport">Import file&hellip;</label>
-      <input type="file" id="fileImport" accept="application/json,.json">
-      <button class="btn primary" id="btnExport">Export &amp; Download</button>
-    </div>
-  </div>
+<header class="bar pad">
+  <a class="home" href="../"><img src="../../logos/clackpad.webp" alt=""><span>Clackpad <span class="thin">Settings</span></span></a>
+  <span class="sp"></span>
+  <label class="txt" for="fileImport">Open<span class="lg"> a file</span></label>
+  <input type="file" id="fileImport" class="sr" accept="application/json,.json" aria-label="Open a Clackpad settings file">
+  <button class="go sm" id="btnExport" type="button" aria-label="Save the settings as a file">Save<span class="lg"> the file</span></button>
 </header>
 
-<div class="wrap">
+<main class="list-wrap pad">
   <div class="hero">
-    <h1>Build a Clackpad configuration</h1>
-    <p>
-      Every setting here maps 1:1 to a real Clackpad preference. Adjust anything below, then hit
-      <strong>Export &amp; Download</strong> to get a <code>.clackpad.json</code> file &mdash; open it on your phone in
-      Clackpad&rsquo;s Settings&nbsp;&rarr;&nbsp;Backup&nbsp;&amp;&nbsp;Restore&nbsp;&rarr;&nbsp;<em>Load configuration from file</em> to apply it.
-      Profiles are saved privately in this browser only &mdash; nothing is uploaded anywhere.
-    </p>
-    <!-- item10-k — see studio.html's matching banner for the full context
-         (native_keyboard defaults true, KbConfig.kt:17). This page has no
-         live preview to mislabel, but the same "which engine reads this"
-         question applies to every setting below, so the disclosure belongs
-         here too, not just on Studio's WYSIWYG twin. -->
-    <div class="engine-banner" role="note">
-      <strong class="eb-head">Which keyboard engine does this actually drive?</strong>
-      Since Wave&nbsp;F, Clackpad renders with a native (WebView-free) engine by default
-      (<code>native_keyboard</code> defaults to <code>true</code>); <code>keyboard.html</code>, the WebView renderer Studio's
-      live preview boots, is kept only as a one-release fallback. This page has no visual preview either way &mdash; but
-      every layout, skin, keycap/legend, lighting, chin and cursor setting below applies to the native engine too, from
-      the same saved preference.
-      <div class="eb-gaps">
-        One exception: on <span class="badge-native-gap">Horizontal Swipe</span>, the native engine only ever
-        captures the Glide-type option &mdash; setting it to Wipe to delete has no effect while the native engine is
-        active (Glide-type itself works, and Off works by simply not gliding). This list must be re-verified by grep
-        whenever the native engine gains behavior &mdash; "Auto-close brackets" used to be listed here too and was
-        removed once auto_pair was actually wired up.
-      </div>
-    </div>
-    <div class="status" id="status"></div>
+    <h1>Every Clackpad setting</h1>
+    <p>Change what you like, save the file, then open it on your phone under Settings, Backup & Restore, Load configuration from file.<span class="i"><button type="button" aria-expanded="false" aria-label="About this page">i</button><span>Everything stays in this browser until you save a file. Nothing is uploaded. One choice does nothing in the newest app: Wipe to delete, under Horizontal Swipe.</span></span></p>
+    <p class="others"><a href="./">Studio, with the live keyboard</a></p>
   </div>
-
-  <div class="searchbar">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-    <input type="text" id="search" placeholder="Search settings&hellip;">
+  <div class="who">
+    <label class="line"><span>Profile</span><select id="profileSelect"></select></label>
+    <label class="line"><span>Name</span><input type="text" id="profileName" placeholder="Profile name"></label>
+    <div class="acts"><button class="btn" id="btnNew" type="button">New</button><button class="btn" id="btnDup" type="button">Duplicate</button><button class="btn danger" id="btnDel" type="button">Delete</button></div>
   </div>
+  <div class="searchbar"><input type="search" id="search" placeholder="Find a setting" aria-label="Find a setting" autocomplete="off"><p class="status" id="status" role="status"></p></div>
 
   <div id="sections"></div>
   <div class="no-results" id="noResults" style="display:none">No settings match your search.</div>
@@ -268,23 +62,13 @@ footer code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size
         style="width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical"></textarea>
     </div>
   </div>
-</div>
-
-<footer>
-  <h3>How this works</h3>
-  <p>
-    This page is a static, offline-capable tool &mdash; there is no server and no account. Each profile you create is
-    stored in this browser&rsquo;s <code>localStorage</code>, so it will stay on this device/browser only. To move a
-    profile to your phone (or share it), use <strong>Export &amp; Download</strong> to save a JSON file, then use
-    Clackpad&rsquo;s own <em>Load configuration from file</em> option to import it &mdash; or use <strong>Import
-    file&hellip;</strong> above to load a config that was exported from the app itself back into this editor.
-  </p>
-</footer>
-
-<p class="house-line" style="max-width:1080px;margin:18px auto 28px;padding:0 18px;color:var(--sub);font-size:12.5px">Clackpad is a daily cell by <a href="https://asystemofcells.com/clackpad" rel="noopener" style="color:var(--text)">asystemofcells</a>: small, quiet apps, on your device.</p>
+</main>
+<footer class="foot pad"><a href="../../">asystemofcells</a><nav aria-label="Clackpad"><a href="../privacy/">privacy</a><span>/</span><a href="../terms/">terms</a><span>/</span><a href="../../contact/">contact</a></nav></footer>
 
 <div class="toast" id="toast"></div>
 
+<script src="../studio-look/cells.js"></script>
+<script src="../studio-look/field.js"></script>
 <script src="shared/profiles.js"></script>
 <script src="shared/field-map.js"></script>
 <script>
@@ -681,5 +465,6 @@ function showToast(msg, cls){
 renderProfileSelect();
 renderAll();
 </script>
+<script src="../studio-look/studio.js"></script>
 </body>
 </html>
