@@ -1,0 +1,156 @@
+[
+ {
+  "n": 5,
+  "title": "Evening lights",
+  "file": "abstract_lights_by_matthias_ripp.jpg",
+  "author": "Matthias Ripp",
+  "licence": "CC0 1.0",
+  "source": "https://magdeleine.co/photo-by-matthias-ripp-n-1551/",
+  "fetchedFrom": "http://archive.ubuntu.com/ubuntu/pool/universe/b/budgie-wallpapers/budgie-wallpapers-hirsute_24.04_all.deb",
+  "licenceStatedIn": "usr/share/doc/budgie-wallpapers-hirsute/copyright",
+  "cropped": false
+ },
+ {
+  "n": 13,
+  "title": "Book and glasses",
+  "file": "knowledge-1052010cosmic.jpg",
+  "author": "DariuszSankowski",
+  "licence": "CC0 1.0",
+  "source": "https://pixabay.com/en/knowledge-book-library-glasses-1052010/",
+  "fetchedFrom": "http://archive.ubuntu.com/ubuntu/pool/universe/b/budgie-wallpapers/budgie-wallpapers-cosmic_24.04_all.deb",
+  "licenceStatedIn": "usr/share/doc/budgie-wallpapers-cosmic/copyright",
+  "cropped": false
+ },
+ {
+  "n": 17,
+  "title": "Harbour",
+  "file": "wood_wooden_by_alex_klopcic.jpg",
+  "author": "Alex Klopcic",
+  "licence": "CC0 1.0",
+  "source": "https://stocksnap.io/photo/wood-wooden-RAA02Y0NML",
+  "fetchedFrom": "http://archive.ubuntu.com/ubuntu/pool/universe/b/budgie-wallpapers/budgie-wallpapers-mantic_24.04_all.deb",
+  "licenceStatedIn": "usr/share/doc/budgie-wallpapers-mantic/copyright",
+  "cropped": false
+ },
+ {
+  "n": 19,
+  "title": "Forest road",
+  "file": "forest_road_by_monika_murren.jpg",
+  "author": "Monika Murren",
+  "licence": "CC0 1.0",
+  "source": "https://magdeleine.co/photo-by-monika-murren-n-1640/",
+  "fetchedFrom": "http://archive.ubuntu.com/ubuntu/pool/universe/b/budgie-wallpapers/budgie-wallpapers-kinetic_24.04_all.deb",
+  "licenceStatedIn": "usr/share/doc/budgie-wallpapers-kinetic/copyright",
+  "cropped": false
+ },
+ {
+  "n": 22,
+  "title": "Casting a net",
+  "file": "fish-3062034cosmic.jpg",
+  "author": "Quangpraha",
+  "licence": "CC0 1.0",
+  "source": "https://pixabay.com/en/fish-fishermen-fishing-net-fishing-3062034/",
+  "fetchedFrom": "http://archive.ubuntu.com/ubuntu/pool/universe/b/budgie-wallpapers/budgie-wallpapers-cosmic_24.04_all.deb",
+  "licenceStatedIn": "usr/share/doc/budgie-wallpapers-cosmic/copyright",
+  "cropped": false
+ },
+ {
+  "n": 24,
+  "title": "Message in a bottle",
+  "file": "message-in-a-bottle-3437294cosmic.jpg",
+  "author": "Atlantios",
+  "licence": "CC0 1.0",
+  "source": "https://pixabay.com/en/message-in-a-bottle-bottle-sea-3437294/",
+  "fetchedFrom": "http://archive.ubuntu.com/ubuntu/pool/universe/b/budgie-wallpapers/budgie-wallpapers-cosmic_24.04_all.deb",
+  "licenceStatedIn": "usr/share/doc/budgie-wallpapers-cosmic/copyright",
+  "cropped": false
+ },
+ {
+  "n": 26,
+  "title": "Beach rock",
+  "file": "beachrock_by_jacob_vlijm.jpg",
+  "author": "Jacob Vlijm",
+  "licence": "CC0 1.0",
+  "source": "https://launchpad.net/ubuntu/+source/budgie-wallpapers",
+  "fetchedFrom": "http://archive.ubuntu.com/ubuntu/pool/universe/b/budgie-wallpapers/budgie-wallpapers-lunar_24.04_all.deb",
+  "licenceStatedIn": "usr/share/doc/budgie-wallpapers-lunar/copyright",
+  "cropped": false
+ },
+ {
+  "n": 31,
+  "title": "Tunnel",
+  "file": "tunnel-urban-path_by_mitul_shah.jpg",
+  "author": "Mitul Shah",
+  "licence": "CC0 1.0",
+  "source": "https://magdeleine.co/photo-by-mitul-shah-n-1639/",
+  "fetchedFrom": "http://archive.ubuntu.com/ubuntu/pool/universe/b/budgie-wallpapers/budgie-wallpapers-kinetic_24.04_all.deb",
+  "licenceStatedIn": "usr/share/doc/budgie-wallpapers-kinetic/copyright",
+  "cropped": false
+ },
+ {
+  "n": 32,
+  "title": "Lane five",
+  "file": "sports_5_6_by_matt_moloney.jpg",
+  "author": "Matt Moloney",
+  "licence": "CC0 1.0",
+  "source": "https://magdeleine.co/photo-by-matt-moloney-n-1615/",
+  "fetchedFrom": "http://archive.ubuntu.com/ubuntu/pool/universe/b/budgie-wallpapers/budgie-wallpapers-kinetic_24.04_all.deb",
+  "licenceStatedIn": "usr/share/doc/budgie-wallpapers-kinetic/copyright",
+  "cropped": false
+ },
+ {
+  "n": 46,
+  "title": "Matterhorn",
+  "file": "Mountainous_View_by_Sven_Scheuermeier.jpg",
+  "author": "2016, Sven Scheuermeier",
+  "licence": "CC0 1.0",
+  "source": "https://launchpad.net/ubuntu/+source/xubuntu-community-artwork",
+  "fetchedFrom": "http://archive.ubuntu.com/ubuntu/pool/universe/x/xubuntu-community-artwork/xubuntu-community-wallpapers-xenial_22.04.0_all.deb",
+  "licenceStatedIn": "usr/share/doc/xubuntu-community-wallpapers-xenial/copyright",
+  "cropped": false
+ },
+ {
+  "n": 60,
+  "title": "Coffee machine",
+  "file": "coffee-802057cosmic.jpg",
+  "author": "Free-Photos",
+  "licence": "CC0 1.0",
+  "source": "https://pixabay.com/en/coffee-machine-portafilter-brewing-802057/",
+  "fetchedFrom": "http://archive.ubuntu.com/ubuntu/pool/universe/b/budgie-wallpapers/budgie-wallpapers-cosmic_24.04_all.deb",
+  "licenceStatedIn": "usr/share/doc/budgie-wallpapers-cosmic/copyright",
+  "cropped": true
+ },
+ {
+  "n": 63,
+  "title": "Ice cubes",
+  "file": "ice-cubes-3506781cosmic.jpg",
+  "author": "Bruno Gl\u00e4tsch",
+  "licence": "CC0 1.0",
+  "source": "https://pixabay.com/en/ice-cubes-ice-water-cold-frozen-3506781/",
+  "fetchedFrom": "http://archive.ubuntu.com/ubuntu/pool/universe/b/budgie-wallpapers/budgie-wallpapers-cosmic_24.04_all.deb",
+  "licenceStatedIn": "usr/share/doc/budgie-wallpapers-cosmic/copyright",
+  "cropped": false
+ },
+ {
+  "n": 69,
+  "title": "Dark sky",
+  "file": "darksky_by_bryant_stiven_salazar_aguirre.jpg",
+  "author": "Bryant Stiven Salazar Aguirre",
+  "licence": "CC0 1.0",
+  "source": "https://magdeleine.co/photo-by-bryant-stiven-salazar-aguirre-n-1374-2/",
+  "fetchedFrom": "http://archive.ubuntu.com/ubuntu/pool/universe/b/budgie-wallpapers/budgie-wallpapers-eoan_24.04_all.deb",
+  "licenceStatedIn": "usr/share/doc/budgie-wallpapers-eoan/copyright",
+  "cropped": false
+ },
+ {
+  "n": 70,
+  "title": "Koala",
+  "file": "sleeping_beauty_by_jordan-whitt.jpg",
+  "author": "Jordan Whitt",
+  "licence": "CC0 1.0",
+  "source": "https://unsplash.com/photos/EerxztHCjM8",
+  "fetchedFrom": "http://archive.ubuntu.com/ubuntu/pool/universe/b/budgie-wallpapers/budgie-wallpapers-xenial_24.04_all.deb",
+  "licenceStatedIn": "usr/share/doc/budgie-wallpapers-xenial/copyright",
+  "cropped": false
+ }
+]

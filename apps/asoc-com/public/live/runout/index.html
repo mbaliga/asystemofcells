@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Runout</title><link rel="stylesheet" href="../font.css"><style>
+:root{--k:#EFE6D2;--a:#E2592B}*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}body{background:#050505;color:var(--k);font:500 17px/1.4 Archivo,sans-serif;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.stage,.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%}.stage svg{pointer-events:none}
+.plat{fill:transparent;pointer-events:all;cursor:grab;touch-action:pan-y}.held .plat{cursor:grabbing}.grab{fill:transparent;pointer-events:all;cursor:grab;touch-action:none;outline-offset:-24px}
+.key{pointer-events:all;cursor:pointer;outline:none;touch-action:manipulation}.key rect{fill:#17150f;stroke:#7b7364;stroke-width:2.2}.key text{fill:var(--k);font:600 30px Archivo,sans-serif;text-anchor:middle}.key .l{stroke:var(--k);stroke-width:3.4;stroke-linecap:round}
+.key.on rect{fill:var(--k);stroke:var(--k)}.key.on text{fill:#121010}.key:hover rect{stroke:var(--k)}.key:focus-visible rect{stroke:var(--a);stroke-width:5}.key.pk rect{fill:var(--a);stroke:var(--a)}.key.pk path{fill:#160b06}.key.pk .b,.live .key.pk .a{display:none}.live .key.pk .b{display:block}
+.bar::before{content:"";position:absolute;inset:-46px -60px -20px;background:linear-gradient(#05050500,#050505 40px);pointer-events:none}.bar>*{position:relative}.bar{position:absolute;left:clamp(16px,3vw,48px);right:clamp(16px,3vw,48px);bottom:14px;height:92px;display:grid;grid-template-columns:auto auto 1fr auto;gap:0 18px;align-items:center}
+.bar canvas{width:100%;height:76px;cursor:ew-resize;touch-action:pan-y;border-radius:4px}.bar time{font-variant-numeric:tabular-nums;font-size:18px;min-width:2.3em}.bar time+time{text-align:right}
+.go{width:64px;height:64px;border-radius:50%;background:var(--a);display:grid;place-items:center}.go svg{width:24px;height:24px;fill:#160b06}.go .b,.live .go .a{display:none}.live .go .b{display:block}
+.msg{position:absolute;left:0;right:0;bottom:112px;text-align:center;font-size:16px;opacity:0;transition:opacity .3s;pointer-events:none}.msg.on{opacity:1}.msg span{background:#050505d9;padding:8px 14px;border-radius:10px}
+@media(max-width:699px){.bar{bottom:auto;top:10px;grid-template-columns:auto 1fr auto;gap:0 14px;height:88px}.bar time:first-of-type{display:none}.bar::before{inset:-20px -20px -12px;background:#050505}.bar canvas{height:64px}.stage{top:104px;height:auto}.msg{bottom:auto;top:98px}}
+</style></head><body><div class="stage"><canvas aria-hidden="true"></canvas><svg role="group" aria-label="Turntable controls"><g class="map">
+      <circle class="plat" cx="278" cy="457" r="644"/>
+      <g class="key pk" data-k="play" data-x="1322" data-y="298" role="button" tabindex="0" aria-label="Play or stop"><rect x="-36" y="-32" width="72" height="64" rx="18"/><path class="a" d="M-9 -13L14 0L-9 13Z"/><path class="b" d="M-11 -11H11V11H-11Z"/></g>
+      <g class="key" data-k="78" data-rpm="78" data-x="1215" data-y="298" role="button" tabindex="0" aria-label="78 rpm"><rect x="-36" y="-28" width="72" height="56" rx="16"/><text y="11">78</text></g>
+      <g class="key" data-k="33.333" data-rpm="33.333" data-x="1215" data-y="378" role="button" tabindex="0" aria-label="33 rpm"><rect x="-36" y="-28" width="72" height="56" rx="16"/><text y="11">33</text></g>
+      <g class="key" data-k="45" data-rpm="45" data-x="1322" data-y="378" role="button" tabindex="0" aria-label="45 rpm"><rect x="-36" y="-28" width="72" height="56" rx="16"/><text y="11">45</text></g>
+      <g class="key" data-k="-" data-x="1215" data-y="458" role="button" tabindex="0" aria-label="Slower"><rect x="-36" y="-28" width="72" height="56" rx="16"/><path class="l" d="M-11 0H11"/></g>
+      <g class="key" data-k="+" data-x="1322" data-y="458" role="button" tabindex="0" aria-label="Faster"><rect x="-36" y="-28" width="72" height="56" rx="16"/><path class="l" d="M-11 0H11M0 -11V11"/></g>
+      <circle class="grab" r="58" role="slider" tabindex="0" aria-label="Tonearm" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"/>
+    </g></svg></div>
+<div class="bar"><button class="go" type="button" aria-label="Play or stop"><svg viewBox="0 0 24 24"><path class="a" d="M6 3l15 9-15 9z"/><path class="b" d="M5 5h14v14H5z"/></svg></button><time>0:00</time><canvas tabindex="0" role="slider" aria-label="Song position" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0"></canvas><time></time></div>
+<p class="msg" role="status"><span></span></p>
+<script>window.LIVE='runout';window.GROOVE_SRC='../../runout/groove.js'</script><script src="../shim.js"></script><script src="app.js"></script></body></html>

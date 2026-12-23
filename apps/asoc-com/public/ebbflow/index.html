@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-bits="canvas">
+<head>
+<meta charset="utf-8">
+<title>Ebbflow: see what normal looks like for you</title>
+<link rel="canonical" href="https://www.asystemofcells.com/ebbflow/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Ebbflow: see what normal looks like for you">
+<meta property="og:description" content="An Android app that works out your own usual range from your steps, heart, sleep and phone use, and shows the days that leave it. Watch one form.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="An Android app that works out your own usual range from your steps, heart, sleep and phone use, and shows the days that leave it. Watch one form.">
+<meta name="theme-color" content="#071A20">
+<link rel="preload" href="SUSE.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../kit/story.css">
+<link rel="stylesheet" href="ebbflow.css">
+<script src="../kit/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#change">Skip the month</a>
+<header class="bar pad"><a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/ebbflow.webp" alt=""><span>Ebbflow</span></a><span class="sp"></span><button class="go sm" type="button" data-get>Get Ebbflow</button></header>
+
+<main>
+<div class="rig" id="top">
+  <div class="hold">
+    <canvas class="pool" tabindex="0" role="application" aria-label="A month of days drawn as rings. Use the left and right arrow keys to look around."></canvas>
+    <div class="say">
+      <section class="c on" data-s="hero"><h1>See what normal looks like for you.</h1>
+        <p>Ebbflow is an Android app that gathers your steps, heart, sleep and phone use, and works out your own usual range. Here is one person’s November.<span class="i"><button type="button" aria-expanded="false" aria-label="About this month">i</button><span>The person is invented and so are the readings. The arithmetic is the app’s own, running on this page.</span></span></p></section>
+      <section class="c" data-s="why"><h2>Your test, in your hands</h2>
+        <p>In Blade Runner 2049 an officer is checked against a personal baseline, again and again, by people who decide what happens next. Ebbflow borrows the baseline and leaves out the people.</p></section>
+      <section class="c" data-s="first"><h2>At first it says very little</h2>
+        <p>Every ring is a day, and every mark around it is a signal. After a week there is some sort of shape, but it still jumps, so the app calls it still learning.</p></section>
+      <section class="c" data-s="settle"><h2>Day fourteen, it starts to hold</h2>
+        <p>The usual range is drawn from the last four weeks, and one strange day cannot drag it far. For sleep it comes to <b data-n="sleep.minutes"></b>. <span class="t">Slide sideways to look at any one day.</span><span class="d">Drag sideways to look at any one day.</span><span class="i"><button type="button" aria-expanded="false" aria-label="About the usual range">i</button><span>The middle is the median day. The range runs from the tenth to the ninetieth percentile. Fewer than fourteen days and it is marked as still learning.</span></span></p></section>
+      <section class="c" data-s="hours"><h2>Normal has hours in it</h2>
+        <p class="hr" aria-live="polite"></p></section>
+      <section class="c" data-s="odd"><h2>Then comes a Tuesday</h2>
+        <p>Steps, exercise and phone use are all where they usually are. Sleep and heart are somewhere else entirely, and now you can see how far.</p></section>
+      <section class="c" data-s="links"><h2>What moves with what</h2>
+        <p class="ln" aria-live="polite"></p>
+        <p class="sm"><span class="ct"></span> <span class="t">Turn it, or tap a mark.</span><span class="d">Turn it, or press a mark.</span><span class="i"><button type="button" aria-expanded="false" aria-label="How a link is found">i</button><span>A link needs fourteen days or more, a clear strength, and has to survive a correction for how many pairs were tried. Dashes mean one goes up as the other goes down. A bead means the next day. It never means one caused the other.</span></span></p></section>
+      <section class="c" data-s="filed"><h2>Everything is filed</h2>
+        <p class="fl" aria-live="polite"></p></section>
+    </div>
+    <p class="sr live" aria-live="polite"></p>
+  </div>
+</div>
+
+<section class="change" id="change" data-bar="#DDF1F4,#08262C">
+  <div class="pad top"><h2>One slow day is not a change</h2>
+    <p>Swipe across the days to make them quiet. When most of a week falls outside the four weeks before it, Ebbflow writes down when it began and how far it went. It never says why.</p></div>
+  <canvas tabindex="0" role="img" aria-label="Ninety-eight days of steps, with the usual range behind them"></canvas>
+  <div class="pad low"><p class="out" aria-live="polite"></p>
+    <p class="btn"><button type="button" class="txt" data-q="1">One quiet day</button><button type="button" class="txt" data-q="8">A quiet week</button><button type="button" class="txt" data-q="0">Put them back</button></p></div>
+</section>
+
+<section class="eeg" id="headset" data-bar="#04090C,#DDF1F4">
+  <div class="pad top"><h2>The headset is optional</h2>
+    <p>If you own an MW75 Neuro, Ebbflow can record from its twelve channels. All it reports is whether they are picking up a clean signal. <span class="t">Tap a line to lift that pad off your ear.</span><span class="d">Press a line to lift that pad off your ear.</span></p></div>
+  <canvas tabindex="0" role="application" aria-label="Twelve live channels. Up and down choose one, Enter lifts it."></canvas>
+  <div class="pad low"><p class="q" aria-live="polite"><b></b><span></span></p>
+    <p class="btn"><button type="button" class="txt" data-jaw>Clench your jaw</button><button type="button" class="txt" data-back hidden>Put them all back</button></p>
+    <p class="fine">Acquisition integrity only. This does not estimate focus or mental state.</p></div>
+</section>
+
+<section class="pin file" id="file" data-bar="#EAF4F3,#08262C">
+  <div class="hold">
+    <div class="pad words"><h2>Your normal is a file, and it is yours</h2>
+      <p>A new one is written every week and the old ones are kept, so you can always ask what was normal in March. It is plain text that any other app could read.</p>
+      <p>Ebbflow never asks Android for internet access, so it has no way to send this anywhere. You can.</p>
+      <button class="go save" type="button">Save this Baseline file</button></div>
+    <div class="paper"><pre tabindex="0" aria-label="The Baseline file worked out on this page"></pre></div>
+  </div>
+</section>
+
+<section class="room pad" id="room" data-bar="#E6F1F5,#08262C">
+  <p class="plan">Planned. Not in the app yet.</p>
+  <h2>Then the lights follow, slowly</h2>
+  <p>Cool and bright while you work, warm and low when you wind down. A lamp that chased every mood would be unbearable, so it waits until you have been that way for two minutes, then stays put for at least five. Try to rush it. Here a minute lasts a second.</p>
+  <div class="you" role="group" aria-label="What you are doing"><button type="button" data-m="0">Deep work</button><button type="button" data-m="1" aria-pressed="true">Light work</button><button type="button" data-m="2">Winding down</button></div>
+  <canvas role="img" aria-label="Two lines over twenty minutes: what you did, and what the room did"></canvas>
+  <p class="rs" aria-live="polite">The room matches you.</p>
+  <button class="txt hear" type="button" aria-pressed="false">Hear the room</button>
+</section>
+
+<section class="never" id="never" data-bar="#071A20,#DDF1F4">
+  <div class="a pad"><h2>It will not tell you how focused you are, what you feel, what is wrong with you, or why that Tuesday happened.</h2><p>Ebbflow is not a medical device. It says what was recorded, and where that sits in your own range. The rest is yours to work out.</p></div>
+  <div class="b pad" aria-hidden="true"><h2>It will not tell you how focused you are, what you feel, what is wrong with you, or why that Tuesday happened.</h2><p>Ebbflow is not a medical device. It says what was recorded, and where that sits in your own range. The rest is yours to work out.</p></div>
+</section>
+
+<section class="have pad" id="get" data-bar="#071A20,#DDF1F4">
+  <h2>Before you ask</h2>
+  <div class="qa">
+    <details><summary>Can I install it today?</summary><p>Not yet. A first beta is being got ready for Google Play. The code is already public.</p></details>
+    <details><summary>What do I need?</summary><p>A phone with Android 12 or later. Steps, heart and sleep are read from Health Connect, so a watch or band that writes to it helps a lot. Phone use comes from a setting in Android that you switch on yourself.</p></details>
+    <details><summary>Does the headset part work?</summary><p>It is written, for the Master and Dynamic MW75 Neuro only, but it has not been used with a real headset yet. Everything else works without one.</p></details>
+    <details><summary>How soon does it know what is normal for me?</summary><p>If your watch already writes to Health Connect, it can start from the last month. Otherwise it needs fourteen days of a signal before it stops calling it still learning.</p></details>
+    <details><summary>Can I take everything out?</summary><p>Yes. One button writes a zip with every reading, every Baseline file, the changes and the links, to wherever you choose. Uninstalling the app deletes its record.</p></details>
+    <details><summary>Can I read the code, or reuse it?</summary><p>Yes to both, under the Apache 2.0 license. A separate engine called Baseline may add more later. Ebbflow does not need it.</p></details>
+  </div>
+</section>
+
+<section class="next pad" data-bar="#071A20,#DDF1F4">
+  <h2>If you like this one</h2>
+  <div class="near">
+    <a href="../crocodyl/"><img src="../logos/crocodyl.webp" alt="" width="52" height="52" loading="lazy"><span><b>Crocodyl</b><span>The same idea, for your archery form</span></span></a>
+    <a href="../orrery/"><img src="../logos/orrery.webp" alt="" width="52" height="52" loading="lazy"><span><b>Orrery</b><span>Everything you are making, in orbit</span></span></a>
+    <a href="../bocal/"><img src="../logos/bocal.webp" alt="" width="52" height="52" loading="lazy"><span><b>Bocal</b><span>A practice companion for reeds and woodwind</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/ebbflow/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/ebbflow/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
+
+<dialog class="get" aria-labelledby="gt"><div class="in">
+  <h2 id="gt">Get Ebbflow</h2><p>For Android 12 and later. The first beta is not out yet.</p>
+  <ul>
+    <li><span>Google Play <span>not out yet</span></span></li>
+    <li><a href="https://github.com/mbaliga/Ebbflow">GitHub <small>source code</small></a></li>
+    <li><span>F-Droid <span>not listed yet</span></span></li>
+  </ul>
+  <button class="txt" type="button" data-close>Close</button>
+</div></dialog>
+<script src="ebbflow.bundle.js" defer></script>
+</body>
+</html>

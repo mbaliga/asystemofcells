@@ -1,0 +1,1 @@
+window.CP_SOUNDS={};

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-bits="accent">
+<head>
+<meta charset="utf-8">
+<title>Bocal: find the center of the note</title>
+<link rel="canonical" href="https://www.asystemofcells.com/bocal/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Bocal: find the center of the note">
+<meta property="og:description" content="A practice app for wind players. Finger the saxophone on this page, blow, and bring the needle to the middle.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A practice app for wind players. Finger the saxophone on this page, blow, and bring the needle to the middle.">
+<meta name="theme-color" content="#150F09">
+<link rel="stylesheet" href="../kit/story.css">
+<link rel="stylesheet" href="bocal.css">
+<link rel="preload" as="font" type="font/woff2" href="Jost.woff2" crossorigin>
+<script src="../kit/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#written">Skip the saxophone</a>
+<header class="bar pad"><a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/bocal.webp" alt=""><span>Bocal</span></a><span class="sp"></span><button class="go sm" type="button" data-get>Get Bocal</button></header>
+
+<main id="top">
+<div class="horn">
+  <div class="hold" data-s="center">
+    <canvas class="air" aria-hidden="true"></canvas>
+    <div class="box"><img class="first" src="img/h12.webp" width="666" height="900" alt="An alto saxophone in brass."><canvas class="gl" aria-hidden="true"></canvas><canvas class="keys" role="img" aria-label="Alto saxophone. The keys to press glow. Drag sideways to turn it, tap a key to press it."></canvas></div>
+    <div class="name" aria-live="polite"><p class="let"></p><div class="staff"></div></div>
+    <section class="c on" data-s="center"><h1>Find the center of the note</h1>
+      <p>A tuner, a metronome, and fingerings on the horn itself, for wind players.</p></section>
+    <section class="c" data-s="scale"><h2>One scale, finger by finger</h2><p class="hint"></p></section>
+    <section class="c" data-s="round"><h2>Some keys hide round the back</h2><p class="hint"></p></section>
+    <section class="c" data-s="play"><h2>Your turn</h2>
+      <p>Set the keys, then hold Blow. Slide sideways while you hold, until the needle comes home.</p></section>
+    <section class="c" data-s="look"><h2>Make it look like yours</h2>
+      <p>Six of the finishes in the app. The metal changes, the fingerings stay put.<span class="i"><button type="button" aria-expanded="false" aria-label="About the 3D model">i</button><span>3D model: “saxophone alto” by ANDRIANIAINAToky, CC BY 4.0. Recolored by Bocal. The app uses this alto for all four saxophones, and says so.</span></span></p>
+      <p class="fin" role="group" aria-label="Finish"></p></section>
+    <button class="snd" type="button" aria-pressed="false">Turn the sound on</button>
+    <div class="ctl">
+      <div class="pads" role="group" aria-label="Keys"></div>
+      <button class="blow" type="button">Blow</button>
+    </div>
+  </div>
+</div>
+
+<section class="written" id="written">
+  <div class="pad">
+    <h2 aria-live="polite"><span>You read <b data-r></b>.</span> <span>The room hears <b data-h></b>.</span></h2>
+    <p class="who" role="group" aria-label="Saxophone"></p>
+  </div>
+  <div class="two pad">
+    <figure><button type="button" class="st" data-a="read" aria-label="Written note. Press the up and down arrow keys to move it, or tap a line."></button><figcaption>on the page</figcaption></figure>
+    <figure><div class="st" data-a="room"></div><figcaption>in the air<span></span></figcaption></figure>
+  </div>
+  <div class="pad say"><p>The tuner can show either one, so you and the pianist can argue about the same note.</p><button class="go" type="button" data-both>Hear both</button></div>
+</section>
+
+<section class="long" id="long">
+  <div class="pad"><h2>Hold one note until it stops moving</h2>
+    <p>A long tone wanders. The tuner draws every wobble, and says which way to go.</p></div>
+  <canvas class="hist" role="img" aria-label="The last ten seconds of pitch, in cents from the center of the note"></canvas>
+  <div class="pad run"><p class="tell" aria-live="polite"><b></b><span></span></p>
+    <p class="act"><button class="go tone" type="button">Hold to play</button><button class="txt mic" type="button">Use my microphone</button><span class="i"><button type="button" aria-expanded="false" aria-label="About the microphone">i</button><span>This is the app’s own pitch tracker. With the microphone on, the sound is measured in this page and thrown away. Nothing is recorded or sent.</span></span></p></div>
+</section>
+
+<section class="over" id="over">
+  <div class="pad"><h2>One fingering, eight notes</h2>
+    <p>Finger low B flat and change only the air. Bocal shows each layer of the sound as you reach it.<span class="i"><button type="button" aria-expanded="false" aria-label="About the bars">i</button><span>The bars are measured live from what you hear, by the app’s harmonics view. Cents are the distance from a piano.</span></span></p></div>
+  <div class="bars" role="group" aria-label="Overtones of low B flat"></div>
+</section>
+
+<section class="pulse" id="pulse">
+  <div class="pad in">
+    <div><h2>It stops clicking. You keep going.</h2>
+      <p>Two bars with the click, two bars without. Tap along on the ring and see where you are when it comes back.</p>
+      <p class="tempo" role="group" aria-label="Tempo"></p>
+      <button class="go start" type="button">Start</button></div>
+    <button class="ring" type="button" aria-label="Tap here in time with the beat"><canvas></canvas></button>
+  </div>
+</section>
+
+<section class="kin" id="kin">
+  <div class="pad"><h2>The same <b></b> on five instruments</h2>
+    <p>Bocal knows thirteen: four saxophones, flute, clarinet, oboe, cor anglais, bassoon, two harmonicas, guitar and the voice.<span class="i"><button type="button" aria-expanded="false" aria-label="About the fingerings">i</button><span>The charts come from published method books. No teacher has reviewed them note by note, and the app says so on each one.</span></span></p>
+    <p class="notes" role="group" aria-label="Written note"></p></div>
+  <div class="row"></div>
+</section>
+
+<section class="quiet pad" id="quiet">
+  <h2>What it asks Android for</h2>
+  <ul><li><b>The microphone</b><span>to hear you play</span></li><li><b>Vibration</b><span>if you want to feel the beat</span></li><li class="no"><b>The internet</b><span>never. It has no way online, so nothing you play can leave.</span></li></ul>
+</section>
+
+<section class="log pad" id="log">
+  <div><h2>It has been writing this down</h2><p>Every tool you use goes in the practice log, with the notes you touched. Yours from this page, so far:</p></div>
+  <ol aria-live="polite"></ol>
+  <p class="keepn">This page forgets it when you leave. The app keeps it on your phone, and nowhere else.</p>
+</section>
+
+<section class="have pad" id="have">
+  <div>
+    <h2>Nearly ready to play</h2>
+    <p>Bocal is still in rehearsal. There is no download yet, but all of its code is open on GitHub.</p>
+    <button class="go" type="button" data-get>Get Bocal</button>
+  </div>
+  <div class="qa">
+    <details><summary>Will it tell me my tone is bad?</summary><p>No. It measures pitch, steadiness and timing. Your sound is your business.</p></details>
+    <details><summary>Does it record me?</summary><p>Only when you press Record take. The take stays on your phone until you delete it, and you can export a copy.</p></details>
+    <details><summary>Are the fingerings checked by a teacher?</summary><p>Not yet. They follow published references, and anything unsure is marked in the app.</p></details>
+    <details><summary>What about baritone, or clarinet in 3D?</summary><p>All four saxophones share the alto model. Oboe has its own, which cor anglais borrows. Flute, clarinet and bassoon have flat charts.</p></details>
+    <details><summary>Which phones does it run on?</summary><p>Android 8.0 and later.</p></details>
+    <details><summary>Can I use the code?</summary><p>Yes. Bocal is under the Apache License 2.0. The saxophone is “saxophone alto” by <a href="https://sketchfab.com/3d-models/saxophone-alto-08448f4bfbca474b80ba35a571648a27">ANDRIANIAINAToky</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></details>
+  </div>
+</section>
+
+<section class="next pad">
+  <h2>If you like this one</h2>
+  <div class="near">
+    <a href="../runout/"><img src="../logos/runout.webp" alt="" width="52" height="52"><span><b>Runout</b><span>Put a record on and drag it backwards</span></span></a>
+    <a href="../hafx/"><img src="../logos/hafx.webp" alt="" width="52" height="52"><span><b>HAfx Studio</b><span>Hear a buzz before you build it</span></span></a>
+    <a href="../crocodyl/"><img src="../logos/crocodyl.webp" alt="" width="52" height="52"><span><b>Crocodyl</b><span>Find the shot that broke the pattern</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/bocal/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/bocal/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
+
+<dialog class="get" aria-labelledby="gt"><div class="in">
+  <h2 id="gt">Get Bocal</h2><p>For Android 8.0 and later. Nothing to install yet. The code is open if you want to build it yourself.</p>
+  <ul>
+    <li><a href="https://github.com/mbaliga/Bocal">GitHub <small>source code</small></a></li>
+    <li><span>Google Play <span>not out yet</span></span></li>
+    <li><span>F-Droid <span>not out yet</span></span></li>
+  </ul>
+  <button class="txt" type="button" data-close>Close</button>
+</div></dialog>
+<script src="bocal.bundle.js" defer></script>
+</body>
+</html>

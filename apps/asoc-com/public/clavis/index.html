@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-bits="accent">
+<head>
+<meta charset="utf-8">
+<title>Clavis: one word opens the next</title>
+<link rel="canonical" href="https://www.asystemofcells.com/clavis/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Clavis: one word opens the next">
+<meta property="og:description" content="Learn nine languages at once, as one connected field of words. Fly through it here, follow a word, and read a comic page in ten languages.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Learn nine languages at once, as one connected field of words. Fly through it here, follow a word, and read a comic page in ten languages.">
+<meta name="theme-color" content="#15161A">
+<link rel="preload" href="fonts/rozha.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../kit/story.css">
+<link rel="stylesheet" href="clavis.css">
+<script src="../kit/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#hands">Skip the flight</a>
+<header class="bar pad"><a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/clavis.webp" alt=""><span>Clavis</span></a><span class="sp"></span><button class="go sm" type="button" data-get>Get Clavis</button></header>
+
+<canvas id="field" tabindex="0" role="img" aria-label="The Cosmos: 14,661 words in nine languages, each one a speck in a field. Families stand together. Arrow keys turn it."></canvas>
+
+<main>
+<div class="flight" id="top">
+  <div class="hold">
+    <section class="c bl lo" data-s="top">
+      <h1>One word opens the next.</h1>
+      <p>Clavis is an app for learning nine languages at once. Every speck here is one of its 14,661 words. The better you hold a word, the higher and brighter it stands.</p>
+    </section>
+    <section class="c l lo" data-s="night">
+      <h2>Start with the night</h2>
+      <p><b lang="es" class="es">Noche</b> is Spanish for night, and its sisters are close by: <b lang="fr" class="fr">nuit</b> in French, <b lang="it" class="it">notte</b> in Italian. All three grew out of the Latin <i lang="la">noctem</i>, so learning one is already part of learning the others.</p>
+    </section>
+    <section class="c r lo" data-s="shift">
+      <h2>Watch the middle</h2>
+      <p>Where Latin had <b>ct</b>, Spanish says <b>ch</b>, French <b>it</b> and Italian <b>tt</b>. It happened to night, to milk and to the number eight. Notice it once and you can guess at words you have never met.<span class="i"><button type="button" aria-expanded="false" aria-label="About guessing">i</button><span>Sounds shift by habit, so a guess is still a guess. The app shows you where a word comes from the second time you meet it. The first time, the word itself is enough to take in.</span></span></p>
+    </section>
+    <section class="c l hi" data-s="north">
+      <h2>You have a head start</h2>
+      <p>You are reading this in English, which is a sister of <b class="de">German</b> and <b class="nl">Dutch</b>. Where English has a <b>t</b>, German often has <b>ss</b>. Water, eat, forget: you were halfway there already.</p>
+    </section>
+    <section class="c r lo" data-s="magic">
+      <h2>Two characters, three voices</h2>
+      <p>Japanese and Korean took thousands of words from Chinese. This one means magic in all three. It is <i>mófǎ</i> in <b class="zh">Chinese</b>, <i>mahō</i> in <b class="ja">Japanese</b> and <i>mabeop</i> in <b class="ko">Korean</b>, which now spells it by its sound.</p>
+    </section>
+    <section class="c l hi" data-s="coffee">
+      <h2>Some words travel</h2>
+      <p>Coffee left Arabic as <i>qahwa</i> and went through Turkish into Italian. French passed it on to Spanish, German and Chinese, and the Dutch carried it to Japan. In the app, borrowed words stand between the family they came from and the one they joined.</p>
+    </section>
+    <section class="c r lo" data-s="friends">
+      <h2>And some mislead</h2>
+      <p>The same word is <b class="es">long</b> in Spanish and <b class="it">wide</b> in Italian. When Clavis tests you, the look-alike next door may be one of the answers. It is also why you speak one language in each family and only read its sisters.<span class="i"><button type="button" aria-expanded="false" aria-label="About speaking and reading">i</button><span>That is how it starts out. You can set any language to speak, to read or to rest, and the app will tell you when two sisters are likely to get tangled.</span></span></p>
+    </section>
+    <section class="c tl hi" data-s="day">
+      <h2>A few seconds, just in time</h2>
+      <p>Leave a word alone and it sinks. Clavis brings it back when it is about to go, and every time you remember, it can wait longer: <span data-ivl>3 days, then 11, then 35</span>. There are no streaks to break.</p>
+    </section>
+    <section class="c low hi" data-s="map">
+      <h2>There is no lesson one</h2>
+      <p>Seen from above, the field is a map. Start wherever you are curious. Clavis suggests a few next steps, tells you why each one is open, and leaves the choice to you.</p>
+    </section>
+    <figure class="panel" aria-hidden="true"><div class="win"><div class="page"><img src="img/E04P01.webp" width="640" height="904" alt="" loading="lazy" decoding="async"><div class="plate"></div><div class="bt"></div></div></div></figure>
+    <section class="c l lo" data-s="comic">
+      <h2>Then you meet it in a story</h2>
+      <p class="line" lang="es"></p>
+      <p class="en">The night before the Potion challenge, 2:00 AM.</p>
+      <p>Clavis teaches with the balloons of a comic about a witch and her cat. A new one brings one to three words you have not met.<span class="i"><button type="button" aria-expanded="false" aria-label="About the comic">i</button><span>Pepper&amp;Carrot by David Revoy and its translators, CC BY 4.0. Lettered here the way Clavis does it, from the translators’ own files. The French line says <i>la veille</i>, the day before, so it has no word for night in it.</span></span></p>
+    </section>
+    <section class="c mid lo" data-s="path">
+      <h2>You have met <span data-n>28</span> words since the top of this page</h2>
+      <p>Some of them you half knew. That is the idea behind Clavis: the words you hold throw light on the ones beside them.</p>
+    </section>
+  </div>
+</div>
+
+<section class="hands" id="hands">
+  <div class="hold">
+    <div class="say"><h2>Now take hold of it</h2><p><span class="t">Drag sideways to move and tap a word to follow it.</span><span class="d">Drag to move and click a word to follow it.</span></p></div>
+    <div class="tools">
+      <p class="mode" role="group" aria-label="View"><button type="button" data-mode="field" aria-pressed="false">Field</button><button type="button" data-mode="explore" aria-pressed="true">Explore</button></p>
+      <p class="lens" role="group" aria-label="Lenses"><button type="button" data-lens="fish" aria-pressed="false">Fisheye</button><button type="button" data-lens="rel" aria-pressed="false">Relations</button><button type="button" data-fam aria-pressed="false">Families</button></p>
+      <p class="zoom" role="group" aria-label="Zoom"><button type="button" data-z="-1" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><button type="button" data-z="1" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button><button type="button" data-z="0">Fit</button></p>
+      <form class="find" role="search"><label class="sr" for="q">Find a word</label><input id="q" type="search" placeholder="find a word" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="submit">Find</button></form>
+      <p class="tell" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="read pad" id="read">
+  <div class="pick">
+    <h2>Read it in any of them</h2>
+    <p>One page of the comic. Pick a language and Clavis letters it again, then tap a balloon to see its line in English.</p>
+    <div class="langs" role="group" aria-label="Language of the page"></div>
+    <p class="have" role="status"></p>
+    <p class="heard" aria-live="polite"><span class="ln"></span><span class="en"></span></p>
+  </div>
+  <figure>
+    <div class="sheet"><img src="img/E04P07.webp" width="640" height="904" loading="lazy" decoding="async" alt="A comic page. Pepper the witch asks her cat Carrot what the formula he has chalked on the board could mean, gives up on her potion, and says good night."></div>
+    <figcaption>Pepper&amp;Carrot by <a href="https://www.peppercarrot.com">David Revoy</a> and its translators, CC BY 4.0. Lettered by Clavis.</figcaption>
+  </figure>
+</section>
+
+<section class="guess pad" id="guess">
+  <h2>Which language is this?</h2>
+  <p class="q"></p>
+  <div class="opts" role="group" aria-label="Your guess"></div>
+  <p class="ans" role="status"></p>
+  <p class="why">Clavis asks this between rounds. The shapes of a language tell you a good deal before you know a word of it.</p>
+</section>
+
+<section class="key pad" id="key">
+  <h2 class="sr">Clavis means key</h2>
+  <p class="kin" aria-hidden="true"><b lang="la">clavis</b><b lang="es" class="es">llave</b><b lang="fr" class="fr">clef</b><b lang="it" class="it">chiave</b></p>
+  <p>Clavis is Latin for key. Spanish made it <span lang="es">llave</span>, French <span lang="fr">clef</span> and Italian <span lang="it">chiave</span>, so you now have four of those as well.</p>
+  <button class="go" type="button" data-get>Get Clavis</button>
+</section>
+
+<section class="low pad">
+  <div class="keep">
+    <h2>What you know stays with you</h2>
+    <p>No account, no ads, no tracking. What you have learned is one file on your phone, and you can take a copy whenever you like. The app goes online only when you tap to hear a recording, and then it fetches that one recording.</p>
+  </div>
+  <div class="qa">
+    <details><summary>Do I have to learn all nine?</summary><p>No. Any of them can be set to speak, to read or to rest. Seven more can be turned on: Portuguese, Latin, Russian, Polish, Ukrainian, Turkish and Hindi. Some of those have very little to read so far.</p></details>
+    <details><summary>Does learning nine at once work?</summary><p>Nobody has shown that it does, or that it does not. There is good evidence for reading across a family, and good reason not to learn to speak two sisters at the same time, so the app is set up that way. It lists forty sources inside, including the ones that argue with it.</p></details>
+    <details><summary>Will it get me ready for a trip?</summary><p>Not quickly. If you need one language in six weeks, a course in that language will be faster. Clavis does not mark your pronunciation either.</p></details>
+    <details><summary>Can I hear the words?</summary><p>Yes. Many have a recording of a person saying them, which is fetched when you tap it. Otherwise your phone’s own voice reads the word, and the app always says which of the two you are hearing.</p></details>
+    <details><summary>What is not finished?</summary><p>The first release is still being prepared. Korean and Arabic have fewer pages of the comic than the others, and it knows the origins of only a few Arabic and Chinese words.</p></details>
+    <details><summary>Can I read the code?</summary><p>The app is open source, under Apache 2.0. The comic, the word lists and the word histories keep their own Creative Commons licenses, and everyone behind them is named inside the app.</p></details>
+  </div>
+</section>
+
+<section class="next pad">
+  <h2>If you like this one</h2>
+  <div class="near">
+    <a href="../nooz/"><img src="../logos/nooz.webp" alt="" width="52" height="52"><span><b>Nooz</b><span>News that shows you what you missed</span></span></a>
+    <a href="../typewright/"><img src="../logos/typewright.webp" alt="" width="52" height="52"><span><b>Typewright</b><span>Turn your own letters into a font</span></span></a>
+    <a href="../bocal/"><img src="../logos/bocal.webp" alt="" width="52" height="52"><span><b>Bocal</b><span>Practice for people who play a reed</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/clavis/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/clavis/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
+
+<aside class="card" hidden aria-live="polite"></aside>
+
+<dialog class="get" aria-labelledby="gt"><div class="in">
+  <h2 id="gt">Get Clavis</h2><p>For Android 8 and later. The first release is being prepared.</p>
+  <ul>
+    <li><span>Google Play <span>not out yet</span></span></li>
+    <li><span>GitHub <span>not out yet, link coming</span></span></li>
+    <li><span>F-Droid <span>not listed yet</span></span></li>
+  </ul>
+  <button class="txt" type="button" data-close>Close</button>
+</div></dialog>
+<script src="words.js" defer></script>
+<script src="clavis.bundle.js" defer></script>
+</body>
+</html>
