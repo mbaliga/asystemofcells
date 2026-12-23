@@ -605,7 +605,7 @@ async function refreshOne(source) {
 }
 
 // ---------------------------------------------------------------------------
-// Full-article extraction (server-side /api/article, cached in IndexedDB)
+// Full-article extraction (/api/article fetches the page; extraction runs on the server (Vercel) or in this browser (Cloudflare); cached in IndexedDB)
 //
 // Only reached for items whose own feed body is too thin to read (BBC-style
 // one-liners). Feeds that already ship a full body skip this entirely -- we
@@ -712,7 +712,15 @@ async function ensureArticle(item) {
       cache: 'no-store',
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    // Two hosts, two contracts. Vercel's /api/article extracts on the server and answers JSON. Cloudflare's only
+    // fetches the page and answers the raw HTML (text/html, final URL in X-Article-Url); the extraction runs here.
+    let data;
+    if ((res.headers.get('content-type') || '').includes('text/html')) {
+      const { extractArticle } = await import('./extract.js');
+      data = extractArticle(await res.text(), res.headers.get('x-article-url') || item.link);
+    } else {
+      data = await res.json();
+    }
     if (!data || !data.html || plainLength(data.html) < 200) {
       currentState.articleStatus[id] = 'error';
     } else {
