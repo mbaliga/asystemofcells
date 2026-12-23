@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asystemofcells.dev/schemas/clackpad-theme.schema.json",
+  "title": "Clackpad theme",
+  "description": "clackpad-theme/1. Only format, id and name are required; what is left out keeps the person's own setting.",
+  "type": "object",
+  "required": [
+    "format",
+    "id",
+    "name"
+  ],
+  "properties": {
+    "format": {
+      "const": "clackpad-theme/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,47}$",
+      "not": {
+        "enum": [
+          "default",
+          "stone",
+          "candy",
+          "chalk"
+        ]
+      }
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 16
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 140
+    },
+    "palette": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string",
+          "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+          "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+        },
+        "surface": {
+          "type": "string",
+          "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+          "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+        },
+        "ink": {
+          "type": "string",
+          "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+          "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+        },
+        "accent": {
+          "type": "string",
+          "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+          "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+        },
+        "accent-ink": {
+          "type": "string",
+          "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+          "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+        },
+        "danger": {
+          "type": "string",
+          "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+          "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+        },
+        "warning": {
+          "type": "string",
+          "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+          "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+        },
+        "success": {
+          "type": "string",
+          "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+          "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+        },
+        "hairline": {
+          "type": "string",
+          "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+          "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+        }
+      }
+    },
+    "keys": {
+      "type": "object",
+      "properties": {
+        "style": {
+          "oneOf": [
+            {
+              "enum": [
+                "soft",
+                "sharp",
+                "angled",
+                "candy",
+                "jelly",
+                "holo",
+                "stone",
+                "chalk",
+                "slate",
+                "katli"
+              ]
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "form",
+                "radius"
+              ],
+              "properties": {
+                "type": {
+                  "const": "parametric"
+                },
+                "form": {
+                  "enum": [
+                    "flat",
+                    "raised"
+                  ]
+                },
+                "radius": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 16
+                },
+                "depth": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "bevel": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          ]
+        },
+        "colorway": {
+          "enum": [
+            "silver",
+            "black",
+            "violet",
+            "forest",
+            "red",
+            "grey"
+          ]
+        },
+        "fret": {
+          "enum": [
+            "silver",
+            "black",
+            "violet",
+            "forest",
+            "gold"
+          ]
+        },
+        "legend": {
+          "enum": [
+            "printed",
+            "blank",
+            "braille",
+            "stealth"
+          ]
+        },
+        "roles": {
+          "type": "object",
+          "properties": {
+            "letters": {
+              "type": "string",
+              "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+              "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+            },
+            "alt": {
+              "type": "string",
+              "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+              "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+            },
+            "modifiers": {
+              "type": "string",
+              "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+              "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+            },
+            "cursor": {
+              "type": "string",
+              "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+              "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+            },
+            "function": {
+              "type": "string",
+              "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+              "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+            },
+            "space": {
+              "type": "string",
+              "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+              "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+            }
+          }
+        }
+      }
+    },
+    "board": {
+      "type": "object",
+      "properties": {
+        "texture": {
+          "enum": [
+            "leather",
+            "carbon",
+            "marble",
+            "wood",
+            "metal",
+            "glass",
+            "fret"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+          "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+        },
+        "image": {
+          "type": "string",
+          "pattern": "^images/[^/]+\\.(png|jpg|jpeg|webp)$"
+        }
+      }
+    },
+    "glow": {
+      "type": "object",
+      "properties": {
+        "accent": {
+          "type": "string",
+          "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+          "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+        },
+        "glide": {
+          "type": "string",
+          "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+          "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+        },
+        "caps": {
+          "type": "string",
+          "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+          "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+        }
+      }
+    },
+    "type": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "enum": [
+            "sans",
+            "serif",
+            "mono"
+          ]
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "properties": {
+        "reduce": {
+          "type": "boolean"
+        },
+        "finish": {
+          "enum": [
+            "reflective",
+            "radiant"
+          ]
+        },
+        "tint": {
+          "type": "string",
+          "description": "#rgb, #rgba, #rrggbb, #rrggbbaa, rgb() or rgba()",
+          "pattern": "^(#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|rgba?\\(.+\\))$"
+        },
+        "calm-ms": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2000
+        }
+      }
+    }
+  }
+}

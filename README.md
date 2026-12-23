@@ -25,11 +25,10 @@ One rule, and it is enforced by structure rather than by configuration:
 **pages that describe the house are counted, pages where someone makes, reads,
 or runs something are not.**
 
-Cookieless Vercel Web Analytics runs on the Astro-rendered pages of `.com` and
-on all of `.dev`. It never runs in the Nooz reader or the generators, because
+Cookieless Vercel Web Analytics runs on the Astro-rendered pages of `.com`.
+**`.dev` and `fonebrew.app` run none at all**: people make things on both. It never runs in the Nooz reader or the generators, because
 those are static files under `apps/asoc-com/public/`, which Astro copies
 verbatim and never injects into. No layout change can reach them.
-**`fonebrew.app` runs none at all**, on any page — see below.
 
 That distinction is load-bearing. Vercel's `beforeSend` hook is a
 send-suppressor, not a load-suppressor: it still ships and runs the script and
@@ -51,10 +50,10 @@ in a layout puts the analytics chunk on **every page that layout renders**, even
 where `{analytics && <Analytics />}` is false. Moving it behind a dynamic
 `await import(...)` does not help either — Astro walks those too.
 
-This is not currently a live leak: every Astro page in `.com` and `.dev` opts
-in, so neither has an opted-out page shipping the script. It becomes one the
-day either grows a page that opts out. `fonebrew.app`, where nothing opts in,
-handles it the only way that works — the module is not imported in that app at
+This is not currently a live leak: every Astro page in `.com` opts
+in, so it has no opted-out page shipping the script. It becomes one the
+day it grows a page that opts out. `.dev` and `fonebrew.app`, where nothing opts in,
+handle it the only way that works — the module is not imported in those apps at
 all, and `apps/fonebrew-app/src/layouts/BaseLayout.astro` carries the two
 commented lines that turn it on plus the full note.
 

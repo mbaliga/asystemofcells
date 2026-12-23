@@ -1,0 +1,14 @@
+---
+// The short record at the top of an app's page: what it takes, whether that is released, and when the code was read.
+import { APPS, STATE, READ_ON } from '../data/apps.js'
+import { getCell, STATUS_MEANING } from '@asoc/roster'
+const app = APPS.find((a) => a.slug === Astro.props.app)
+if (!app) throw new Error(`no app "${Astro.props.app}" in src/data/apps.js`)
+const cell = getCell(app.slug)
+---
+<dl class="facts">
+  <dt>Takes</dt>
+  <dd>{app.takes.map((t) => <span><span class="st" style="display:inline"><i aria-hidden="true">{STATE[t.state].mark}</i></span>{t.kind}{t.file && `, ${t.file}`}{t.state !== 'in' && ` (${STATE[t.state].label.toLowerCase()})`}</span>)}</dd>
+  <dt>The app</dt><dd>{cell.status}. {STATUS_MEANING[cell.status].split(':')[0].replace(/\.$/, '')}.</dd>
+  <dt>Checked</dt><dd>against the app's code, {READ_ON}</dd>
+</dl>

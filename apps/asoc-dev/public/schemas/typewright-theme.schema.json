@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asystemofcells.dev/schemas/typewright-theme.schema.json",
+  "title": "Typewright theme",
+  "type": "object",
+  "required": [
+    "format",
+    "id",
+    "name",
+    "dark",
+    "grain",
+    "gridOpacity",
+    "colors"
+  ],
+  "properties": {
+    "format": {
+      "const": "typewright-theme"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dark": {
+      "type": "boolean"
+    },
+    "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.4
+    },
+    "gridOpacity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.3
+    },
+    "colors": {
+      "type": "object",
+      "required": [
+        "canvas",
+        "ink",
+        "muted"
+      ],
+      "properties": {
+        "canvas": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "ink": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "muted": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "cornerNode": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "smoothNode": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "offCurve": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "handleLine": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "selectedNode": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "snapTarget": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "metricLines": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "guides": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "constructionLines": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "gridLines": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "comparison1": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "comparison2": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "comparison3": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "comparison4": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        }
+      }
+    }
+  }
+}

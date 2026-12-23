@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asystemofcells.dev/schemas/liftoff-theme.schema.json",
+  "title": "Liftoff theme",
+  "type": "object",
+  "required": [
+    "format",
+    "formatVersion",
+    "name",
+    "settings"
+  ],
+  "properties": {
+    "format": {
+      "const": "liftoff-theme"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "settings": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "themeMode": {
+          "enum": [
+            "dark",
+            "amoled",
+            "light"
+          ]
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "#RRGGBB"
+        },
+        "iconShape": {
+          "enum": [
+            "original",
+            "rounded",
+            "squircle",
+            "circle",
+            "square"
+          ]
+        },
+        "iconTint": {
+          "enum": [
+            "none",
+            "accent",
+            "mono"
+          ]
+        },
+        "iconPlate": {
+          "type": "boolean"
+        },
+        "dockStyle": {
+          "enum": [
+            "standard",
+            "transparent",
+            "3d"
+          ]
+        },
+        "uiFont": {
+          "enum": [
+            "space_grotesk",
+            "system",
+            "inter",
+            "manrope",
+            "dm_sans",
+            "jetbrains_mono",
+            "atkinson",
+            "lexend"
+          ]
+        },
+        "calmStyle": {
+          "enum": [
+            "none",
+            "regular",
+            "edgedots",
+            "cornerbloom",
+            "bottomglow",
+            "beam"
+          ]
+        },
+        "wallpaper": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "color"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "solid"
+                },
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$",
+                  "description": "#RRGGBB"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "from",
+                "to"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "gradient"
+                },
+                "from": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$",
+                  "description": "#RRGGBB"
+                },
+                "to": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$",
+                  "description": "#RRGGBB"
+                },
+                "angle": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 360
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

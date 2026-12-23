@@ -1,0 +1,25 @@
+{
+  "id": "com.example.pond-style",
+  "name": "Pond style",
+  "version": "1.0.0",
+  "forgeApi": "^1.0",
+  "author": "Your Name",
+  "licence": "MIT",
+  "description": "A style pack: a fine cell texture, soft corners and a deep green.",
+  "main": "main.js",
+  "permissions": [],
+  "contributes": {
+    "stylePacks": [
+      {
+        "id": "pond",
+        "label": "Pond",
+        "words": ["pond", "pond style"],
+        "set": { "style": "cell", "textureDensity": 1.8, "textureDepth": 0.4, "textureGap": 0.9 },
+        "radiusScale": 1.3,
+        "color": "#2f6b4f",
+        "rubric": "Soft and even. Judge smooth corners and small, regular cells.",
+        "ai": "Pond: fine cell texture, 0.4 mm deep, corners x1.3, deep green."
+      }
+    ]
+  }
+}

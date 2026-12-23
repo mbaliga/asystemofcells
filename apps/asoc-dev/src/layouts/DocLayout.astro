@@ -1,31 +1,45 @@
 ---
-// Shell for the Clackpad developer articles: DevLayout plus a breadcrumb and prose styling.
+// Shell for every documentation page. Markdown pages set `layout` and give title, description and, for an app's page, `app`.
 import DevLayout from './DevLayout.astro'
-const { title, description, canonical, eyebrow = 'Clackpad', crumbs = [] } = Astro.props
----
-<DevLayout title={title} description={description} canonical={canonical}>
-  <div class="shell doc" style="padding-top:3.4rem;padding-bottom:3rem">
-    <nav class="doc-crumbs" aria-label="Breadcrumb">
-      <a class="back-link" href="/">asystemofcells.dev</a>
-      {crumbs.map((c) => (<span> / <a class="back-link" href={c.href}>{c.label}</a></span>))}
-    </nav>
-    <p class="eyebrow">{eyebrow}</p>
-    <slot />
-  </div>
-</DevLayout>
+import Facts from '../components/Facts.astro'
+import { setFor } from '../lib/nav.js'
 
-<style is:global>
-  .doc { max-width: 46rem; }
-  .doc h1 { font-size: var(--fs-h1); font-weight: 500; letter-spacing: var(--track-tight); margin: 0 0 0.9rem; }
-  .doc h2 { font-size: 1.15rem; font-weight: 600; margin: 2.2rem 0 0.5rem; }
-  .doc p, .doc li { line-height: 1.65; }
-  .doc pre { overflow-x: auto; padding: 14px 16px; border: 1px solid var(--line, #333); border-radius: 8px; font-size: 0.82rem; }
-  .doc code { font-family: var(--font-mono); font-size: 0.9em; }
-  .doc table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 1rem 0; display: block; overflow-x: auto; }
-  .doc th, .doc td { border: 1px solid var(--line, #333); padding: 6px 10px; text-align: left; vertical-align: top; }
-  .doc .doc-crumbs { margin-bottom: 1.4rem; }
-  .doc .doc-list { list-style: none; padding: 0; display: grid; gap: 12px; margin: 1.4rem 0; }
-  .doc .doc-list a { display: block; padding: 16px; border: 1px solid var(--line, #333); border-radius: 10px; text-decoration: none; color: inherit; min-height: 44px; }
-  .doc .doc-list strong { display: block; margin-bottom: 4px; }
-  .doc .note { border-left: 3px solid currentColor; padding: 2px 14px; opacity: 0.85; }
-</style>
+const props = Astro.props.frontmatter ?? Astro.props
+const { title, description, app } = props
+const headings = (Astro.props.headings ?? []).filter((h) => h.depth === 2)
+const here = Astro.url.pathname.replace(/([^/])$/, '$1/')
+const set = setFor(here)
+const at = set ? set.pages.findIndex(([href]) => href === here) : -1
+const next = set?.pages[at + 1]
+const full = /asystemofcells\.dev/.test(title) ? title : `${title}: asystemofcells.dev`
+---
+<DevLayout title={full} description={description}>
+  <div class="page">
+    {set && set.pages.length > 1 && (
+      <nav class="sib" aria-label={set.name ?? 'In this section'}>
+        {set.key === 'layouts' && <a href="/clackpad/">Clackpad</a>}
+        {set.pages.map(([href, label]) => <a href={href} aria-current={href === here ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    )}
+    <div class="cols">
+      <article class="doc">
+        {Astro.props.frontmatter && <h1>{props.heading ?? title}</h1>}
+        {app && <Fragment><p>{description}</p><Facts app={app} /></Fragment>}
+        <slot />
+        {next && <p class="nextup"><a class="plain" href={next[0]}>{next[1]} <span aria-hidden="true">&gt;</span></a></p>}
+      </article>
+      {headings.length > 2 && <aside class="toc" aria-label="On this page"><div>{headings.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</div></aside>}
+    </div>
+  </div>
+  <script>
+    // Wide tables scroll on their own, and code gets a copy button.
+    document.querySelectorAll('.doc table').forEach((t) => { const w = document.createElement('div'); w.className = 'wide'; t.replaceWith(w); w.append(t) })
+    document.querySelectorAll<HTMLElement>('.doc pre').forEach((pre) => {
+      const box = document.createElement('div'); box.className = 'snip'; pre.replaceWith(box); box.append(pre)
+      if ((pre.textContent ?? '').split('\n').length > 40) pre.classList.add('tall')
+      const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy'
+      b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(pre.textContent ?? ''); b.textContent = 'Copied' } catch { b.textContent = 'Select and copy' } setTimeout(() => (b.textContent = 'Copy'), 1600) })
+      box.append(b)
+    })
+  </script>
+</DevLayout>

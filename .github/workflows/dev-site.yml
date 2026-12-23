@@ -1,0 +1,40 @@
+name: Developer site
+
+# asystemofcells.dev: runs the tests on its examples, builds it, checks every link inside it, and keeps the built pages for
+# a day so a pull request can be looked at. Nothing is deployed from here.
+
+on:
+  pull_request:
+    paths: ['apps/asoc-dev/**', 'extensions/**', 'packages/**', 'pnpm-lock.yaml', '.github/workflows/dev-site.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      # pnpm/action-setup v4.2.0
+      - uses: pnpm/action-setup@41ff72655975bd51cab0327fa583b6e92b6d3061
+        with:
+          version: 10
+      # actions/setup-node v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: node --test apps/asoc-dev/test/examples.test.mjs
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:dev
+      - run: node apps/asoc-dev/test/links.mjs
+      # actions/upload-artifact v4.6.2
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: asystemofcells-dev
+          path: apps/asoc-dev/dist
+          retention-days: 1

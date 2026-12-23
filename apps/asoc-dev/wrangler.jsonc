@@ -1,0 +1,13 @@
+{
+  // asystemofcells.dev on Cloudflare Workers: static files only, its own Worker, no code, no bindings, no secrets.
+  // Build (repo root):  pnpm install --frozen-lockfile && pnpm run build:dev   ->  apps/asoc-dev/dist
+  // Deploy (repo root): npx wrangler deploy --config apps/asoc-dev/wrangler.jsonc
+  // Not connected yet: the domain is attached by hand once the site is approved.
+  "name": "asoc-dev",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

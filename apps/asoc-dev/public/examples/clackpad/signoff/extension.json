@@ -1,0 +1,39 @@
+{
+  "schema": "clackpad-extension/1",
+  "id": "com.example.signoff",
+  "name": "Sign-off",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "license": "MIT",
+  "description": "Types your sign-off, quotes what you selected, and looks a place up on a map.",
+  "minClackpad": 50,
+  "icon": "icon.png",
+  "permissions": ["typed:read", "uri:https"],
+  "config": [
+    { "key": "name", "type": "text", "label": "Your name", "default": "Sam", "maxLength": 40 },
+    { "key": "tone", "type": "choice", "label": "Tone", "default": "warm",
+      "options": [ { "value": "warm", "label": "Warm" }, { "value": "plain", "label": "Plain" } ] }
+  ],
+  "contributes": {
+    "action": [
+      { "id": "sign", "type": "insertText", "label": "Sign off",
+        "template": "{{#config.tone=warm}}Warmly{{/config.tone=warm}}{{#config.tone=plain}}Thanks{{/config.tone=plain}},\n{{config.name}}" },
+      { "id": "quote", "type": "share", "label": "Share as a quote",
+        "subject": "{{title}}", "template": "> {{selection}}\n\n{{date}}" },
+      { "id": "map", "type": "openUri", "label": "Find on a map",
+        "uriTemplate": "https://www.openstreetmap.org/search?query={{selection}}" }
+    ],
+    "toolsTab": [
+      { "id": "main", "title": "Sign-off", "icon": "So",
+        "ui": [
+          { "type": "button", "label": "Sign off", "action": "sign", "primary": true },
+          { "type": "row", "children": [
+            { "type": "button", "label": "Quote", "action": "quote" },
+            { "type": "button", "label": "Map", "action": "map" }
+          ] },
+          { "type": "field", "config": "name", "label": "Name" }
+        ] }
+    ],
+    "theme": [ { "file": "themes/pond.json" } ]
+  }
+}

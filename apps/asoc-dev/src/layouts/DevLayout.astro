@@ -1,58 +1,42 @@
 ---
 /*
- * The shell for asystemofcells.dev.
+ * The shell for asystemofcells.dev: the head, the menu and the footer.
  *
- * Note what is deliberately NOT imported: @asoc/kit/hyle-fonts.css. Those
- * @font-face rules point at absolute paths (/fonts/hyle/*.ttf) served out of
- * apps/asoc-com/public, so importing them here would request four faces that
- * 404 on this host. .dev does not want them anyway: one surface, one voice,
- * and that voice is a real monospace.
- *
- * tokens.css comes first and terminal.css second, because terminal.css works
- * by rebinding kit tokens (--font-mono above all) for this surface only.
+ * No analytics. This site has a theme maker on it, and pages where someone makes something are not counted
+ * (README, "Analytics boundary"). One rule for the whole site is easier to keep than one per page.
  */
 import '@fontsource-variable/jetbrains-mono'
 import '@asoc/kit/tokens.css'
 import '../styles/terminal.css'
-import Analytics from '@vercel/analytics/astro'
+import '../styles/dev.css'
 import Seo from '@asoc/kit/Seo.astro'
 import SiteFooter from '@asoc/kit/SiteFooter.astro'
+import { MENU, menuFor } from '../lib/nav.js'
+import { LINKS } from '../lib/links.js'
 
-/*
- * Analytics defaults ON here, unlike asoc-com's BaseLayout where it defaults
- * off. .dev has no usage surfaces at all: every page on it describes the house,
- * and there is nothing here that anyone makes, reads, or runs. If that ever
- * changes the new page passes analytics={false}, and anything genuinely
- * interactive should ship as a static file under public/, where Astro cannot
- * reach it in the first place.
- */
-const { title, description, canonical, jsonLd, analytics = true } = Astro.props
+const { title, description, canonical, jsonLd } = Astro.props
+const here = Astro.url.pathname.replace(/([^/])$/, '$1/')
+const current = menuFor(here)
 
 const FOOTER_COLS = [
-  {
-    title: 'Surface',
-    links: [
-      { label: 'Roster', href: '/roster/' },
-      { label: 'Hyle', href: '/hyle/' },
-      { label: 'Rules', href: '/rules/' },
-      { label: 'Colophon', href: '/colophon/' },
-    ],
-  },
-  {
-    title: 'House',
-    links: [
-      { label: 'asystemofcells.com', href: 'https://www.asystemofcells.com' },
-      { label: 'The making of it', href: 'https://mdhv.xyz' },
-      { label: 'Generators', href: 'https://www.asystemofcells.com/tools' },
-    ],
-  },
-  {
-    title: 'Terms',
-    links: [
-      { label: 'Privacy policy', href: 'https://www.asystemofcells.com/privacy' },
-      { label: 'Contact', href: 'https://www.asystemofcells.com/contact' },
-    ],
-  },
+  { title: 'Make', links: [
+    { label: 'Theme maker', href: '/themes/maker/' },
+    { label: 'First extension', href: '/clackpad/extensions/' },
+    { label: 'First plugin', href: '/alloy/first-plugin/' },
+    { label: 'Extension store', href: LINKS.store },
+  ] },
+  { title: 'House', links: [
+    { label: 'Roster', href: '/roster/' },
+    { label: 'Hyle', href: '/hyle/' },
+    { label: 'Rules', href: '/rules/' },
+    { label: 'Colophon', href: '/colophon/' },
+  ] },
+  { title: 'Elsewhere', links: [
+    { label: 'asystemofcells.com', href: LINKS.house },
+    { label: 'Source', href: LINKS.repo },
+    { label: 'Privacy', href: LINKS.privacy },
+    { label: 'Contact', href: LINKS.contact },
+  ] },
 ]
 ---
 <!doctype html>
@@ -63,14 +47,30 @@ const FOOTER_COLS = [
   <meta name="theme-color" content="#0b0b0c" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <Seo title={title} description={description} canonical={canonical} jsonLd={jsonLd} />
-  {analytics && <Analytics />}
+  <script is:inline>
+    // Before first paint. Follows the device until someone presses the switch.
+    (function () { var t; try { t = localStorage.getItem('theme') } catch (e) {} if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t })()
+  </script>
 </head>
 <body>
-  <slot />
-  <SiteFooter
-    cols={FOOTER_COLS}
-    motto="cells interlinked within one stem"
-    note="No cookies, no cross-site tracking, no profiles. Cookieless page counts only."
-  />
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="bar">
+    <a class="home" href="/" aria-label="asystemofcells.dev, home">asystemofcells<b>.dev</b></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <button id="theme" type="button" aria-label="Switch between light and dark"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M9 1.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor" /></svg></button>
+    <nav id="menu" aria-label="Main">
+      {MENU.map((m) => <a href={m.href} aria-current={current === m.href ? (here === m.href ? 'page' : 'true') : undefined}>{m.label}</a>)}
+    </nav>
+  </header>
+  <main id="main"><slot /></main>
+  <SiteFooter cols={FOOTER_COLS} motto="cells interlinked within one stem" note="No cookies. No page counts. Nothing you make here leaves your browser." />
+  <script>
+    const root = document.documentElement, menu = document.querySelector<HTMLButtonElement>('.menu')!, nav = document.getElementById('menu')!
+    document.getElementById('theme')!.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'
+      try { localStorage.setItem('theme', root.dataset.theme) } catch {}
+    })
+    menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open'))))
+  </script>
 </body>
 </html>

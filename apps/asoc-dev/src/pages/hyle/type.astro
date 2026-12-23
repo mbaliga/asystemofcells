@@ -27,7 +27,7 @@ const SPECIMEN = 'cells interlinked within one stem'
       {faces.length} faces loaded, {slots.length} slots to fill.
     </h1>
     <p class="dev-tagline" style="max-width:72ch">
-      Read from <code>packages/kit/src/styles/hyle-fonts.css</code> at build time.
+      Read from <code>packages/kit/src/styles/hyle-fonts.css</code> at build time. The product site loads all of them.
       A fourth family, Hyle Deco, exists but is deliberately not loaded as site
       type: it is a display face offered for download, and the stylesheet says so.
     </p>
@@ -50,12 +50,8 @@ const SPECIMEN = 'cells interlinked within one stem'
         </table>
       </div>
       <p style="font-size:var(--fs-micro);color:var(--ink-faint);line-height:var(--lh-body);max-width:70ch;margin:1rem 0 0">
-        No specimen is rendered on this page, and that is not an oversight. These
-        faces are served from absolute paths under
-        <code>/fonts/hyle/</code> on the product site's host, so a specimen set
-        here would silently fall back to this site's mono and show a specimen of
-        the wrong typeface, which is worse than showing none. To see them set,
-        use <a href="https://www.asystemofcells.com/hyle-fonts" style="color:var(--sect-roster);text-decoration:none">asystemofcells.com/hyle-fonts</a>.
+        No specimen is set on this page, because this site loads only Hyle Grotesk.
+        To see every face, use <a href="https://www.asystemofcells.com/hyle-fonts" style="color:var(--sect-roster);text-decoration:none">asystemofcells.com/hyle-fonts</a>.
       </p>
     </section>
 
@@ -89,15 +85,11 @@ const SPECIMEN = 'cells interlinked within one stem'
           advance.
         </p>
         <p>
-          This site cannot borrow it. Right-aligned timestamps, aligned columns
-          and tabular figures all need real fixed advance, so
-          <code>.dev</code> rebinds every type slot to
+          This site cannot borrow it. Code, aligned columns and tabular figures need
+          real fixed advance, so <code>.dev</code> binds the slot to
           <strong>JetBrains Mono</strong>, self-hosted from the build rather than
           fetched from a font CDN, since a CDN request is a third-party request.
-          The fallback chain here ends in <code>monospace</code> rather than in
-          Hyle, deliberately: a font failure on this surface has to degrade to
-          some mono, never to a proportional face that would silently break every
-          column on the page.
+          Headings and menus use it too. Running text is set in Hyle Grotesk.
         </p>
         <p>
           There is no monospace face in the Hyle family at all. If the house ever

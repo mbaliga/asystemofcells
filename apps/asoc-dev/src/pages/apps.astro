@@ -1,0 +1,42 @@
+---
+import DocLayout from '../layouts/DocLayout.astro'
+import { APPS, STATE, READ_ON } from '../data/apps.js'
+const taking = APPS.filter((a) => a.takes?.some((t) => t.state !== 'plan'))
+const planned = APPS.filter((a) => a.takes && !taking.includes(a))
+const none = APPS.filter((a) => a.none)
+---
+<DocLayout title="Apps" description="Every app, what it takes from other people, and why some take nothing." headings={[{ depth: 2, slug: 'now', text: 'Something to make' }, { depth: 2, slug: 'planned', text: 'Planned' }, { depth: 2, slug: 'none', text: 'Nothing to add' }]}>
+  <h1>Apps</h1>
+  <p>What each app takes from you, read in its code on {READ_ON}.</p>
+  <p class="keyline">{Object.values(STATE).map((s) => <span class="st"><i>{s.mark}</i>{s.label}</span>)}</p>
+
+  <h2 id="now">Something to make</h2>
+  <dl class="apps">
+    {taking.map((a) => (
+      <div><dt><a href={a.page}>{a.name}</a><span>{a.what}</span></dt><dd>{a.takes!.map((t) => <span><span class="st"><i title={STATE[t.state].label}>{STATE[t.state].mark}</i></span>{t.kind}{t.file && <code>{t.file}</code>}</span>)}</dd></div>
+    ))}
+  </dl>
+
+  <h2 id="planned">Planned</h2>
+  <p>There is nothing to use in these yet.</p>
+  <dl class="apps">
+    {planned.map((a) => <div><dt>{a.name}<span>{a.what}</span></dt><dd>{a.takes!.map((t) => <span><span class="st"><i title={STATE[t.state].label}>{STATE[t.state].mark}</i></span>{t.kind}</span>)}</dd></div>)}
+  </dl>
+
+  <h2 id="none">Nothing to add</h2>
+  <dl class="apps">
+    {none.map((a) => <div><dt>{a.name}<span>{a.what}</span></dt><dd>{a.none}</dd></div>)}
+  </dl>
+  <p>Watch faces and the Figma plugins are finished pieces too, and take nothing.</p>
+</DocLayout>
+<style>
+  .keyline { display: flex; flex-wrap: wrap; gap: 0.3rem 1.8rem; font-size: 0.875rem; }
+  .apps { margin: 0 0 1rem; }
+  .apps > div { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 0.2rem 2rem; padding: 0.75rem 0; }
+  dt { font-family: var(--font-mono); color: var(--ink); }
+  dt span { display: block; font-size: 0.8125rem; color: var(--ink-faint); }
+  dd { margin: 0; }
+  dd > span { display: block; }
+  dd code { margin-left: 0.7rem; }
+  @media (max-width: 640px) { .apps > div { grid-template-columns: 1fr; } }
+</style>
