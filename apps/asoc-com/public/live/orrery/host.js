@@ -20,7 +20,7 @@
   if (page) document.documentElement.classList.add('bare');
   document.head.insertAdjacentHTML('beforeend', '<style>' +
     'html.bare :is(#top,.dock,.fab,.hud-bottom,.year-h,.year-f,#skyBar .sky-r,.sky-key,.torch,.toasts,.toast){display:none!important}' +
-    'html.bare,html.bare body{overflow:hidden!important}html.bare .canopy{top:0!important;bottom:0!important}html.bare #app{padding-top:0!important;min-height:0}' +
+    'html.bare{overflow:hidden!important}html.bare body{overflow:visible!important}html.bare .canopy{top:0!important;bottom:0!important}html.bare #app{padding-top:0!important;min-height:0}' +
     'html.quiet :is(#skyBar,#skyCard){visibility:hidden}html.bare .deps-sum .hud-l{display:none}html.bare #app:not([data-view=canopy]){padding-top:1.4rem!important;padding-bottom:9rem!important}</style>');
 
   // ---- what the page asks for
