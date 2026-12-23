@@ -1,8 +1,11 @@
 // asoc.works, for now: the Architecture section of asystemofcells.com, served at asoc.works's own addresses.
 // The pages themselves still live on the house (one source); this Worker fetches them and rewrites their links,
-// so asoc.works/ is the practice page, /commission/ the commission form and /work/{slug}/ a project.
+// so asoc.works/practice/ is the practice page, /commission/ the commission form and /work/{slug}/ a project. The front page
+// (landing.js) says "Building up to something great." until the full site is ready.
 // The architect tools live on asoc.tools; everything else links back to the house.
 // It stores nothing and adds no analytics. It is replaced when asoc.works gets its own site.
+import { landing } from './landing.js'
+
 export const HOUSE = 'https://www.asystemofcells.com'
 export const TOOLS = 'https://asoc.tools'
 const SECTION = '/architecture'
@@ -40,6 +43,7 @@ function rewrite(res) {
   return new HTMLRewriter().on('a[href]', new Links('href')).on('form[action]', new Links('action')).transform(out)
 }
 
+let PAGE = ''
 export async function handle(request) {
   const url = new URL(request.url)
   const p = url.pathname
@@ -51,7 +55,11 @@ export async function handle(request) {
     return rewrite(await fetch(HOUSE + p + url.search, init))
   }
   if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } })
-  const res = await fetch(HOUSE + SECTION + p + url.search, { method: request.method, headers: { accept: request.headers.get('accept') || '*/*' }, redirect: 'manual' })
+  // the front page: "Building up to something great." until the full site is ready
+  if (p === '/') return new Response(request.method === 'HEAD' ? null : (PAGE ||= landing({ house: HOUSE, tools: TOOLS })), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin' } })
+  // the practice page that used to be the front page
+  const path = p === '/practice' || p === '/practice/' ? '/' : p
+  const res = await fetch(HOUSE + SECTION + path + url.search, { method: request.method, headers: { accept: request.headers.get('accept') || '*/*' }, redirect: 'manual' })
   // not an architecture page: it is a house page, so send the visitor there
   if (res.status === 404) return Response.redirect(HOUSE + p + url.search, 302)
   return rewrite(res)

@@ -17,3 +17,12 @@ test('house links on the Architecture pages point to the right site', () => {
   assert.equal(mapLink('#top'), '#top')
   assert.equal(mapLink('//cdn.example/x'), '//cdn.example/x')
 })
+
+test('the front page says it, and keeps the way to Commission', async () => {
+  const { landing } = await import('./landing.js')
+  const h = landing({ house: 'https://www.asystemofcells.com', tools: 'https://asoc.tools' })
+  assert.ok(h.includes('Building up to something great.'))
+  assert.ok(h.includes('href="/commission/"'))
+  assert.ok(h.includes('prefers-reduced-motion'))
+  assert.ok(!/<script/i.test(h), 'no script on the front page')
+})
