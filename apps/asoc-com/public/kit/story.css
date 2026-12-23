@@ -68,4 +68,4 @@ dialog.get::backdrop{background:rgb(0 0 0/.6)}
 .foot a{text-decoration:none}.foot nav{display:flex;gap:10px}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
 .bar .home .cell{width:26px;height:25px;fill:currentColor}
-.bar .home:has(.cell){padding:0 9px;margin-right:-8px}
+.bar .home:has(.cell){padding:0 9px;margin-right:-8px}@media(max-width:699px){.bar .home:has(.cell){margin-right:0}.bar .home+.home{margin-left:0}.bar:has(.cell){gap:8px}}

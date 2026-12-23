@@ -24,6 +24,7 @@
 .c{position:absolute;left:0;right:0;bottom:0;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}.c.on{opacity:1;visibility:visible}
 .c h2:not(.sr){font-size:clamp(31px,3.7vw,60px);line-height:1;letter-spacing:-.022em;margin-bottom:.3em}
 .c>p:not(.sr){font-size:clamp(17px,1.36vw,20px);line-height:1.42;max-width:42em;text-wrap:pretty}
+@media(min-width:900px){.c[data-s=top]>p{max-width:min(42em,44vw)}}
 .c .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:16px}
 .fix{display:flex;align-items:baseline;gap:14px;margin-top:14px;max-width:32em}.fix span{flex:none;color:var(--m)}.fix input{flex:1;min-height:44px;background:none;border:0;border-bottom:2px solid var(--k);border-radius:0;font:italic 400 21px/1.2 var(--say);padding:4px 2px}.fix input:focus{outline:none;border-color:var(--a)}
 .send{padding:0 22px 0 12px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.send svg{width:26px;height:26px;fill:none}.send.mail{padding-left:22px;touch-action:manipulation}.send.mail svg{display:none}.send[disabled]{opacity:.45}
