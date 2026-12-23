@@ -64,14 +64,20 @@ function measure() {
   const dark = isDark(), c = { ink: dark ? '#f1f1f6' : '#07070a', paper: dark ? '#0e0e14' : '#ffffff' }, m = view === 'place' && !open && !(stage && stage.swap) ? selected : null
   if (stage) { const e = stage.eye(), v = stage.view.at; strings($('prInk'), { ...c, model: m, to: stage.toScreen(), near: [e[0] - v[0], e[1] - v[1]], up: true }) } else if (flatMap) strings($('prInk'), { ...c, model: m, to: (p) => [flatMap.ox + p[0] * flatMap.k, flatMap.oy - p[1] * flatMap.k], up: false })
 }
+/** What the words and controls leave free for the plate seen from above: px at the top, at the bottom, and for the layer rail. */
+function clear() {
+  const w = root.clientWidth, h = root.clientHeight, L = view === 'layers', r = root.getBoundingClientRect(), under = document.querySelector('.pr-title').getBoundingClientRect().bottom - r.top + 16
+  if (h < 420) return [16, 112, -300]
+  return [w < 1400 ? Math.max(under, L && w <= 760 ? 172 : 96) : 150, w <= 760 ? 290 : 230, L && w <= 760 ? 64 : 0]
+}
 function drawFlat() {
   const dark = isDark(), p = plate()
   flatMap = flat(flatC, { bed: printer().bed, models: p.models, selected, colour: S.colour, accent: '#7867e6', path: view === 'layers' && p.path, layer: p.layer, order: p.order,
-    pad: root.clientWidth <= 760 ? [view === 'layers' ? 170 : 190, 290, view === 'layers' ? 64 : 0] : [150, 230], look: dark ? { bed: '#191920', ink: '#f1f1f6', grid: '#3a3a46', out: '#4a4a56' } : { bed: '#f3f4f5', ink: '#07070a', grid: '#c9cdd2', out: '#d4d7db' }, tint: dark ? ['#e4e7eb', '#a5adb7', '#8f98a3', '#7d8792', '#8f98a3', '#e4e7eb', '#8f98a3', '#a5adb7', '#a79cff', '#6e7782', '#a5adb7', '#a79cff', '#a5adb7'] : ['#30353b', '#69727d', '#7b848f', '#8f98a3', '#7b848f', '#4a5058', '#7b848f', '#69727d', '#8e7bff', '#a9b1ba', '#69727d', '#8e7bff', '#69727d'] })
+    pad: clear(), look: dark ? { bed: '#191920', ink: '#f1f1f6', grid: '#3a3a46', out: '#4a4a56' } : { bed: '#f3f4f5', ink: '#07070a', grid: '#c9cdd2', out: '#d4d7db' }, tint: dark ? ['#e4e7eb', '#a5adb7', '#8f98a3', '#7d8792', '#8f98a3', '#e4e7eb', '#8f98a3', '#a5adb7', '#a79cff', '#6e7782', '#a5adb7', '#a79cff', '#a5adb7'] : ['#30353b', '#69727d', '#7b848f', '#8f98a3', '#7b848f', '#4a5058', '#7b848f', '#69727d', '#8e7bff', '#a9b1ba', '#69727d', '#8e7bff', '#69727d'] })
 }
 function size() {
   const w = root.clientWidth, h = root.clientHeight, r = Math.min(devicePixelRatio || 1, 2), phone = w <= 760
-  if (stage) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); stage.pad = phone ? [0.24, 0.06, 0.36, 0.1] : [0.1, 0.14, 0.27, 0.14]; stage.resize(w, h, r); if (gl.isContextLost()) return; stage.render(performance.now()) }
+  if (stage) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); stage.pad = phone ? [0.24, 0.06, 0.36, 0.1] : h > w ? [0.24, 0.08, 0.25, 0.08] : h < 420 ? [0.06, 0.1, 0.32, 0.3] : [0.1, 0.14, 0.27, 0.14]; stage.resize(w, h, r); if (gl.isContextLost()) return; stage.render(performance.now()) }
   paint()
 }
 const sync = () => { if (stage) stage.setLayer(view === 'layers' ? plate().layer : null, plate().order); paint() }

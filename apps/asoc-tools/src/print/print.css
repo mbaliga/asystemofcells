@@ -143,6 +143,7 @@ html.pr-dark body{--ground:#0e0e14;--ink:#f1f1f6;--mute:#a3a3b2;--hair:#33333f;-
 .pr-drop{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;font-weight:500;letter-spacing:-.045em;line-height:1;font-size:clamp(2.6rem,8vw,7rem);background:rgb(var(--veil)/.82);opacity:0;pointer-events:none;transition:opacity .2s;z-index:4}
 .pr.over .pr-drop{opacity:1}
 
+@media (max-width:1180px){.pr-acts{max-width:none}}
 @media (max-width:760px){
   .pr{height:calc(100svh - 70px)}
   .pr-top{inset:10px 18px auto;gap:6px}.pr-dock{padding-inline:18px}.pr-dock::before{margin-bottom:10px}
@@ -161,7 +162,7 @@ html.pr-dark body{--ground:#0e0e14;--ink:#f1f1f6;--mute:#a3a3b2;--hair:#33333f;-
   .pr-tray .fields{gap:6px 24px}
   .pr.is-busy .pr-main{min-width:0;font-size:19px!important}
   .pr-plates{left:18px;bottom:242px}
-  .pr[data-view=layers] .pr-rail{top:148px;bottom:318px}.pr-rail output b{font-size:2.7rem}
+  .pr[data-view=layers] .pr-rail{left:18px;width:auto;top:92px;bottom:318px}.pr-rail output{align-self:flex-start;text-align:left;padding:0}.pr-rail output b{font-size:2.7rem;margin-left:-.05em}
   .pr[data-view=layers] .pr-title{max-width:calc(100% - 60px)}
   .pr-read{gap:4px}.pr-read dl{gap:2px 26px}.pr-play{gap:16px}.pr-play button{font-size:16px}
   .pr-pick{padding-inline:18px}.pr-pick ul{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -172,7 +173,7 @@ html.pr-dark body{--ground:#0e0e14;--ink:#f1f1f6;--mute:#a3a3b2;--hair:#33333f;-
   .pr-strip svg{display:none}.pr-strip button{padding-bottom:6px}.pr-dock::before{margin-bottom:6px}.pr-dock{padding-bottom:8px}
   .pr-plates{bottom:84px}.pr-main{font-size:2rem!important;min-width:130px}.pr.is-busy .pr-main{min-width:200px}
   .pr-tray{max-height:calc(100svh - 190px);overflow:auto;margin-bottom:6px;padding-bottom:10px}
-  .pr-rail{top:52px;bottom:120px}.pr-rail output b{font-size:2rem}
+  .pr-rail,.pr[data-view=layers] .pr-rail{top:52px;bottom:130px}.pr-rail output b{font-size:2rem}
   .pr-read dl div:first-child dd{font-size:2rem}.pr-warn{display:none}
 }
 @media (prefers-reduced-motion:reduce){.pr *{transition:none!important}}
