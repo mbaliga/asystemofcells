@@ -31,6 +31,7 @@ await pool(files, 24, async (f) => {
   const body = Buffer.from(await r.arrayBuffer()), want = readFileSync(join(DIST, f))
   if (body.equals(want)) exact++
   else if (isHtml(f)) changed++ // the zone may rewrite pages (email hiding, the page counter)
+  else if (f === 'robots.txt' && body.includes(want.toString().trim())) notes.push('robots.txt: Cloudflare adds its own lines about AI crawlers above ours')
   else bad.push(`${urlOf(f)} is not the built file (${body.length} bytes, built ${want.length})`)
 })
 

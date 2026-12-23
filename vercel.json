@@ -3,9 +3,7 @@
   "buildCommand": "pnpm run build",
   "outputDirectory": "apps/asoc-com/dist",
   "git": {
-    "deploymentEnabled": {
-      "claude/cloudflare-hosting": false
-    }
+    "deploymentEnabled": false
   },
   "cleanUrls": true,
   "trailingSlash": true,

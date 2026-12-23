@@ -1,6 +1,6 @@
 # Hosting asystemofcells.com on Cloudflare
 
-`asystemofcells.com` is deployed to **Cloudflare Workers static assets**, which Cloudflare's docs recommend for new sites in place of Pages. `vercel.json` stays until the move is finished.
+`asystemofcells.com` is deployed to **Cloudflare Workers static assets**, which Cloudflare's docs recommend for new sites in place of Pages. The site moved here from Vercel on 23 December 2026. Vercel no longer builds this repo (`git.deploymentEnabled` in `vercel.json`); its last build is kept as a way back.
 
 ## How the address reaches it
 
@@ -59,6 +59,8 @@ In the Cloudflare dashboard add the site to Web Analytics with **Enable with JS 
 ## Build
 
 Workers Builds: build command `pnpm install --frozen-lockfile && pnpm run build`, deploy command `npx wrangler@4 deploy --config wrangler.jsonc && sleep 10 && node scripts/check-live.mjs https://www.asystemofcells.com`, Node 22 (build variable `NODE_VERSION=22`). The build clones `mbaliga/Alloy` (public) at the commit in `forge.ref`. A build of `main` counts as production (placeholders hidden) via `WORKERS_CI_BRANCH`; set `ASOC_PRODUCTION=1` or `0` to force it.
+
+Whether Cloudflare's page counter is on a page can't be read from a script's request (Cloudflare adds it only for real browsers): look at Web Analytics in the dashboard, by path.
 
 `scripts/check-live.mjs` asks the served site for every built file, every redirect, the 404 page and the `/api/` helpers. A build marked failed at that last step has already been published: read the lines that start with `WRONG:`.
 

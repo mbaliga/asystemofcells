@@ -1,7 +1,7 @@
 name: Site build
 
 # Build gate for both sites plus the hygiene checks. Nothing is uploaded or
-# deployed from here; Vercel owns deploys. This proves the build and the lints
+# deployed from here; Cloudflare owns deploys (docs/CLOUDFLARE.md). This proves the build and the lints
 # only, not any PWA install (that check stays owner-run).
 
 on:
