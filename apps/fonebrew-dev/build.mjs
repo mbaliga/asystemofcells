@@ -19,7 +19,7 @@ const DOCS = [['run-record', 'Run record', 'What an agent did, one line at a tim
 const TOOLS = [['runs', 'runs/check', 'Check a run'], ['loops', 'loops/draw', 'Draw a loop'], ['themes', 'themes/make', 'Make a theme']];
 /* the menu is the list of files, and everything in it can also be found from the command line */
 const ORDER = [['', 'README'], ...TOOLS.map(([k, n]) => [`${k}/`, n]), ['docs/', 'docs/README'], ...DOCS.map(([k]) => [`docs/${k}/`, `docs/${k}.md`]), ['builds/', 'app/builds.md']];
-const tree = (up, path, heads) => { const row = ([u, n], show = n) => `<li><a href="${up}${u}index.html"${u === path ? ' aria-current="page"' : ''}>${show}</a>${u === path && heads?.length ? `<ul class="heads">${heads.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul>` : ''}</li>`, at = (f) => ORDER.filter(([u, n]) => f(n)); return `<nav class="sh-tree" id="sh-files" aria-label="Files"><ul>${row(ORDER[0])}</ul><p>tools</p><ul>${at((n) => /^(runs|loops|themes)\//.test(n)).map((o) => row(o)).join('')}</ul><p>formats</p><ul>${at((n) => n.startsWith('docs/')).map((o) => row(o)).join('')}</ul><p>the app</p><ul>${row(ORDER.at(-1))}<li><a href="https://github.com/mbaliga/android-ide-core">source</a></li></ul></nav>`; };
+const tree = (up, path, heads) => { const row = ([u, n], show = n) => `<li><a href="${up}${u}index.html"${u === path ? ' aria-current="page"' : ''}>${show}</a>${u === path && heads?.length ? `<ul class="heads">${heads.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul>` : ''}</li>`, at = (f) => ORDER.filter(([u, n]) => f(n)); return `<nav class="sh-tree" id="sh-files" aria-label="Files"><ul>${row(ORDER[0])}</ul><p>tools</p><ul>${at((n) => /^(runs|loops|themes)\//.test(n)).map((o) => row(o)).join('')}</ul><p>formats</p><ul>${at((n) => n.startsWith('docs/')).map((o) => row(o)).join('')}</ul><p>the app</p><ul><li><a href="https://fonebrew.app/">fonebrew.app</a></li>${row(ORDER.at(-1))}<li><a href="https://github.com/mbaliga/android-ide-core">source</a></li></ul></nav>`; };
 /* the app's own themes, as the eight colors this site is drawn with */
 const PALETTES = [{ name: 'Tea' }, ...Object.entries(SHIPPED).map(([name, t]) => ({ name, colors: Object.fromEntries(['dark', 'light'].map((m) => { const o = OWN[m.toUpperCase()]; return [m, { primary: t.accent, secondary: t.gradient ?? t.accent, tertiary: t.gradient ?? t.accent, background: o.background, surface: o.surface, surfaceVariant: o.field, onBackground: o.text, onSurface: o.text }]; })) }))];
 const page = ({ path, title, about, body, script, cls = '', heads, raw, source }) => {
@@ -44,7 +44,7 @@ ${LIVE ? `<link rel="canonical" href="https://fonebrew.dev/${path}">` : '<meta n
 <header class="sh-top"><nav class="sh-path" aria-label="Path"><a href="${up}index.html" data-home>fonebrew.dev</a><i>/</i>${parts.map((p) => `<a href="${up}${p === 'app' ? 'builds' : p}/index.html">${p}</a><i>/</i>`).join('')}<b aria-current="page">${last}</b></nav><div class="sh-acts">${raw ? `<a href="${up}${raw}">raw</a>` : ''}<button type="button" data-mode-switch>light/dark</button></div></header>
 ${tree(up, path, heads)}
 <main id="main">${body.replaceAll('{{up}}', up)}</main>
-<footer class="sh-foot"><span>Everything here runs in this tab. No file you open is uploaded, and nothing is counted.</span><a href="https://www.asystemofcells.com/">asystemofcells</a><a href="https://github.com/mbaliga/android-ide-core">source</a></footer>
+<footer class="sh-foot"><span>Everything here runs in this tab. No file you open is uploaded, and nothing is counted.</span><a href="https://fonebrew.app/">fonebrew.app</a><a href="https://www.asystemofcells.com/">asystemofcells</a><a href="https://github.com/mbaliga/android-ide-core">source</a></footer>
 <div class="sh-out" id="sh-out" hidden></div>
 <div class="sh-line" role="search"><button class="sh-ls" type="button" aria-expanded="false" aria-controls="sh-files">ls</button><label for="sh-in" aria-hidden="true">&gt;</label><input id="sh-in" type="text" role="combobox" aria-expanded="false" aria-controls="sh-list" aria-autocomplete="list" aria-label="Find a page, a file or a command" placeholder="find a page, a file or a word" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"><span class="sh-where"></span><button class="sh-help" type="button" aria-label="Commands">?</button></div>
 <script type="application/json" id="sh-config">${JSON.stringify(cfg)}</script>
@@ -72,4 +72,21 @@ for (const [k, n, a, , tool] of DOCS) {
 }
 const FILES = [['samples/example.run.jsonl', 'Run record, a short one'], ['samples/export-limit.run.jsonl', 'Run record, 22 steps and two bad signs'], ...loops.map((l) => [`samples/loops/${l.file}`, `Loop, ${l.name}`]), ['schemas/run-record.schema.json', 'JSON Schema for one line of a run'], ['schemas/theme.schema.json', 'JSON Schema for a theme file'], ['schemas/example.theme.json', 'Theme file'], ...['record', 'drift', 'sessions', 'loop', 'floop', 'theme', 'sha'].map((e) => [`engine/${e}.js`, 'Reader and checker, GPL-3.0-or-later'])];
 INDEX.files = FILES.map(([p, what]) => ({ p, what })); writeFileSync(join(out, 'index.json'), JSON.stringify(INDEX)); writeFileSync(join(out, 'grep.json'), JSON.stringify(GREP));
+
+/* what a static host needs beside the pages */
+writeFileSync(join(out, '404.html'), page({ path: '', title: 'Not here / fonebrew.dev', about: 'There is no page at this address.', body: '<h1>No such file</h1><p class="big">Type a word below, or start from the <a href="{{up}}index.html">README</a>.</p>' }).replace('<head>', '<head>\n<base href="/">').replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">'));
+writeFileSync(join(out, '_headers'), `/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+https://:project.:account.workers.dev/*
+  X-Robots-Tag: noindex
+/schemas/*
+  Access-Control-Allow-Origin: *
+/docs/*.md
+  Content-Type: text/markdown; charset=utf-8
+`);
+writeFileSync(join(out, '_redirects'), '/format/run-record-1.0.schema.json /schemas/run-record.schema.json 200\n');
+writeFileSync(join(out, 'robots.txt'), LIVE ? 'User-agent: *\nAllow: /\n\nSitemap: https://fonebrew.dev/sitemap.xml\n' : 'User-agent: *\nDisallow: /\n');
+writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${ORDER.map(([u]) => `<url><loc>https://fonebrew.dev/${u}</loc></url>`).join('')}</urlset>\n`);
 console.log('fonebrew.dev built');

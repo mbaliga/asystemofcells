@@ -32,4 +32,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm build:dev
+      - run: pnpm build:fonebrew
+      - run: node --test apps/fonebrew-dev/test/*.test.mjs
       - run: node scripts/check-hygiene.mjs

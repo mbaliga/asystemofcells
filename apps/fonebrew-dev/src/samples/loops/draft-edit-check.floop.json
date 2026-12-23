@@ -1,0 +1,162 @@
+{
+  "packageFormat": "fonebrew-loop-package-document",
+  "packageFormatVersion": "1.0.0",
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "packageIdentity": {
+      "loopId": "fonebrew.oss.draft-edit-check",
+      "semanticVersion": "1.0.0"
+    },
+    "capabilityRequests": [],
+    "compatibilityDeclaration": {
+      "engineVersionRange": ">=1.0.0 <2.0.0"
+    },
+    "license": "Apache-2.0",
+    "provenance": {
+      "producer": {
+        "name": "fonebrew.dev",
+        "version": "1.0.0",
+        "instanceId": null
+      },
+      "sourceDraftRevision": null,
+      "createdAtUtc": "2026-12-23T00:00:00.000Z",
+      "authorName": "mbaliga"
+    },
+    "signatureRef": null,
+    "packageInventory": [
+      {
+        "path": "definition.json",
+        "byteLength": 1227,
+        "sha256": "1490f29b005090a6d9c14fd8fbacdec43d6aa79a517c813d9a6e5d1b2348e174",
+        "classification": "semanticFile"
+      },
+      {
+        "path": "docs/README.md",
+        "byteLength": 104,
+        "sha256": "411dc061ba0ce85a95b4008f633628e91ae65186c997dccaa6890ce3873d138c",
+        "classification": "semanticFile"
+      },
+      {
+        "path": "compatibility.json",
+        "byteLength": 63,
+        "sha256": "d886f5f28e3f3a6a7dd0e547f146b2ab3178414670181d58326b5417072f1bb8",
+        "classification": "semanticFile"
+      },
+      {
+        "path": "provenance.json",
+        "byteLength": 100,
+        "sha256": "3275474f8d058b8e57f8d9aa45bbe214ccd29cd06b7a186d56432f798e8f9175",
+        "classification": "semanticFile"
+      },
+      {
+        "path": "definition.bpmn",
+        "byteLength": 3224,
+        "sha256": "6d435219bd818faa5e1dd3585832d6f7de5f62677feadc72ce0bae934ce30c0c",
+        "classification": "derivedFile"
+      }
+    ],
+    "packageContentDigest": {
+      "algorithm": "SHA-256",
+      "digestHex": "d152648fa76da8961dd71669be2b1eb7b2cccb17417b61f0718ada4b5e38911e",
+      "byteLength": 483
+    }
+  },
+  "definition": {
+    "id": "draft-edit-check",
+    "name": "Draft, edit, check",
+    "objective": "${brief}",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "START_EVENT",
+        "name": "Objective",
+        "x": 40,
+        "y": 140,
+        "width": 36,
+        "height": 36,
+        "ext": {}
+      },
+      {
+        "id": "step0",
+        "kind": "SERVICE_TASK",
+        "name": "Drafter",
+        "x": 160,
+        "y": 110,
+        "width": 130,
+        "height": 64,
+        "ext": {
+          "role": "Drafter",
+          "systemPrompt": "Write the first full draft. Do not hedge; the next steps will cut."
+        }
+      },
+      {
+        "id": "step1",
+        "kind": "SERVICE_TASK",
+        "name": "Editor",
+        "x": 320,
+        "y": 110,
+        "width": 130,
+        "height": 64,
+        "ext": {
+          "role": "Editor",
+          "systemPrompt": "Cut everything that is not doing work. Keep the voice."
+        }
+      },
+      {
+        "id": "step2",
+        "kind": "SERVICE_TASK",
+        "name": "Fact-checker",
+        "x": 480,
+        "y": 110,
+        "width": 130,
+        "height": 64,
+        "ext": {
+          "role": "Fact-checker",
+          "systemPrompt": "List every checkable claim and mark it supported, unsupported, or unverifiable."
+        }
+      },
+      {
+        "id": "end",
+        "kind": "END_EVENT",
+        "name": "Done",
+        "x": 640,
+        "y": 140,
+        "width": 36,
+        "height": 36,
+        "ext": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "sourceId": "start",
+        "targetId": "step0",
+        "name": null,
+        "condition": null
+      },
+      {
+        "id": "e1",
+        "sourceId": "step0",
+        "targetId": "step1",
+        "name": null,
+        "condition": null
+      },
+      {
+        "id": "e2",
+        "sourceId": "step1",
+        "targetId": "step2",
+        "name": null,
+        "condition": null
+      },
+      {
+        "id": "e_end",
+        "sourceId": "step2",
+        "targetId": "end",
+        "name": null,
+        "condition": null
+      }
+    ]
+  },
+  "definitionBpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\" xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\" xmlns:di=\"http://www.omg.org/spec/DD/20100524/DI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:fonebrew=\"https://fonebrew.dev/bpmn\" id=\"defs_draft-edit-check\" targetNamespace=\"https://fonebrew.dev/loops\">\n  <bpmn:process id=\"draft-edit-check\" name=\"Draft, edit, check\" isExecutable=\"false\">\n    <bpmn:startEvent id=\"start\" name=\"Objective\">\n      <bpmn:outgoing>e0</bpmn:outgoing>\n    </bpmn:startEvent>\n    <bpmn:serviceTask id=\"step0\" name=\"Drafter\">\n      <bpmn:extensionElements><fonebrew:meta role=\"Drafter\" systemPrompt=\"Write the first full draft. Do not hedge; the next steps will cut.\"/></bpmn:extensionElements>\n      <bpmn:incoming>e0</bpmn:incoming>\n      <bpmn:outgoing>e1</bpmn:outgoing>\n    </bpmn:serviceTask>\n    <bpmn:serviceTask id=\"step1\" name=\"Editor\">\n      <bpmn:extensionElements><fonebrew:meta role=\"Editor\" systemPrompt=\"Cut everything that is not doing work. Keep the voice.\"/></bpmn:extensionElements>\n      <bpmn:incoming>e1</bpmn:incoming>\n      <bpmn:outgoing>e2</bpmn:outgoing>\n    </bpmn:serviceTask>\n    <bpmn:serviceTask id=\"step2\" name=\"Fact-checker\">\n      <bpmn:extensionElements><fonebrew:meta role=\"Fact-checker\" systemPrompt=\"List every checkable claim and mark it supported, unsupported, or unverifiable.\"/></bpmn:extensionElements>\n      <bpmn:incoming>e2</bpmn:incoming>\n      <bpmn:outgoing>e_end</bpmn:outgoing>\n    </bpmn:serviceTask>\n    <bpmn:endEvent id=\"end\" name=\"Done\">\n      <bpmn:incoming>e_end</bpmn:incoming>\n    </bpmn:endEvent>\n    <bpmn:sequenceFlow id=\"e0\" sourceRef=\"start\" targetRef=\"step0\"/>\n    <bpmn:sequenceFlow id=\"e1\" sourceRef=\"step0\" targetRef=\"step1\"/>\n    <bpmn:sequenceFlow id=\"e2\" sourceRef=\"step1\" targetRef=\"step2\"/>\n    <bpmn:sequenceFlow id=\"e_end\" sourceRef=\"step2\" targetRef=\"end\"/>\n  </bpmn:process>\n  <bpmndi:BPMNDiagram id=\"diagram_draft-edit-check\">\n    <bpmndi:BPMNPlane id=\"plane_draft-edit-check\" bpmnElement=\"draft-edit-check\">\n      <bpmndi:BPMNShape id=\"shape_start\" bpmnElement=\"start\">\n        <dc:Bounds x=\"40.0\" y=\"140.0\" width=\"36.0\" height=\"36.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_step0\" bpmnElement=\"step0\">\n        <dc:Bounds x=\"160.0\" y=\"110.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_step1\" bpmnElement=\"step1\">\n        <dc:Bounds x=\"320.0\" y=\"110.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_step2\" bpmnElement=\"step2\">\n        <dc:Bounds x=\"480.0\" y=\"110.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_end\" bpmnElement=\"end\">\n        <dc:Bounds x=\"640.0\" y=\"140.0\" width=\"36.0\" height=\"36.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNEdge id=\"edge_e0\" bpmnElement=\"e0\"/>\n      <bpmndi:BPMNEdge id=\"edge_e1\" bpmnElement=\"e1\"/>\n      <bpmndi:BPMNEdge id=\"edge_e2\" bpmnElement=\"e2\"/>\n      <bpmndi:BPMNEdge id=\"edge_e_end\" bpmnElement=\"e_end\"/>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n",
+  "readme": "Draft, edit, check\n\nDrafts it, cuts it, then checks what it claims.\n\nYou fill in:\n- brief: what to write"
+}
