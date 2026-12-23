@@ -56,6 +56,8 @@ const LABEL: Record<string, string> = { primary: 'Accent', secondary: 'Second', 
   const inputs = [...document.querySelectorAll<HTMLInputElement>('#colours input')], box = $('sketches'), list = $('files')
   const PAGE: Record<string, string> = { house: '/themes/#the-shared-colour-file', clackpad: '/clackpad/themes/', liftoff: '/liftoff/', fonebrew: '/fonebrew/', typewright: '/typewright/' }
 
+  const home = document.querySelector('.bar .home')!.getAttribute('href')! // '/' on the site, a relative path in a preview
+
   function fields() { for (const i of inputs) { i.value = theme.colors[mode][i.dataset.k!]; i.removeAttribute('aria-invalid') } name.value = theme.name }
   function save(file: string, text: string) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = file
@@ -72,7 +74,7 @@ const LABEL: Record<string, string> = { primary: 'Accent', secondary: 'Second', 
       const shown = outs.find((o) => o.m === mode) ?? outs[0]
       const d: any = make('details', { open: open.has(app.id) }, make('summary', { textContent: 'See the file' }), make('pre', { textContent: shown.text ?? shown.problem, tabIndex: 0 })); d.dataset.id = app.id
       return make('li', {},
-        make('div', { className: 'who1' }, make('a', { href: PAGE[app.id], textContent: app.apps.join(' and ') }), make('span', { textContent: app.where })),
+        make('div', { className: 'who1' }, make('a', { href: PAGE[app.id].replace('/', home), textContent: app.apps.join(' and ') }), make('span', { textContent: app.where })),
         make('div', { className: 'btns' }, ...btns),
         ...(notes.length ? [make('ul', { className: 'notes' }, ...notes.map((n: string) => make('li', { textContent: n })))] : []), d)
     }))

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "pnpm --filter @asoc/com dev",
-    "build": "bash docs/handoff/tools/check-analytics-boundary.sh && node packages/roster/validate.mjs && node scripts/fetch-forge.mjs && pnpm --filter @asoc/com build",
+    "build": "bash docs/handoff/tools/check-analytics-boundary.sh && node packages/roster/validate.mjs && node scripts/fetch-forge.mjs && pnpm --filter @asoc/com build && node scripts/dev-site-preview.mjs",
     "dev:dev": "pnpm --filter @asoc/dev dev",
     "forge:fetch": "node scripts/fetch-forge.mjs",
     "build:dev": "pnpm --filter @asoc/dev build",
