@@ -8,7 +8,7 @@ const MONO = 'ui-monospace,Menlo,Consolas,monospace';
 const BRACE = [[38, -112], [6, -112], [6, -24], [-26, 0], [6, 24], [6, 112], [38, 112]];
 const flip = (pts) => pts.map(([x, y]) => [-x, y]);
 /** What the rest of the page tells the things. */
-export const state = { lamp: false, gadget: { r: 0, g: 0, b: 0, buzz: false }, commits: 3, side: false, hits: 2, first: true, yes: false, drift: 0, plus: true, minus: true, bent: false, cloudOn: false, plane: false, looping: false, tag: '', open: 0, themes: ['#43206B', '#FD923D', '#D9D0FF', '#C2401F', '#FFF3E6'] };
+export const state = { lamp: false, gadget: { r: 0, g: 0, b: 0, buzz: false }, commits: 4, side: false, hits: 2, first: true, yes: false, drift: 0, plus: true, minus: true, bent: false, cloudOn: false, plane: false, looping: false, tag: '', open: 0, themes: ['#43206B', '#FD923D', '#D9D0FF', '#C2401F', '#FFF3E6'] };
 
 export function things() {
   const S = state, A = {};
@@ -19,8 +19,9 @@ export function things() {
   A.prompt.live = function (dt) { if (this.out) return false; this.t = (this.t ?? 0) + dt; const b = Math.floor(this.t / .6) % 2 === 1; if (b !== S.blink) { S.blink = b; this.parts[1].h = b ? 12 : 46; return true; } return this.t % .6 > .55; };
   A.pages = new Solid('pages', () => [0, 1, 2, 3].map((i) => ({ shape: P(-62, -84, 34, -84, 62, -56, 62, 84, -62, 84).map(([x, y]) => [x + i * 26 - 40, y - i * 17 + 26]), z: i * 34, h: 9, c: [C.violet, C.tea, C.lilac, C.cream][i], face: (x) => { const ox = i * 26 - 40, oy = 26 - i * 17; for (let r = 0; r < 8; r++) { const hit = i === 3 && (r === 2 && S.hits > 0 || r === 5 && S.hits > 1); if (hit) line(x, C.tea, ox - 52, oy - 52 + r * 17 - 5, 104, 16); line(x, C.ink, ox - 46 + (r % 3 ? 12 : 0), oy - 52 + r * 17, [70, 52, 66, 40, 60, 74, 34, 58][r], 6); } } })), { reach: 110 });
   A.branch = new Solid('branch', () => {
-    const n = Math.min(6, S.commits), top = -96, gap = 42, out = [], y = (i) => 104 - i * gap; out.push({ shape: rect(-52, y(n - 1), 20, y(0) - y(n - 1)), h: 16, c: C.cream }); if (S.side) out.push({ shape: bar([[-42, y(1)], [42, y(2)], [42, y(4)]], 20), h: 16, c: C.tea });
-    for (let i = 0; i < n; i++) out.push({ shape: disc(-42, y(i), i === n - 1 ? 23 : 15), h: i === n - 1 ? 44 : 30, c: i === n - 1 ? C.tea : C.cream, face: i === n - 1 ? (x) => { x.fillStyle = plain(C.ink); x.beginPath(); x.arc(-42, y(i), 9, 0, 7); x.fill(); } : null }); if (S.side) out.push({ shape: disc(42, y(3), 15), h: 30, c: C.violet }, { shape: disc(42, y(4), 20), h: 38, c: C.violet }); return out;
+    const n = Math.min(6, S.commits), gap = 50, y = (i) => 118 - i * gap, dot = (x, i, r, h, c) => out.push({ shape: disc(x, y(i), r), h, c, face: r > 19 ? (g) => { g.fillStyle = plain(C.ink); g.beginPath(); g.arc(x, y(i), 8, 0, 7); g.fill(); } : null }), out = [];
+    if (S.side) out.push({ shape: bar([[-44, y(1)], [44, y(2)], [44, y(4)]], 15), h: 12, c: C.tea }); out.push({ shape: rect(-51.5, y(n - 1), 15, y(0) - y(n - 1)), h: 12, c: C.cream });
+    for (let i = 0; i < n; i++) dot(-44, i, i === n - 1 ? 25 : 16, i === n - 1 ? 26 : 20, i === n - 1 ? C.tea : C.cream); if (S.side) { dot(44, 3, 16, 20, C.violet); dot(44, 4, 22, 24, C.violet); } return out;
   }, { reach: 120 });
   const holes = (x, x0, y0, n, step, c = C.cream) => { for (let i = 0; i < n; i++) line(x, c, x0 + i * step, y0, 4.5, 4.5); };
   A.pi = new Solid('pi', () => [
@@ -68,15 +69,15 @@ function flare(x, [px, py], k, c) { x.save(); x.translate(px, py); x.scale(k, k)
    n is the same thing on a narrow screen, where there is a strip above the phone to stand in. */
 const at = (x, y, s, yaw, pitch, roll, more = {}) => ({ x, y, s, yaw, pitch, roll, ...more });
 export const PLACES = {
-  bl: { 0: at(.525, .17, 1.05, 28, -14, -10, { n: { x: .1, y: .43, s: .4 } }), edit: at(.085, .5, 2.1, 30, -10, -4, { n: { x: .87, y: .13, s: .52 } }) },
+  bl: { 0: at(.53, .235, 1.05, 28, -14, -10, { n: { x: .1, y: .43, s: .4 } }), edit: at(.085, .5, 2.1, 30, -10, -4, { n: { x: .87, y: .13, s: .52 } }) },
   br: { 0: at(.945, .2, 1.15, -30, -16, 10, { n: { x: .93, y: .4, s: .42 } }), edit: at(.505, .5, 2.1, -30, -10, 4, { n: false }) },
-  k0: { edit: at(.62, .87, 1.05, 24, -24, -10, { n: false }) }, k1: { 0: at(.93, .52, .95, -26, -26, 12, { n: false }), edit: at(.715, .8, 1.15, -20, -26, 8, { n: false }) }, k2: { edit: at(.82, .88, 1, 26, -20, -6, { n: false }) }, k3: { edit: at(.915, .78, 1.1, -26, -22, 9, { n: false }) },
+  k0: { edit: at(.62, .9, 1.05, 24, -24, -10, { n: false }) }, k1: { 0: at(.93, .52, .95, -26, -26, 12, { n: false }), edit: at(.715, .85, 1.15, -20, -26, 8, { n: false }) }, k2: { edit: at(.82, .91, 1, 26, -20, -6, { n: false }) }, k3: { edit: at(.915, .82, 1.1, -26, -22, 9, { n: false }) },
   prompt: { 0: at(.17, .94, 1.15, 26, -20, -7, { n: { x: .33, y: .435, s: .36 } }), term: at(.165, .56, 2, 30, -16, -7, { n: { x: .84, y: .12, s: .46 } }) },
   pages: { find: at(.535, .66, 1.75, 32, -20, -8, { n: { x: .85, y: .13, s: .5 } }) },
-  branch: { git: at(.545, .58, 2.15, 28, -14, 4, { n: { x: .87, y: .14, s: .5 } }) },
+  branch: { git: at(.545, .56, 2.1, 28, -14, 4, { n: { x: .87, y: .14, s: .5 } }) },
   pi: { pi: at(.66, .77, 1.75, -26, -34, -7, { n: { x: .82, y: .15, s: .5 } }) },
-  uno: { 0: at(.915, .82, 1.25, -30, -34, 8, { front: true, n: { x: .84, y: .925, s: .62 } }), pi: at(.9, .57, .8, 24, -30, 8, { n: false }), usb: at(.41, .77, 1.85, 26, -34, -6, { n: { x: .78, y: .14, s: .62 } }) },
-  gadget: { 0: at(.535, .855, 1.2, 26, -30, -10, { front: true, n: { x: .17, y: .945, s: .52 } }), flip: at(.185, .62, 1.7, 26, -30, -10, { n: { x: .8, y: .14, s: .5 } }) },
+  uno: { 0: at(.915, .82, 1.25, -30, -34, 8, { front: true, n: { x: .84, y: .925, s: .62 } }), pi: at(.925, .665, .78, 24, -30, 8, { n: false }), usb: at(.41, .77, 1.85, 26, -34, -6, { n: { x: .78, y: .14, s: .62 } }) },
+  gadget: { 0: at(.535, .855, 1.2, 26, -30, -10, { front: true, n: { x: .17, y: .945, s: .52 } }), flip: at(.165, .62, 1.6, 26, -30, -10, { n: { x: .8, y: .14, s: .5 } }) },
   chip: { 0: at(.86, .07, .7, 30, -28, 14, { n: { x: .62, y: .42, s: .34 } }), pi: at(.53, .92, .62, 28, -28, 12, { n: false }) },
   crate: { ship: at(.515, .76, 1.45, 30, -26, -4, { n: { x: .84, y: .15, s: .46 } }) },
   lever: { asks: at(.555, .72, 1.75, 30, -20, -5, { n: { x: .88, y: .14, s: .42 } }) },
