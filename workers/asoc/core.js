@@ -160,8 +160,10 @@ export async function handleRequest(request, env, slice) {
 export async function scheduledRebuild(env, slice) {
   applyEnv(env)
   const token = env.COUNTER_OWNER_TOKEN || env.CRON_SECRET
-  if (!token) throw new Error('scheduled rebuild: COUNTER_OWNER_TOKEN is not set')
+  // Counter is not switched on until its secrets are set: nothing to rebuild, and no daily error for it.
+  if (!token) { console.log('scheduled rebuild skipped: Counter is not set up (no COUNTER_OWNER_TOKEN)'); return false }
   const res = await runSliced('rebuild', {}, `Bearer ${token}`, slice)
   if (!res.ok) throw new Error('scheduled rebuild failed: ' + res.status + ' ' + (await res.text()).slice(0, 200))
   console.log('scheduled rebuild ok', JSON.stringify((await res.json()).counters?.open || {}))
+  return true
 }

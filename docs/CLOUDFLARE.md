@@ -1,6 +1,13 @@
 # Hosting asystemofcells.com on Cloudflare
 
-`asystemofcells.com` is deployed to **Cloudflare Workers static assets**, which Cloudflare's docs recommend for new sites in place of Pages. `vercel.json` stays until the cutover is finished.
+`asystemofcells.com` is deployed to **Cloudflare Workers static assets**, which Cloudflare's docs recommend for new sites in place of Pages. `vercel.json` stays until the move is finished.
+
+## How the address reaches it
+
+- `www.asystemofcells.com/*` is a Workers **route** on the `asystemofcells.com` zone, pointing at the Worker `asystemofcells`. The route answers before any DNS origin is asked, so no DNS record was changed for the move. Removing the route sends `www` back to whatever its DNS record points at.
+- `asystemofcells.com/*` is a redirect rule (308) to `https://www.asystemofcells.com/*`, path and query kept, as before.
+- `forge.asystemofcells.com` and mail are not part of either.
+- The route and the rule live in Cloudflare, not in `wrangler.jsonc`, so a deploy never touches them.
 
 ## What runs where
 

@@ -5,3 +5,6 @@
   Cache-Control: public, max-age=31536000, immutable
 /alloy/forge/*
   X-Robots-Tag: noindex, nofollow
+# Astro's own files carry a hash of their content in the name, so a browser may keep them for good.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

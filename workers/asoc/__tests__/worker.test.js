@@ -108,7 +108,7 @@ test('the daily cron runs the same sliced rebuild', async () => {
   slices.length = 0
   await scheduledRebuild(ENV, slice)
   assert.ok(slices.length >= 1)
-  await assert.rejects(scheduledRebuild({}, slice), /COUNTER_OWNER_TOKEN/)
+  assert.equal(await scheduledRebuild({}, () => { throw new Error('must not run') }), false) // Counter not set up: skipped, not failed
 })
 
 test('a ledger too large for the slice allowance fails loudly, never half-writes', async () => {
