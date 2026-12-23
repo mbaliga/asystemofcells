@@ -1,0 +1,19 @@
+<section class="hero">
+  <h1>See what the agent did</h1>
+  <p class="big">Drop in a run from Fonebrew, Claude Code or Codex. It opens in this tab and goes nowhere else.</p>
+  <p class="do"><button type="button" class="go" id="pick">Open a run</button><button type="button" class="act" id="paste">Paste one</button><a class="act" href="{{up}}runs/index.html#sample">Look at this one</a></p>
+  <input type="file" id="file" hidden accept=".jsonl,.json,.txt,.log,application/x-ndjson">
+</section>
+<figure class="strip" id="strip"><canvas role="img" aria-label="A run of 22 steps: how much the model was given at each step, where it was cut down, and two signs that something went wrong"></canvas><figcaption></figcaption></figure>
+<section class="line two">
+  <div><h2><a href="{{up}}loops/index.html">Draw a loop</a></h2><p>One step writes, another checks, and it goes round until the check holds. Try it with answers of your own before a model gets near it. Then take it to the app, or to any BPMN tool.</p></div>
+  <ul class="index small">{{loops}}</ul>
+</section>
+<section class="line two">
+  <div><h2><a href="{{up}}themes/index.html">Make a theme</a></h2><p>Pick the colors on a phone in front of you. If a word gets too faint to read, you hear about it here and not from someone squinting at it.</p></div>
+  <p class="sw" id="sw" aria-label="The themes that come with the app"></p>
+</section>
+<section class="line two">
+  <div><h2><a href="{{up}}docs/index.html">Build on the files</a></h2><p>Runs, loops and themes are plain files with written rules. Your own tool can read and write them, and the formats are Apache-2.0.</p></div>
+  <pre class="peek" tabindex="0" aria-label="Three lines of a run record"></pre>
+</section>

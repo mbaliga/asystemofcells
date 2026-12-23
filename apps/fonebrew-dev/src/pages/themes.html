@@ -1,0 +1,15 @@
+<div class="paint">
+  <div class="set">
+    <h1>Make a theme</h1>
+    <p class="chips" id="bases" role="group" aria-label="Start from"></p>
+    <div class="row2"><p class="seg" id="mode" role="group" aria-label="Mode"><button type="button" data-v="DARK">Dark</button><button type="button" data-v="LIGHT">Light</button><button type="button" data-v="SYSTEM">Either</button></p></div>
+    <div class="hues" id="main2"></div>
+    <label class="range">Texture<input type="range" id="texture" min="0" max="1" step="0.05"></label>
+    <p class="seg"><button type="button" id="own" aria-pressed="false">Your own grounds and words</button></p>
+    <div class="hues" id="grounds" hidden></div>
+    <section id="verdict" aria-live="polite"></section>
+    <div class="names"><label>Name<input id="name" value="My theme"></label><label>Made by<input id="author" autocomplete="name"></label><label>License<input id="license" placeholder="CC0-1.0"></label></div>
+    <p class="do"><button type="button" class="go" id="save">Save the theme</button><button type="button" class="act" id="open">Open one</button><input type="file" id="file" hidden accept=".json"></p><p class="says" id="says" role="status"></p>
+  </div>
+  <div class="glass" id="glass"></div>
+</div>

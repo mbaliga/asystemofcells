@@ -1,0 +1,17 @@
+<div id="drop" class="drop">
+  <h1>Check a run</h1>
+  <p class="big">Drop a file here.<span class="i"><button type="button" aria-expanded="false" aria-label="Where to find one">i</button><span>Claude Code keeps sessions in <code>~/.claude/projects</code>, and Codex in <code>~/.codex/sessions</code>, as files ending in .jsonl. In Fonebrew, open a run and choose Save as a file.</span></span></p>
+  <p class="do"><button type="button" class="go" id="pick">Open a file</button><button type="button" class="act" id="paste">Paste it</button><button type="button" class="act" id="sample">Try a made-up run</button></p>
+  <input type="file" id="file" hidden accept=".jsonl,.json,.txt,.log,application/x-ndjson">
+  <p class="says" id="says" role="status"></p>
+</div>
+<div id="found" hidden>
+  <header class="lead run"><p class="src" id="src"></p><h1 id="title"></h1><p class="asked" id="asked"></p><p class="do"><button type="button" class="act" id="other">Open another</button><button type="button" class="act" id="save">Save as a run record</button></p></header>
+  <dl class="facts" id="facts"></dl>
+  <section class="signs" id="signs" aria-label="Signs"></section>
+  <figure class="strip" id="strip"><canvas role="img"></canvas><figcaption></figcaption></figure>
+  <section class="line"><h2>Files it touched</h2><ul class="files" id="files"></ul></section>
+  <section class="line"><div class="find"><h2>What happened</h2><input type="search" id="q" placeholder="Find" aria-label="Find in this run"></div><p class="chips" id="chips" role="group" aria-label="Show"></p><ol class="time" id="time"></ol></section>
+</div>
+<dialog id="saver" aria-labelledby="sv"><h2 id="sv">Save as a run record</h2><p>With the words, the file holds what was asked, what the models wrote and parts of your files. Without them it says what ran, where, on which files and at what cost.</p><p class="do"><button type="button" class="go" data-save="without">Save without the words</button><button type="button" class="act" data-save="with">Save with them</button><button type="button" class="act" data-close>Close</button></p></dialog>
+<dialog id="paster" aria-labelledby="ps"><h2 id="ps">Paste a run</h2><textarea id="text" rows="10" spellcheck="false" aria-label="The run, one line of JSON after another"></textarea><p class="do"><button type="button" class="go" id="usetext">Open it</button><button type="button" class="act" data-close>Close</button></p></dialog>
