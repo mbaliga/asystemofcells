@@ -99,7 +99,7 @@
 .sh .vs-rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.sh .vs-room{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:6px;min-height:44px;font:400 19px/1.2 var(--hand);letter-spacing:.03em;font-weight:400}.sh .vs-room i{font-style:normal;opacity:.6}.sh .vs-room small{font-size:16px}.sh .vs-room[aria-checked=true]{font-weight:400;text-decoration-thickness:2px}.vs-room:focus-visible{outline:2px solid var(--cf-focus);outline-offset:2px}
 .sh .vs-report{font-size:16px;line-height:1.5;gap:14px;margin:0}.sh .vs-report li{grid-template-columns:44px minmax(0,1fr);gap:16px}.sh .vs-report svg{width:44px;height:22px}
 .vs-cells.over{opacity:.72}.vs-set,.vs-try,.vs-wall,.vs-tags{pointer-events:none}.vs-try{opacity:.62}.sh .vs-tags text{font:400 16px var(--hand);fill:var(--ink)}.sh .vs-tags text.m{font-size:21px}.sh .vs-tags text.halo{fill:none}
-.vs-wall{fill:none;stroke:var(--ink)}.vs-wall.hand{stroke:var(--cf-fill)}.out0{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-dasharray:12 5;pointer-events:none}.sh .vs-cur{fill:none;opacity:1;pointer-events:none}
+.vs-wall{fill:none;stroke:var(--ink)}.vs-wall.held{stroke:var(--cf-fill)}.out0{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-dasharray:12 5;pointer-events:none}.sh .vs-cur{fill:none;opacity:1;pointer-events:none}
 .sh .vs-door .d{fill:url(#k-solid);stroke:var(--paper);stroke-width:1}.sh .vs-door.good .d{fill:url(#w-1);stroke:var(--ink);stroke-width:1.2}.sh .vs-door:hover .d{fill:var(--cf-fill)}
 .sh .vs-file{min-height:44px}
 
