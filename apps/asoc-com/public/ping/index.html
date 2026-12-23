@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ping: four complaints, one problem</title>
+<link rel="canonical" href="https://www.asystemofcells.com/ping/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Ping: four complaints, one problem">
+<meta property="og:description" content="An Android app for people who look after an app of their own. Store reviews, GitHub issues, mail and crash reports in one place, grouped by what they are about.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="An Android app for people who look after an app of their own. Store reviews, GitHub issues, mail and crash reports in one place, grouped by what they are about.">
+<meta name="theme-color" content="#A6DADF">
+<link rel="stylesheet" href="../kit/story.css">
+<link rel="stylesheet" href="../live/ping/font.css">
+<link rel="stylesheet" href="ping.css">
+</head>
+<body>
+<a class="skip" href="#after">Skip the story</a>
+<header class="bar pad"><a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/ping.webp" alt=""><span>Ping</span></a><span class="sp"></span><button class="go sm" type="button" data-get>Get Ping</button></header>
+
+<main>
+<div class="rig" id="top">
+  <div class="hold">
+    <canvas aria-hidden="true"></canvas>
+    <h1>Four complaints, one problem</h1>
+    <div class="sea" aria-hidden="true"></div>
+    <button class="crash" type="button" tabindex="-1" aria-label="Put the crash in with the other three"></button>
+    <div class="caps">
+      <section class="c on" data-s="top"><h2 class="sr">What Ping does</h2>
+        <p>Ping is an Android app for anyone who looks after an app of their own. Store reviews, GitHub issues, mail and crash reports land in one place, and the ones about the same thing find each other. It isn&rsquo;t out yet.</p>
+        <p class="acts"><button class="go sound" type="button">Ping</button></p></section>
+      <section class="c" data-s="hear"><h2>Four ways to say it</h2>
+        <p>A one star review, an issue, a mail and a crash report, all in one hour. Read separately, that is four jobs.</p>
+        <p class="sr">Ann Lee, one star review: Crashes on launch every time since the update. sofia-lind, GitHub issue: App crashes on launch since the 1.2 update. Tomas Reyes, mail: Since the update it crashes on launch. Mira Holt, mail with a crash report: Scrolling an old album and it was gone.</p></section>
+      <section class="c" data-s="words"><h2>The words they share</h2>
+        <p>Three of the four use the same four words. Ping gets there by counting, so it files them together every time, and no AI is involved.<span class="i"><button type="button" aria-expanded="false" aria-label="About the counting">i</button><span data-score></span></span></p></section>
+      <section class="c" data-s="crash"><h2>Where it broke</h2>
+        <p>The fourth shares almost no words, but it carries a crash report. Ping skips the lines that belong to Android and stops at the first one that is yours. Twenty copies would still be one.</p></section>
+      <section class="c" data-s="join" data-i="0"><h2>Only you know they&rsquo;re the same</h2>
+        <p>Same app, same version, same hour. Ping won&rsquo;t guess. Press the crash to put it with the others.</p></section>
+      <section class="c" data-s="join" data-i="1"><h2>Four people, one incident</h2>
+        <p>The one that came first keeps its name and takes in the rest. If you change your mind, you can split them again.</p></section>
+      <section class="c" data-s="reply"><h2>Say what changed, once</h2>
+        <p>Ping fills in each name and the version. Nothing goes out until you hold.<span class="i"><button type="button" aria-expanded="false" aria-label="About suggested replies">i</button><span>An AI can suggest a reply if you connect one. It can&rsquo;t send it. For mail, Ping opens your own mail app with the text filled in.</span></span></p>
+        <label class="fix"><span>In 1.2.1</span><input type="text" value="it opens normally again" maxlength="80" autocomplete="off"></label>
+        <p class="acts"><button class="go send" type="button"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".4"/><circle class="arc" cx="13" cy="13" r="10.5" pathLength="1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 2" transform="rotate(-90 13 13)"/></svg><span>Hold to send</span></button><span class="tally" aria-live="polite"></span></p></section>
+      <section class="c" data-s="quiet"><h2 class="sr">Nothing needs you</h2>
+        <p data-end></p>
+        <p class="acts"><button class="go sound" type="button">Ping again</button></p></section>
+    </div>
+  </div>
+</div>
+
+<section class="two" id="after">
+  <canvas aria-hidden="true"></canvas>
+  <div class="pad">
+    <h2>Try it on two of your own</h2>
+    <p>Write what two people might send you. This is the app&rsquo;s own test for whether they belong together.</p>
+    <div class="pair"><label><span class="sr">First message</span><textarea rows="3" maxlength="200" spellcheck="false">The export button does nothing on a big album</textarea></label><label><span class="sr">Second message</span><textarea rows="3" maxlength="200" spellcheck="false">Tapped export, nothing happens. Big album, old phone.</textarea></label></div>
+    <p class="verdict" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="app">
+  <div class="pad"><h2>The whole thing, running</h2>
+    <p>The inbox is the middle room. Projects are to the left, replies to the right, incidents above, settings below. This is the app itself with made up messages.</p></div>
+  <div class="live"><button class="veil" type="button" hidden><span>Tap to use it</span></button></div>
+</section>
+
+<section class="have pad">
+  <div>
+    <h2>One place to gather what people say</h2>
+    <p>That was the whole wish: collect the feedback, turn it into issues, and see them through until they are closed.</p>
+    <p>Ping talks straight to Google Play, GitHub and your own mail server. There is no server of ours in between and no tracking, and your tokens and passwords are kept encrypted on the phone.</p>
+  </div>
+  <div class="qa">
+    <details><summary>Can I install it?</summary><p>Not yet. It has no release and no store listing. It has been built and is still being tried out.</p></details>
+    <details><summary>What do I connect?</summary><p>A GitHub repository, a support mailbox, and your app on Google Play once it is live there. Any one of them is enough to start.</p></details>
+    <details><summary>Does an AI answer people for me?</summary><p>No. You can connect one to suggest wording, and you accept or ignore what it says. Every reply waits for your hold.</p></details>
+    <details><summary>Can it send email?</summary><p>It reads your support mail and never sends any. A reply opens in your own mail app, addressed and filled in.</p></details>
+    <details><summary>Which phones will it run on?</summary><p>Android 12 and later.</p></details>
+    <details><summary>Is it open source?</summary><p>Yes, under Apache 2.0.</p></details>
+  </div>
+</section>
+
+<section class="next pad">
+  <h2>If you like this one</h2>
+  <div class="near">
+    <a href="../assay/"><img src="../logos/assay.webp" alt="" width="52" height="52" loading="lazy"><span><b>Assay</b><span>Find out what your app is made of</span></span></a>
+    <a href="../youve-got-mail/"><img src="../logos/youve-got-mail.webp" alt="" width="52" height="52" loading="lazy"><span><b>You&rsquo;ve Got Mail</b><span>All your mail, on the phone</span></span></a>
+    <a href="../orrery/"><img src="../logos/orrery.webp" alt="" width="52" height="52" loading="lazy"><span><b>Orrery</b><span>Every project you have, in one view</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/ping/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/ping/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
+
+<dialog class="get" aria-labelledby="gt"><div class="in">
+  <h2 id="gt">Get Ping</h2><p>It isn&rsquo;t out yet. The one running on this page is yours to try in the meantime.</p>
+  <ul>
+    <li><span>Google Play <span>not out yet</span></span></li>
+    <li><span>GitHub <span>no release yet</span></span></li>
+    <li><span>F-Droid <span>not listed yet</span></span></li>
+  </ul>
+  <button class="txt" type="button" data-close>Close</button>
+</div></dialog>
+<script src="ping.bundle.js" defer></script>
+</body>
+</html>

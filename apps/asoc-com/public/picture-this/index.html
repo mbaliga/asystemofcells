@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Picture This: slide a lens, change the picture</title>
+<link rel="canonical" href="https://www.asystemofcells.com/picture-this/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Picture This: slide a lens, change the picture">
+<meta property="og:description" content="A camera and scene editor for Android, still being made. Slide a lens over the picture and the hour, the focus or the shape of the blur changes. Try it on your own photo.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A camera and scene editor for Android, still being made. Slide a lens over the picture and the hour, the focus or the shape of the blur changes. Try it on your own photo.">
+<meta name="theme-color" content="#1E1813">
+<link rel="preload" href="NationalPark.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../kit/story.css">
+<link rel="stylesheet" href="picture-this.css">
+</head>
+<body>
+<a class="skip" href="#yours">Skip the lenses</a>
+<header class="bar pad"><a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/picture-this.webp" alt=""><span>Picture This</span></a><span class="sp"></span><button class="go sm" type="button" data-get>Get Picture This</button></header>
+
+<main>
+<div class="rig" id="top">
+  <div class="hold table">
+    <canvas aria-hidden="true"></canvas>
+    <div class="words"></div>
+    <button class="moon" type="button" aria-label="The moon. Drag it, or use the arrow keys." hidden></button>
+    <div class="case" role="group" aria-label="The lenses"></div>
+    <p class="sr say" aria-live="polite"></p>
+  </div>
+</div>
+
+<section class="yours" id="yours">
+  <div class="pad top"><h2>Now put yours under it</h2>
+    <div><p>Pick a photo, or drop one on the picture. It is opened in this tab and goes nowhere else.</p>
+    <p class="act"><button class="go" type="button" data-pick>Use a photo of mine</button><button class="txt" type="button" data-ours hidden>Go back to the boat</button></p></div></div>
+  <input type="file" accept="image/*" hidden>
+  <div class="table own"><canvas aria-hidden="true"></canvas></div>
+  <p class="pad note"><span class="st" aria-live="polite"></span><span class="i"><button type="button" aria-expanded="false" aria-label="What these lenses do to your photo">i</button><span>In the scene above every lens is exact, because the page knows where everything stands. In your photo it does not, so the light is a tint, the stars look for sky, and the whole picture goes out of focus together. Telling near from far in any photo is planned for the app.</span></span></p>
+</section>
+
+<section class="level" id="level">
+  <div class="table"><canvas aria-hidden="true"></canvas></div>
+  <div class="pad under"><h2>It will mention the horizon</h2>
+    <div><p>Slide the level across and you will see it too. A few plain suggestions like this are planned for while you frame the shot. You can take one or wave it away, and it will not tell you what a good picture is.</p>
+    <p class="act"><button class="go" type="button" data-level>Straighten it</button></p></div></div>
+</section>
+
+<section class="cut pad" id="so-far">
+  <h2>Some of these are cut. Some are still blanks.</h2>
+  <div class="two">
+    <div><h3>Working in the prototype</h3>
+      <ul>
+        <li><i></i>Night, dusk and day</li><li><i></i>A moon or a sun you drag</li><li><i></i>Stars, from none to too many</li><li><i></i>Four shapes of blur</li><li><i></i>Paint over what must not change</li><li><i></i>A recipe of everything you did</li></ul></div>
+    <div class="blank"><h3>Not made yet</h3>
+      <ul>
+        <li><i></i>The camera itself, with manual controls and RAW</li><li><i></i>Finding near and far in any photo</li><li><i></i>Panoramas stitched as you turn</li><li><i></i>Focus stacks for very small things</li><li><i></i>Exposures that last for hours</li><li><i></i>An AI finish, only when you press for it</li></ul></div>
+  </div>
+</section>
+
+<section class="have pad" id="ask">
+  <h2>Before you ask</h2>
+  <div class="qa">
+    <details><summary>Can I install it?</summary><p>Not yet, and there is no date. What exists is a written plan and a working prototype of the editing. The camera comes after that.</p></details>
+    <details><summary>Is the picture on this page a photograph?</summary><p>No. It is a small scene made for this page and rendered once for every setting, so that each lens shows a true answer. The prototype has a drawn scene for the same reason.</p></details>
+    <details><summary>Will it send my photos anywhere?</summary><p>Taking and editing pictures is planned to work offline, with no account. If you ask an AI model to finish one, the app is meant to show you first what would leave the phone, who gets it and what it costs.</p></details>
+    <details><summary>Will it change the original?</summary><p>No. The plan is strict about this: every edit sits on top, the file you shot is never written to, and anything you protect comes out identical, pixel for pixel.</p></details>
+    <details><summary>Can I read the code?</summary><p>Yes. The source is public and free for noncommercial use, under the PolyForm Noncommercial license.</p></details>
+  </div>
+</section>
+
+<section class="next pad">
+  <h2>If you like this one</h2>
+  <div class="near">
+    <a href="../fotoz/"><img src="../logos/fotoz.webp" alt="" width="52" height="52" loading="lazy"><span><b>Fotoz</b><span>Find any photo already on your phone</span></span></a>
+    <a href="../odyssey/"><img src="../logos/odyssey.webp" alt="" width="52" height="52" loading="lazy"><span><b>Odyssey</b><span>A ship at sea behind your icons</span></span></a>
+    <a href="../fylz/"><img src="../logos/fylz.webp" alt="" width="52" height="52" loading="lazy"><span><b>Fylz</b><span>See inside any file on your phone</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/picture-this/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/picture-this/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
+
+<dialog class="get" aria-labelledby="gt"><div class="in">
+  <h2 id="gt">Get Picture This</h2><p>It is not out yet. For now you can read the source.</p>
+  <ul>
+    <li><span>Google Play <span>not out yet</span></span></li>
+    <li><a href="https://github.com/mbaliga/picturethis">GitHub <small>source and license</small></a></li>
+    <li><span>F-Droid <span>not out yet</span></span></li>
+  </ul>
+  <button class="txt" type="button" data-close>Close</button>
+</div></dialog>
+<script src="picture-this.bundle.js" defer></script>
+</body>
+</html>

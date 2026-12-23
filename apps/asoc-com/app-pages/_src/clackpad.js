@@ -1,4 +1,4 @@
-import { $, $$, clamp, sm, RM, fitCanvas, chrome } from './lib.js';
+import { $, $$, clamp, RM, fitCanvas, chrome } from './lib.js';
 chrome();
 const rig = $('.rig'), hold = $('.hold'), field = $('.field'), port = $('.port'), land = $('.land'), NAR = () => innerWidth < 700;
 
@@ -14,15 +14,14 @@ const TOUCH = matchMedia('(hover:none) and (pointer:coarse)').matches;
 const lay = { rows: 'Numbers', kind: TOUCH ? 'mo' : 'tg' };
 
 /* ---------- the story: what is typed, and how the board is set while it is ---------- */
-const PLAIN = { colorway: 'black', keyStyle: 'soft', layoutGeometry: 'ortho', keyLightEffect: 'none', codeMode: false };
+const PLAIN = { colorway: 'black', keyStyle: 'soft', layoutGeometry: 'staggered', keyLightEffect: 'none', codeMode: false };
 const CLIPS = [
   { id: 1, text: 'Platform 4, 6:15 AM, coach B2', at: 5 }, { id: 2, text: 'https://www.asystemofcells.com', at: 4 }, { id: 3, text: '482 913', at: 3, sensitive: true },
   { id: 4, text: 'npm run build', at: 2 }, { id: 5, text: 'Two coconuts, curry leaves, a lemon', at: 1, pinned: true }];
 const S = [
-  { id: 'hero', w: .9, text: 'Type on it before you install it.' },
+  { id: 'hero', w: 1, text: 'Type on it before you install it.', how: 'glide' },
   { id: 'why', w: 1, text: 'Built for want of a better one.' },
-  { id: 'cols', w: 2.1, text: 'Straighten the rows and one disappears.', ms: 26 },
-  { id: 'glide', w: 1.3, text: 'Or never lift your finger.', how: 'glide' },
+  { id: 'glide', w: 2, text: 'Write a word without lifting your finger.', how: 'glide' },
   { id: 'pad', w: 1.4, text: 'Put teh cursor where you want it.', fix: [7, 2, 'he'] },
   { id: 'layers', w: 1.4, text: 'One key changes all the others.' },
   { id: 'land', w: 1.2, text: 'Turn the phone and it opens out.' },
@@ -78,13 +77,23 @@ addEventListener('message', (e) => {
   if (d.text !== undefined && ready[n] && (d.text || started)) show(d);
   if (d.hand) mine = true;
   if (d.ring) ring(d.ring, n, d.mine);
+  if (d.stroke) stroke(d);
 });
+/* every glided word leaves its shape: the stroke the finger made, kept in a row above the board */
+const strokes = $('.strokes'), seen = [];
+function stroke(d) {
+  if (S[now].id !== 'glide') return; const xs = d.path.map((p) => p[0]), ys = d.path.map((p) => p[1]), a = Math.min(...xs), b = Math.min(...ys), w = Math.max(60, Math.max(...xs) - a), h = Math.max(30, Math.max(...ys) - b);
+  const li = document.createElement('li'), P = d.path.filter((_, i) => i % 2 === 0 || i === d.path.length - 1), q = P.map((p, i) => i ? `L${p[0] - a} ${p[1] - b}` : `M${p[0] - a} ${p[1] - b}`).join('');
+  li.innerHTML = `<svg viewBox="-26 -26 ${w + 52} ${h + 52}" aria-hidden="true"><path pathLength="1" d="${q}"/><circle cx="${P[0][0] - a}" cy="${P[0][1] - b}" r="17"/></svg><span></span>`; li.lastChild.textContent = d.stroke; li.classList.toggle('own', !d.mine);
+  strokes.append(li); while (strokes.children.length > 7) strokes.firstChild.remove(); strokes.scrollLeft = 9999;
+  if (!d.mine) { $('.g-ask').hidden = true; const g = $('.g-won'); g.hidden = false; g.textContent = ''; const w2 = document.createElement('b'); w2.textContent = d.stroke; g.append(w2, seen.length ? '. Same trick, another word.' : '. One stroke, one word, and nothing left the phone to work it out.'); seen.push(d.stroke); }
+}
 let first = true, started = false;
 function play(still) {
   const s = S[now], o = { id: s.id, text: s.text, done: s.done, how: s.how, ms: s.ms, fix: s.fix, still: still ? 1 : 0, cfg: { ...PLAIN, ...look, codeMode: s.id === 'code' } };
   mine = false; started = true; field.classList.toggle('mono', s.how === 'code');
   if (s.id === 'pad') { won = false; $('.ask').hidden = false; $('p.won').hidden = true; }
-  if (s.id === 'cols') { o.morph = colP(); }
+  if (s.id === 'glide') { strokes.textContent = ''; $('.g-ask').hidden = false; $('.g-won').hidden = true; }
   if (s.id === 'layers') { o.layer = { rows: ROWS[lay.rows], kind: lay.kind }; o.hold = lay.rows === 'Numbers' ? row('123') : null; }
   if (s.id === 'clips') { o.clips = CLIPS; o.panel = 'clip'; press($('.opts p[data-o=panel]'), 'clip'); }
   send({ scene: o });
@@ -92,16 +101,14 @@ function play(still) {
 
 /* ---------- scroll ---------- */
 let now = 0, want = 0, timer = 0, inRig = true, prog = 0, tour = -1;
-const colP = () => { const s = S[2]; return sm(.2, .74, clamp((prog - s.a) / (s.b - s.a))); };
 const TOUR = [{ keyStyle: 'soft', colorway: 'black' }, { keyStyle: 'candy', colorway: 'red' }, { keyStyle: 'jelly', colorway: 'violet' }, { keyStyle: 'sharp', colorway: 'forest' }, { keyStyle: 'stone', colorway: 'grey' }];
 function onScroll() {
   const r = rig.getBoundingClientRect(); prog = clamp(-r.top / Math.max(1, r.height - innerHeight)); const was = inRig; inRig = r.bottom > 50;
   let i = S.findIndex((s) => prog < s.b); if (i < 0) i = S.length - 1;
   if (i !== want) { want = i; clearTimeout(timer); timer = setTimeout(go, 130); }
-  if (S[now].id === 'cols') send({ morph: colP() });
   if (S[now].id === 'look' && !picked) { const s = S[now], t = Math.floor(clamp((prog - s.a) / (s.b - s.a), 0, .999) * TOUR.length); if (t !== tour) { tour = t; setLook(TOUR[t]); } }
   if (was !== inRig) ground();
-  if (prog > S[3].a) open('land');
+  if (prog > S[2].a) open('land');
 }
 function go() {
   if (want === now) return; if (S[now].id === 'look' && !picked) { tour = -1; Object.assign(look, TOUR[0]); Object.keys(TOUR[0]).forEach((k) => press($(`.opts p[data-o=${k}]`), TOUR[0][k])); }

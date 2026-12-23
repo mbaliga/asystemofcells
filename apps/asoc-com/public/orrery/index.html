@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orrery: every project, in one sky</title>
+<link rel="canonical" href="https://www.asystemofcells.com/orrery/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Orrery: every project, in one sky">
+<meta property="og:description" content="All your projects in one picture, read from their git history. The real thing runs on this page, on sample work.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="All your projects in one picture, read from their git history. The real thing runs on this page, on sample work.">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="../kit/story.css">
+<link rel="stylesheet" href="orrery.css">
+</head>
+<body>
+<canvas class="night" aria-hidden="true"></canvas>
+<a class="skip" href="#after">Skip the story</a>
+<header class="bar pad"><a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/orrery.webp" alt=""><span>Orrery</span></a><span class="sp"></span><button class="go sm" type="button" data-get>Get Orrery</button></header>
+
+<main>
+<div class="rig" id="top">
+  <div class="hold">
+    <div class="glass out"><iframe title="Orrery, running on sample projects" tabindex="-1" scrolling="no"></iframe><div class="point" aria-hidden="true"></div></div>
+    <button class="done" type="button">Back to the page</button>
+
+    <section class="c wide big on" data-s="hero">
+      <h1>Every project, in one sky.</h1>
+      <p>Each glowing star is a project. The lines run to everything it is built from, so work that shares parts sits close together. These 38 are made up. Yours would look like nobody else’s.</p>
+    </section>
+    <section class="c wide" data-s="why">
+      <h2>Monday, and it is all in your head.</h2>
+      <p>Orrery began as a way to get it out of there. Put everything where you can see it, and the chaos turns out to have a shape.</p>
+    </section>
+    <section class="c" data-s="ring">
+      <h2>What am I even working on?</h2>
+      <p>The same projects, now on one ring. Each is tied to its languages, its parts, and whoever did the work.<span class="i"><button type="button" aria-expanded="false" aria-label="About the ring">i</button><span>The bars outside the ring are the last four weeks of commits. Colors belong to the language, library or platform they stand for.</span></span></p>
+    </section>
+    <section class="c" data-s="lens">
+      <h2>If I change this, what breaks?</h2>
+      <p>Pick one thing, and only what depends on it stays lit.</p>
+      <p class="now"><b class="which">module-4</b><span class="what">One shared part, and 10 projects lean on it.</span></p>
+    </section>
+    <section class="c" data-s="resume">
+      <h2>Where was I?</h2>
+      <p>It finds your last commit, tells you what has moved since, and picks the smallest thing to start with.</p>
+    </section>
+    <section class="c" data-s="stuck">
+      <h2>What is stuck, and on whom?</h2>
+      <p><span class="d">Each line of work reads from left to right, and ends at its date. A violet diamond is a step that waits for a person.</span><span class="t">The steps that wait for you, with how much each one would set free. Clear the top one and the most work moves.</span></p>
+    </section>
+    <section class="c" data-s="dates">
+      <h2>What is coming?</h2>
+      <p>Tip the ring over and there is a road under it. Everything with a date is on it, and the nearest is at your feet.</p>
+    </section>
+    <section class="c" data-s="year">
+      <h2>Where did the year go?</h2>
+      <p>Every day is a mark on the circle, and it grows with the work done that day. Green at the center is yours. Blue around it is your AI agents’.</p>
+    </section>
+    <section class="c wide" data-s="back">
+      <h2>Then lean back.</h2>
+      <p>Leave it open and it goes quiet. One thing that matters rises at a time, and sinks again. <button class="txt" type="button" data-use>Use the real thing here</button></p>
+    </section>
+  </div>
+</div>
+
+<section class="grains" id="after">
+  <div class="stick">
+    <h2>It reads what you already did.</h2>
+    <p>Nobody typed this in. Orrery reads the history your projects keep in git. Every speck is one commit: <span class="you">green</span> by a person, <span class="ag">blue</span> by an AI agent.</p>
+    <canvas role="img" aria-label="Every commit in the sample projects from June to October, stacked in the week it was made. Most were made by AI agents."></canvas>
+  </div>
+</section>
+
+<section class="home1 pad">
+  <h2>It is one file, and it stays with you.</h2>
+  <div><p>Open it in a browser and it runs. Your tasks, notes and settings are kept in that browser. There is no account and no tracking.</p>
+  <p>Reading a project never changes it. The weather, an AI model and GitHub stay off until you connect them.<span class="i"><button type="button" aria-expanded="false" aria-label="About connecting things">i</button><span>Connect an AI model with your own key and Orrery shows you exactly what would be sent before it goes. Connect GitHub with a key of your own and it can write there as well as read.</span></span></p></div>
+</section>
+
+<section class="have pad">
+  <div>
+    <h2>Free to use, and open.</h2>
+    <p>The code is under Apache-2.0. For now you build the page yourself, with one command.</p>
+    <p class="to"><button class="go" type="button" data-get>Get Orrery</button><button class="txt" type="button" data-use>Try it on this page</button></p>
+  </div>
+  <div class="qa">
+    <details><summary>Can I use it today?</summary><p>If you are at home with git and a command line, yes. Build the page, point its scan at your projects, and load what it finds. There is no ready-made download yet.</p></details>
+    <details><summary>Can it change my projects?</summary><p>The scan only reads. The board, tasks and notes are yours to edit, and they stay in your browser. If you connect GitHub with your own key, it can also write there.</p></details>
+    <details><summary>Does it ever go online?</summary><p>By itself it only asks Google Fonts for its typefaces. Everything else that goes online is something you switch on.</p></details>
+    <details><summary>Do I need an AI agent to use it?</summary><p>No. If agents do some of your work, it shows their share next to yours. You can also ask questions of your own work through a model you connect. That part is new, and has not been tried with every service.</p></details>
+    <details><summary>Does it work on a phone?</summary><p>Yes, it has its own layout there. On a very wide screen it opens up and shows everything at once.</p></details>
+  </div>
+</section>
+
+<section class="next pad">
+  <h2>If you like this one</h2>
+  <div class="near">
+    <a href="https://fonebrew.app/"><img src="../logos/fonebrew.webp" alt="" loading="lazy" width="52" height="52"><span><b>Fonebrew</b><span>Build an app on the phone it runs on</span></span></a>
+    <a href="../assay/"><img src="../logos/assay.webp" alt="" loading="lazy" width="52" height="52"><span><b>Assay</b><span>Check an app before you trust it</span></span></a>
+    <a href="../asom/"><img src="../logos/asom.webp" alt="" loading="lazy" width="52" height="52"><span><b>ASOM</b><span>One place on the phone for your AI keys</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/orrery/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/orrery/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
+
+<dialog class="get" aria-labelledby="gt"><div class="in">
+  <h2 id="gt">Get Orrery</h2><p>Still being built. It runs in a browser, on a phone or a computer.</p>
+  <ul>
+    <li><a href="https://github.com/mbaliga/orrery" rel="noopener">GitHub <small>source, build it yourself</small></a></li>
+    <li><span>Google Play <span>not out yet</span></span></li>
+    <li><span>F-Droid <span>not listed yet</span></span></li>
+  </ul>
+  <button class="txt" type="button" data-close>Close</button>
+</div></dialog>
+<script src="orrery.bundle.js" defer></script>
+</body>
+</html>

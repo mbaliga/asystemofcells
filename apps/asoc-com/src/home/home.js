@@ -27,7 +27,9 @@ const ART={
 const fixVars=(root)=>root.querySelectorAll('[stroke^="var"],[fill^="var"]').forEach(e=>{for(const a of['stroke','fill']){const v=e.getAttribute(a);if(v&&v.startsWith('var')){e.style[a]=v;e.removeAttribute(a)}}});
 
 /* ---------- content ---------- */
-const A=(slug,name,status,line,extra={})=>Object.assign({slug,name,status,line,href:`#/${slug}`,img:LOGO[slug]},extra);
+/* apps with a page of their own (public/<slug>/): cards, search and old #/slug links go straight there */
+const OWN='/',PAGE='/',OWNED=new Set('runout clackpad liftoff fylz fotoz brwzr youve-got-mail nooz typewright alloy orrery assay ping asom hafx crocodyl bocal clavis ebbflow picture-this odyssey argonautica'.split(' '));
+const A=(slug,name,status,line,extra={})=>Object.assign({slug,name,status,line,href:OWNED.has(slug)?OWN+slug+PAGE:`#/${slug}`,img:LOGO[slug]},extra);
 const ROWS=[
  {key:'apps',label:'Apps',k:'#7867E6',site:'asystemofcells.com',siteHref:SITE+'/',items:[
   A('animalcules','Animalcules','live','Real microscopic life, drawn live on your lock screen and never the same twice.',{href:'https://animalcules.app/'}),
@@ -714,7 +716,7 @@ function closePage(fromHash){if(!ppOpen)return;ppOpen=false;pp.classList.remove(
  document.title='asystemofcells';
  if(!fromHash&&location.hash.startsWith('#/')){try{history.pushState('',document.title,location.pathname+location.search)}catch(_){location.hash=''}}
  setTimeout(()=>{if(!ppOpen)pp.innerHTML=''},400);ppBack&&ppBack.focus&&ppBack.focus({preventScroll:true});wake()}
-function route(){const m=location.hash.match(/^#\/([a-z0-9-]+)$/);if(m)openPage(m[1]);else closePage(true)}
+function route(){const m=location.hash.match(/^#\/([a-z0-9-]+)$/);if(m&&OWNED.has(m[1])){location.replace(OWN+m[1]+PAGE);return}if(m)openPage(m[1]);else closePage(true)}
 addEventListener('hashchange',route);
 pp.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closePage(false)});
 pp.addEventListener('scroll',()=>pp.classList.toggle('sc',pp.scrollTop>8),{passive:true});

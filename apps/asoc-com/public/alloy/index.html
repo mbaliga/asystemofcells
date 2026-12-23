@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alloy: a case, from one sentence</title>
+<link rel="canonical" href="https://www.asystemofcells.com/alloy/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Alloy: a case, from one sentence">
+<meta property="og:description" content="Three tools for making small physical things. Type what you need, see how warm it runs, and lay it down layer by layer on this page.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Three tools for making small physical things. Type what you need, see how warm it runs, and lay it down layer by layer on this page.">
+<meta name="theme-color" content="#E4E9EB">
+<link rel="stylesheet" href="../kit/story.css">
+<link rel="stylesheet" href="alloy.css">
+</head>
+<body>
+<a class="skip" href="#after">Skip the story</a>
+<header class="bar pad" data-ground="light"><a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/alloy.webp" alt=""><span>Alloy</span></a><span class="sp"></span><button class="go sm" type="button" data-get>Get Alloy</button></header>
+
+<main>
+<div class="rig" id="top">
+  <div class="hold" data-ground="light" data-s="hero">
+    <canvas class="floor" aria-hidden="true"></canvas>
+    <canvas class="part" aria-hidden="true"></canvas>
+    <canvas class="over" aria-hidden="true"></canvas>
+    <div class="touch" tabindex="0" role="img" aria-label="A small computer board and the case being made for it, in 3D. The left and right arrow keys turn it."></div>
+
+    <section class="c big on" data-s="hero">
+      <h1>A case, from one sentence.</h1>
+      <p>This is a small computer board. Say what should go around it. Alloy draws the case, finds out how warm it runs, and works out how to print it.</p>
+    </section>
+    <section class="c" data-s="case">
+      <h2>It reads the board first.</h2>
+      <p>Every plug gets its own opening and every wall clears the parts. This one is <b data-v="size">67.8 by 33.2 by 13.3</b> mm, and weighs about <b data-v="g">13</b> grams.<span class="i"><button type="button" aria-expanded="false" aria-label="About the case">i</button><span>The size comes from the board and what you asked for. The weight is the volume of the walls in a common printing plastic.</span></span></p>
+    </section>
+    <section class="c r" data-s="open">
+      <h2>Argue with it.</h2>
+      <p>Ask for smaller, or rounder, or two halves that screw together. Each change is one step, and you can take it back.</p>
+      <div class="opts" role="group" aria-label="Change the case"><button type="button" data-say="Make it as small as it can be: compact, thin walls.">Smaller</button><button type="button" data-say="An organic case with smooth walls.">Rounded</button><button type="button" data-say="A plain case in two halves, screwed together.">Two halves</button><button type="button" data-say="A case with a sliding lid.">Sliding lid</button><button type="button" data-undo disabled>Undo</button></div>
+      <p class="note" aria-live="polite"></p>
+    </section>
+    <section class="c" data-s="heat">
+      <h2 data-v="hHeat">Close the vents and it gets warm.</h2>
+      <p class="temp"><b><span data-v="now">25</span><small>°C</small></b><span>on the outside</span></p>
+      <p>Above 48 is too warm to keep holding. <span data-v="verdictA">You would put it down.</span><span class="i"><button type="button" aria-expanded="false" aria-label="About the temperature">i</button><span>This is the heat run inside Alloy Forge, solved for this exact case. It is an estimate, good for comparing one design with another. It assumes the board uses 1.5 watts in a 25 °C room.</span></span></p>
+      <p class="scale"><i></i><span data-v="lo">25</span><span data-v="hi">55</span></p>
+      <p class="wait">Working out the heat.</p>
+    </section>
+    <section class="c" data-s="vents">
+      <h2 data-v="hVents">Then cut some slots.</h2>
+      <p class="temp"><b><span data-v="now">25</span><small>°C</small></b><span>on the outside</span></p>
+      <p>With <span data-v="slots">24</span> slots it settles at <span data-v="b">46</span>. <span data-v="verdictB">You could hold it all day.</span> Nothing has been printed yet, and you already know.</p>
+      <p class="scale"><i></i><span data-v="lo">25</span><span data-v="hi">55</span></p>
+      <p class="wait">Working out the heat.</p>
+    </section>
+    <section class="c r" data-s="slice">
+      <h2>It stands up and becomes <span data-v="n">339</span> layers.</h2>
+      <p>Alloy Slicer cuts the solid into sheets a fifth of a millimeter thick, and draws a path for the nozzle on each. This is number <b data-v="which">1</b>.</p>
+    </section>
+    <section class="c r" data-s="print">
+      <h2>Now you print it.</h2>
+      <p class="temp"><b data-v="layer">1</b><span>of <span data-v="n">339</span> layers</span></p>
+      <p>The nozzle goes as fast as you do. Stop, and the plastic cools.<span class="i"><button type="button" aria-expanded="false" aria-label="About the print">i</button><span>The path comes from the Slicer’s own code, run on this case. The app can write a print file today. It does not send one to a printer, and its files are not ready to print from yet.</span></span></p>
+    </section>
+    <section class="c" data-s="cool">
+      <h2>Let it cool.</h2>
+      <p>That took <span data-v="m">3.0</span> meters of plastic thread. The board goes in, the case closes, and there it is. Turn it around.</p>
+    </section>
+
+    <form class="ask" autocomplete="off">
+      <div><textarea rows="1" aria-label="What should the case be like?" spellcheck="false" enterkeyhint="go">Design a fitted enclosure around this board: compact, honeycomb pattern, vents over the chip.</textarea><button class="go" type="submit">Make it</button></div>
+      <p class="opts"><button type="button" data-say="Make a rugged enclosure with thick walls and a cell pattern.">Thick walls</button><button type="button" data-say="An organic case with smooth walls.">Rounded</button><button type="button" data-say="A case in two halves, screwed together.">Two halves</button></p>
+      <p class="note" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<section class="forge" id="after">
+  <div class="pad lead"><h2>You should not need a course to make a box.</h2>
+    <p>SketchUp let people draw a house without learning AutoCAD first. Alloy wants to do that for the small things you hold.</p></div>
+  <div class="six pad"></div>
+  <div class="pad tail"><p><b>Alloy Forge</b> made all six for the same board. Pick one and it goes through everything above. Forge runs in a browser tab, and it is in beta.</p>
+    <p class="to"><a class="go" href="https://forge.asystemofcells.com" rel="noopener">Open Forge</a><a class="txt" href="https://www.asystemofcells.com/alloy/forge/">More about Forge</a></p></div>
+</section>
+
+<section class="look" id="slicer">
+  <canvas role="img" aria-label="One layer of the case, seen from above, with the path the nozzle takes"></canvas>
+  <div class="pad under">
+    <div><h2>Every layer is open to you.</h2><p><b>Alloy Slicer</b> does this work on an Android phone. It is still being built, and you cannot install it yet.</p><p class="to"><a class="txt" href="https://www.asystemofcells.com/alloy/slicer/">More about the Slicer</a></p></div>
+    <div class="dials">
+      <label><span>Layer <output data-v="lw">1</output> of <span data-v="ln">339</span></span><input type="range" name="layer" min="0" max="1000" value="320" aria-label="Layer"></label>
+      <label><span>Filled <output data-v="fill">15</output> percent inside</span><input type="range" name="fill" min="0" max="60" value="15" aria-label="How full the inside is, in percent"></label>
+      <p class="opts" role="group" aria-label="Layer height"><button type="button" data-h="0.12" aria-pressed="false">Fine</button><button type="button" data-h="0.2" aria-pressed="true">Normal</button><button type="button" data-h="0.28" aria-pressed="false">Quick</button></p>
+      <p class="sum"><b data-v="lm">3.0</b> meters of plastic</p>
+    </div>
+  </div>
+</section>
+
+<section class="sketch pad" id="draft">
+  <div class="words"><h2>Pull it. It remembers the rules.</h2>
+    <p>The holes stay the same size, the inside corner stays round, and the edges stay square. <b>Alloy Draft</b> will be the place to draw flat parts like this one. What you are pulling is the part of it that works today. The rest is planned.</p>
+    <p class="to"><a class="txt" href="https://www.asystemofcells.com/alloy/draft/">More about Draft</a></p></div>
+  <div class="sheet"><svg role="img" aria-label="A flat bracket with two holes, with its length, height and thickness marked"><g></g></svg></div>
+  <p class="say" aria-live="off"></p>
+</section>
+
+<section class="have pad">
+  <div>
+    <h2>Your parts stay with you.</h2>
+    <p>Forge has no account and keeps your work in your own browser. If you connect an AI model of your own, what you ask goes to that model and nowhere else.</p>
+    <button class="go" type="button" data-get>Get Alloy</button>
+  </div>
+  <div class="qa">
+    <details><summary>What can I use today?</summary><p>Forge, in a browser. It is a beta. The Slicer is an Android app that is still being built, and Draft has a plan and a working solver but no app.</p></details>
+    <details><summary>Can it print for me?</summary><p>Not yet. The Slicer can write a print file for the Bambu Lab A1 mini, but its files have not passed their checks against a desktop slicer, and it does not send anything to a printer. Forge exports STL, STEP and 3MF, which any slicer opens.</p></details>
+    <details><summary>Do I need to pay for an AI?</summary><p>No. Plain rules read simple requests, and that is what happens on this page. For harder ones you can connect a model with your own key, or one that runs on your own computer.</p></details>
+    <details><summary>Can I trust the temperatures?</summary><p>Use them to compare two designs and to find trouble early. They are estimates, so measure the real thing before you rely on it.</p></details>
+    <details><summary>Is it free?</summary><p>The Slicer is open source, under AGPL-3.0. Forge and Draft come under a paid license: one payment, no subscription, with a trial in Forge. Their code is public to read, and what you design with them is yours.</p></details>
+  </div>
+</section>
+
+<section class="next pad">
+  <h2>If you like this one</h2>
+  <div class="near">
+    <a href="https://fonebrew.app/"><img src="../logos/fonebrew.webp" alt="" loading="lazy" width="52" height="52"><span><b>Fonebrew</b><span>Build an app on the phone it runs on</span></span></a>
+    <a href="../typewright/"><img src="../logos/typewright.webp" alt="" loading="lazy" width="52" height="52"><span><b>Typewright</b><span>Turn your own letters into a font</span></span></a>
+    <a href="../picture-this/"><img src="../logos/picture-this.webp" alt="" loading="lazy" width="52" height="52"><span><b>Picture This</b><span>Set up a photograph before you take it</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/alloy/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/alloy/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
+
+<dialog class="get" aria-labelledby="gt"><div class="in">
+  <h2 id="gt">Get Alloy</h2><p>Forge opens in a browser, best on a computer. The phone app is not ready yet.</p>
+  <ul>
+    <li><a href="https://forge.asystemofcells.com" rel="noopener">Alloy Forge <small>opens in the browser, beta</small></a></li>
+    <li><span>Slicer on Google Play <span>not out yet</span></span></li>
+    <li><span>Slicer on F-Droid <span>not listed yet</span></span></li>
+    <li><a href="https://github.com/mbaliga/Alloy" rel="noopener">GitHub <small>source code</small></a></li>
+  </ul>
+  <button class="txt" type="button" data-close>Close</button>
+</div></dialog>
+<script src="alloy.bundle.js" defer></script>
+</body>
+</html>

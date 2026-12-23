@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assay: find out what your app is made of</title>
+<link rel="canonical" href="https://www.asystemofcells.com/assay/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Assay: find out what your app is made of">
+<meta property="og:description" content="An Android app that checks Android apps, most of all the ones built with an AI's help. Its quick check runs on this page, on your own file.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="An Android app that checks Android apps, most of all the ones built with an AI's help. Its quick check runs on this page, on your own file.">
+<meta name="theme-color" content="#C9CDD0">
+<link rel="stylesheet" href="../kit/story.css">
+<link rel="stylesheet" href="assay.css">
+</head>
+<body>
+<a class="skip" href="#after">Skip the plate</a>
+<header class="bar pad"><a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/assay.webp" alt=""><span>Assay</span></a><span class="sp"></span><button class="go sm" type="button" data-get>Get Assay</button></header>
+
+<main>
+<h1 class="sr">Assay. Find out what your app is made of.</h1>
+<div class="rig" id="top">
+  <div class="hold">
+    <canvas aria-hidden="true"></canvas>
+    <div class="caps">
+      <section class="c on" data-s="top"><h2 class="sr">What Assay does</h2>
+        <p>Assay is an Android app that checks Android apps, most of all the ones you built with an AI&rsquo;s help. It isn&rsquo;t released yet, but its quick check runs right here.</p>
+        <p class="acts"><button class="go pick" type="button" data-pick><span>Choose an APK</span></button><small>Everything below will then be about your file. It is read on your device and goes nowhere.</small></p>
+        <p class="err" role="alert"></p></section>
+      <section class="c" data-s="file"><h2>Every file has a fingerprint</h2>
+        <p>These 64 characters belong to <span data-name>our practice app</span>. Change one byte and they all change, so a report can only ever be about the file it was made from.<span class="i mine"><button type="button" aria-expanded="false" aria-label="About the practice app">i</button><span>Assay&rsquo;s own practice target: a tiny app that is wrong on purpose. This page carries its manifest, packed as an APK.</span></span></p></section>
+      <section class="c" data-s="key" data-i="0"><h2>A key, left on line 14</h2>
+        <p>A finished APK shows only so much, so four scanners also read your source, in your own GitHub. Gitleaks found this one. Assay never prints a key it finds, which is why there is a hole in the line.<span class="yours"> This part is still our practice app.</span></p></section>
+      <section class="c" data-s="key" data-i="1"><h2>A web page that can reach into the app</h2>
+        <p>Semgrep stopped at lines 21 and 22. The app switches JavaScript on, then hands whatever page it loads a way to call its own code.</p></section>
+      <section class="c" data-s="old"><h2>64 findings, one old library</h2>
+        <p>OSV-Scanner looked up Jackson 2.9.8. Each of these is a published weakness, brighter where it is worse, and all of them come from one version number in one file.</p>
+        <p class="which" aria-live="polite">Touch one to see which.</p></section>
+      <section class="c" data-s="proof" data-i="0"><h2>The test has to fail first</h2>
+        <p>An AI may suggest the fix. What counts is a test that fails on your code and passes on the repaired code, twice each, before the scanner looks again.<span class="i"><button type="button" aria-expanded="false" aria-label="About the proof">i</button><span>The result is read from exit codes. A model can&rsquo;t find a problem, prove a fix or approve one.</span></span></p></section>
+      <section class="c" data-s="proof" data-i="1"><h2>The third mark is yours</h2>
+        <p>Hold the punch down until it takes. Let go early and nothing happens.</p></section>
+      <section class="c" data-s="proof" data-i="2"><h2>Struck</h2>
+        <p><span data-approved></span> Assay can open the pull request, and merging it stays with you.</p></section>
+      <section class="c" data-s="again" data-i="0"><h2>Correct it and check again</h2>
+        <p>The same nine checks run as each line is put right. <b data-left></b> still glow.</p></section>
+      <section class="c" data-s="again" data-i="1"><h2>What stays warm</h2>
+        <p data-after></p></section>
+      <section class="c" data-s="report"><h2>One plate for one file</h2>
+        <p>Nine checks found this much, and that is all the plate says. It doesn&rsquo;t prove an app is safe. Nobody ran it, looked at its server or asked why it wants what it asks for.</p>
+        <p class="acts"><button class="go keep" type="button">Save the plate</button><button class="txt" type="button" data-pick>Check another APK</button></p></section>
+    </div>
+    <button class="press" type="button" tabindex="-1" aria-label="Approve the fix; hold to confirm"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="arc" cx="50" cy="50" r="46" pathLength="1" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 2" transform="rotate(-90 50 50)"/></svg><span>Hold</span></button>
+    <p class="drop" aria-hidden="true">Drop it on the plate</p>
+    <input id="apk" type="file" accept=".apk,application/vnd.android.package-archive" tabindex="-1" aria-hidden="true">
+  </div>
+</div>
+
+<section class="app" id="after">
+  <div class="pad"><h2>Five rooms, and you start in the middle</h2>
+    <p>The Bench shows what needs you. Your repositories are to the left, fixes waiting for a decision to the right, runs above and settings below. This is the app itself, with sample data.</p></div>
+  <div class="live"><button class="veil" type="button" hidden><span>Tap to use it</span></button></div>
+</section>
+
+<section class="stay pad">
+  <h2>What leaves, and where it goes</h2>
+  <div class="ways">
+    <p><b>The quick check</b> sends nothing. The app reads one file, copies it to a private place and deletes the copy.</p>
+    <p><b>The full audit</b> runs in your own GitHub account and writes its report to a branch there. The app talks to GitHub only when you press a button that says so.</p>
+    <p><b>A suggested fix</b> is optional, and you pick who writes it. They see the rule and that one file, never a key that was found.</p>
+  </div>
+  <div class="who" role="group" aria-label="Who writes the suggestion"></div>
+  <p class="to" aria-live="polite"></p>
+</section>
+
+<section class="have pad">
+  <div>
+    <h2>It began with apps written by an AI</h2>
+    <p>They worked, and that was the trouble: nothing about a working app tells you what it left open. The wish was to catch the obvious mistakes before anybody else did.</p>
+  </div>
+  <div class="qa">
+    <details><summary>Can I install it?</summary><p>Not yet. There is no release and no store listing, and it isn&rsquo;t ready to be the only thing you rely on.</p></details>
+    <details><summary>What does the quick check look at?</summary><p>Debugging, test builds, backup, unencrypted traffic, parts of the app that other apps can open, broad access, sensitive permissions, the signature, and native code. It reads the package and never runs it.</p></details>
+    <details><summary>Does an AI find the problems?</summary><p>No. Every finding comes from Gitleaks, Semgrep, OSV-Scanner, MobSF or the quick check. A model can explain a finding or suggest a fix, and it is always labelled as one.</p></details>
+    <details><summary>Do I need a server?</summary><p>No. The full audit runs in GitHub Actions on your repository. You can point private repositories at a machine of your own if you have one.</p></details>
+    <details><summary>Which phones will it run on?</summary><p>Android 12 and later.</p></details>
+    <details><summary>Is it open source?</summary><p>Yes, under Apache 2.0.</p></details>
+  </div>
+</section>
+
+<section class="next pad">
+  <h2>If you like this one</h2>
+  <div class="near">
+    <a href="https://fonebrew.app/"><img src="../logos/fonebrew.webp" alt="" width="52" height="52" loading="lazy"><span><b>Fonebrew</b><span>Build Android apps on your phone</span></span></a>
+    <a href="../ping/"><img src="../logos/ping.webp" alt="" width="52" height="52" loading="lazy"><span><b>Ping</b><span>Everyone who wrote in, in one queue</span></span></a>
+    <a href="../asom/"><img src="../logos/asom.webp" alt="" width="52" height="52" loading="lazy"><span><b>ASOM</b><span>One place on the phone for every AI model</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/assay/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/assay/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
+
+<dialog class="get" aria-labelledby="gt"><div class="in">
+  <h2 id="gt">Get Assay</h2><p>It isn&rsquo;t out yet. The quick check on this page is the part you can use today.</p>
+  <ul>
+    <li><span>Google Play <span>not out yet</span></span></li>
+    <li><a href="https://github.com/mbaliga/Assay">GitHub <small>source, no release yet</small></a></li>
+    <li><span>F-Droid <span>not listed yet</span></span></li>
+  </ul>
+  <button class="txt" type="button" data-close>Close</button>
+</div></dialog>
+<script src="assay.bundle.js" defer></script>
+</body>
+</html>
