@@ -97,7 +97,7 @@ function words() {
   if (C.heatA) { const a = Math.round(C.heatA.out), b = Math.round(C.heatB.out); set('verdictA', a > 48 ? 'You would put it down.' : 'You could still hold it.'); set('b', String(b)); set('verdictB', b > 48 ? 'That is still too warm, so this case would need more room.' : 'You could hold it all day.'); set('lo', String(Math.round(C.range[0]))); set('hi', String(Math.round(C.range[1]))); }
   hold.classList.toggle('hot', !!C.heatA);
 }
-$('.scale i').style.background = cssGradient();
+$$('.scale i').forEach((i) => { i.style.background = cssGradient(); });
 
 /* ---------- the viewport ---------- */
 let gl = null; try { gl = glView(cvM); } catch (_) { gl = null; }
@@ -254,6 +254,7 @@ async function start() {
   try { const l = await box.do('parts', { P: E0 }); C.parts = l.map((p) => ({ ...p, heat: null })); } catch (e) { console.warn('Alloy page:', e.message); return; }
   snap = true; fit(); wake(); if (!C.P && C.key === 0) await make(applyOps(E0, localPlan(FIRST, E0).ops, { actor: 'user' }).project, true);
 }
+const tall = () => { const v = field.value, auto = !!field.dataset.auto; if (auto) field.value = FIRST; grow(); if (auto) field.value = v; }; addEventListener('resize', tall); if (document.fonts && document.fonts.ready) document.fonts.ready.then(tall);
 /* alloy/#print opens the story at that scene */
 const jump = () => { const s = by[location.hash.slice(1)]; if (s) scrollTo(0, rig.offsetTop + (s.a + (s.b - s.a) * .62) * (rig.offsetHeight - innerHeight)); }; addEventListener('hashchange', jump); start(); jump();
 export { C, S, K, cam, scene, tick, onScroll, say, box };

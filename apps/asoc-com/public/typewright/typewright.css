@@ -19,8 +19,8 @@ h1,h2{letter-spacing:0}
 .tally{position:absolute;left:clamp(20px,5vw,84px);top:86px;opacity:0;transition:opacity .3s;font-size:18px;color:var(--m)}.tally.on{opacity:1}
 .tally b{display:block;font:400 clamp(72px,min(12vw,19svh),210px)/.86 var(--disp);color:var(--k);font-variant-numeric:tabular-nums;margin-left:-.02em}
 .caps{position:absolute;left:clamp(20px,5vw,84px);bottom:clamp(30px,8vh,84px);width:min(31vw,470px);display:grid}
-.caps .c{grid-area:1/1;align-self:end;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.caps .on{opacity:1;visibility:visible;transition-delay:.08s}
+.caps .c{grid-area:1/1;align-self:end;opacity:0;visibility:hidden;transition:opacity .1s,visibility .1s}
+.caps .on{opacity:1;visibility:visible;transition:opacity .3s .1s,visibility 0s .1s}
 .caps h1{font-size:clamp(46px,5.5vw,104px);line-height:1;margin-bottom:22px}
 .caps h2{font-size:clamp(38px,4.1vw,76px);line-height:1.02;margin-bottom:16px}
 .caps p{line-height:1.45;color:var(--m);text-wrap:pretty}.caps p b{color:var(--k);font-weight:600;font-variant-numeric:tabular-nums}
@@ -63,7 +63,7 @@ h1,h2{letter-spacing:0}
 .scripts{height:340vh}.scripts .hold{background:#B3241A;color:#F4F2EC;--k:#F4F2EC;--g:#111}
 .scripts .told{position:absolute;left:clamp(20px,5vw,84px);bottom:clamp(30px,8vh,84px);width:min(33vw,480px);display:grid}
 .scripts h2{font-size:clamp(38px,4.5vw,82px);margin-bottom:22px}
-.scripts .c{grid-area:2/1;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;font-size:20px;line-height:1.45}.scripts .c.on{opacity:1;visibility:visible}
+.scripts .c{grid-area:2/1;opacity:0;visibility:hidden;transition:opacity .1s,visibility .1s;font-size:20px;line-height:1.45}.scripts .c.on{opacity:1;visibility:visible;transition:opacity .3s .1s,visibility 0s .1s}
 .scripts .c b{font-weight:400;font-size:1.25em}
 @media(max-width:819px){
  .eras .told{top:auto;bottom:78px;right:20px;width:auto;justify-content:flex-end}.yr{font-size:min(19vw,90px)}.nm{margin:10px 0 3px;font-size:19px}.tx{font-size:17px;line-height:1.38;min-height:5.6em}.eras .by{font-size:15px;margin-top:4px;min-height:2.6em}
@@ -78,13 +78,13 @@ h1,h2{letter-spacing:0}
 .which button{flex:none;min-width:44px;height:56px;font:400 34px/1 var(--disp);color:var(--m)}.which [aria-pressed=true]{color:var(--a)}
 .pad2{position:relative;background:var(--s);width:min(100%,560px)}
 .slate{width:100%;aspect-ratio:1/1.02;touch-action:pan-y;cursor:crosshair}
-.info{position:absolute;left:16px;right:16px;bottom:10px;font-size:15px;color:var(--m)}
+.info{position:absolute;left:150px;right:14px;text-align:right;bottom:10px;font-size:15px;color:var(--m)}
 .act{display:flex;gap:26px;margin-top:6px}
 #say{width:100%;border:0;background:none;resize:none;padding:0;font:400 clamp(50px,7.4vw,132px)/1.06 var(--disp);color:var(--k);overflow:hidden;border-radius:0}#say:focus-visible{outline-offset:10px}
 .take{display:flex;flex-wrap:wrap;align-items:end;gap:18px 28px;margin-top:34px}.take p:first-child{display:grid;gap:2px}.take label{font-size:16px;color:var(--m)}
 .take input{font:400 30px/1.2 var(--disp);background:none;border:0;border-bottom:2px solid var(--k);border-radius:0;min-height:48px;width:min(300px,80vw);padding:0}
 .out{flex-basis:100%;color:var(--m);max-width:32em}
-@media(min-width:980px){.in2{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:6vw;align-items:start}.which{margin-inline:0;padding-inline:0}.try{position:sticky;top:90px}}
+@media(min-width:980px){.in2{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:6vw;align-items:start}.which{margin-inline:0;padding-inline:0}.which{flex-wrap:wrap;overflow:visible}.which button{height:48px}.try{position:sticky;top:90px}}
 
 .now{background:#111;color:#F4F2EC;padding-block:clamp(90px,17vh,200px);--g:#111;--k:#F4F2EC}
 .now h2{font-size:clamp(50px,8.4vw,150px)}.two{display:grid;gap:26px;margin-top:44px;font-size:20px;line-height:1.5;color:#D8D5CC}.two b{color:#F4F2EC;font-weight:600}
@@ -93,3 +93,4 @@ h1,h2{letter-spacing:0}
 .next{padding-bottom:70px}.next h2{font-size:36px;margin-bottom:28px}
 .get h2{font-size:38px}
 .slate.armed{touch-action:none;outline:2px solid var(--a);outline-offset:-2px}
+[hidden]{display:none!important}
