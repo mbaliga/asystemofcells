@@ -1,30 +1,50 @@
 ---
 import ToolsLayout from '../layouts/ToolsLayout.astro'
+import ToolHead from '../components/ToolHead.astro'
+import PlaceLine from '../components/PlaceLine.astro'
 import { L } from '../lib/site.js'
-import ArchSite from '../../../asoc-com/src/components/ArchSite.astro'
-import '../../../asoc-com/src/styles/arch.css'
-const related = [{label:'All tools for architects', href:L('tools.architects')},{label:'Architecture work', href:L('work.home')},{label:'Commission a project', href:L('work.commission')}]
+import '../styles/architects.css'
+const related = [{ label: 'All tools for architects', href: L('tools.architects') }, { label: 'Wind through a plan', href: L('tools.wind') }, { label: 'Commission a project', href: L('work.commission') }]
 ---
-<ToolsLayout title="Tropical design tables" description="The Mahoney tables and a shadow-angle protractor, after Koenigsberger's Manual of Tropical Housing and Building." crumb={[{label:'For architects', href:L('tools.architects')},{label:'Tropical tables'}]} related={related}>
-  <div class="arch-tool">
-    <h1>Tropical design tables.</h1>
-    <p class="arch-note">After Koenigsberger, Ingersoll, Mayhew and Szokolay, <i>Manual of Tropical Housing and Building, Part 1: Climatic Design</i> (1974). The method is the book's; this page runs it on the climate you choose. These are the book's design aids, not a simulation.</p>
-    <ArchSite north={false} />
-    <p id="noclimate" class="arch-note" hidden>Climate normals are baked for the twenty places in the list. Choose one, or edit the table below by hand.</p>
-    <h2>Climate</h2>
-    <p class="arch-note">Monthly means. Edit any number; everything below follows.</p>
-    <table><thead><tr><th></th><th>Max °C</th><th>Min °C</th><th>RH %</th><th>Rain mm</th></tr></thead><tbody id="inputs"></tbody></table>
-    <h2>Mahoney indicators</h2>
-    <p id="amt" role="status"></p>
-    <svg id="grid" viewBox="0 0 640 220" role="img" aria-label="Months against the six Mahoney indicators; a filled mark means the indicator applies" style="max-width:100%;height:auto"></svg>
-    <p id="totals" class="arch-note"></p>
-    <p class="arch-note">The book turns these totals into recommendations for layout, spacing, openings, walls, roofs and outdoor sleeping (its Tables 4 and 5). Those tables are being transcribed from the book by the owner and are not shown until they are.</p>
-    <h2>Shading</h2>
-    <p class="arch-note">For each month that is hot by day, the lowest vertical shadow angle of the sun on the wall between 09:00 and 15:00 on the 21st, and the overhang that would shade a window of that height at that angle.</p>
-    <div class="arch-controls"><label>Wall faces (° from north) <input id="wall" type="number" value="180" /></label><label>Window height (m) <input id="winh" type="number" step="0.1" value="1.2" /></label></div>
-    <p id="shadeNote" class="arch-note"></p>
-    <table><thead><tr><th>Month</th><th>Sun on the wall</th><th>Lowest angle</th><th>Overhang needed</th></tr></thead><tbody id="shade"></tbody></table>
-    <details><summary>ⓘ About this</summary><p class="arch-note">Humidity groups, comfort limits by annual mean temperature, day and night thermal stress, and the indicators H1 to A3 follow the book's Tables 1 to 3. Highs and lows are monthly averages from each city's weather station, 1991 to 2020 (1981 to 2010 for Bengaluru, Pune and Visakhapatnam; Goa is Dabolim airport, period not given; Warangal uses Hyderabad's station), as listed by climatestotravel.com, with Chandigarh from the India Meteorological Department. Humidity and rain are NASA POWER climatology. Where the page says a figure is yours to set or in the plan, it is not guessed.</p></details>
+<ToolsLayout title="Tropical tables" description="A year of climate for twenty Indian cities, what it asks of a building by the Mahoney tables, and the overhang and fins a window needs. Free, in your browser." crumb={[{ label: 'For architects', href: L('tools.architects') }, { label: 'Tropical tables' }]} related={related} tool>
+  <div class="at" id="tr">
+    <ToolHead title="Tropical tables">
+      <p><b>The method.</b> Koenigsberger, Ingersoll, Mayhew and Szokolay, <i>Manual of Tropical Housing and Building, Part 1</i>, 1974. Humidity groups, comfort limits and the six indicators follow its Tables 1 to 3. The short notes under each indicator are ours. The book's last two tables, which turn the counts into a layout, are not here yet.</p>
+      <p><b>Temperatures.</b> Monthly averages of each day's high and low from the city's weather station, 1991 to 2020 for most (1981 to 2010 for Bengaluru, Pune and Visakhapatnam; Goa is Dabolim airport, period not given; Warangal uses Hyderabad's station), as listed by climatestotravel.com, with Chandigarh from the India Meteorological Department. Humidity and rain come from NASA POWER.</p>
+      <p><b>The window.</b> Sun on the 21st of each month under a clear sky, read in the middle of each hour. The overhang sits level with the window head and runs the length of the wall; the fins are as tall as the wall. An hour counts as hot when the average day is warmer than the comfort limit.</p>
+    </ToolHead>
+    <div class="at-bar tr-bar"><PlaceLine /><p class="tr-amt" id="amt" role="status"></p><button class="at-btn" id="reset" type="button" hidden>Back to the station's figures</button></div>
+
+    <section class="tr-year" aria-label="The year">
+      <div id="chart"></div>
+      <div id="nums" class="tr-nums"></div>
+    </section>
+
+    <section class="tr-ind">
+      <h2>What the year asks for</h2>
+      <div id="inds"></div>
+    </section>
+
+    <section class="tr-win">
+      <h2>Shade for a window</h2>
+      <div class="tr-shade">
+        <svg id="sect" viewBox="0 0 440 400" role="img" aria-label="The window in section and in plan"></svg>
+        <div>
+          <p class="at-small">Hot sun kept off the glass</p>
+          <p class="mx-big"><b id="kept">0</b>%</p>
+          <p class="mx-line" id="winSay" role="status"></p>
+          <p class="mx-row"><button class="at-btn" id="use" type="button" hidden></button></p>
+          <div class="tr-ctl">
+            <label class="cf"><span class="cf-l">Wall looks to</span><input type="range" id="wall" min="0" max="359" step="1" value="180" data-cells="dial" /></label>
+            <label class="cf"><span class="cf-l">Overhang</span><input type="range" id="out" min="0" max="3" step="0.05" value="0.6" data-cells data-unit="m" /></label>
+            <label class="cf"><span class="cf-l">Side fins</span><input type="range" id="fin" min="0" max="2" step="0.05" value="0" data-cells data-unit="m" /></label>
+            <div class="tr-wh"><label class="cf-line"><span class="cf-l">Window height, m</span><input id="winh" type="number" min="0.3" max="6" step="0.05" value="1.2" data-scrub /></label><label class="cf-line"><span class="cf-l">Window width, m</span><input id="winw" type="number" min="0.3" max="12" step="0.05" value="1.5" data-scrub /></label></div>
+          </div>
+        </div>
+      </div>
+      <div class="tr-mat"><div id="matrix"></div><p class="tr-key" id="mkey"></p></div>
+    </section>
+    <p class="mx-row"><button class="at-btn" id="csv" type="button">Save the year (CSV)</button><button class="at-btn" id="svgOut" type="button">Save the window (SVG)</button><button class="at-btn" id="print" type="button">Print</button></p>
   </div>
 </ToolsLayout>
-<script>import '../../../asoc-com/src/scripts/arch/tropical-ui.js'</script>
+<script>import '../scripts/arch/tropical-ui.js'</script>

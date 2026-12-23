@@ -1,0 +1,7 @@
+import test from 'node:test'; import assert from 'node:assert/strict'
+import { read, speaks } from './mandala.js'; import { FUNCTIONS, NEVER_USE, data } from '../../../../asoc-com/src/scripts/arch/vaastu.js'
+test('words are read as written', () => { assert.equal(speaks('bath (not toilet)', 'toilet'), null); assert.equal(speaks('kitchen (secondary)', 'kitchen'), 'secondary'); assert.equal(speaks('master bedroom', 'bedroom'), null); assert.equal(speaks('bedroom (couple)', 'master bedroom'), 'couple'); assert.equal(speaks('heavy storage', 'store'), null) })
+test('the well-known placements', () => { assert.equal(read('kitchen', 8, 8).v, 'recommended'); assert.equal(read('prayer', 0, 8).v, 'recommended'); assert.equal(read('master bedroom', 8, 0).v, 'recommended'); assert.equal(read('toilet', 0, 8).v, 'avoided'); assert.equal(read('open court', 4, 4).v, 'recommended'); assert.equal(read('kitchen', 4, 4).v, 'avoided') })
+test('a cell where the two tables disagree says so, and no sentence contradicts itself or uses a barred word', () => {
+  let mixed = 0; for (const f of FUNCTIONS) for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) { const q = read(f, r, c); if (q.v === 'mixed') { mixed++; assert.match(q.text, /tables differ/) } if (q.v === 'avoided') { const [, there] = q.text.split('It places '); assert.ok(!there.replace(/ there\.$/, '').split(', ').includes(f), q.text) } for (const w of NEVER_USE) assert.ok(!q.text.toLowerCase().includes(w)) }
+  assert.ok(mixed > 0); assert.equal(data.zones16.length, 16) })

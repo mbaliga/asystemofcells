@@ -30,12 +30,12 @@ export const nearest = (s) => { const c = SITES.map((x) => ({ ...x, km: far(s, x
  * The place line (#place): one list, and coordinates only when they are needed. Calls fn(site, climate) at the start
  * and on every change. site: { slug, name, lat, lon, tz, from } where `from` names the city a climate was borrowed from.
  */
-export function place(fn) {
+export function place(fn, none = 'No climate on file near here. Set the day by hand.') {
   const sel = $('siteSel'), own = $('own'), lat = $('lat'), lon = $('lon'), tz = $('tz'), geo = $('geo'), note = $('placeNote'); let n = 0
   sel.replaceChildren(...SITES.map((s) => new Option(s.name, s.slug)), new Option('Somewhere else', ''))
   try { for (const z of Intl.supportedValuesOf('timeZone')) $('zones').append(new Option(z)) } catch { /* typed by hand then */ }
   const show = (s) => { sel.value = s.slug || ''; own.hidden = !!s.slug; lat.value = s.lat; lon.value = s.lon; tz.value = s.tz }
-  const go = async (s) => { const k = ++n, c = s.slug ? s : nearest(s), climate = c ? await loadClimate(c.slug) : null; if (k !== n) return; if (note) note.textContent = s.slug ? '' : c ? `Climate from ${c.name}, ${Math.round(c.km)} km away.` : 'No climate on file near here. Set the day by hand.'; fn({ ...s, from: c && !s.slug ? c.name : null, solar: c ? SOLAR.cities[c.slug] : null }, climate) }
+  const go = async (s) => { const k = ++n, c = s.slug ? s : nearest(s), climate = c ? await loadClimate(c.slug) : null; if (k !== n) return; if (note) note.textContent = s.slug ? '' : c ? `Climate from ${c.name}, ${Math.round(c.km)} km away.` : none; fn({ ...s, from: c && !s.slug ? c.name : null, near: c ? c.slug : null, solar: c ? SOLAR.cities[c.slug] : null }, climate) }
   const put = (patch) => { const s = setSite(patch); show(s); go(s) }
   sel.addEventListener('change', () => { const x = SITES.find((v) => v.slug === sel.value); put(x ? { slug: x.slug, name: x.name, lat: x.lat, lon: x.lon, tz: 'Asia/Kolkata' } : { slug: null, name: 'Your place' }) })
   for (const i of [lat, lon]) i.addEventListener('input', () => { if (i.value !== '' && i.checkValidity()) { const s = setSite({ slug: null, name: 'Your place', lat: Number(lat.value), lon: Number(lon.value) }); go(s) } })
@@ -44,7 +44,7 @@ export function place(fn) {
   const s = getSite(); show(s); go(s)
 }
 
-/** Twelve cells, one for each month. fn(month) on a press or an arrow key. set(month, levels 0..1 or null, words). */
+/** Twelve cells, one for each month. fn(month) on a press or an arrow key. set(month or null for none, levels 0..1 or null, words). */
 export function months(id, fn) {
   const box = $(id); box.classList.add('mo'); box.setAttribute('role', 'radiogroup'); let now = 0
   const cell = MON.map((m, i) => {
@@ -54,9 +54,35 @@ export function months(id, fn) {
     svg('path', { d, class: 'mo-wall' }, s); svg('path', { d, class: 'mo-fill', 'clip-path': `url(#${id}-k${i})` }, s)
     el('span', '', b, m); b.addEventListener('click', () => { pick(i, true) }); return { b, cut }
   })
-  const pick = (i, tell) => { now = (i + 12) % 12; cell.forEach(({ b }, k) => { b.setAttribute('aria-checked', String(k === now)); b.tabIndex = k === now ? 0 : -1 }); if (tell) { cell[now].b.focus(); fn(now) } }
+  const pick = (i, tell) => { const none = i == null; now = none ? 0 : (i + 12) % 12; cell.forEach(({ b }, k) => { b.setAttribute('aria-checked', String(!none && k === now)); b.tabIndex = k === now ? 0 : -1 }); if (tell) { cell[now].b.focus(); fn(now) } }
   box.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); pick(now + d, true) } })
   return (m, levels, words) => { pick(m, false); cell.forEach(({ b, cut }, i) => { cut.setAttribute('y', levels ? 64 - 60 * levels[i] - 2 : 64); b.setAttribute('aria-label', MONTHS[i] + (words ? `, ${words[i]}` : '')); b.title = words ? `${MONTHS[i]}: ${words[i]}` : MONTHS[i] }) }
+}
+
+/** Press and drag along a drawing: fn(x, y) in the drawing's own units. A finger that scrolls past changes nothing: it
+ *  works on a tap, on a sideways drag, or at once where `grip(x, y)` says a handle is under it. */
+export function drag(s, fn, { grip, done } = {}) {
+  let on = false, wait = null
+  const at = (e) => { const r = s.getBoundingClientRect(), v = s.viewBox.baseVal, k = Math.min(r.width / v.width, r.height / v.height) || 1; return [v.x + (e.clientX - r.left - (r.width - v.width * k) / 2) / k, v.y + (e.clientY - r.top - (r.height - v.height * k) / 2) / k] }
+  const go = (e) => { on = true; wait = null; try { s.setPointerCapture(e.pointerId) } catch { /* over already */ } fn(...at(e), e, true) }
+  s.addEventListener('touchstart', (e) => { if (e.touches.length === 1 && grip?.(...at(e.touches[0]))) e.preventDefault() }, { passive: false })
+  s.addEventListener('pointerdown', (e) => { if (e.button || !e.isPrimary) return; if (e.pointerType === 'touch' && !grip?.(...at(e))) { wait = [e.clientX, e.clientY]; return } go(e); if (e.pointerType === 'mouse') e.preventDefault() })
+  s.addEventListener('pointermove', (e) => { if (on) fn(...at(e), e, false); else if (wait && Math.abs(e.clientX - wait[0]) > 5 && Math.abs(e.clientX - wait[0]) > Math.abs(e.clientY - wait[1])) go(e) })
+  const up = (e) => { if (wait && e.type === 'pointerup') go(e); wait = null; if (on) { on = false; done?.() } }
+  s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up)
+}
+/** One rounded, slightly uneven cell centred on (x, y), `s` from 0 to 1 of a w by h place. */
+export function cell(x, y, w, h, s = 1, seed = 1) {
+  const r = window.CellsField.rng(Math.round(seed * 7919 + x * 31 + y * 17)), a = w * s / 2, b = h * s / 2, m = Math.min(1.5, Math.min(a, b) * 0.22), j = () => (r() - 0.5) * 2 * m
+  return window.CellsField.roundPoly([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([p, q]) => [x + a * p + j(), y + b * q + j()]), Math.min(a, b) * 0.62)
+}
+/** A drawing on its own, with the page's colours written into it, as an SVG file. */
+export function saveSvg(node, name) {
+  const c = node.cloneNode(true), from = [node, ...node.querySelectorAll('*')], to = [c, ...c.querySelectorAll('*')], P = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'font-family', 'font-size', 'font-weight', 'text-anchor']
+  from.forEach((e, i) => { const s = getComputedStyle(e); to[i].removeAttribute('class'); for (const p of P) { const v = s.getPropertyValue(p); if (v) to[i].setAttribute(p, v) } })
+  const used = new Set([...c.outerHTML.matchAll(/url\(["']?[^)"']*#(p-[\w-]+)/g)].map((m) => m[1]))
+  if (used.size) { const d = svg('defs', {}); for (const id of used) { const q = document.getElementById(id); if (!q) continue; const n = q.cloneNode(true), a = [...q.querySelectorAll('*')]; [...n.querySelectorAll('*')].forEach((e, i) => { const s = getComputedStyle(a[i]); e.removeAttribute('class'); for (const p of P.slice(0, 8)) { const v = s.getPropertyValue(p); if (v) e.setAttribute(p, v) } }); d.append(n) } c.prepend(d) }
+  c.setAttribute('xmlns', NS); const t = `<?xml version="1.0" encoding="UTF-8"?>\n${new XMLSerializer().serializeToString(c)}`; save(name, t, 'image/svg+xml')
 }
 
 /** The textures charts are filled with, once a page. Texture carries the meaning; the two hues only help it along. */
@@ -69,4 +95,9 @@ export function textures() {
   q = p('p-air', 12, 6); svg('path', { d: 'M0 3Q3 .5 6 3T12 3', class: 'p-air l' }, q)
   q = p('p-in', 7, 7); svg('circle', { cx: 3.5, cy: 3.5, r: 0.9, class: 'p-in f' }, q)
   p('p-ease', 8, 8)
+  // wind: the faster, the denser
+  q = p('p-w1', 9, 9, 20); svg('circle', { cx: 4.5, cy: 4.5, r: 1, class: 'p-w f' }, q)
+  q = p('p-w2', 6, 6, 20); svg('circle', { cx: 3, cy: 3, r: 1.35, class: 'p-w f' }, q)
+  q = p('p-w3', 5, 5, 35); svg('path', { d: 'M0 2.5H5', class: 'p-w l' }, q)
+  p('p-w4', 6, 6)
 }

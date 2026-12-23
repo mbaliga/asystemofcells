@@ -22,7 +22,7 @@ export function shadow(b, dir) {
 
 /**
  * o: { blocks(), selected(), sun(): { path: [{ min, dir }], now: dir | null, min } | null, cells(face) -> { v: [0..1], neg: [bool] } | null,
- *      ramp() -> { hot: [colours], cold: [colours] }, storey(), shade(), labels(), inset() -> { left, right, top, bottom } px,
+ *      ramp() -> { hot: [colours], cold: [colours] }, storey(), shade(), floors (false: plain solids, any height), labels(), inset() -> { left, right, top, bottom } px,
  *      on: { select(id), edit(phase, block), time(min), view() } }
  */
 export class Stage {
@@ -109,7 +109,7 @@ export class Stage {
       this.poly(q); g.fillStyle = f.az == null ? k.lit : lit > 0.02 ? k.dim : k.dim2; g.fill()
       const cells = mass && this.o.cells?.(b, f.side)
       if (cells) this.tissue(f, P, cells)
-      if (f.az != null && mass) { // floors, and the shades over the glass
+      if (f.az != null && mass && this.o.floors !== false) { // floors, and the shades over the glass
         const n = Math.round(b.h / st), D = this.o.shade?.() || 0; g.strokeStyle = k.ink; g.globalAlpha = 0.2; g.lineWidth = 0.7
         if (b.h / n * c.S * c.ct > 5) for (let i = 1; i < n; i++) { const a = P(0, i * b.h / n), e = P(f.la, i * b.h / n); g.beginPath(); g.moveTo(...a); g.lineTo(...e); g.stroke() }
         g.globalAlpha = 1
@@ -162,7 +162,7 @@ export class Stage {
       const su = Math.sign((near[0] - b.x) * u[0] + (near[1] - b.y) * u[1]), sv = Math.sign((near[0] - b.x) * v[0] + (near[1] - b.y) * v[1]), off = 17 / c.S
       say(`${+b.w.toFixed(1)} m`, this.p([b.x + v[0] * sv * (b.d / 2 + off) - u[0] * su * b.w * 0.18, b.y + v[1] * sv * (b.d / 2 + off) - u[1] * su * b.w * 0.18, z]))
       say(`${+b.d.toFixed(1)} m`, this.p([b.x + u[0] * su * (b.w / 2 + off) - v[0] * sv * b.d * 0.18, b.y + u[1] * su * (b.w / 2 + off) - v[1] * sv * b.d * 0.18, z]))
-      const top = this.p([b.x, b.y, z + b.h]); top[1] = Math.min(...corners(b).map((q) => this.p([q[0], q[1], z + b.h])[1])) + 14; say(b.kind === 'mass' ? `${Math.round(b.h / st)} floors, ${+b.h.toFixed(1)} m` : `${+b.h.toFixed(1)} m high`, [top[0], top[1] - 30])
+      const top = this.p([b.x, b.y, z + b.h]); top[1] = Math.min(...corners(b).map((q) => this.p([q[0], q[1], z + b.h])[1])) + 14; say(b.kind === 'mass' && this.o.floors !== false ? `${Math.round(b.h / st)} floors, ${+b.h.toFixed(1)} m` : `${+b.h.toFixed(1)} m high`, [top[0], top[1] - 30])
     }
   }
 
@@ -221,7 +221,7 @@ export class Stage {
   dragSun(x, y) { const s = this.o.sun(), Rs = this.R * 0.98; let best = null; for (const p of s.path) { if (p.dir[2] < 0) continue; const q = this.p([p.dir[0] * Rs, p.dir[1] * Rs, p.dir[2] * Rs]), d = (q[0] - x) ** 2 + (q[1] - y) ** 2; if (!best || d < best.d) best = { d, min: p.min } } if (best) this.o.on.time?.(best.min) }
   pull(b, a, x, y, free) {
     const o0 = this.p([0, 0, 0]), o1 = this.p(a.n), s = [o1[0] - o0[0], o1[1] - o0[1]], t = ((x - a.x) * s[0] + (y - a.y) * s[1]) / (s[0] ** 2 + s[1] ** 2 || 1), st = this.o.storey?.() || 3, w = a.was, was = { ...b }
-    if (a.side === 'top') { const h = w.h + t; b.h = free ? clamp(Math.round(h * 10) / 10, 1, 400) : b.kind === 'mass' ? clamp(Math.round(h / st), 1, 100) * st : clamp(Math.round(h), 1, 400); b.h = +b.h.toFixed(2); return }
+    if (a.side === 'top') { const h = w.h + t; b.h = free ? clamp(Math.round(h * 10) / 10, 1, 400) : b.kind === 'mass' && this.o.floors !== false ? clamp(Math.round(h / st), 1, 100) * st : clamp(Math.round(h), 1, 400); b.h = +b.h.toFixed(2); return }
     const key = a.side === 'left' || a.side === 'right' ? 'w' : 'd', step = free ? 0.1 : 0.5, size = clamp(Math.round((w[key] + t) / step) * step, 2, 300), m = (size - w[key]) / 2
     b[key] = +size.toFixed(2); b.x = w.x + a.n[0] * m; b.y = w.y + a.n[1] * m
     // a face stops at a neighbour standing on the same ground rather than running into it

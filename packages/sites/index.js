@@ -42,6 +42,7 @@ const R = {
   'tools.plate': ['tools', '/plate/', null], // new: the free half of the print slicer, which stays with Alloy Prints
   'tools.architects': ['tools', '/architects/', '/architecture/tools/'],
   'tools.sun': ['tools', '/sun/', '/architecture/tools/sun/'],
+  'tools.massing': ['tools', '/massing/', null], // new: building mass, sun, heat and cooling load
   'tools.wind': ['tools', '/wind/', '/architecture/tools/wind/'],
   'tools.tropical': ['tools', '/tropical/', '/architecture/tools/tropical/'],
   'tools.vaastu': ['tools', '/vaastu/', '/architecture/tools/vaastu/'],
