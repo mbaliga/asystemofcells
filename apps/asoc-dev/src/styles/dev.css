@@ -121,6 +121,7 @@ body { background: var(--bg); color: var(--ink); font-variant-numeric: normal; }
 .doc .note { border-left: 2px solid var(--go); padding-left: 1.35rem; }
 
 /* ----------------------------------------------------------------- footer */
+.shell { max-width: 78rem; }
 .site-footer { border-top: 0 !important; }
 .site-footer__title { text-transform: none !important; }
 .site-footer__title::before, .site-footer__col a::before, .site-footer__legal span:first-child::before { content: none !important; }
