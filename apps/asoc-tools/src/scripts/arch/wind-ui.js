@@ -69,15 +69,17 @@ const toggle = (n) => { S.open[n] = !S.open[n]; work(); keep() }
 }
 
 // ---- which way to turn it: the share for every turn ----------------------------------------------------------------------------
+let tc = null, cut = null // one drawing for the page's life, so a drag that redraws it is not dropped
 function turnChart() {
-  const host = $('turn'), W = Math.max(260, host.clientWidth || 320), H = 120, B = H - 22, top = Math.max(10, ...curve) * 1.16; host.replaceChildren() // the other half repeats when the same walls are open
+  const host = $('turn'), W = Math.max(260, host.clientWidth || 320), H = 120, B = H - 22, top = Math.max(10, ...curve) * 1.16
+  // half a turn says it all when opposite walls match
   const same = curve.slice(0, 36).every((v, i) => Math.abs(v - curve[i + 36]) < 0.01), m = same ? 36 : 72, w = W / m, here = Math.round(S.rot / 5) % m, b = A.best(curve, S.rot), bi = Math.round(b.rot / 5) % m
-  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'live', role: 'img', 'aria-label': `Best with the front to the ${way(b.rot)}, ${fmt(b.share)}% of hours` }, host)
+  if (!tc) { tc = svg('svg', { class: 'live', role: 'img' }); drag(tc, (x) => { S.rot = Math.min(cut.m - 1, Math.max(0, Math.floor(x / cut.w))) * 5; work() }, { done: keep }) }
+  if (tc.parentNode !== host) host.replaceChildren(tc); cut = { m, w }; const s = tc; s.replaceChildren(); for (const [k, v] of Object.entries({ viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'aria-label': `Best with the front to the ${way(b.rot)}, ${fmt(b.share)}% of hours` })) s.setAttribute(k, v)
   let d = ''; for (let i = 0; i < m; i++) { const v = curve[i] / top * (B - 4); if (i !== here) d += cell((i + 0.5) * w, B - Math.max(2, v) / 2, w, Math.max(4, v), 0.9, 3) } svg('path', { d, class: 'tn' }, s)
   svg('path', { d: cell((here + 0.5) * w, B - Math.max(2, curve[here] / top * (B - 4)) / 2, w, Math.max(4, curve[here] / top * (B - 4)), 1.05, 3), class: 'tn on' }, s)
   if (b.share > 0.5) svg('text', { x: Math.min(W - 24, Math.max(24, (bi + 0.5) * w)), y: Math.max(11, B - curve[bi] / top * (B - 4) - 5), class: 'pk', 'text-anchor': 'middle' }, s, `${fmt(b.share)}%`)
   for (const [t, a] of same ? [['N', 0], ['E', 90], ['S', 180]] : [['N', 0], ['E', 90], ['S', 180], ['W', 270], ['N', 360]]) svg('text', { x: Math.min(W - 5, Math.max(5, a / 5 * w)), y: H - 4, class: 'ax', 'text-anchor': 'middle' }, s, t)
-  drag(s, (x) => { S.rot = Math.min(m - 1, Math.max(0, Math.floor(x / w))) * 5; work() }, { done: keep })
 }
 
 // ---- saying it ---------------------------------------------------------------------------------------------------------------------

@@ -144,7 +144,7 @@ svg.live{touch-action:pan-y;cursor:ew-resize;display:block}
 #grid{display:block;width:100%;max-width:min(780px,84vh);margin:0 auto;height:auto;outline:0;cursor:cell;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .vs-c{fill:var(--site);stroke:none}.over .vs-c{fill:var(--cf-cell)}.vs-c.mid{fill:var(--dim)}.over .vs-c.mid{fill:var(--cf-cell)}.vs-c.set{fill:var(--cf-fill)}.vs-c.set.mixed{fill:color-mix(in srgb,var(--cf-fill) 58%,var(--ground))}.vs-c.set.neutral{fill:var(--mute)}.vs-c.set.avoided{fill:var(--ember)}.over .vs-c.set{opacity:.78}
 .vs-m.recommended{fill:url(#p-w2);stroke:var(--cf-fill);stroke-width:1.2}.vs-m.avoided{fill:url(#p-glass);stroke:var(--ember);stroke-width:1.2}.vs-m.mixed{fill:url(#p-w3);stroke:var(--cf-fill);stroke-width:1.2}.vs-m.neutral{fill:var(--dim);stroke:var(--mute);stroke-width:1}
-.vs-names text{font-size:15px}.vs-tags text{font:500 14px var(--sans);fill:var(--ground);pointer-events:none}
+.vs-c,.vs-m{pointer-events:none}.vs-hand{fill:transparent}.vs-names text{font-size:15px}.vs-tags text{font:500 14px var(--sans);fill:var(--ground);pointer-events:none}
 .vs-cur{fill:none;stroke:var(--ink);stroke-width:2;pointer-events:none;opacity:.55}#grid:focus-visible .vs-cur{stroke:var(--cf-focus);stroke-width:4;opacity:1}
 .vs-door{cursor:pointer}.vs-door .d{fill:var(--dim)}.vs-door.good .d{fill:url(#p-w2);stroke:var(--cf-fill);stroke-width:1}.vs-door:hover .d{fill:var(--cf-fill)}.vs-door.on .d{fill:var(--ink);stroke:none}.vs-in{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .vs-here{max-width:62ch;margin:14px auto 0;min-height:4.6em;color:var(--mute)}

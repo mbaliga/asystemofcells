@@ -18,7 +18,7 @@ $('disclaimer').textContent = DISCLAIMER
 let layer = {}
 function frame() {
   const s = $('grid'); s.replaceChildren(); layer = {}
-  layer.img = svg('g', {}, s); layer.cells = svg('g', {}, s); layer.names = svg('g', { class: 'vs-names' }, s); layer.doors = svg('g', {}, s); layer.rooms = svg('g', { class: 'vs-tags' }, s); layer.cur = svg('rect', { width: C - 2, height: C - 2, rx: 14, class: 'vs-cur' }, s)
+  layer.img = svg('g', {}, s); layer.cells = svg('g', {}, s); layer.names = svg('g', { class: 'vs-names' }, s); layer.doors = svg('g', {}, s); layer.rooms = svg('g', { class: 'vs-tags' }, s); svg('rect', { x: X, y: X, width: C * 9, height: C * 9, class: 'vs-hand' }, s); layer.cur = svg('rect', { width: C - 2, height: C - 2, rx: 14, class: 'vs-cur' }, s)
 }
 function draw() {
   layer.img.replaceChildren(); if (img) svg('image', { href: img, x: X, y: X, width: C * 9, height: C * 9, preserveAspectRatio: 'xMidYMid meet', opacity: Number($('fade').value) / 100 }, layer.img)
