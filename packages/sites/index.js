@@ -39,7 +39,7 @@ const R = {
   'tools.texture': ['tools', '/texture/', '/tools/texture-background.html'],
   'tools.cells': ['tools', '/cells/', '/tools/cells-logo.html'],
   'tools.nooz': ['tools', '/nooz/', '/nooz/read/'],
-  'tools.plate': ['tools', '/plate/', null], // new: the free half of the print slicer, which stays with Alloy Prints
+  'tools.plate': ['tools', '/print/', null], // Print, the online slicer (was /plate/). Ordering stays with Alloy Prints
   'tools.architects': ['tools', '/architects/', '/architecture/tools/'],
   'tools.sun': ['tools', '/sun/', '/architecture/tools/sun/'],
   'tools.wind': ['tools', '/wind/', '/architecture/tools/wind/'],

@@ -1,0 +1,25 @@
+---
+// Print: the online slicer. The page itself is plain HTML, CSS and modules in src/print, so that the same files can be
+// tried outside this site. Models are read in the browser and never leave it. Ordering a print stays with Alloy Prints.
+import ToolsLayout from '../layouts/ToolsLayout.astro'
+import { L } from '../lib/site.js'
+import markup from '../print/print.html?raw'
+import '../print/print.css'
+const related = [
+  { label: 'Have it printed by Alloy Prints', href: L('prints.slicer') },
+  { label: 'Alloy, the slicer app', href: L('house.alloy') },
+]
+---
+<ToolsLayout title="Print" description="An online slicer. Put an STL, 3MF or OBJ on your printer's plate, choose material, layers and infill, and look through every layer. Read in your browser, never uploaded." crumb={false} related={related}>
+  <link rel="stylesheet" href="/kit/cells-seg.css" />
+  <link rel="stylesheet" href="/kit/cells-field.css" />
+  <Fragment set:html={markup} />
+  <noscript><p>This page needs JavaScript.</p></noscript>
+</ToolsLayout>
+<script is:inline src="/kit/cells-seg.js" defer></script>
+<script is:inline src="/kit/cells-field.js" defer></script>
+<script>
+  import { boot } from '../print/app.js'
+  import printers from '../print/printers.json'
+  boot(printers)
+</script>

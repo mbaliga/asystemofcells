@@ -28,7 +28,7 @@ export const GROUPS = [
   {
     key: 'print', name: 'Print',
     tools: [
-      { id: 'tools.plate', name: 'Plate', line: 'A model on the A1 mini plate, with its weight and print time.', marks: ['on device'], app: 'alloy', appName: 'Alloy' },
+      { id: 'tools.plate', name: 'Print', line: 'Put a model on your printer’s plate, slice it, and look through every layer.', marks: ['on device'], app: 'alloy', appName: 'Alloy' },
     ],
   },
   {
