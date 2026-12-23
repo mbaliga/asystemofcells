@@ -29,7 +29,7 @@ function weather(m, kind, hand = true) {
 const sunOn = (m, sky) => M.sunDay({ lat: site.lat, lon: site.lon, at: at(m), sky })
 function work(coarse) {
   if (!site) return
-  wx = weather(S.month, S.kind); sk = M.skin(S.blocks, { most: coarse ? 700 : 2400 }); M.shine(sk, sunOn(S.month, wx.sky)); heat(coarse)
+  wx = weather(S.month, S.kind); sk = M.skin(S.blocks, { most: coarse ? 600 : stage.W < 600 ? 1000 : 2200 }); M.shine(sk, sunOn(S.month, wx.sky)); heat(coarse)
 }
 function heat(coarse) {
   res = sk.mass.length ? M.heatDay(sk, S.set, wx) : null
@@ -56,7 +56,7 @@ function later() { clearTimeout(timer); timer = setTimeout(() => { yearly(); hel
 function yearly() {
   if (!climate || !res) { year = null; setMonth(S.month, null); return }
   const s2 = M.skin(S.blocks, { most: 420 }); year = climate.months.map((_, m) => { const w = weather(m, 'usual', false); M.shine(s2, sunOn(m, w.sky), 2); return M.heatDay(s2, S.set, w).cool.kWh })
-  const top = Math.max(...year, 1); setMonth(S.month, year.map((v) => v / top), year.map((v) => `${fmt(v)} kWh of cooling on an average day`))
+  const top = Math.max(...year, 1); setMonth(S.month, year.map((v) => v / top), year.map((v) => `${fmt(v)} kWh of cooling on an average day`)); facts(res.measures)
 }
 function help() {
   const box = $('help'); box.replaceChildren(); if (!res) return
@@ -91,7 +91,7 @@ function bar(box, share, seed) {
 function say() {
   if (!res) { $('kw').textContent = '0'; $('tr').textContent = ''; $('when').textContent = 'Add a block to begin.'; $('parts').replaceChildren(); $('load').replaceChildren(); $('free').replaceChildren(); $('freeSay').textContent = ''; $('facts').replaceChildren(); return }
   const c = res.cool, m = res.measures, i = Math.round(c.peakAt * 2)
-  $('kw').textContent = fmt(c.peak / 1000, c.peak < 1e5 ? 1 : 0); $('tr').textContent = `${fmt(c.peak / 3517, 1)} tons`
+  $('kw').textContent = fmt(c.peak / 1000, c.peak < 1e5 ? 1 : 0); $('tr').textContent = `${fmt(c.peak / 3517, c.peak < 3.5e5 ? 1 : 0)} TR`
   $('when').textContent = `At ${clock(c.peakAt * 60)}, ${fmt(c.peak / m.floor)} W for each m² of floor. ${fmt(c.kWh)} kWh over the day.`
   const d = $('delta'); d.hidden = !kept; $('back').hidden = !kept
   if (kept) { const x = c.peak - kept.peak, p = Math.abs(x / kept.peak * 100); d.textContent = Math.abs(x) < 50 ? 'Level with the one you kept.' : `${fmt(Math.abs(x) / 1000, 1)} kW ${x < 0 ? 'less' : 'more'} than the one you kept (${fmt(p)}%).` }

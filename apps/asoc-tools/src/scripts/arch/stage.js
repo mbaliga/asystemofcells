@@ -46,7 +46,7 @@ export class Stage {
   }
   cam() {
     const a = this.yaw * D2R, t = this.tilt * D2R, ct = Math.cos(t), st = Math.sin(t), cx = Math.sin(a), cy = Math.cos(a), i = this.o.inset?.() || {}, w = this.W - (i.left || 0) - (i.right || 0), h = this.Hh - (i.top || 0) - (i.bottom || 0)
-    const S = this.zoom * Math.min(w / (2.12 * this.R), h / (this.R * (st + ct) * 1.06)), ox = (i.left || 0) + w / 2, oy = (i.top || 0) + h / 2 + this.zoom * Math.min(w / (2.12 * this.R), h / (this.R * (st + ct) * 1.06)) * this.R * (ct - st) / 2 * 0.98
+    const f = Math.min(w / (2.1 * this.R), h / (this.R * (1 + st) * 1.03)), S = this.zoom * f, ox = (i.left || 0) + w / 2, tall = f * this.R * (1 + st), oy = (i.top || 0) + (h - tall) / 2 + f * this.R
     return { S, ox, oy, cx, cy, ct, st, r: [-cy, cx, 0], u: [-st * cx, -st * cy, ct] }
   }
   p(q) { const c = this.k3, z = q[2] || 0; return [c.ox + c.S * (q[0] * c.r[0] + q[1] * c.r[1]), c.oy - c.S * (q[0] * c.u[0] + q[1] * c.u[1] + z * c.u[2])] }
@@ -148,7 +148,9 @@ export class Stage {
     }
     for (const f of faces(b)) {
       const see = f.n[0] * c.cx * c.ct + f.n[1] * c.cy * c.ct + f.n[2] * c.st; if (see <= 0.12) continue
-      const m = [0, 1, 2].map((i) => f.o[i] + f.a[i] * f.la / 2 + f.b[i] * f.lb / 2), q = this.p(m), e = this.p([m[0] + f.n[0], m[1] + f.n[1], m[2] + f.n[2]])
+      let at = [0.5, 0.5] // a roof with something standing on it is gripped where it is bare
+      if (f.side === 'top') { const on = this.o.blocks().filter((x) => x !== b && Math.abs((x.z || 0) - z - b.h) < 0.05); at = [[0.5, 0.5], [0.2, 0.2], [0.8, 0.2], [0.2, 0.8], [0.8, 0.8], [0.5, 0.12], [0.12, 0.5], [0.88, 0.5], [0.5, 0.88]].find(([s, t]) => { const p = [f.o[0] + f.a[0] * f.la * s + f.b[0] * f.lb * t, f.o[1] + f.a[1] * f.la * s + f.b[1] * f.lb * t]; return !on.some((x) => overlap(x, { x: p[0], y: p[1], w: 0.4, d: 0.4, rot: 0 }, 0)) }) || at }
+      const m = [0, 1, 2].map((i) => f.o[i] + f.a[i] * f.la * at[0] + f.b[i] * f.lb * at[1]), q = this.p(m), e = this.p([m[0] + f.n[0], m[1] + f.n[1], m[2] + f.n[2]])
       grip(q, [e[0] - q[0], e[1] - q[1]], 'pull', { side: f.side })
     }
     // turn: at whichever ground corner is nearest the viewer
