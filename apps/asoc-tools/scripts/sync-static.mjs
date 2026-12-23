@@ -57,8 +57,29 @@ const GEN = {
   texture: { crumb: 'Texture', title: 'Texture backgrounds.', lede: 'Grainy gradient backdrops, made and exported in your browser.' },
   cells: { crumb: 'Cells', title: 'Cell patterns.', lede: 'Cells over a grainy gradient, made and exported in your browser.' },
 }
+// Cells' preview closed almost every gap between cells: its roundness step blurred the gap mask far wider than the
+// gaps (about 22 px against 9 at the defaults) and cut at half, so only the joins stayed open and the picture read as
+// one big cell, in every browser. Here the cells are rounded by an opening instead (shrink, then grow back by the same
+// amount), which rounds their corners and keeps every gap. The house's own copy still has the old step.
+const CELLS_ROUND_OLD = `  const blurred = document.createElement('canvas');
+  blurred.width = gridW; blurred.height = gridH;
+  const bctx = blurred.getContext('2d');
+  bctx.filter = \`blur(\${roundBlurPx}px)\`;
+  bctx.drawImage(cleaned, 0, 0);
+  bctx.filter = 'none';
+
+  const data = bctx.getImageData(0, 0, gridW, gridH).data;`
+const CELLS_ROUND_NEW = `  // asoc.tools: round the cells by an opening (shrink, then grow back), which keeps every gap open
+  const roundPx = 0.5 + (roundVal_ / 100) * ref * 0.025;
+  const rounded = blurThreshold(blurThreshold(cleaned, gridW, gridH, roundPx, 250), gridW, gridH, roundPx, 5);
+  const data = rounded.getContext('2d').getImageData(0, 0, gridW, gridH).data;`
+function fixCells(html) {
+  if (!html.includes(CELLS_ROUND_OLD)) { console.warn('asoc-tools: the Cells roundness fix no longer matches the source; left as it is'); return html }
+  return html.replace(CELLS_ROUND_OLD, CELLS_ROUND_NEW)
+}
 for (const [src, dir, name] of [['tools/texture-background.html', 'texture', 'texture'], ['tools/cells-logo.html', 'cells', 'cells']]) {
-  const html = readFileSync(join(com, src), 'utf8')
+  let html = readFileSync(join(com, src), 'utf8')
+  if (dir === 'cells') html = fixCells(html)
   mkdirSync(join(pub, dir), { recursive: true })
   writeFileSync(join(pub, dir, 'index.html'), cellSegs(html, GEN[dir]))
 }

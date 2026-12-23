@@ -1,7 +1,7 @@
-/* asoc cell segments: a segmented choice drawn as cells packed into one tissue, after Hyle's seam grammar
-   (Hyle-Design-System, cells/Segments.kt). Each option is a rounded polygon; neighbours share a "/" wall that leans,
-   with a thin even strip of ground between them, and each wall leans a little differently, so the row reads as cell
-   walls rather than a cut bar. The ends of a row keep square rounded corners. The chosen option is its name in violet
+/* asoc cell segments: a segmented choice drawn as cells packed into one tissue. Each option is a rounded polygon;
+   neighbours share a wall that leans by its own amount, either way, and sometimes bends, with a thin even strip of
+   ground between them, so the row reads as cell walls rather than a cut bar. Rows of one choice fit into each other
+   along a shared, gently uneven wall. The shapes come from a fixed seed, so they are the same on every visit. The chosen option is its name in violet
    with an underline, and its wall in violet: no filled box.
    cells-seg.js draws the walls (an SVG behind the buttons, redrawn when the row resizes) and mirrors the chosen
    state into aria-pressed. Used by .seg (Texture, Cells), .nooz-seg (Nooz) and .cseg (anything new).
@@ -20,6 +20,8 @@
   position:relative;display:flex!important;flex-wrap:nowrap!important;gap:0!important;
   background:none!important;border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important;
 }
+:is(.seg,.nooz-seg,.cseg):has(+ :is(.seg,.nooz-seg,.cseg)){margin-bottom:3px!important}
+:is(.seg,.nooz-seg,.cseg)+:is(.seg,.nooz-seg,.cseg){margin-top:0!important}
 :is(.seg,.nooz-seg,.cseg)>.cseg-walls{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
 .cseg-walls path{fill:var(--cseg-tile);stroke:var(--cseg-wall);stroke-width:1;vector-effect:non-scaling-stroke;transition:stroke .18s}
 .cseg-walls path.is-hover{stroke:var(--cseg-wall-hover)}

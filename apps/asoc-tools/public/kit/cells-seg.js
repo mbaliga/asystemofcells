@@ -1,12 +1,8 @@
-// asoc cell segments: draws each segmented choice's cell walls and keeps the chosen state readable by screen
-// readers. See cells-seg.css. The walls follow Hyle's seam grammar: "/" seams at slope ~0.27 (Hyle's HyleSeam.SLOPE),
-// a 3 px strip of ground, 8 px outer corners. Each seam leans a little differently, from a fixed table, so a row is
-// irregular like cell walls but the same on every visit.
+// asoc cell segments: draws each segmented choice as cells with walls between them, and keeps the chosen state
+// readable by screen readers. See cells-seg.css.
 (() => {
   const SEL = '.seg,.nooz-seg,.cseg'
   const NS = 'http://www.w3.org/2000/svg'
-  const SLOPE = 0.2714, GAP = 3, R = 8, RS = 5
-  const LEAN = [0.06, -0.09, 0.12, -0.03, 0.08, -0.12, 0.02, -0.06]
   const isOn = (b) => b.classList.contains('active') || b.classList.contains('is-active') || b.getAttribute('aria-pressed') === 'true' || b.getAttribute('aria-checked') === 'true'
   const sync = (b) => { const on = b.classList.contains('active') || b.classList.contains('is-active'); if (b.getAttribute('aria-pressed') !== String(on)) b.setAttribute('aria-pressed', String(on)) }
 
@@ -15,7 +11,7 @@
     const n = pts.length, seg = []
     for (let i = 0; i < n; i++) {
       const v = pts[i], a = pts[(i + n - 1) % n], b = pts[(i + 1) % n]
-      const la = Math.hypot(a[0] - v[0], a[1] - v[1]), lb = Math.hypot(b[0] - v[0], b[1] - v[1])
+      const la = Math.hypot(a[0] - v[0], a[1] - v[1]) || 1, lb = Math.hypot(b[0] - v[0], b[1] - v[1]) || 1
       const r = Math.min(radii[i], la / 2, lb / 2)
       seg.push([[v[0] + (a[0] - v[0]) * r / la, v[1] + (a[1] - v[1]) * r / la], v, [v[0] + (b[0] - v[0]) * r / lb, v[1] + (b[1] - v[1]) * r / lb]])
     }
@@ -24,30 +20,80 @@
     for (let i = 1; i <= n; i++) { const s = seg[i % n]; d += 'L' + f(s[0]) + 'Q' + f(s[1]) + ' ' + f(s[2]) }
     return d + 'Z'
   }
+  const seedOf = (s) => { let x = 2166136261; for (const c of String(s)) x = Math.imul(x ^ c.charCodeAt(0), 16777619); return x >>> 0 }
+  const rng = (a) => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
+
+  // A row of buttons is drawn as a strip of tissue: neighbours share a wall that leans by its own amount, either way,
+  // and sometimes bends once, so a cell has four to six rounded corners; a thin even strip of ground runs between
+  // them. Rows of one choice (a .seg followed straight by another) share a gently uneven horizontal wall, so they fit
+  // into each other instead of stacking as two strips. Everything comes from a fixed seed per control, so the shapes
+  // are the same on every visit.
+  const GAPX = 3
+  function curve(rand, x0, x1, amp) {
+    const knots = [], n = Math.max(2, Math.round((x1 - x0) / 70) + 1)
+    for (let i = 0; i < n; i++) knots.push([x0 + (x1 - x0) * i / (n - 1), (rand() * 2 - 1) * amp])
+    const at = (x) => { for (let i = 1; i < knots.length; i++) if (x <= knots[i][0]) { const [a, fa] = knots[i - 1], [b, fb] = knots[i]; return fa + (fb - fa) * (x - a) / (b - a || 1) } return knots[knots.length - 1][1] }
+    return { knots, at }
+  }
+  // the points of an edge from x=l to x=r along y = base + f(x), including the curve's knots in between
+  function edge(l, r, base, f, rev) {
+    const pts = [[l, base + f.at(l)]]
+    for (const [x] of f.knots) if (x > l + 4 && x < r - 4) pts.push([x, base + f.at(x)])
+    pts.push([r, base + f.at(r)])
+    return rev ? pts.reverse() : pts
+  }
 
   function draw(g) {
     const svg = g.querySelector(':scope > svg.cseg-walls')
     const btns = [...g.querySelectorAll(':scope > button')].filter((b) => b.offsetParent !== null)
     if (!svg || !btns.length) return
-    const gr = g.getBoundingClientRect()
-    const h = gr.height
-    if (!h || !gr.width) return
-    svg.setAttribute('viewBox', `0 0 ${gr.width} ${h}`)
-    // seam k sits on the boundary between button k and k+1; its run (dx over the full height) leans a little
-    const seed = (+g.dataset.csegI || 0) * 3
-    const run = btns.slice(1).map((_, k) => h * SLOPE * (1 + LEAN[(seed + k) % LEAN.length]))
+    const gr = g.getBoundingClientRect(), W = gr.width, h = gr.height
+    if (!h || !W) return
+    svg.setAttribute('viewBox', `0 0 ${W} ${h}`)
+    const rand = rng(seedOf(location.pathname + '|' + (g.dataset.csegI || 0)))
+    // the horizontal walls: shared with the row above and the row below when the choice runs over several rows
+    const prev = g.previousElementSibling && g.previousElementSibling.matches(SEL) ? g.previousElementSibling : null
+    const next = g.nextElementSibling && g.nextElementSibling.matches(SEL) ? g.nextElementSibling : null
+    const flat = { knots: [], at: () => 0 }
+    const wallBetween = (a, b) => { const r2 = rng(seedOf(location.pathname + '|w|' + (a.dataset.csegI || 0))); return curve(r2, -10, Math.max(a.getBoundingClientRect().width, b.getBoundingClientRect().width) + 10, 2.2) }
+    let topF = flat, topBase = 0.5, botF = flat, botBase = h - 0.5
+    if (prev) { const pr = prev.getBoundingClientRect(), mid = (pr.bottom + gr.top) / 2 - gr.top; topF = wallBetween(prev, g); topBase = mid + GAPX / 2 }
+    if (next) { const nr = next.getBoundingClientRect(), mid = (gr.bottom + nr.top) / 2 - gr.top; botF = wallBetween(g, next); botBase = mid - GAPX / 2 }
+    // a slight unevenness on the outer top and bottom too
+    if (!prev) topF = curve(rand, -10, W + 10, 0.6)
+    if (!next) botF = curve(rand, -10, W + 10, 0.6)
+    // the vertical walls
     const xs = btns.map((b) => { const r = b.getBoundingClientRect(); return [r.left - gr.left, r.right - gr.left] })
+    const walls = btns.slice(1).map((_, k) => {
+      const x = (xs[k][1] + xs[k + 1][0]) / 2, span = Math.min(xs[k][1] - xs[k][0], xs[k + 1][1] - xs[k + 1][0])
+      const lean = (rand() * 2 - 1) * Math.min(h * 0.3, span * 0.18)
+      const bend = rand() < 0.45 ? { y: h * (0.35 + rand() * 0.3), dx: (rand() * 2 - 1) * Math.min(h * 0.14, span * 0.08) } : null
+      return { x, lean, bend }
+    })
+    // a wall as points from top to bottom, moved sideways by `off`
+    const wallPts = (w, off) => {
+      const top = [w.x + w.lean / 2 + off, topBase + topF.at(w.x)], bot = [w.x - w.lean / 2 + off, botBase + botF.at(w.x)]
+      if (!w.bend) return [top, bot]
+      return [top, [w.x + (w.lean / 2) * (1 - 2 * w.bend.y / h) + w.bend.dx + off, w.bend.y], bot]
+    }
     const paths = btns.map((b, i) => {
-      const [l, r] = xs[i]
-      // top-left / bottom-left x, top-right / bottom-right x
-      let tl = l, bl = l, tr = r, br = r
-      if (i > 0) { const s = run[i - 1]; tl = l + s / 2 + GAP / 2; bl = l - s / 2 + GAP / 2 }
-      if (i < btns.length - 1) { const s = run[i]; tr = r + s / 2 - GAP / 2; br = r - s / 2 - GAP / 2 }
-      const radii = [i > 0 ? RS : R, i < btns.length - 1 ? RS : R, i < btns.length - 1 ? RS : R, i > 0 ? RS : R]
-      // a touch of unevenness in the outer corners too, from the same fixed table
-      if (i === 0) { radii[0] += 1; radii[3] -= 1 }
-      if (i === btns.length - 1) { radii[1] -= 1; radii[2] += 1 }
-      return { b, d: rounded([[tl, 0.5], [tr, 0.5], [br, h - 0.5], [bl, h - 0.5]], radii) }
+      const left = i > 0 ? wallPts(walls[i - 1], GAPX / 2) : null, right = i < btns.length - 1 ? wallPts(walls[i], -GAPX / 2) : null
+      const l = left ? left[0][0] : 0.5, r = right ? right[0][0] : W - 0.5
+      const lb = left ? left[left.length - 1][0] : 0.5, rb = right ? right[right.length - 1][0] : W - 0.5
+      const pts = [], radii = []
+      const push = (p, rad) => { pts.push(p); radii.push(rad) }
+      // top edge, left to right
+      const top = edge(l, r, topBase, topF, false)
+      top.forEach((p, j) => push(p, j === 0 || j === top.length - 1 ? (j === 0 ? (left ? 5 : 8) : (right ? 5 : 8)) : 40))
+      // right wall, top to bottom (its middle bend, if any)
+      if (right && right.length === 3) push(right[1], 9)
+      // bottom edge, right to left
+      const bot = edge(lb, rb, botBase, botF, true)
+      bot.forEach((p, j) => push(p, j === 0 || j === bot.length - 1 ? (j === 0 ? (right ? 5 : 8) : (left ? 5 : 8)) : 40))
+      // left wall, bottom to top
+      if (left && left.length === 3) push(left[1], 9)
+      if (!left) { pts[0] = [0.5, pts[0][1]]; pts[pts.length - 1] = [0.5, pts[pts.length - 1][1]] }
+      return { b, d: rounded(pts, radii) }
     })
     svg.replaceChildren(...paths.map(({ b, d }) => {
       const p = document.createElementNS(NS, 'path')
@@ -60,7 +106,7 @@
   }
 
   let n = 0
-  const ro = new ResizeObserver((es) => es.forEach((e) => draw(e.target)))
+  const ro = new ResizeObserver((es) => es.forEach((e) => { draw(e.target); for (const s of [e.target.previousElementSibling, e.target.nextElementSibling]) if (s && s.matches && s.matches(SEL)) draw(s) }))
   function prep(g) {
     if (g.dataset.cseg) return
     g.dataset.cseg = '1'
