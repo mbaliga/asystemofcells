@@ -56,6 +56,7 @@ Cloudflare Web Analytics adds its script to pages of this zone by itself, and le
 
 - A new page is **not** counted until its path is added to that rule. If a page of a new kind is added, update the privacy page first.
 - `BaseLayout.astro` can also add the script when the build has `PUBLIC_CF_WEB_ANALYTICS_TOKEN`. Leave that unset: with both, pages would be counted twice.
+- Keep the rule's first condition, which leaves out paths under `/cdn-cgi/`. The counter reports to `/cdn-cgi/rum`, so without it nothing is counted on any page.
 - To see what is counted, look at Web Analytics in the dashboard, by path. A script's request never gets the counter, only real browsers do.
 
 ## Build
