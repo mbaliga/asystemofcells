@@ -81,7 +81,7 @@ button{font:inherit;color:inherit}
 
 
 /* chrome: wordmark bottom left */
-#brand{position:absolute;right:3.4%;bottom:clamp(30px,3.4vw,46px);z-index:6;max-width:46vw;display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+#brand{position:absolute;right:3.4%;bottom:clamp(42px,3.4vw,46px);z-index:6;max-width:46vw;display:flex;flex-direction:column;align-items:flex-end;text-align:right}
 #links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin:0 0 14px;color:var(--mute);transition:opacity .5s var(--ease)}
 #links a{text-decoration:none;padding:4px 0}#links a:hover{color:var(--ink)}
 #links i{font-style:normal;opacity:.6}
@@ -203,6 +203,7 @@ button{font:inherit;color:inherit}
  #focus h2{font-size:26px;justify-content:center}
  #focus p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
  #focus .acts{justify-content:center}
+ #focus .fx{align-self:center}
  #focus .hint{display:none}
  #mlinks{display:none}
  #mlinks a{text-decoration:none;padding:6px 0}
