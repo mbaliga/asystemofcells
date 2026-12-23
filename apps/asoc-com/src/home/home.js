@@ -179,7 +179,7 @@ const a=streams[mod(Math.round(cam),NR)],moving=Math.abs(a.tgt-a.pos)>.04||Math.
 const shown={j:-1,i:-1};
 /* the facts strip under an app's line: age rating first, then price and licence. A missing age shows as a dash until it is filled in. */
 const FACTS={clackpad:['Free','Pro $4.99'],nooz:['Free','tips welcome'],odyssey:['Free'],crocodyl:['Free','source public'],hafx:['Free','open source'],
- alloy:['One-time licence','free for students'],fylz:['Free','open source'],liftoff:['Free','open source'],brwzr:['Free','open source'],typewright:['Free','open source'],
+ alloy:['One-time licence','free for students'],fylz:['Free','open source'],liftoff:['Free','open source'],brwzr:['Free','open source'],typewright:['Free','source public'],
  clavis:['Free','open source'],orrery:['Free to read','paid write-back'],bocal:['Mostly free'],runout:['Free'],asom:['Free','Apache 2.0']};
 const AGE={};
 function factStrip(it){const f=FACTS[it.slug]||[],a=AGE[it.slug];
@@ -353,7 +353,7 @@ fonebrew:{
  name:"Fonebrew™",
  promise:"Fonebrew is a coding agent for your phone that you can check. It shows what ran on the phone and what went to the cloud, and changes your code only after you approve it.",
  intro:"The phone in your pocket is both handy and powerful, and much of the heavy compute is remote anyway. Fonebrew brings an agent loop of the kind desktop developers now take for granted to Android, and keeps you in charge of it.",
- why:["Fonebrew began as a tool for the founder of my last company, who did nearly all of his work from a phone. Back then I couldn’t find an Android app with a proper agent loop, so his phone stayed a place for reading and replying, never for making.",
+ why:["Fonebrew began as a tool for the founder of my last company, who did nearly all of his work from a phone. Back then I couldn’t find an Android app with a proper agent loop, so the phone was only for reading and typing, never for making.",
   "Good coding tools are still rare on phones, and yet phones have quietly become serious computers. USB-C on a phone can do far more than charge it and move a few photos. When compute is remote and phones are handy as well as powerful, why not use your phone to the fullest of its ability?",
   "There are other agents on Android now. What I want from mine is that I can see, question and undo what the machine did."],
  beats:[
@@ -533,7 +533,7 @@ liftoff:{
   {t:"Every provider, iCloud included",b:"Your accounts sit side by side, whichever provider they are with."},
   {t:"Almost no interface",b:"A super-minimal screen that leaves room for your mail and nothing else."}
  ],
- price:"Free and fully open source.",
+ price:"Free.",
  today:"Being built."
 },
 brwzr:{
@@ -639,7 +639,7 @@ runout:{
  beats:[
   {t:"Spin to scrub",b:"Drag the record or the reel to move through a track, change its speed or play it backwards."},
   {t:"Details from real hardware",b:"A linear-tracking tonearm, a waveform spiral cut into the disc and a round dot-matrix display."},
-  {t:"Your library, your server",b:"Play files stored on your phone, or stream from your own Subsonic or Navidrome server."}
+  {t:"Your own library",b:"Play the files stored on your phone. Streaming from your own Subsonic or Navidrome server is planned."}
  ],
  price:"Free.",
  today:"Coming soon."
