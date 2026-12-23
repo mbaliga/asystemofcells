@@ -48,6 +48,7 @@ html{background:#000}h1,h2{letter-spacing:-.022em}
 .zapbar{position:absolute;left:12px;right:12px;bottom:12px;margin:auto;max-width:640px;border-radius:22px;background:linear-gradient(#212128,#16161A);box-shadow:inset 0 0 0 1px #FFFFFF14,0 10px 40px #000A;color:#ECE8E4;padding:10px 12px 12px;font:400 16px/1.3 Archivo,system-ui,sans-serif}.zapbar p{padding:2px 8px 10px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zapbar div{display:flex;gap:8px}.zapbar button{height:46px;padding:0 20px;border-radius:23px;background:#2C2C34;box-shadow:inset 0 0 0 1px #FFFFFF29;font-weight:500;color:#ECE8E4;border:0}.zapbar button:disabled{opacity:.45;cursor:default}.zapbar svg{width:24px;height:24px;fill:currentColor;display:block}.zapbar .up,.zapbar .dn{width:46px;padding:0;display:grid;place-items:center}.zapbar .zp:not(:disabled){background:#8E7BFF;color:#0A0809}.zapbar .done{margin-left:auto}
 [hidden]{display:none!important}
 
+@media(min-width:900px){.bar{right:auto;width:38vw;padding-right:20px;gap:14px}}
 @media(max-width:899px){
  :root{--F:100vw}
  .say{width:auto;right:20px;top:62px;bottom:auto;display:block;transition:top .5s var(--ease)}.hold:not([data-s=bars]) .say{top:20px}.c{position:absolute;inset:0 0 auto}.c h1,.c h2{font-size:clamp(33px,min(9.6vw,6.6svh),64px)}.c p{font-size:17px;line-height:1.36;margin-top:9px}.pct{display:inline;font-size:42px;margin-right:4px;vertical-align:-.06em}
