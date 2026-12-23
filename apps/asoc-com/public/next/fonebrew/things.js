@@ -8,19 +8,19 @@ const MONO = 'ui-monospace,Menlo,Consolas,monospace';
 const BRACE = [[38, -112], [6, -112], [6, -24], [-26, 0], [6, 24], [6, 112], [38, 112]];
 const flip = (pts) => pts.map(([x, y]) => [-x, y]);
 /** What the rest of the page tells the things. */
-export const state = { lamp: false, gadget: { r: 0, g: 0, b: 0, buzz: false }, commits: 3, side: false, hits: 2, yes: false, drift: 0, plus: true, minus: true, bent: false, cloudOn: false, plane: false, looping: false, tag: '', open: 0, themes: ['#8E7BFF', '#FD923D', '#D9D0FF', '#C2401F', '#FFF3E6'] };
+export const state = { lamp: false, gadget: { r: 0, g: 0, b: 0, buzz: false }, commits: 3, side: false, hits: 2, first: true, yes: false, drift: 0, plus: true, minus: true, bent: false, cloudOn: false, plane: false, looping: false, tag: '', open: 0, themes: ['#43206B', '#FD923D', '#D9D0FF', '#C2401F', '#FFF3E6'] };
 
 export function things() {
   const S = state, A = {};
-  A.bl = new Solid('bl', () => [{ shape: bar(BRACE, 28), h: 40, c: C.tea }]);
+  A.bl = new Solid('bl', (s) => [{ shape: bar(BRACE, 28), h: 40, c: S.first ? C.cream : C.tea }]);
   A.br = new Solid('br', () => [{ shape: bar(flip(BRACE), 28), h: 40, c: C.violet }]);
   ['kt', 'py', 'rs', 'c++', 'ts', 'go'].forEach((t, i) => { A['k' + i] = new Solid('k' + i, () => [{ shape: round(-44, -40, 88, 80, 12), h: 26, c: [C.cream, C.tea, C.violet, C.cream, C.brick, C.lilac][i], face: (x) => say(x, t, 0, 2, 40, [C.ink, C.ink, C.ink, C.ink, C.cream, C.ink][i]) }], { reach: 60 }); });
   A.prompt = new Solid('prompt', () => [{ shape: bar([[-96, -78], [-8, 0], [-96, 78]], 38), h: 46, c: C.cream }, { shape: rect(18, 54, 104, 36), h: 46, c: S.blink ? mixhex(C.brick) : C.tea }], { reach: 120 });
   A.prompt.live = function (dt) { if (this.out) return false; this.t = (this.t ?? 0) + dt; const b = Math.floor(this.t / .6) % 2 === 1; if (b !== S.blink) { S.blink = b; this.parts[1].h = b ? 12 : 46; return true; } return this.t % .6 > .55; };
   A.pages = new Solid('pages', () => [0, 1, 2, 3].map((i) => ({ shape: P(-62, -84, 34, -84, 62, -56, 62, 84, -62, 84).map(([x, y]) => [x + i * 26 - 40, y - i * 17 + 26]), z: i * 34, h: 9, c: [C.violet, C.tea, C.lilac, C.cream][i], face: (x) => { const ox = i * 26 - 40, oy = 26 - i * 17; for (let r = 0; r < 8; r++) { const hit = i === 3 && (r === 2 && S.hits > 0 || r === 5 && S.hits > 1); if (hit) line(x, C.tea, ox - 52, oy - 52 + r * 17 - 5, 104, 16); line(x, C.ink, ox - 46 + (r % 3 ? 12 : 0), oy - 52 + r * 17, [70, 52, 66, 40, 60, 74, 34, 58][r], 6); } } })), { reach: 110 });
   A.branch = new Solid('branch', () => {
-    const n = Math.min(6, S.commits), top = -96, gap = 200 / 5, out = [], y = (i) => 104 - i * gap; out.push({ shape: rect(-52, y(n - 1), 20, y(0) - y(n - 1)), h: 16, c: C.cream }); if (S.side) out.push({ shape: bar([[-42, y(1)], [42, y(2)], [42, y(4)]], 20), h: 16, c: C.tea });
-    for (let i = 0; i < n; i++) out.push({ shape: disc(-42, y(i), i === n - 1 ? 27 : 20), h: i === n - 1 ? 44 : 30, c: i === n - 1 ? C.tea : C.cream, face: i === n - 1 ? (x) => { x.fillStyle = plain(C.ink); x.beginPath(); x.arc(-42, y(i), 10, 0, 7); x.fill(); } : null }); if (S.side) out.push({ shape: disc(42, y(3), 20), h: 30, c: C.violet }, { shape: disc(42, y(4), 24), h: 38, c: C.violet }); return out;
+    const n = Math.min(6, S.commits), top = -96, gap = 42, out = [], y = (i) => 104 - i * gap; out.push({ shape: rect(-52, y(n - 1), 20, y(0) - y(n - 1)), h: 16, c: C.cream }); if (S.side) out.push({ shape: bar([[-42, y(1)], [42, y(2)], [42, y(4)]], 20), h: 16, c: C.tea });
+    for (let i = 0; i < n; i++) out.push({ shape: disc(-42, y(i), i === n - 1 ? 23 : 15), h: i === n - 1 ? 44 : 30, c: i === n - 1 ? C.tea : C.cream, face: i === n - 1 ? (x) => { x.fillStyle = plain(C.ink); x.beginPath(); x.arc(-42, y(i), 9, 0, 7); x.fill(); } : null }); if (S.side) out.push({ shape: disc(42, y(3), 15), h: 30, c: C.violet }, { shape: disc(42, y(4), 20), h: 38, c: C.violet }); return out;
   }, { reach: 120 });
   const holes = (x, x0, y0, n, step, c = C.cream) => { for (let i = 0; i < n; i++) line(x, c, x0 + i * step, y0, 4.5, 4.5); };
   A.pi = new Solid('pi', () => [
@@ -30,7 +30,7 @@ export function things() {
     { shape: rect(54, -40, 66, 40), z: 12, h: 40, c: C.cream, face: (x) => line(x, C.ink, 62, -26, 50, 5, 62, -14, 50, 5) }, { shape: rect(54, 12, 66, 40), z: 12, h: 44, c: C.tea, face: (x) => line(x, C.ink, 70, 24, 34, 16) },
     { shape: rect(-84, 52, 30, 24), z: 12, h: 14, c: C.cream }, { shape: rect(-36, 54, 24, 22), z: 12, h: 12, c: C.lilac }], { reach: 120 });
   A.uno = new Solid('uno', () => [
-    { shape: P(-112, -76, 96, -76, 108, -64, 108, 60, 96, 76, -112, 76), h: 13, c: C.brick, face: (x) => { x.strokeStyle = mix(C.tea, C.brick, .35); x.lineWidth = 2.6; x.beginPath(); for (let i = 0; i < 5; i++) { x.moveTo(-60, -12 + i * 8); x.lineTo(-22 - i * 3, -12 + i * 8); x.lineTo(-22 - i * 3, 24); } for (let i = 0; i < 7; i++) { x.moveTo(-8 + i * 13, 22); x.lineTo(-8 + i * 13, -6); x.lineTo(0 + i * 13, -16); x.lineTo(0 + i * 13, -44); } x.stroke(); say(x, 'uno', -58, -36, 25, C.cream); } },
+    { shape: P(-112, -76, 96, -76, 108, -64, 108, 60, 96, 76, -112, 76), h: 13, c: C.brick, face: (x) => { x.strokeStyle = mix(C.tea, C.brick, .35); x.lineWidth = 2.6; x.beginPath(); for (let i = 0; i < 5; i++) { x.moveTo(-60, -12 + i * 8); x.lineTo(-22 - i * 3, -12 + i * 8); x.lineTo(-22 - i * 3, 24); } for (let i = 0; i < 7; i++) { x.moveTo(-8 + i * 13, 22); x.lineTo(-8 + i * 13, -6); x.lineTo(0 + i * 13, -16); x.lineTo(0 + i * 13, -44); } x.stroke(); } },
     { shape: rect(-126, -52, 56, 42), z: 13, h: 38, c: C.cream, face: (x) => line(x, C.ink, -118, -38, 30, 4, -118, -28, 30, 4) }, { shape: rect(-122, 24, 50, 34), z: 13, h: 32, c: C.ink },
     { shape: rect(-30, -72, 132, 15), z: 13, h: 28, c: C.ink, face: (x) => holes(x, -26, -67, 14, 9.2) }, { shape: rect(-4, 57, 106, 15), z: 13, h: 28, c: C.ink, face: (x) => holes(x, 0, 62, 11, 9.2) },
     { shape: rect(-14, 20, 104, 24), z: 13, h: 17, c: C.ink, face: (x) => { x.fillStyle = plain(C.brick); x.beginPath(); x.arc(-14, 32, 5, 0, 7); x.fill(); say(x, 'ATMEGA328P', 40, 33, 13, C.cream, MONO, 700); } },
@@ -51,7 +51,7 @@ export function things() {
   A.cloud = new Solid('cloud', () => [{ shape: cloudy, h: S.plane ? 6 : S.cloudOn ? 54 : 26, c: S.plane ? C.ink : C.cloud, face: S.cloudOn && !S.plane ? (x) => line(x, C.ink, -44, -4, 88, 9, -44, 14, 60, 9) : null }], { reach: 100 });
   A.here = new Solid('here', () => [{ shape: cell(0, 0, 84, .4), h: S.cloudOn && !S.plane ? 26 : 54, c: C.here }, { shape: round(-24, -42, 48, 84, 8), z: S.cloudOn && !S.plane ? 26 : 54, h: 10, c: C.ink, face: (x) => line(x, C.here, -14, -26, 28, 5, -14, -14, 20, 5) }]);
   const arc = (r, f, t, n = 30) => Array.from({ length: n + 1 }, (_, i) => { const a = (f + (t - f) * i / n) * Math.PI / 180; return [Math.cos(a) * r, Math.sin(a) * r]; });
-  const turnA = [...arc(118, -60, 205), ...arc(74, 205, -60)], tip = (a) => { const q = a * Math.PI / 180, c = Math.cos(q), s = Math.sin(q); return [[c * 52, s * 52], [c * 140, s * 140], [c * 96 + s * 74, s * 96 - c * 74]]; };
+  const turnA = [...arc(118, -60, 205), ...arc(74, 205, -60)], tip = (a) => { const q = a * Math.PI / 180, c = Math.cos(q), s = Math.sin(q); return [[c * 46, s * 46], [c * 146, s * 146], [c * 88 + s * 98, s * 88 - c * 98]]; };
   A.ring = new Solid('ring', () => [{ shape: turnA, h: 44, c: C.violet }, { shape: tip(-60), h: 44, c: C.tea }], { reach: 140 }); A.ring.live = function (dt) { const want = S.looping ? 150 : 0; this.w = (this.w ?? 0) + (want - (this.w ?? 0)) * Math.min(1, dt * 3); if (this.w < .5) return false; this.turnby = (this.turnby ?? 0) + this.w * dt; this.p.roll = (this.p.roll + this.w * dt) % 360 > 300 ? this.p.roll + this.w * dt - 360 : this.p.roll + this.w * dt; this.v.roll = 0; return true; };
   for (let i = 0; i < 5; i++) A['c' + i] = new Solid('c' + i, () => [{ shape: cell(0, 0, 62, i * 1.3), h: 34, c: S.themes[i] }], { reach: 60 });
   A.bag = new Solid('bag', () => [
@@ -68,23 +68,23 @@ function flare(x, [px, py], k, c) { x.save(); x.translate(px, py); x.scale(k, k)
    n is the same thing on a narrow screen, where there is a strip above the phone to stand in. */
 const at = (x, y, s, yaw, pitch, roll, more = {}) => ({ x, y, s, yaw, pitch, roll, ...more });
 export const PLACES = {
-  bl: { 0: at(.545, .2, .95, 28, -14, -8, { n: { x: .1, y: .43, s: .4 } }), edit: at(.085, .5, 2.1, 30, -10, -4, { n: { x: .87, y: .13, s: .52 } }) },
-  br: { 0: at(.955, .17, .9, -30, -16, 10, { n: { x: .93, y: .4, s: .42 } }), edit: at(.505, .5, 2.1, -30, -10, 4, { n: false }) },
-  k0: { edit: at(.62, .87, 1.05, 24, -24, -10, { n: false }) }, k1: { edit: at(.715, .8, 1.15, -20, -26, 8, { n: false }) }, k2: { edit: at(.82, .88, 1, 26, -20, -6, { n: false }) }, k3: { edit: at(.915, .78, 1.1, -26, -22, 9, { n: false }) },
-  prompt: { 0: at(.425, .9, .8, 24, -20, -8, { n: { x: .33, y: .435, s: .36 } }), term: at(.165, .56, 2, 30, -16, -7, { n: { x: .84, y: .12, s: .46 } }) },
+  bl: { 0: at(.525, .17, 1.05, 28, -14, -10, { n: { x: .1, y: .43, s: .4 } }), edit: at(.085, .5, 2.1, 30, -10, -4, { n: { x: .87, y: .13, s: .52 } }) },
+  br: { 0: at(.945, .2, 1.15, -30, -16, 10, { n: { x: .93, y: .4, s: .42 } }), edit: at(.505, .5, 2.1, -30, -10, 4, { n: false }) },
+  k0: { edit: at(.62, .87, 1.05, 24, -24, -10, { n: false }) }, k1: { 0: at(.93, .52, .95, -26, -26, 12, { n: false }), edit: at(.715, .8, 1.15, -20, -26, 8, { n: false }) }, k2: { edit: at(.82, .88, 1, 26, -20, -6, { n: false }) }, k3: { edit: at(.915, .78, 1.1, -26, -22, 9, { n: false }) },
+  prompt: { 0: at(.17, .94, 1.15, 26, -20, -7, { n: { x: .33, y: .435, s: .36 } }), term: at(.165, .56, 2, 30, -16, -7, { n: { x: .84, y: .12, s: .46 } }) },
   pages: { find: at(.535, .66, 1.75, 32, -20, -8, { n: { x: .85, y: .13, s: .5 } }) },
-  branch: { 0: at(.99, .5, .8, -26, -14, 8, { n: false }), git: at(.545, .6, 1.95, 28, -14, 4, { n: { x: .87, y: .14, s: .5 } }) },
+  branch: { git: at(.545, .58, 2.15, 28, -14, 4, { n: { x: .87, y: .14, s: .5 } }) },
   pi: { pi: at(.66, .77, 1.75, -26, -34, -7, { n: { x: .82, y: .15, s: .5 } }) },
-  uno: { 0: at(.93, .83, 1.05, -30, -34, 8, { front: true, n: { x: .84, y: .925, s: .62 } }), pi: at(.9, .57, .8, 24, -30, 8, { n: false }), usb: at(.41, .77, 1.85, 26, -34, -6, { n: { x: .78, y: .14, s: .62 } }) },
-  gadget: { 0: at(.575, .875, .95, 26, -30, -10, { front: true, n: { x: .17, y: .945, s: .52 } }), flip: at(.185, .62, 1.7, 26, -30, -10, { n: { x: .8, y: .14, s: .5 } }) },
-  chip: { 0: at(.845, .06, .6, 30, -28, 14, { n: { x: .62, y: .42, s: .34 } }), pi: at(.53, .92, .62, 28, -28, 12, { n: false }) },
+  uno: { 0: at(.915, .82, 1.25, -30, -34, 8, { front: true, n: { x: .84, y: .925, s: .62 } }), pi: at(.9, .57, .8, 24, -30, 8, { n: false }), usb: at(.41, .77, 1.85, 26, -34, -6, { n: { x: .78, y: .14, s: .62 } }) },
+  gadget: { 0: at(.535, .855, 1.2, 26, -30, -10, { front: true, n: { x: .17, y: .945, s: .52 } }), flip: at(.185, .62, 1.7, 26, -30, -10, { n: { x: .8, y: .14, s: .5 } }) },
+  chip: { 0: at(.86, .07, .7, 30, -28, 14, { n: { x: .62, y: .42, s: .34 } }), pi: at(.53, .92, .62, 28, -28, 12, { n: false }) },
   crate: { ship: at(.515, .76, 1.45, 30, -26, -4, { n: { x: .84, y: .15, s: .46 } }) },
-  lever: { asks: at(.57, .7, 1.35, 30, -20, -5, { n: { x: .88, y: .14, s: .42 } }) },
+  lever: { asks: at(.555, .72, 1.75, 30, -20, -5, { n: { x: .88, y: .14, s: .42 } }) },
   dial: { drift: at(.51, .76, 1.6, 28, -24, -6, { n: { x: .86, y: .14, s: .46 } }) },
-  plus: { keep: at(.17, .3, 1.35, 30, -22, -8, { n: { x: .8, y: .13, s: .36 } }) }, minus: { keep: at(.18, .75, 1.35, 30, -22, -6, { n: { x: .92, y: .17, s: .34 } }) },
-  chain: { file: at(.24, .9, 1.25, 20, -34, -8, { n: { x: .8, y: .15, s: .4 } }) },
-  cloud: { who: at(.2, .3, 1.75, 28, -18, -6, { n: { x: .74, y: .15, s: .4 } }) }, here: { who: at(.2, .76, 1.4, 28, -22, 6, { n: { x: .92, y: .14, s: .34 } }) },
+  plus: { keep: at(.17, .3, 1.6, 30, -22, -8, { n: { x: .8, y: .13, s: .36 } }) }, minus: { keep: at(.18, .76, 1.6, 30, -22, -6, { n: { x: .92, y: .17, s: .34 } }) },
+  chain: { file: at(.2, .87, 1.55, 20, -34, -8, { n: { x: .8, y: .15, s: .4 } }) },
+  cloud: { who: at(.2, .3, 1.75, 28, -18, -6, { n: { x: .68, y: .15, s: .4 } }) }, here: { who: at(.2, .76, 1.4, 28, -22, 6, { n: { x: .92, y: .14, s: .34 } }) },
   ring: { loop: at(.53, .66, 1.7, 26, -22, 0, { n: { x: .86, y: .14, s: .42 } }) },
-  c0: { rooms: at(.6, .82, 1.25, 26, -26, 0, { n: { x: .72, y: .15, s: .36 } }) }, c1: { rooms: at(.7, .68, .95, -20, -24, 20, { n: { x: .84, y: .12, s: .36 } }) }, c2: { rooms: at(.78, .86, 1.3, 24, -24, 40, { n: { x: .94, y: .16, s: .36 } }) }, c3: { rooms: at(.885, .7, 1.05, -24, -26, 10, { n: false }) }, c4: { rooms: at(.965, .88, 1.1, 22, -20, 70, { n: false }) },
-  bag: { 0: at(.985, .985, .01, 0, 0, 0, { n: false }), rooms: at(.07, .8, 1, 26, -14, -10, { n: false }) }
+  c0: { rooms: at(.6, .8, 1.5, 26, -26, 0, { n: { x: .72, y: .15, s: .36 } }) }, c1: { rooms: at(.7, .64, 1.05, -20, -24, 20, { n: { x: .84, y: .12, s: .36 } }) }, c2: { rooms: at(.785, .86, 1.5, 24, -24, 40, { n: { x: .94, y: .16, s: .36 } }) }, c3: { rooms: at(.885, .66, 1.25, -24, -26, 10, { n: false }) }, c4: { rooms: at(.965, .88, 1.4, 22, -20, 70, { n: false }) },
+  bag: { rooms: at(.075, .72, 1.5, 26, -14, -10, { n: false }) }
 };

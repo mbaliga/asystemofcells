@@ -53,7 +53,7 @@ function scene(i) {
   if (i === at) return; at = i; const s = says[i]; now = keys[i] === '0' ? 0 : keys[i]; stage.scene = now; stage.awake = true; says.forEach((c) => { c.classList.toggle('on', c === s); c.inert = c !== s; });
   $$('.i>button[aria-expanded=true]').forEach((b) => b.setAttribute('aria-expanded', 'false')); document.activeElement?.closest?.('.phone .scr')?.querySelectorAll('textarea,input').forEach((t) => t.blur());
   const g = GROUND[now], lite = ratio('#24101A', solid(g)) < ratio('#FFF3E6', solid(g)); hold.classList.toggle('lite', lite); dark = lite; bar();
-  ENTER[now]?.(); if (s.dataset.at) brew.reach(s.dataset.at); phone.go(now === 'rooms' ? 'map' : 'chat'); phone.show(s.dataset.v); if (now === 'who') phone.drawWho(); if (now === 'loop') phone.drawLoop();
+  if (state.first !== (now === 0)) set({ first: now === 0 }, 'bl'); ENTER[now]?.(); if (s.dataset.at) brew.reach(s.dataset.at); phone.go(now === 'rooms' ? 'map' : 'chat'); phone.show(s.dataset.v); if (now === 'who') phone.drawWho(); if (now === 'loop') phone.drawLoop();
   tape.classList.toggle('on', now === 'file' && !!brew.writer); if (now !== 'file') unbend(); hold.dataset.scene = now;
 }
 const solid = (c) => { const v = T?.tint(c) ?? c; return v[0] === '#' ? v : '#' + v.match(/\d+/g).slice(0, 3).map((n) => (+n).toString(16).padStart(2, '0')).join(''); };
