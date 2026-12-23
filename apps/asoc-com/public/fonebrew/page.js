@@ -32,7 +32,7 @@ brew.oncommit = ({ code, test }) => { desk.write(CODE, code + '\n'); desk.write(
 /* ---- the picture: what stands where, and on which ground ---- */
 const GROUND = { 0: C.tea, edit: '#2E1240', find: '#FFEBD6', term: C.violet, git: '#A93A1C', pi: C.lilac, usb: C.tea, flip: '#2E1240', ship: '#FFEBD6', asks: C.violet, drift: '#A93A1C', keep: C.lilac, file: C.tea, who: '#2E1240', loop: '#FFEBD6', rooms: C.violet };
 /* the phone's own place: x and y of its middle, its size, its lean */
-const PHONE = { 0: [.725, .5, .93, -7], edit: [.295, .5, 1, 0], find: [.795, .5, 1, 0], term: [.5, .5, 1, 0], git: [.79, .5, 1, 0], pi: [.27, .5, 1, 0], usb: [.76, .47, .9, 3], flip: [.52, .47, .9, 0], ship: [.785, .5, 1, 0], asks: [.29, .5, 1, 0], drift: [.77, .5, 1, 0], keep: [.47, .5, 1, 0], file: [.56, .5, 1, 0], who: [.48, .5, 1, 0], loop: [.79, .5, 1, 0], rooms: [.3, .5, 1, 0] };
+const PHONE = { 0: [.725, .5, .93, -7], edit: [.295, .5, 1, 0], find: [.795, .5, 1, 0], term: [.5, .5, 1, 0], git: [.79, .5, 1, 0], pi: [.27, .5, 1, 0], usb: [.76, .47, .9, 3], flip: [.475, .47, .9, 0], ship: [.785, .5, 1, 0], asks: [.29, .5, 1, 0], drift: [.77, .5, 1, 0], keep: [.47, .5, 1, 0], file: [.56, .5, 1, 0], who: [.48, .5, 1, 0], loop: [.79, .5, 1, 0], rooms: [.3, .5, 1, 0] };
 const A = things(), stage = new Stage($('.back'), $('.front')); stage.still = RM.matches; for (const [k, s] of Object.entries(A)) stage.add(s, PLACES[k] ?? {}); 
 const set = (o, ...names) => { Object.assign(state, o); names.forEach((n) => A[n]?.redo()); stage.awake = true; };
 const pose = { x: 0, y: 0, s: 1, r: 0 }, vel = { x: 0, y: 0, s: 0, r: 0 }; let box = { w: 376, h: 782 }, posed = false;
@@ -45,7 +45,7 @@ const onPhone = (lx, ly) => { const a = pose.r * Math.PI / 180, x = lx * pose.s,
 stage.phone = (x, [dx, dy]) => { const pts = round(-box.w / 2, -box.h / 2, box.w, box.h, box.w * .085).map(([a, b]) => onPhone(a, b)); x.beginPath(); for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], f = (b[0] - a[0]) * dy - (b[1] - a[1]) * dx < 0, q = f ? [a, [a[0] + dx, a[1] + dy], [b[0] + dx, b[1] + dy], b] : [a, b, [b[0] + dx, b[1] + dy], [a[0] + dx, a[1] + dy]]; q.forEach((p, j) => x[j ? 'lineTo' : 'moveTo'](p[0], p[1])); x.closePath(); } x.fill('nonzero'); };
 /* the cable that ties a board to the phone */
 const wire = (s, lx, ly, where, color, layer = 'back') => stage.cables.push((x, l) => { if (l !== layer || s.out || !where.includes(now)) return; const k = s.k, a = s.pt(lx, ly, 26), b = stage.narrow ? [pose.x + box.w * .2, pose.y - box.h / 2 + 30] : onPhone(0, box.h / 2 + 4), side = a[0] < b[0] ? 1 : -1, w = 13 * stage.unit; if (stage.narrow) cable(x, [...a, -40 * k, 10], [...b, 0, -30], w * .8, color); else { cable(x, [...a, lx < 0 ? -90 * k : 90 * k, 40 * k], [...b, 0, 90 * stage.unit], w, color); const [px, py] = b; x.fillStyle = mix(C.cream, C.cream, 0); x.fillRect(px - w * .9, py - 2, w * 1.8, w * 1.5); } });
-wire(A.uno, -126, -30, [0, 'usb'], C.cream); wire(A.gadget, -118, 0, ['flip'], C.cream);
+wire(A.uno, -126, -30, ['usb'], C.cream); wire(A.gadget, -118, 0, ['flip'], C.cream);
 
 /* ---- which part of the story ---- */
 let at = -1, now = null;
@@ -68,7 +68,7 @@ const ENTER = {
 let level = 0, edge = null, under = 0;
 function place() {
   const r = rig.getBoundingClientRect(), n = says.length, pos = clamp(-r.top / (r.height - innerHeight)) * n * .99999, i = Math.min(n - 1, Math.floor(pos)), f = pos - i, w = i < n - 1 ? clamp((f - .74) / .26) : 0; level = f; under = i; edge = w > 0 ? sheet(w, i % 3) : null;
-  scene(w > .52 ? i + 1 : i); const y = r.bottom > innerHeight * .9; if (y !== inRig) { inRig = y; bar(); } $('.bar').classList.toggle('past', !y); stage.awake = true;
+  hold.classList.toggle('going', w > .1 && w < .5); scene(w >= .5 ? i + 1 : i); const y = r.bottom > innerHeight * .9; if (y !== inRig) { inRig = y; bar(); } $('.bar').classList.toggle('past', !y); stage.awake = true;
 }
 /* the next ground comes in as a sheet with a thick edge, never quite straight */
 function sheet(w, way) {
@@ -97,7 +97,7 @@ function figures() {
 let trying = 0; const retry = () => { clearTimeout(trying); trying = setTimeout(async () => { desk.results = await desk.test(desk.files); figures(); problems(); }, 260); };
 const last = () => { const h = desk.history[0]; $('.last').innerHTML = `<b>${h.id.slice(0, 7)}</b><span>${esc(h.message)}</span>`; };
 const hits = () => set({ hits: Math.min(2, tools.found?.count ?? 0) }, 'pages');
-desk.addEventListener('change', (e) => { const w = e.detail; if (w === 'type' || w === 'save') retry(); if (w === 'commit' || w === 'git') last(); set({ commits: 2 + desk.history.length, side: Object.keys(desk.branches).length > 1, tag: (desk.builds[0]?.id ?? '').slice(0, 7) }, 'branch', 'crate'); problems(); });
+desk.addEventListener('change', (e) => { const w = e.detail; if (w === 'type' || w === 'save') retry(); if (w === 'commit' || w === 'git') last(); set({ commits: 3 + desk.history.length, side: Object.keys(desk.branches).length > 1, tag: (desk.builds[0]?.id ?? '').slice(0, 7) }, 'branch', 'crate'); problems(); });
 tools.box.addEventListener('input', hits); tools.on = (w, x) => { if (w === 'installed') set({ open: 1, tag: x.id.slice(0, 7) }, 'crate'); if (w === 'built') set({ open: 0, tag: x.id.slice(0, 7) }, 'crate'); };
 shell.addEventListener('change', () => { set({ gadget: { ...shell.gadget } }, 'gadget'); $('[data-act=buzz]').textContent = shell.gadget.buzz ? 'Stop the buzz' : 'Make it buzz'; });
 /* the agent's side of the picture */
@@ -109,7 +109,9 @@ document.addEventListener('click', (e) => {
   ({ fix: () => { const good = desk.results?.ok; desk.write(CODE, text.code[good ? 0 : 2] + '\n'); }, run: () => shell.run(x), buzz: () => shell.run(`vibro ${shell.gadget.buzz ? 0 : 1}`), compile: () => tools.pi('compile'), flash: () => tools.write(), beat: () => tools.beat(x) })[a]?.();
 });
 scr.addEventListener('click', () => { queueMicrotask(() => set({ cloudOn: !!phone.who.cloud, plane: phone.plane }, 'cloud', 'here')); stage.awake = true; const go = () => { state.looping = !!phone.playing?.on; stage.awake = true; if (state.looping) setTimeout(go, 200); }; setTimeout(go, 30); });
-$$('[data-to]').forEach((b) => b.addEventListener('click', () => { const i = keys.indexOf(b.dataset.to), r = rig.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (i + .3) / says.length, behavior: 'instant' }); }));
+/* a part has an address of its own: #edit, #usb and so on */
+const jump = (k) => { const i = keys.indexOf(k); if (i < 0) return; const r = rig.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (i + .3) / says.length, behavior: 'instant' }); };
+$$('[data-to]').forEach((b) => b.addEventListener('click', () => jump(b.dataset.to))); addEventListener('hashchange', () => jump(location.hash.slice(1)));
 
 /* ---- the wide screen: the same project, all of it at once ---- */
 const wide = $('.bench'), edit2 = new Editor($('.bench .code'), desk, innerWidth < 900 ? SKETCH : CODE); new Term($('.bench .t'), shell);
@@ -155,7 +157,7 @@ if (T) {
 
 function size() { box = { w: slabEl.offsetWidth || 376, h: slabEl.offsetHeight || 782 }; stage.size(); posed = false; stage.solids.forEach((s) => { if (stage.narrow !== size.was) s.p = null; }); size.was = stage.narrow; place(); if (RM.matches) tick(performance.now()); }
 new IntersectionObserver((e) => { seen = e.at(-1).isIntersecting; }).observe(rig); new ResizeObserver(size).observe(hold); addEventListener('scroll', () => { place(); if (RM.matches) tick(performance.now()); }, { passive: true });
-size(); desk.test().then(() => { figures(); problems(); }); last(); told(); problems(); if (!RM.matches) requestAnimationFrame(tick); else setInterval(() => tick(performance.now()), 120); document.fonts?.ready.then(() => { stage.solids.forEach((s) => s.redo()); stage.awake = true; });
+size(); if (location.hash) jump(location.hash.slice(1)); desk.test().then(() => { figures(); problems(); }); last(); told(); problems(); if (!RM.matches) requestAnimationFrame(tick); else setInterval(() => tick(performance.now()), 120); document.fonts?.ready.then(() => { stage.solids.forEach((s) => s.redo()); stage.awake = true; });
 
 /* ---- the frame every page shares ---- */
 if (self !== top) $$('a[href^=http]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });

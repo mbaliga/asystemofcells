@@ -75,7 +75,7 @@ export class Tools {
   files() {
     const d = this.desk, v = this.v.files; v.querySelector('.hint').textContent = this.note || this.hint; if (this.box.value !== this.q) this.box.value = this.q; const F = v.querySelector('.found'), c = new Set([...d.changes.staged, ...d.changes.loose].map((x) => x.path));
     if (this.q.trim()) {
-      const r = find(d.saved, this.q); this.found = r; const strong = (p, at) => [...p].map((ch, i) => (at.includes(i) ? `<b>${esc(ch)}</b>` : esc(ch))).join('');
+      const r = find(d.saved, this.q); this.found = r; const strong = (p, at) => `<span>${[...p].map((ch, i) => (at.includes(i) ? `<b>${esc(ch)}</b>` : esc(ch))).join('').replaceAll('</b><b>', '')}</span>`;
       F.innerHTML = (r.names.length ? `<h4>Files</h4><ul>${r.names.map((n) => `<li><button type="button" data-w="open:${esc(n.path)}">${strong(n.path, n.at)}</button></li>`).join('')}</ul>` : '') + r.lines.map((f) => `<h4>${esc(f.path)}</h4><ul class="hits">${f.hits.map((h) => `<li><button type="button" data-w="open:${esc(f.path)}:${h.line}"><i>${h.line}</i><span>${esc(h.text.slice(0, h.at).trimStart())}<mark>${esc(h.text.slice(h.at, h.at + h.len))}</mark>${esc(h.text.slice(h.at + h.len))}</span></button></li>`).join('')}</ul>`).join('') || '<p class="soft">Nothing in this project says that.</p>'; return;
     }
     let last = ''; F.innerHTML = `<ul class="tree">${d.paths.map((p) => { const i = p.lastIndexOf('/'), dir = i < 0 ? '' : p.slice(0, i), head = dir && dir !== last ? `<li class="dir">${esc(dir)}</li>` : ''; last = dir; return `${head}<li class="${dir ? 'deep' : ''}"><button type="button" data-w="open:${esc(p)}">${esc(p.slice(i + 1))}${c.has(p) ? '<em>changed</em>' : ''}</button></li>`; }).join('')}</ul>`;
