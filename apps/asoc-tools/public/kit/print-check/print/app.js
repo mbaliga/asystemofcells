@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Print: models on a plate, the settings that matter, and the sliced layers. The engine is behind engine.js.
 import { Stage, getGL } from './stage.js'
-import { rail, scrub, flat, portrait } from './parts.js'
+import { rail, scrub, flat, dims as strings, portrait } from './parts.js'
 import * as G from './glyphs.js'
 import { slice, stop as stopSlicing, kitFor, fileFor, setBase, PROOF, SOURCE } from './engine.js'
 import { SURFACES, surfaceOf, starting, nearest } from './presets.js'
@@ -57,16 +57,21 @@ if (gl) stage = new Stage(gl, { dark: isDark() }); else { canvas.hidden = true; 
 
 let raf = 0
 const paint = () => { if (!raf) raf = requestAnimationFrame(tick) }
-function tick(t) { raf = 0; if (stage) { if (stage.render(t)) paint() } else drawFlat() }
+function tick(t) { raf = 0; if (stage) { stage.chosen = selected?.gpu || null; if (stage.render(t)) paint() } else drawFlat(); measure() }
 let flatMap = null
+/** The chosen model's size, drawn on the plate. */
+function measure() {
+  const dark = isDark(), c = { ink: dark ? '#f1f1f6' : '#07070a', paper: dark ? '#0e0e14' : '#ffffff' }, m = view === 'place' && !open && !(stage && stage.swap) ? selected : null
+  if (stage) { const e = stage.eye(), v = stage.view.at; strings($('prInk'), { ...c, model: m, to: stage.toScreen(), near: [e[0] - v[0], e[1] - v[1]], up: true }) } else if (flatMap) strings($('prInk'), { ...c, model: m, to: (p) => [flatMap.ox + p[0] * flatMap.k, flatMap.oy - p[1] * flatMap.k], up: false })
+}
 function drawFlat() {
   const dark = isDark(), p = plate()
   flatMap = flat(flatC, { bed: printer().bed, models: p.models, selected, colour: S.colour, accent: '#7867e6', path: view === 'layers' && p.path, layer: p.layer, order: p.order,
-    look: dark ? { bed: '#1a1d21', line: '#4b535d', out: '#3a4149' } : { bed: '#e3e7ea', line: '#a9b1ba', out: '#aab2ba' }, tint: dark ? ['#e4e7eb', '#a5adb7', '#8f98a3', '#7d8792', '#8f98a3', '#e4e7eb', '#8f98a3', '#a5adb7', '#a79cff', '#6e7782', '#a5adb7', '#a79cff', '#a5adb7'] : ['#30353b', '#69727d', '#7b848f', '#8f98a3', '#7b848f', '#4a5058', '#7b848f', '#69727d', '#8e7bff', '#a9b1ba', '#69727d', '#8e7bff', '#69727d'] })
+    pad: root.clientWidth <= 760 ? [190, 290] : [150, 230], look: dark ? { bed: '#191920', ink: '#f1f1f6', grid: '#3a3a46', out: '#4a4a56' } : { bed: '#f3f4f5', ink: '#07070a', grid: '#c9cdd2', out: '#d4d7db' }, tint: dark ? ['#e4e7eb', '#a5adb7', '#8f98a3', '#7d8792', '#8f98a3', '#e4e7eb', '#8f98a3', '#a5adb7', '#a79cff', '#6e7782', '#a5adb7', '#a79cff', '#a5adb7'] : ['#30353b', '#69727d', '#7b848f', '#8f98a3', '#7b848f', '#4a5058', '#7b848f', '#69727d', '#8e7bff', '#a9b1ba', '#69727d', '#8e7bff', '#69727d'] })
 }
 function size() {
   const w = root.clientWidth, h = root.clientHeight, r = Math.min(devicePixelRatio || 1, 2), phone = w <= 760
-  if (stage) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); stage.pad = phone ? [0.21, 0.03, 0.34, 0.03] : [0.12, 0.08, 0.26, 0.08]; stage.resize(w, h, r); if (gl.isContextLost()) return; stage.render(performance.now()) }
+  if (stage) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); stage.pad = phone ? [0.24, 0.06, 0.36, 0.1] : [0.1, 0.14, 0.27, 0.14]; stage.resize(w, h, r); if (gl.isContextLost()) return; stage.render(performance.now()) }
   paint()
 }
 const sync = () => { if (stage) stage.setLayer(view === 'layers' ? plate().layer : null, plate().order); paint() }
@@ -114,7 +119,7 @@ const say = (t) => { note = t; facts() }
 const mins = (s) => s >= 5400 ? `${Math.floor(s / 3600)} h ${Math.round(s % 3600 / 60)} min` : `${Math.max(1, Math.round(s / 60))} min`
 function facts() {
   const m = selected, f = $('prFacts')
-  $('prName').textContent = m ? m.name : 'Print'
+  $('prName').textContent = m ? m.name : 'Print'; $('prName').style.setProperty('--n', Math.max(6, $('prName').textContent.length))
   if (note) { f.textContent = note; note = ''; return }
   if (!m) { f.textContent = 'Drop an STL, 3MF or OBJ on the plate.'; return }
   const d = m.box.size.map((v) => v.toFixed(v < 100 ? 1 : 0)).join(' × ') + ' mm', big = Math.max(...m.box.size)
@@ -195,7 +200,7 @@ function tray(id) {
   if (id && !kit) return
   open = id; root.toggleAttribute('data-tray', !!id); const n = $('prTray'), t = TRAY[id]; n.hidden = !t; n.replaceChildren()
   if (t) n.append(el('h2', { textContent: t.title }), el('p', { className: 'say', 'data-say': '', textContent: t.say() }), ...t.body())
-  drawStrip()
+  drawStrip(); paint()
 }
 function colour() { if (stage) { stage.colour = S.colour; stage.dirty = true } paint() }
 
@@ -225,7 +230,7 @@ function loadKit() { // the printer's own settings arrive a moment after it is c
 // ---- slicing and the layers ----
 const railC = rail($('prRailC'), (i) => { plate().layer = i; plate().order = Infinity; moves.set(1, true); layerOut(); sync() })
 let moves = null, playing = 0
-function layerOut() { const p = plate(), l = p.path.layers[p.layer]; $('prLayerOut').innerHTML = `<b>${p.layer + 1}</b>of ${p.path.layers.length}<br>${l.z.toFixed(2)} mm` }
+function layerOut() { const p = plate(), l = p.path.layers[p.layer]; $('prLayerOut').innerHTML = `<b>${p.layer + 1}</b>of ${p.path.layers.length}, ${l.z.toFixed(2)} mm` }
 const reader = new Worker(new URL('./path.worker.js', import.meta.url), { type: 'module' })
 const read = (gcode, opts = {}) => new Promise((ok, no) => { const id = Math.random(); const on = (e) => { if (e.data.id !== id) return; reader.removeEventListener('message', on); e.data.error ? no(new Error(e.data.error)) : ok(e.data.path) }; reader.addEventListener('message', on); reader.postMessage({ id, gcode, ...opts }) })
 let busy = false
@@ -249,7 +254,7 @@ function setView(v) {
 }
 function readout() {
   const p = plate(), r = p.report, g = r.grams, t = r.seconds ?? p.path.time
-  const row = (v, l) => el('div', {}, el('dt', { textContent: l }), el('dd', { textContent: v })), c = el('canvas')
+  const row = (v, l) => el('div', {}, el('dt', { textContent: l }), el('dd', { innerHTML: v.replace(/ ?([a-z]+)/g, ' <i>$1</i>') })), c = el('div')
   const play = el('button', { type: 'button', textContent: 'Play', id: 'prPlay', onclick: () => playing ? stop() : start() })
   const tint = el('button', { type: 'button', textContent: S.coded ? 'Greys' : 'Colour by type', onclick: () => { S.coded = !S.coded; keep(); if (stage) { stage.coded = S.coded; stage.dirty = true } tint.textContent = S.coded ? 'Greys' : 'Colour by type'; paint() } })
   $('prRead').replaceChildren(el('dl', {}, ...(t ? [row(mins(t), 'to print')] : []), row(`${g.toFixed(g < 100 ? 1 : 0)} g`, p.used.filament.type), row(`${(r.stats.filamentMm.reduce((a, b) => a + b, 0) / 1000).toFixed(2)} m`, 'filament')), el('div', { className: 'pr-play' }, play, c, ...(stage ? [tint] : [])), ...r.notes.slice(0, 3).map((t) => el('p', { className: 'pr-warn', textContent: t })), el('p', { className: 'pr-warn', innerHTML: PROOF }))

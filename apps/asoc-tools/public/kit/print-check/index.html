@@ -31,14 +31,14 @@
 <main class="tp"><div class="pr" id="pr" data-view="place">
   <canvas id="prStage" tabindex="0" aria-label="The print plate. Drag to turn it, pinch or scroll to zoom, drag a model to move it."></canvas>
   <canvas id="prFlat" hidden aria-label="The plate seen from above."></canvas>
-  <div class="pr-veil" aria-hidden="true"></div>
+  <canvas id="prInk" aria-hidden="true"></canvas>
 
   <header class="pr-top">
     <div class="pr-title">
       <h1 id="prName">Print</h1>
       <p id="prFacts" role="status"></p>
       <div class="pr-acts" id="prActs">
-        <label class="pr-open">Open a model<input id="prFile" type="file" multiple /></label>
+        <label class="pr-open"><span>Open a model</span><input id="prFile" type="file" multiple /></label>
         <button type="button" id="prFlatten">Lay flat</button>
         <button type="button" id="prTurn">Turn</button>
         <button type="button" id="prCopy">Copy</button>
