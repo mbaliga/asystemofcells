@@ -110,7 +110,7 @@ body{font-size:17px}
 .qa details,.qa details:last-child{border:0}
 
 section.pad h2{font-size:clamp(34px,4.4vw,62px)}
-.now,.why,.have,.next{padding-block:clamp(70px,11vh,130px)}
+section.now,.why,.have,.next{padding-block:clamp(70px,11vh,130px)}
 section.now{position:relative;background:var(--g)}
 .cols{display:grid;grid-template-columns:1.15fr 1.15fr .8fr;gap:30px 5vw;margin-top:44px}.cols h3{font-size:22px;font-weight:700;margin-bottom:14px}.cols ul{list-style:none}.cols li{padding:7px 0;line-height:1.42}.cols div+div li{color:var(--m)}
 .plain{margin-top:34px;font-weight:600}
