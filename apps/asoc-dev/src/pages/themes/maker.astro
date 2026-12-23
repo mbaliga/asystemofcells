@@ -14,7 +14,7 @@ const LABEL: Record<string, string> = { primary: 'Accent', secondary: 'Second', 
 
     <div class="row">
       <div class="modes" role="group" aria-label="Which half to edit"><button type="button" data-mode="dark" aria-pressed="true">Dark</button><button type="button" data-mode="light" aria-pressed="false">Light</button></div>
-      <div class="presets" role="group" aria-label="Start from">{PRESETS.map((p, i) => <button type="button" data-i={i}>{p.name}</button>)}<button type="button" id="open">Open a file</button><input id="file" type="file" accept=".json,application/json" hidden /></div>
+      <div class="presets" role="group" aria-label="Start from">{PRESETS.map((p, i) => <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>{p.name}</button>)}<button type="button" id="open">Open a file</button><input id="file" type="file" accept=".json,application/json" hidden /></div>
     </div>
 
     <Sketches />
@@ -81,6 +81,7 @@ const LABEL: Record<string, string> = { primary: 'Accent', secondary: 'Second', 
   }
   function draw() {
     repaint(box, theme, mode)
+    document.querySelectorAll<HTMLButtonElement>('.presets [data-i]').forEach((b) => b.setAttribute('aria-pressed', String(JSON.stringify(PRESETS[Number(b.dataset.i)].colors) === JSON.stringify(theme.colors))))
     clearTimeout(timer); timer = window.setTimeout(() => {
       files()
       $('msg').textContent = readableNotes(theme).filter((n: string) => n.startsWith(mode === 'dark' ? 'Dark' : 'Light')).join(' ')

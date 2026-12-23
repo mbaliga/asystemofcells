@@ -21,7 +21,7 @@ function clackpad() {
   ;[0, 1].forEach((j) => { k += el('rect', { x: x0, y: y0 + 29.4 + j * 34, width: W - 16, height: 3, rx: 1.5, fill: 'var(--fret)' }) })
   k += el('rect', { x: 52, y: y0 + 102, width: 96, height: 26, rx: 5, fill: 'var(--face)' }) + el('rect', { x: 8.9, y: y0 + 102, width: 40, height: 26, rx: 5, fill: 'var(--accent)' }) + el('text', { x: 29, y: y0 + 118.5, 'text-anchor': 'middle', 'font-size': 9.5, fill: 'var(--on)' }, '123') + el('rect', { x: 151, y: y0 + 102, width: 40, height: 26, rx: 5, fill: 'var(--face)' })
   // the glide for p, o, n, d
-  const trail = el('path', { d: `M182.8 ${y0 + 14} C 176 ${y0 + 6} 168 ${y0 + 8} 164.4 ${y0 + 14} C 158 ${y0 + 30} 156 ${y0 + 78} 136.8 ${y0 + 82} C 116 ${y0 + 86} 88 ${y0 + 62} 63.2 ${y0 + 48}`, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.8 })
+  const trail = el('path', { d: `M182.8 ${y0 + 14} C 176 ${y0 + 6} 168 ${y0 + 8} 164.4 ${y0 + 14} C 158 ${y0 + 30} 156 ${y0 + 78} 136.8 ${y0 + 82} C 116 ${y0 + 86} 88 ${y0 + 62} 63.2 ${y0 + 48}`, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.42 })
   return wrap('clackpad', 'Clackpad', words(20, 52, [58, 34, 44], 7, 'var(--ink)') + words(20, 70, [30, 66, 40], 7, 'var(--ink)') + words(20, 88, [48, 22], 7, 'var(--ink)') + el('rect', { x: 98, y: 82, width: 2, height: 18, fill: 'var(--accent)' }) + el('rect', { y: y0 - 14, width: W, height: H, fill: 'var(--sf)' }) + k + trail + letters)
 }
 function liftoff() {

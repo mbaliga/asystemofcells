@@ -37,10 +37,10 @@ const WAYS = [
       <h2 id="apps-h">What each app takes</h2>
       <ul>
         {taking.map((a) => (
-          <li><a href={a.page}><strong>{a.name}</strong> <span>{a.what}</span></a><span class="takes">{a.takes!.map((t) => <span class="st"><i title={STATE[t.state].label}>{STATE[t.state].mark}</i>{t.kind}<span class="vh"> ({STATE[t.state].label})</span></span>)}</span></li>
+          <li><a href={a.page}><strong>{a.name}</strong> <span>{a.what}</span></a><span class="takes">{a.takes!.map((t) => <span class="st"><i class={t.state} title={STATE[t.state].label}></i>{t.kind}<span class="vh"> ({STATE[t.state].label})</span></span>)}</span></li>
         ))}
       </ul>
-      <p class="key">{Object.values(STATE).map((s) => <span class="st"><i>{s.mark}</i>{s.label}</span>)} <a class="quiet" href="/apps/">All the apps</a></p>
+      <p class="key">{Object.values(STATE).map((s) => <span class="st"><i class={s.key}></i>{s.label}</span>)} <a class="quiet" href="/apps/">All the apps</a></p>
     </section>
   </div>
 </DevLayout>

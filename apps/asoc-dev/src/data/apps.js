@@ -6,9 +6,9 @@
 export const READ_ON = '23 December 2026'
 
 export const STATE = {
-  in: { mark: '●', label: 'In the app' },
-  next: { mark: '◐', label: 'Written, not released' },
-  plan: { mark: '○', label: 'Planned' },
+  in: { key: 'in', label: 'In the app' },
+  next: { key: 'next', label: 'Written, not released' },
+  plan: { key: 'plan', label: 'Planned' },
 }
 
 export const APPS = [

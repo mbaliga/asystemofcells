@@ -8,7 +8,7 @@ const cell = getCell(app.slug)
 ---
 <dl class="facts">
   <dt>Takes</dt>
-  <dd>{app.takes.map((t) => <span><span class="st" style="display:inline"><i aria-hidden="true">{STATE[t.state].mark}</i></span>{t.kind}{t.file && `, ${t.file}`}{t.state !== 'in' && ` (${STATE[t.state].label.toLowerCase()})`}</span>)}</dd>
+  <dd>{app.takes.map((t) => <span><span class="st" style="display:inline"><i class={t.state} aria-hidden="true"></i></span>{t.kind}{t.file && `, ${t.file}`}{t.state !== 'in' && ` (${STATE[t.state].label.toLowerCase()})`}</span>)}</dd>
   <dt>The app</dt><dd>{cell.status}. {STATUS_MEANING[cell.status].split(':')[0].replace(/\.$/, '')}.</dd>
   <dt>Checked</dt><dd>against the app's code, {READ_ON}</dd>
 </dl>

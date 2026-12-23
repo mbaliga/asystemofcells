@@ -33,8 +33,8 @@ You need Node 20 or newer for the command line tools. They have no other depende
 
 | Mark | Meaning |
 |---|---|
-| <span class="st"><i>●</i>In the app</span> | It is in the app's current code. |
-| <span class="st"><i>◐</i>Written, not released</span> | It works on a branch that nobody has been given yet. |
-| <span class="st"><i>○</i>Planned</span> | There is nothing to use. |
+| <span class="st"><i class="in"></i>In the app</span> | It is in the app's current code. |
+| <span class="st"><i class="next"></i>Written, not released</span> | It works on a branch that nobody has been given yet. |
+| <span class="st"><i class="plan"></i>Planned</span> | There is nothing to use. |
 
-Every example on this site is a file you can download, and each one was run through the app's own code or its validator before it went up. We read the code to write these pages and have not tried every step on every phone.
+Every example file on this site was run through the app's own code or its validator before it went up. The ASOM and Ebbflow samples come from their source, and we haven't run them. We read the code to write these pages and have not tried every step on every phone.
