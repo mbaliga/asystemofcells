@@ -1,0 +1,89 @@
+/* The drawing sheet: how the architects' tools look. Paper, ink, one hot red for heat, yellow only for the sun, violet
+   only for what a hand can move. Hyle Deco in capitals, set with a pen weight. No boxes: line weight, solid black and
+   space do the separating. */
+@font-face{font-family:'Hyle Deco';font-display:swap;src:url(/kit/fonts/HyleDeco.woff2) format('woff2');unicode-range:U+20-7E,U+A0,U+B0,U+B7,U+2013-2026,U+20B9,U+2212}
+:root{--hand:'Hyle Deco','Poppins',system-ui,sans-serif;--paper:var(--ground,#fff);--night:0}
+:root:has(.sh){--ember:#E2430F;--sun:#FFB000;--cf-sans:var(--hand);--cf-mono:var(--hand)}
+@media (prefers-color-scheme:dark){html.tone-auto:has(.sh){--night:1;--ember:#FF6A35;--sun:#FFC23D}}
+
+.tp:has(.sh){width:min(1480px,93vw)}
+.sh{font-family:var(--hand);text-transform:uppercase;letter-spacing:.045em;-webkit-text-stroke:.35px currentColor;font-size:16px;line-height:1.5;display:grid;gap:clamp(56px,8vh,104px);grid-template-columns:minmax(0,1fr)}
+.sh :is(p,figure,h2){margin:0}.sh>*{min-width:0}
+.sh h1{font-size:clamp(2.6rem,7.6vw,7rem);line-height:.98;letter-spacing:.012em;-webkit-text-stroke:.028em currentColor;font-weight:400}
+.sh h2{font:400 clamp(1.35rem,1.9vw,1.75rem)/1.1 var(--hand);letter-spacing:.03em;-webkit-text-stroke:.9px currentColor}
+.sh .at-head{margin:0;align-items:flex-end;gap:20px}
+.sh .at-info>summary{width:44px;height:44px;margin-bottom:.4vw}
+.sh .at-pop{font-family:var(--sans);text-transform:none;letter-spacing:0;-webkit-text-stroke:0;border-radius:0;box-shadow:12px 12px 0 var(--ink);border:2px solid var(--ink);line-height:1.6}
+.sh .u{text-transform:none}
+.sh-note,.sh figcaption p{font-size:15px;color:var(--ink)}.sh-note:empty{display:none}
+.sh .at-btn{font:400 16px/1.2 var(--hand);letter-spacing:.045em;text-transform:uppercase;-webkit-text-stroke:.35px currentColor;border-bottom:2px solid var(--ink);min-height:44px;color:var(--ink)}.sh .at-btn:hover{color:var(--cf-fill);border-color:var(--cf-fill)}.sh .at-btn:disabled{border-color:transparent;color:var(--mute)}
+.sh .cseg>button{font:400 15.5px/1.2 var(--hand);letter-spacing:.045em;text-transform:uppercase;-webkit-text-stroke:.35px currentColor;min-height:44px;padding:6px 16px!important}
+.sh .cf,.sh .cf-line{font-size:15.5px;color:var(--ink)}.sh .cf-l{color:var(--ink)}
+.sh .cf-v input{font-size:23px;letter-spacing:.03em;-webkit-text-stroke:.6px currentColor;max-width:10ch}.sh .cf-v i{font-size:14px;color:var(--ink);text-transform:none;letter-spacing:.04em}
+.sh .cf-dial .cf-v input{font-size:27px}.sh .cf-p{font-size:11px;fill:var(--ink)}
+.sh .cf-band{border-color:var(--ink);border-radius:0;opacity:1}.sh .cf-band span{font-size:13px;color:var(--ink)}
+.sh .cf-line :is(input,select){font:400 20px/1.3 var(--hand);letter-spacing:.03em;text-transform:uppercase;-webkit-text-stroke:.45px currentColor;border-bottom:2px solid var(--ink)}
+.sh .at-more>summary{color:var(--ink);font-size:15.5px}.sh #sides{display:grid;gap:10px;padding-top:8px}
+
+/* the strip that sets the day */
+.sh-bar{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,2.2fr) minmax(0,1.6fr);gap:28px clamp(32px,4vw,72px);align-items:end}
+.sh-bar .pl{grid-template-columns:minmax(0,1fr)}.sh-bar .pl-city select{font-size:clamp(1.6rem,2.4vw,2.2rem);-webkit-text-stroke-width:.9px;padding:2px 24px 6px 0}.sh-bar .pl-own{grid-template-columns:1fr 1fr}
+.sh-year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;height:92px}
+.sh-year button{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;font:400 14px/1 var(--hand);letter-spacing:.04em;-webkit-text-stroke:inherit;min-width:0;-webkit-tap-highlight-color:transparent}
+.sh-year button::before{content:"";flex:1}
+.sh-year i{display:block;flex:none;height:0;max-height:66px;background:repeating-linear-gradient(90deg,var(--ink) 0 1.2px,transparent 1.2px 4px);transition:height .2s}
+.sh-year button{height:92px;display:grid;grid-template-rows:66px 20px;align-items:end;gap:6px}.sh-year button::before{display:none}
+.sh-year span{text-align:center}
+.sh-year button:hover i{background:var(--cf-fill)}.sh-year button[aria-checked=true] i{background:var(--ink)}
+.sh-year button[aria-checked=true] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.sh-year button:focus-visible{outline:2px solid var(--cf-focus);outline-offset:3px}
+.sh-when .sh-note{margin-top:4px}
+
+/* the working drawing, and beside it the figure and the plan */
+.sh-lead{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(340px,1fr);gap:clamp(28px,3.4vw,60px);align-items:stretch}
+.sh canvas{display:block;width:100%;touch-action:pan-y;outline:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.sh canvas:focus-visible{box-shadow:0 0 0 3px var(--cf-focus)}
+.sh-axo{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:16px;min-width:0}#view{height:clamp(420px,74vh,780px)}
+.sh figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;border-top:3.4px solid var(--ink);padding-top:12px}
+.sh-key{margin-left:auto;width:168px}.sh-key svg{display:block;width:100%;height:auto}.sh-key p{display:flex;justify-content:space-between;text-transform:none}
+.sh-opts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}.sh-acts{display:flex;flex-wrap:wrap;gap:0 20px}
+.sh-side{display:grid;align-content:space-between;gap:40px;min-width:0}
+.sh-big{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;font-size:30px;-webkit-text-stroke:1.2px currentColor;line-height:1}
+.sh-big b{font-weight:400;font-size:clamp(5.4rem,10.4vw,10rem);line-height:1.02;letter-spacing:-.005em;-webkit-text-stroke:.042em currentColor}
+.sh-big #tr{margin-left:auto}
+.sh-say{font-size:17px;max-width:34ch}#delta{color:var(--cf-fill)}
+#plan{height:clamp(300px,31vw,460px)}
+.sh-plan{display:grid;gap:10px}
+
+/* the section runs the whole width of the sheet, on solid ground */
+.sh-section{margin-inline:calc(50% - 50vw);overflow:hidden;touch-action:pan-y}.sh-section svg{display:block;width:100%;height:auto}
+.sh-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px clamp(36px,5vw,88px);align-items:end}
+.sh-two figure{display:grid;gap:16px;min-width:0}.sh-two section{display:grid;gap:18px;align-content:start;min-width:0;align-self:start}
+.sh svg{overflow:visible;max-width:100%}.sh-section svg{overflow:hidden;max-width:none}
+.sh-moves{display:grid;gap:28px}
+#help{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(24px,3.4vw,60px)}
+.sh-move{display:grid;gap:6px;width:100%;padding:0;border:0;background:none;color:var(--ink);font:400 16px/1.4 var(--hand);letter-spacing:.045em;-webkit-text-stroke:inherit;text-align:left;cursor:pointer}
+.sh-move .pic{margin-bottom:10px}.sh-move .pic svg{display:block;width:100%;height:auto;overflow:hidden}.sh-move b{font-weight:400;font-size:clamp(1.7rem,2.6vw,2.4rem);line-height:1.05;-webkit-text-stroke:1.2px currentColor}
+.sh-move:hover{color:var(--cf-fill)}.sh-move:focus-visible{outline:3px solid var(--cf-focus);outline-offset:8px}
+.sh-spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px clamp(28px,3.6vw,64px)}.sh-spec section{display:grid;gap:16px;align-content:start;min-width:0}
+.sh-facts{margin:0;display:grid;grid-template-columns:1fr auto;gap:0 20px;font-size:18px}.sh-facts :is(dt,dd){margin:0;padding:9px 0;text-transform:none}.sh-facts dd{text-align:right}
+
+/* drawing classes */
+.lt{font:400 15px var(--hand);letter-spacing:.045em;fill:var(--ink);stroke:var(--ink);stroke-width:.35px;text-transform:none}
+.lt.s{font-size:13.5px}.lt.m{font-size:20px;stroke-width:.6px}.lt.l{font-size:25px;stroke-width:.9px}.lt.xl{font-size:44px;stroke-width:1.6px}.lt.on{fill:var(--paper);stroke:var(--paper)}
+.lt.halo{paint-order:stroke;stroke:var(--paper);stroke-width:7px;stroke-linejoin:round}
+.dm{fill:none;stroke:var(--ink);stroke-width:.8}.dt{fill:none;stroke:var(--ink);stroke-width:2}.hair{fill:none;stroke:var(--ink);stroke-width:.5}.edge{fill:none;stroke:var(--ink);stroke-width:1.2}.outl{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}.cutl{fill:none;stroke:var(--ink);stroke-width:3.4}.hid{fill:none;stroke:var(--ink);stroke-width:.9;stroke-dasharray:5 4}
+.ink,.solid{fill:var(--ink)}.ground{fill:url(#k-solid)}.room{fill:var(--paper)}.floor{fill:var(--paper)}.beyond{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
+.cut{stroke:var(--ink);stroke-width:3.4}.cut.near{fill:url(#k-hatch)}.pane{fill:none;stroke:var(--ink);stroke-width:1.2}.pane2{fill:none;stroke:var(--cf-fill);stroke-width:3}
+.ray{fill:none;stroke:var(--sun);stroke-width:1.8}.ray0{display:none}.sun{fill:var(--sun);stroke:var(--ink);stroke-width:2}
+.bar0{fill:var(--ink);stroke:var(--paper);stroke-width:1}.bar1{fill:var(--paper);stroke:var(--paper);stroke-width:1}
+.violet{fill:var(--cf-fill)}.violet2{fill:none;stroke:var(--cf-fill);stroke-width:5}.violet3{fill:none;stroke:var(--cf-fill);stroke-width:3}.vline{fill:none;stroke:var(--cf-fill);stroke-width:3}.grip path{fill:var(--cf-fill);stroke:var(--paper);stroke-width:2;paint-order:stroke}
+.flow{stroke:var(--ink);stroke-width:1.2;stroke-linejoin:miter}.flow.glass{fill:url(#h-glass)}.flow.roof{fill:url(#h-roof)}.flow.wall{fill:url(#h-wall)}.flow.air{fill:url(#h-air)}.flow.inside{fill:url(#h-inside)}
+.k-g{fill:var(--paper)}.k-f{fill:var(--ink)}.k-l{fill:none;stroke:var(--ink);stroke-width:1}.k-o{fill:none;stroke:var(--ink);stroke-width:.9}.k-e{fill:none;stroke:var(--ember)}.k-e0{fill:var(--ember)}.k-sun{fill:var(--sun)}
+.ease{fill:url(#h-inside);opacity:.55}
+.sh .layer{stroke:var(--ink);stroke-width:.8}.sh .sum{stroke-width:3.4}.sh .ghost{stroke-width:2.6;stroke-dasharray:7 5;stroke-linecap:butt}.sh .out{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:8 4 2 4}.sh .in{stroke-width:4}.sh .hand{stroke:var(--sun);stroke-width:4;stroke-linecap:butt}
+
+@media (max-width:1180px){.sh-spec{grid-template-columns:repeat(2,minmax(0,1fr))}#help{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-bar{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.sh-bar .pl{grid-column:1/-1}}
+@media (max-width:900px){.sh-lead,.sh-two{grid-template-columns:minmax(0,1fr)}#view{height:clamp(360px,62vh,560px)}#plan{height:min(92vw,460px)}.sh-side{align-content:start}}
+@media (max-width:620px){.sh{gap:56px}.sh-bar,.sh-spec{grid-template-columns:minmax(0,1fr)}#help{gap:32px 22px}.sh-year{gap:3px}.sh-year button{font-size:0}.sh-year button span::first-letter{font-size:15px}.sh-key{margin-left:0}.sh-opts{gap:12px}.sh-big b{font-size:clamp(5rem,27vw,8rem)}.sh h1{font-size:clamp(2.7rem,14vw,4.4rem)}}
+@media print{.hb,.tp-crumb,.tp-rel,footer,.sh-opts,.sh .at-info{display:none!important}}

@@ -22,17 +22,19 @@ export function shadow(b, dir) {
 
 /**
  * o: { blocks(), selected(), sun(): { path: [{ min, dir }], now: dir | null, min } | null, cells(face) -> { v: [0..1], neg: [bool] } | null,
- *      ramp() -> { hot: [colours], cold: [colours] }, storey(), shade(), floors (false: plain solids, any height), labels(), inset() -> { left, right, top, bottom } px,
+ *      ramp() -> { hot: [colours], cold: [colours] }, storey(), shade(), floors (false: plain solids, any height), labels(), plan (true: a plan, north up), inset() -> { left, right, top, bottom } px,
  *      on: { select(id), edit(phase, block), time(min), view() } }
  */
 export class Stage {
   constructor(canvas, o) {
-    this.c = canvas; this.g = canvas.getContext('2d'); this.o = o; this.yaw = 205; this.tilt = 31; this.zoom = 1; this.R = 40; this.hot = []; this.over = null; this.act = null; this.ptr = new Map(); this.dirty = true
+    this.c = canvas; this.g = canvas.getContext('2d'); this.o = o; this.view(); this.R = 40; this.hot = []; this.over = null; this.act = null; this.ptr = new Map(); this.dirty = true
     this.colours(); this.wire()
     new ResizeObserver(() => this.size()).observe(canvas); this.size()
     matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { this.colours(); this.draw() })
     const tick = () => { if (this.dirty) { this.dirty = false; this.paint() } requestAnimationFrame(tick) }; requestAnimationFrame(tick)
   }
+  /** The starting view. A plan looks straight down with north up, and stays there. */
+  view() { this.yaw = this.o.plan ? 180 : 205; this.tilt = this.o.plan ? 90 : 31; this.zoom = 1 }
   colours() { const s = getComputedStyle(this.c), v = (n, d) => (s.getPropertyValue(n) || '').trim() || d; this.k = { ink: v('--ink', '#07070A'), mute: v('--mute', '#55555E'), ground: v('--ground', '#fff'), site: v('--site', '#F6F6F8'), lit: v('--lit', '#FFFFFF'), dim: v('--dim', '#E9E9EF'), dim2: v('--dim2', '#DDDDE6'), shade: v('--cast', 'rgb(7 7 10/.13)'), vio: v('--cf-fill', '#7867E6'), sun: v('--sun', '#F2A20C'), mono: v('--mono', 'monospace') } }
   size() { const r = Math.min(window.devicePixelRatio || 1, 2.5), W = this.c.clientWidth, h = this.c.clientHeight; if (!W || !h) return; this.W = W; this.Hh = h; this.c.width = Math.round(W * r); this.c.height = Math.round(h * r); this.r = r; this.fit(true); this.draw() }
   draw() { this.dirty = true }
@@ -181,7 +183,7 @@ export class Stage {
     c.addEventListener('pointerdown', (e) => {
       if (e.button) return
       const [x, y] = at(e); this.ptr.set(e.pointerId, [x, y]); c.setPointerCapture(e.pointerId); if (e.pointerType !== 'touch') c.focus({ preventScroll: true })
-      if (this.ptr.size === 2) { const [a, b] = [...this.ptr.values()]; this.finish(false); this.act = { kind: 'pinch', d: Math.hypot(a[0] - b[0], a[1] - b[1]), zoom: this.zoom }; return }
+      if (this.ptr.size === 2 && !o.plan) { const [a, b] = [...this.ptr.values()]; this.finish(false); this.act = { kind: 'pinch', d: Math.hypot(a[0] - b[0], a[1] - b[1]), zoom: this.zoom }; return }
       const h = this.hit(x, y), b = h?.id && o.blocks().find((v) => v.id === h.id)
       if (h?.kind === 'sun') this.act = { kind: 'sun' }
       else if (b && !o.locked) {
@@ -195,6 +197,7 @@ export class Stage {
       if (!this.ptr.has(e.pointerId)) { const h = this.hit(x, y); const key = h && `${h.kind}${h.side || ''}${h.id || ''}`; c.style.cursor = !h ? 'grab' : h.kind === 'body' ? (o.locked ? 'grab' : 'move') : h.kind === 'sun' || h.kind === 'turn' ? 'grab' : 'ns-resize'; if (key !== this.overKey) { this.overKey = key; this.over = h; this.draw() } return }
       this.ptr.set(e.pointerId, [x, y]); const a = this.act; if (!a) return
       if (a.kind === 'pinch') { const [p, q] = [...this.ptr.values()]; if (q) { this.zoom = clamp(a.zoom * Math.hypot(p[0] - q[0], p[1] - q[1]) / a.d, 0.5, 4); this.draw() } return }
+      if (a.kind === 'orbit' && o.plan) return
       if (a.kind === 'orbit') { a.moved = true; this.yaw = (((a.yaw + (x - a.x) * 0.45) % 360) + 360) % 360; if (!a.touch) this.tilt = clamp(a.tilt + (y - a.y) * 0.25, 12, 78); this.draw(); return }
       if (a.kind === 'sun') { this.dragSun(x, y); return }
       const b = o.blocks().find((v) => v.id === a.id); if (!b) return
@@ -207,8 +210,8 @@ export class Stage {
     })
     const up = (e) => { if (!this.ptr.delete(e.pointerId)) return; this.finish(true) }
     c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up)
-    c.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey && document.activeElement !== c) return; e.preventDefault(); this.zoom = clamp(this.zoom * Math.exp(-e.deltaY * 0.0016), 0.5, 4); this.draw() }, { passive: false })
-    c.addEventListener('dblclick', (e) => { if (!this.hit(...at(e))) { this.zoom = 1; this.yaw = 205; this.tilt = 31; this.fit() } })
+    c.addEventListener('wheel', (e) => { if (o.plan || (!e.ctrlKey && !e.metaKey && document.activeElement !== c)) return; e.preventDefault(); this.zoom = clamp(this.zoom * Math.exp(-e.deltaY * 0.0016), 0.5, 4); this.draw() }, { passive: false })
+    c.addEventListener('dblclick', (e) => { if (!this.hit(...at(e))) { this.view(); this.fit() } })
   }
   finish(ok) {
     const a = this.act; this.act = null; if (!a) return

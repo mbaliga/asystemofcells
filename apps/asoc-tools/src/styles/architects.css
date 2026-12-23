@@ -4,6 +4,7 @@
 @media (prefers-color-scheme:dark){
   html.tone-auto{color-scheme:dark;--ground:#0E0E14;--ink:#F1F1F6;--mute:#A6A6B6;--hair:#33333F;--glass:rgb(18 18 26/.72);--site:#16161F;--lit:#2C2C39;--dim:#242430;--dim2:#1B1B25;--cast:rgb(0 0 0/.5);--sun:#FFB627;--ember:#F2703F;--ember2:#5A2A1B;
     --cf-wall:rgb(162 155 254/.38);--cf-cell:rgb(162 155 254/.08);--cf-fill:#A29BFE;--cf-focus:#B9B2FF;
+    --cf-groove:#33333D;--cf-lip:rgb(255 255 255/.12);--cf-drk:rgb(0 0 0/.88);--cf-drk2:rgb(0 0 0/.55);--cf-rim:rgb(255 255 255/.16);--cf-rim2:rgb(255 255 255/.12);--cf-body:#212128;--cf-face:linear-gradient(158deg,#2C2C34,#212128 55%,#16161A);
     --cseg-tile:rgb(255 255 255/.045);--cseg-wall:rgb(255 255 255/.18);--cseg-wall-hover:rgb(255 255 255/.42);--cseg-on:#A29BFE;--cseg-ink:#A6A6B6;--cseg-ink-hover:#F1F1F6}
 }
 .tone-auto body{background:var(--ground);color:var(--ink)}
