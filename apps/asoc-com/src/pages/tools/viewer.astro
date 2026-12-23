@@ -13,7 +13,7 @@ const open = Object.keys(FORMATS).sort()
     <label id="v-drop" class="v-drop" for="v-input">
       <span class="v-drop-title">Drop a file here</span>
       <span class="v-drop-sub">or choose one</span>
-      <input id="v-input" type="file" class="visually-hidden" />
+      <input id="v-input" type="file" class="v-pick" aria-label="Choose a file" />
     </label>
     <div id="v-crumbs" class="v-crumbs" hidden></div>
     <p id="v-meta" class="v-meta" role="status"></p>
@@ -41,8 +41,12 @@ const open = Object.keys(FORMATS).sort()
 <style is:global>
   .viewer { width: min(1000px, calc(100vw - 10vw)); margin: 28px 0 40px 50%; transform: translateX(-50%); }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .v-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 240px; border-radius: 16px; background: #282828; color: #f0ede6; cursor: pointer; border: 1px dashed rgba(240,237,230,.35); transition: border-color .18s, background .18s; }
+  .v-drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 240px; border-radius: 16px; background: #282828; color: #f0ede6; cursor: pointer; border: 1px dashed rgba(240,237,230,.35); transition: border-color .18s, background .18s; }
   .v-drop[hidden] { display: none; }
+  /* The file box fills the drop area (invisible), so a tap lands on it directly and iPad Safari opens the picker. */
+  .v-drop .v-pick { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; border: 0; padding: 0; margin: 0; }
+  .v-err { margin: 0 0 10px; padding: 10px 12px; border-left: 3px solid #e5484d; background: rgba(229,72,77,.08); font-size: 14px; line-height: 1.5; }
+  .v-err[hidden] { display: none; }
   .v-drop:hover, .v-drop.is-over, .v-drop:focus-within { border-color: #08fed5; background: #303030; }
   .v-drop-title { font-size: 1.5rem; font-weight: 500; }
   .v-drop-sub { font-size: 14px; color: rgba(240,237,230,.6); }
