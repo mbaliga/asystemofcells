@@ -5,7 +5,7 @@
 // A maker's file is { maker, machine, process, filament }, each { name: preset }, as print-profiles.py packs them. A
 // preset names its parent in `inherits`; a filament's parent may be in OrcaSlicer's shared filament library.
 const LIB = 'orcafilamentlibrary'
-const SKIP = new Set(['inherits', 'instantiation', 'compatible_printers', 'compatible_printers_condition', 'compatible_prints', 'compatible_prints_condition', 'filament_id', 'include', 'upward_compatible_machine', 'printer_model', 'default_filament_profile', 'default_print_profile', 'alias'])
+const SKIP = new Set(['inherits', 'instantiation', 'compatible_printers', 'compatible_printers_condition', 'compatible_prints', 'compatible_prints_condition', 'filament_id', 'include', 'upward_compatible_machine', 'default_filament_profile', 'default_print_profile', 'alias'])
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const one = (v) => (Array.isArray(v) ? v[0] : v)
 
@@ -83,6 +83,10 @@ export function config(kit, quality, filament, surface, own, colour) {
   const bed = SURFACES[surface]
   if (has('temp')) { const gap = +(one(out.nozzle_temperature_initial_layer) ?? 0) - +(one(out.nozzle_temperature) ?? 0); out.nozzle_temperature = [String(own.temp)]; out.nozzle_temperature_initial_layer = [String(own.temp + (Number.isFinite(gap) ? gap : 0))] }
   if (has('bed')) { out[bed] = [String(own.bed)]; out[bed + '_initial_layer'] = [String(own.bed)] }
+  // OrcaSlicer won't slice with relative extrusion unless the extruder is zeroed at every layer. Five printers' presets
+  // forget to, so do what its message asks for.
+  const zero = (k) => /^[^;\n]*G92\s+E0/im.test(String(out[k] ?? ''))
+  if (kit.maker !== 'BBL' && String(one(out.use_relative_e_distances) ?? '1') !== '0' && !zero('layer_change_gcode') && !zero('before_layer_change_gcode')) out.layer_change_gcode = `G92 E0\n${one(out.layer_change_gcode) ?? ''}`.trim()
   out.curr_bed_type = surface
   out.filament_colour = [colour || '#eceef0']
   out.printer_settings_id = kit.name; out.print_settings_id = quality.name; out.filament_settings_id = [filament ? filament.name : '']

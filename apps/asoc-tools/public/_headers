@@ -6,3 +6,7 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The slicing engine: its folder is named for its version
+/print/orca-2.4.2/*
+  Cache-Control: public, max-age=31536000, immutable

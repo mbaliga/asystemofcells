@@ -30,7 +30,7 @@ test('the sample part is closed', () => {
   for (const [q, n] of e) { const [a, b] = q.split('|'); assert.equal(e.get(b + '|' + a), n) }
 })
 test('every printer in the list can be drawn', () => {
-  const l = JSON.parse(readFileSync(new URL('./printers.json', import.meta.url)))
+  const l = JSON.parse(readFileSync(new URL('../../public/print/printers/printers.json', import.meta.url)))
   assert.ok(l.length > 300); assert.equal(new Set(l.map((p) => p[0] + p[1])).size, l.length)
-  for (const [m, n, bed, h, noz] of l) { assert.ok(m && n && h > 20 && noz.length, n); assert.ok(bed.length >= 4 || Array.isArray(bed[0]), n) }
+  for (const [m, n, bed, h, noz] of l) { assert.ok(m && n && h > 20 && Object.keys(noz).length, n); assert.ok(bed.length >= 4 || Array.isArray(bed[0]), n) }
 })
