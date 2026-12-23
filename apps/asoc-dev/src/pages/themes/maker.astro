@@ -4,6 +4,8 @@ import Sketches from '../../components/Sketches.astro'
 import { PRESETS, KEYS } from '../../lib/theme-maker.js'
 // The palette is edited in place, in the file it will be saved as.
 const LABEL: Record<string, string> = { primary: 'accent', secondary: 'second', tertiary: 'third', background: 'background', surface: 'surface', surfaceVariant: 'raised surface', onBackground: 'text', onSurface: 'text on a surface' }
+// Only the names that don't explain themselves get a comment.
+const SAY: Record<string, string> = { primary: 'accent', surfaceVariant: 'raised', onBackground: 'text' }
 ---
 <DocLayout title="Theme maker" description="Pick eight colours and save a theme file for Clackpad, Liftoff, Fotoz, Runout, Fonebrew and Typewright. Runs in your browser." headings={[]}>
   <div class="mk">
@@ -22,7 +24,7 @@ const LABEL: Record<string, string> = { primary: 'accent', secondary: 'second', 
           <div class="in1"><label for="name"><s>"name"</s></label>: <q><input id="name" value={PRESETS[0].name} maxlength="32" aria-label="Name" spellcheck="false" /></q>,</div>
           <div class="in1" aria-hidden="true"><s>"colors"</s>: {'{'} <s>"<span id="half">dark</span>"</s>: {'{'}</div>
           {KEYS.map((k, i) => (
-            <div class="in2"><input type="color" id={`p-${k}`} data-k={k} value={PRESETS[0].colors.dark[k]} aria-label={`${LABEL[k]}, pick`} /><label for={`t-${k}`}><s>"{k}"</s></label>: <q><input type="text" id={`t-${k}`} data-k={k} value={PRESETS[0].colors.dark[k]} maxlength="7" spellcheck="false" aria-label={LABEL[k]} /></q>{i < KEYS.length - 1 ? ',' : ''}<em>{LABEL[k]}</em></div>
+            <div class="in2"><input type="color" id={`p-${k}`} data-k={k} value={PRESETS[0].colors.dark[k]} aria-label={`${LABEL[k]}, pick`} /><label for={`t-${k}`}><s>"{k}"</s></label>: <q><input type="text" id={`t-${k}`} data-k={k} value={PRESETS[0].colors.dark[k]} maxlength="7" spellcheck="false" aria-label={LABEL[k]} /></q>{i < KEYS.length - 1 ? ',' : ''}{SAY[k] && <em>{SAY[k]}</em>}</div>
           ))}
           <div class="in1" aria-hidden="true">{'} }'}</div>
           <div aria-hidden="true">{'}'}</div>
@@ -72,7 +74,7 @@ const LABEL: Record<string, string> = { primary: 'accent', secondary: 'second', 
     const t = { ...theme, author: author.value, license: license.value }, had = document.activeElement?.id
     const outs = (APPS as any[]).flatMap((app) => (app.both ? ['both'] : ['dark', 'light']).map((m) => ({ app, id: `${app.id}-${m}`, m, ...app.write(t, m) })))
     list.replaceChildren(...outs.map((o) => {
-      const who = o.app.apps.join(', ') + (o.m === 'both' ? '' : `, ${o.m}`)
+      const who = o.app.apps.join(', ')
       const pick = make('button', { type: 'button', id: `f-${o.id}`, className: 'pick', onclick: () => { open = o.id; files() } }, make('b', { textContent: o.file ?? 'no file' }), make('span', { textContent: who }))
       pick.setAttribute('aria-pressed', String(o.id === open))
       const get = o.problem ? make('span', { className: 'no', textContent: 'can’t' }) : make('button', { type: 'button', id: `s-${o.id}`, className: 'get', textContent: 'save', onclick: () => save(o.file, o.text) })
@@ -130,7 +132,7 @@ const LABEL: Record<string, string> = { primary: 'accent', secondary: 'second', 
   .ed > div::before { content: counter(e); content: counter(e) / ''; position: absolute; left: 0; width: 3ch; text-align: right; color: var(--dim); opacity: 0.75; }
   .ed .in1 { padding-left: 7ch; } .ed .in2 { padding-left: 9ch; }
   .ed s { text-decoration: none; color: var(--key); } .ed u { text-decoration: none; color: var(--num); }
-  .ed q { quotes: '"' '"'; color: var(--go); } .ed em { font-style: normal; color: var(--dim); margin-left: auto; padding-left: 2ch; } .ed em::before { content: '// '; }
+  .ed q { quotes: '"' '"'; color: var(--go); } .ed em { font-style: normal; color: var(--dim); padding-left: 2ch; } .ed em::before { content: '// '; }
   .ed input[type='text'], .ed #name { background: none; border: 0; padding: 0; height: 2rem; width: 7ch; color: var(--go); border-radius: 0; } .ed #name { width: 18ch; } @supports (field-sizing: content) { .ed #name { field-sizing: content; width: auto; min-width: 4ch; max-width: 26ch; } }
   .ed input[aria-invalid] { text-decoration: underline wavy var(--bad); color: var(--bad); }
   .ed input[type='color'] { appearance: none; -webkit-appearance: none; width: 1.35rem; height: 1.35rem; margin-right: 1.4ch; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; flex: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent); }
@@ -139,7 +141,7 @@ const LABEL: Record<string, string> = { primary: 'accent', secondary: 'second', 
   .who { display: grid; color: var(--dim); font-size: 0.875rem; margin-bottom: 1rem; } .who input { background: none; border: 0; height: 2.75rem; color: var(--ink); width: 22ch; padding: 0 0 0 1ch; } .who input::placeholder { color: var(--dim); opacity: 1; }
   .mk button.cmd { display: inline-flex; min-height: 44px; align-items: center; margin-right: 2ch; }
   #outs { padding: 0; margin: 0 0 1.4rem; font-size: 0.875rem; } #outs li { display: flex; align-items: center; gap: 2ch; margin: 0; } #outs li::before { content: none; }
-  #outs .pick { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 32ch) minmax(0, 1fr); gap: 0 2ch; text-align: left; min-height: 2.1rem; align-items: center; color: var(--dim); }
+  #outs .pick { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) 13ch; gap: 0 2ch; text-align: left; min-height: 2.1rem; align-items: center; color: var(--dim); }
   #outs .pick b { font-weight: 400; color: var(--mute); overflow-wrap: anywhere; } #outs .pick[aria-pressed='true'] b { color: var(--go); } #outs .pick:hover b { color: var(--ink); }
   #outs .get { color: var(--ink); min-height: 2.1rem; min-width: 44px; text-decoration: underline; text-decoration-color: var(--go); text-underline-offset: 0.28em; } #outs .get:hover { color: var(--go); } #outs .no { min-width: 44px; color: var(--dim); }
   #view pre { max-height: 30rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--lift) transparent; }

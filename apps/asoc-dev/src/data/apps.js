@@ -16,7 +16,7 @@ export const APPS = [
     { kind: 'Extensions', state: 'in', file: '.cpx' }, { kind: 'Themes', state: 'in', file: '.json, .cptheme' }, { kind: 'Layouts', state: 'in', file: '.cpkeymap.json' } ] },
   { slug: 'alloy-forge', name: 'Alloy Forge', what: '3D design in the browser', page: '/alloy/', takes: [
     { kind: 'Plugins and extensions', state: 'in', file: '.alloyext' }, { kind: 'Style packs', state: 'in', file: '.alloyext' } ] },
-  { slug: 'fonebrew', name: 'Fonebrew', what: 'coding agent', page: '/fonebrew/', takes: [
+  { slug: 'fonebrew', name: 'Fonebrew', what: 'an IDE on the phone', page: '/fonebrew/', takes: [
     { kind: 'Themes', state: 'next', file: '.theme.json' }, { kind: 'Loops', state: 'next', file: '.floop.json' }, { kind: 'Scripts', state: 'plan' } ] },
   { slug: 'liftoff', name: 'Liftoff', what: 'home screen', page: '/liftoff/', takes: [
     { kind: 'Themes', state: 'in', file: '.liftofftheme' }, { kind: 'Android icon packs', state: 'in' } ] },

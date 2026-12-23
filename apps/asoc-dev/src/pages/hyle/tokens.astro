@@ -5,21 +5,22 @@ const tokens = readTokens(), groups = groupTokens(tokens)
 // Contrast is measured against the house ground, with alpha composited over it first: quoting a translucent token's own
 // contrast would overstate every one of them.
 const GROUND = '#0b0b0c'
-const colours = tokens.filter((t) => isColor(t.value)), low = colours.filter((t) => (contrastOn(t.value, GROUND) ?? 99) < 4.5)
+const GROUNDS = ['--bg', '--surface'] // what the others sit on, so a contrast of their own means nothing
+const colours = tokens.filter((t) => isColor(t.value) && !GROUNDS.includes(t.name)), low = colours.filter((t) => (contrastOn(t.value, GROUND) ?? 99) < 4.5)
 ---
 <DocLayout title="Hyle tokens" description="Every design token the house ships, with swatches and measured WCAG contrast against the dark ground, parsed from tokens.css at build time." headings={groups.map((g) => ({ depth: 2, slug: g.id, text: g.title }))}>
   <h1>Tokens</h1>
   <p>{tokens.length} custom properties, read from <code>packages/kit/src/styles/tokens.css</code> when this site builds.</p>
-  <p>Contrast is measured on the dark ground, <code>{GROUND}</code>. {low.length} of the {colours.length} colours are under 4.5 to 1. They are for hairlines and quiet labels, not for text you have to read.</p>
+  <p>Contrast is measured on the dark ground, <code>{GROUND}</code>. {low.length} of the {colours.length} colours that sit on it are under 4.5 to 1. They are for hairlines and quiet labels, not for text you have to read.</p>
   {groups.map((g) => {
     const has = g.items.some((t) => isColor(t.value))
     return (
       <Fragment>
         <h2 id={g.id}>{g.title}</h2>
-        <table>
+        <table class="tok">
           <thead><tr><th>token</th><th>value</th>{has && <th>contrast</th>}</tr></thead>
           <tbody>{g.items.map((t) => {
-            const c = isColor(t.value), r = c ? contrastOn(t.value, GROUND) : null
+            const c = isColor(t.value), r = c && !GROUNDS.includes(t.name) ? contrastOn(t.value, GROUND) : null
             return <tr><td>{t.name}</td><td>{c && <span class="sw" style={`background:${t.value}`} aria-hidden="true"></span>}{t.value}</td>{has && <td>{r === null ? '' : `${r.toFixed(2)} ${wcag(r).label}`}</td>}</tr>
           })}</tbody>
         </table>

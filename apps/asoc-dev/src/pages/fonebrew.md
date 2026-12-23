@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/DocLayout.astro
 title: Fonebrew
-description: The coding agent for your phone has a theme format and a format for loops. Both are written and neither is in a release yet.
+description: The IDE for your phone has a theme format and a format for loops. Both are written and neither is in a release yet.
 app: fonebrew
 ---
 

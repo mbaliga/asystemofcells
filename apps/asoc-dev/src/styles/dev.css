@@ -26,3 +26,6 @@
 .doc .doc-list { padding: 0; } .doc .doc-list li::before { content: none; } .doc .doc-list a { text-decoration: none; display: block; padding: 0.4rem 0; color: var(--mute); } .doc .doc-list strong { display: block; }
 .doc .note { color: var(--ink); }
 @media (max-width: 640px) { .rows > div { grid-template-columns: 1fr; padding: 0.55rem 0; } }
+
+/* token names stay whole where there is room */
+@media (min-width: 921px) { .tok td:first-child { white-space: nowrap; } }
