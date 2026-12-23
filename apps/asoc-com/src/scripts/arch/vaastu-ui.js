@@ -28,13 +28,15 @@ function draw() {
   }
 }
 
+// the page sets the link: a path on the house, the full house address on asoc.tools
+const askBase = $('ask').getAttribute('href').split('?')[0]
 function list() {
   const ent = entrance($('eside').value, Number($('eidx').value))
   const rep = report([...tags].map(([k, func]) => { const [row, col] = k.split(',').map(Number); return { func, row, col } }), northDeg, ent)
   const ul = $('report'); ul.replaceChildren(...rep.lines.map((l) => { const li = document.createElement('li'); li.textContent = l.text; return li }))
   if (ent) { const li = document.createElement('li'); li.textContent = ent.text; ul.append(li) }
   if (!rep.lines.length && !ent) ul.replaceChildren(Object.assign(document.createElement('li'), { textContent: 'Choose a room, then press the cells it covers.' }))
-  $('ask').href = '/architecture/commission/?plan=' + encodeURIComponent(JSON.stringify({ tool: 'vaastu', northDeg, tags: [...tags], entrance: ent && { side: ent.side, index: ent.index } }))
+  $('ask').href = askBase + '?plan=' + encodeURIComponent(JSON.stringify({ tool: 'vaastu', northDeg, tags: [...tags], entrance: ent && { side: ent.side, index: ent.index } }))
 }
 
 $('planfile').addEventListener('change', () => { const f = $('planfile').files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { $('planimg').dataset.src = r.result; draw() }; r.readAsDataURL(f) }) // read in this browser; never uploaded
