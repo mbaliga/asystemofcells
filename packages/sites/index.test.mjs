@@ -30,7 +30,7 @@ test('params and hashes', () => {
 
 test('the bar: Apps, Work, Tools, with the current one marked', () => {
   const b = bar('tools')
-  assert.deepEqual(b.map((x) => x.label), ['Apps', 'Work', 'Tools'])
+  assert.deepEqual(b.map((x) => x.label), ['Apps', 'Works', 'Tools'])
   assert.deepEqual(b.map((x) => x.current), [false, false, true])
   assert.equal(b[2].href, '/')
   assert.equal(b[0].href, 'https://www.asystemofcells.com/')
