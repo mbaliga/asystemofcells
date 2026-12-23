@@ -68,7 +68,7 @@ function measure() {
 function clear() {
   const w = root.clientWidth, h = root.clientHeight, L = view === 'layers', r = root.getBoundingClientRect(), T = document.querySelector('.pr-title'), under = T.getBoundingClientRect().bottom - r.top + 16, side = Math.max(...[...$('prActs').children].map((e) => e.getBoundingClientRect().right)) - r.left, beside = side + 16 < (w - Math.min(w - 40, h - 380)) / 2
   if (h < 420) return [16, 112, -300]
-  return [!beside ? Math.max(under, L && w <= 760 ? 172 : 96) : 150, w <= 760 ? 290 : 230, L && w <= 760 ? 64 : 0]
+  return [w <= 760 || !beside ? Math.max(under, L && w <= 760 ? 186 : 96) : 150, w <= 760 ? 290 : 230, L && w <= 760 ? 64 : 0]
 }
 function drawFlat() {
   const dark = isDark(), p = plate()
