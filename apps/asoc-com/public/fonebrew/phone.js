@@ -4,6 +4,7 @@ import { readRecord, facts, describe } from './engine/record.js';
 import { walk, nameOf, outgoing, sayWay, isStep } from './engine/loop.js';
 import { SHIPPED, ratio } from './engine/theme.js';
 import { runTests, JOB, PATHS, text, pays } from './brew.js';
+import { Tools, UNDO, REDO, BACK } from './tools.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const I = (d, w = 24) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -18,33 +19,25 @@ export const diffHtml = (d) => d.split('\n').map((l) => `<span class="${l[0] ===
 const CELLS = [['todo', 'To-do'], ['chats', 'Chats'], ['chat', 'Chat'], ['settings', 'Settings'], ['develop', 'Develop']];
 const SIZES = [['S', 'Qwen2.5-1.5B', '1.1 GB', 58], ['M', 'Gemma 3 4B', '2.9 GB', 72], ['L', 'Llama 3.1 8B', '4.9 GB', 86], ['XL', 'Phi-4 14B', '9.1 GB', 98]];
 const CLOUD = ['Anthropic', 'OpenAI', 'Google', 'Mistral', 'DeepSeek', 'Groq'];
-const FATES = { 2: ['Word for word', 'keep'], 1: ['One line', ''], 0: ['One line', ''], '-1': ['One line', ''], '-2': ['Failed before, noted', 'bad'] };
-const TALK = [
-  ['you', 'Shares must be whole rupees. The stall has no small change.', 'Whole rupees only.'],
-  ['it', 'Then someone pays the leftover. It could be the person who ordered first, or whoever is closest to the counter.', 'Asked who pays the leftover.'],
-  ['you', 'Neither. Spread it, one rupee each until it is gone.', 'Spread the leftover, one rupee each.'],
-  ['it', 'You could round every share up and keep the difference as a tip.', 'Rounding up was tried. It overcharges.'],
-  ['it', 'Got it. The first few people pay one rupee more, and the total always matches the bill.', 'First few pay one more.']
-];
-const count = (s) => s.split(/\s+/).length;
+const TOOL = { files: 1, edit: 1, term: 1, git: 1, hard: 1, ship: 1 };
 
 export class Phone {
-  constructor(el, brew, loop) {
-    this.el = el; this.brew = brew; this.loop = loop; this.room = 'chat'; this.view = 'agent'; this.weights = [2, 0, 0, -2, 0]; this.packed = false; this.who = { size: 1 }; this.plane = false; this.todo = [['Answer the supplier', false], ['Ask Meera about the sign', true]]; this.seen = new Set();
+  constructor(el, brew, loop, desk, shell, board) {
+    this.el = el; this.brew = brew; this.loop = loop; this.desk = desk; this.room = 'chat'; this.view = 'agent'; this.who = { size: 1 }; this.plane = false; this.todo = [['Answer the supplier', false], ['Ask Meera about the sign', true]]; this.seen = new Set();
     el.innerHTML = `
     <div class="stat"><span>9:41</span><span class="s-r"><svg class="air" viewBox="0 0 24 24" width="15" height="15" aria-label="Airplane mode"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><svg class="net" viewBox="0 0 34 14" width="32" height="13" aria-hidden="true"><path d="M0 4.5a11 11 0 0 1 15 0L7.5 13zM19 13V11l10-9.500V13z" fill="currentColor"/></svg><i class="bat"></i></span></div>
     <div class="world" data-room="chat">
       <section class="room todo" data-r="todo"><h3>To-do</h3><form class="add"><input aria-label="Add a task" placeholder="Add a task"><button aria-label="Add">${ICON.plus}</button></form><ul></ul></section>
       <section class="room chats" data-r="chats"><h3>Chats</h3><p class="tabs"><b>All</b><span>Starred</span><span>Projects</span><span>Images</span></p><ul class="list"><li class="on"><b>The shares don’t add up</b><span>Open now</span></li><li><b>Read the supplier’s letter</b><span>1 hour ago</span></li><li><b>Turn these notes into a checklist</b><span>Yesterday</span></li></ul></section>
       <section class="room settings" data-r="settings"><h3>Settings</h3><p class="tabs"><b>General</b><span>Models</span><span>Dev</span><span>About</span></p><h4>Themes</h4><p class="themes"></p><h4>Mode</h4><p class="modes"><button type="button" data-mode="LIGHT">Light</button><button type="button" data-mode="DARK" aria-pressed="true">Dark</button></p><p class="row"><span>Git access</span><span>Identity, sign-in, keys</span></p><p class="row"><span>What leaves this phone</span><span>Nothing so far</span></p></section>
-      <section class="room develop" data-r="develop"><h3>Develop</h3><p class="tabs"><b>Projects</b><span>Agent</span><span>Terminal</span><span>Hardware</span></p><ul class="list"><li class="on"><b>tea-stall</b><span>main, 2 files</span></li></ul><h4>Boards</h4><p class="soft">Raspberry Pi, Arduino, ESP. Not tried on a real board yet.</p></section>
+      <section class="room develop" data-r="develop"><h3>Develop</h3><ul class="list"><li class="on"><button type="button" data-view="files"><b>tea-stall</b><span>Files, changes, branches</span></button></li><li><button type="button" data-view="term"><b>Terminal</b><span>This phone, a server, a Flipper</span></button></li><li><button type="button" data-view="hard"><b>Hardware</b><span>Arduino, Raspberry Pi, ESP</span></button></li><li><button type="button" data-view="ship"><b>Builds</b><span>From your Git host</span></button></li></ul></section>
       <section class="room chat" data-r="chat">
-        <header><span class="me">Me</span><span class="t"><b></b><button type="button" class="by" data-do="who"></button></span>${ICON.dots}<button type="button" class="mapb" data-do="map" aria-label="See every room">${ICON.map}</button></header>
+        <header><span class="me">Me</span><button type="button" class="bk" data-do="back" aria-label="Back to the project">${BACK}</button><span class="t"><b></b><button type="button" class="by" data-do="who"></button></span><span class="dots">${ICON.dots}</span><span class="eds"><button type="button" data-do="undo" aria-label="Undo">${UNDO}</button><button type="button" data-do="redo" aria-label="Redo">${REDO}</button><button type="button" class="sv" data-do="save">Save</button></span><button type="button" class="mapb" data-do="map" aria-label="See every room">${ICON.map}</button></header>
         <div class="views">
           <div class="v agent" data-v="agent"><div class="log" role="log" aria-label="The agent’s run"></div></div>
           <div class="v run" data-v="run"></div>
           <div class="v who" data-v="who"></div>
-          <div class="v weigh" data-v="weigh"></div>
+          ${Object.keys(TOOL).map((k) => `<div class="v tool ${k}" data-v="${k}"></div>`).join('')}
           <div class="v loop" data-v="loop"></div>
         </div>
         <div class="panel"></div>
@@ -58,16 +51,19 @@ export class Phone {
     this.$('.themes').innerHTML = Object.entries(SHIPPED).map(([n, t]) => `<button type="button" data-theme="${n}" aria-pressed="${n === 'Fonebrew'}" style="--t:${t.accent}"><i></i>${n}</button>`).join('');
     el.addEventListener('click', (e) => this.click(e)); el.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.matches('.add')) { const i = e.target.querySelector('input'); if (i.value.trim()) { this.todo.unshift([i.value.trim(), false]); i.value = ''; this.tasks(); } } else this.send(); });
     brew.addEventListener('change', () => this.draw());
-    this.swipe(); this.tasks(); this.draw(); this.drawWho(); this.drawWeigh(); this.drawLoop();
+    this.tools = new Tools(Object.fromEntries(Object.keys(TOOL).map((k) => [k, this.$(`.v.${k}`)])), desk, shell, board, (v) => { this.go('chat'); this.show(v); });
+    desk.addEventListener('change', () => { if (TOOL[this.view]) this.head(); }); shell.addEventListener('change', () => { if (this.view === 'term') this.head(); });
+    this.swipe(); this.tasks(); this.draw(); this.drawWho(); this.drawLoop();
   }
   send() { const b = this.brew; if (this.view !== 'agent') return; if (b.stage === 'idle' && !b.busy || b.over || b.stage === 'committed') { this.seen.clear(); this.$('.log').textContent = ''; b.start(); } }
   click(e) {
+    const w = e.target.closest('[data-view]'); if (w && w !== this.el) { this.go('chat'); return this.show(w.dataset.view); }
     const g = e.target.closest('[data-go]'); if (g) return this.go(g.dataset.go);
     const t = e.target.closest('[data-theme]'); if (t) { this.ship(t.dataset.theme); this.el.dispatchEvent(new CustomEvent('themed', { detail: t.dataset.theme })); return; }
     const m = e.target.closest('[data-mode]'); if (m) return this.look(this.worn?.colors[m.dataset.mode.toLowerCase()].primary, m.dataset.mode);
     const d = e.target.closest('[data-do]'); if (!d) return; const [a, v] = d.dataset.do.split(':'), b = this.brew;
     ({ yes: () => b.answer(true), no: () => b.answer(false), send: () => this.send(), map: () => this.go('map'), home: () => this.go('chat'), look: () => { this.review = !this.review; this.draw(); }, flip: () => b.flip(v), keep: () => { this.review = false; b.commitKept(); }, again: () => { this.review = false; b.reset(); this.seen.clear(); this.$('.log').textContent = ''; b.start(); },
-      size: () => { this.who = { size: Number(v) }; this.drawWho(); }, cloud: () => { this.who = { cloud: v }; this.drawWho(); }, pack: () => { this.packed = !this.packed; this.drawWeigh(); }, loop: () => this.play(), step: () => { this.open = this.open === v ? null : v; this.drawLoop(); }, done: () => { this.todo[v][1] = !this.todo[v][1]; this.tasks(); }, who: () => {} }[a])?.();
+      size: () => { this.who = { size: Number(v) }; this.drawWho(); }, cloud: () => { this.who = { cloud: v }; this.drawWho(); }, loop: () => this.play(), step: () => { this.open = this.open === v ? null : v; this.drawLoop(); }, done: () => { this.todo[v][1] = !this.todo[v][1]; this.tasks(); }, who: () => {}, back: () => this.show('files'), undo: () => this.desk.undo(this.tools.editor.path), redo: () => this.desk.redo(this.tools.editor.path), save: () => this.desk.save(this.tools.editor.path) }[a])?.();
   }
   press(sel, on) { this.el.querySelectorAll(sel).forEach((x) => x.setAttribute('aria-pressed', x === on)); }
   /* one of the app's own themes */
@@ -88,7 +84,7 @@ export class Phone {
   }
   swipe() {
     let at = null; const el = this.el, to = { chat: { l: 'settings', r: 'chats', u: 'develop', d: 'todo' }, settings: { r: 'chat' }, chats: { l: 'chat' }, develop: { d: 'chat' }, todo: { u: 'chat' } };
-    el.addEventListener('pointerdown', (e) => { at = e.target.closest('.msg,input') ? null : { x: e.clientX, y: e.clientY, id: e.pointerId, t: e.pointerType }; });
+    el.addEventListener('pointerdown', (e) => { at = e.target.closest('input,textarea,.ed,.term') ? null : { x: e.clientX, y: e.clientY, id: e.pointerId, t: e.pointerType }; });
     el.addEventListener('pointerup', (e) => { if (!at || at.id !== e.pointerId || el.classList.contains('mapped')) return; const x = e.clientX - at.x, y = e.clientY - at.y, side = Math.abs(x) > Math.abs(y); if (Math.max(Math.abs(x), Math.abs(y)) < 46 || (!side && at.t === 'touch')) return; const n = to[this.room]?.[side ? (x < 0 ? 'l' : 'r') : y < 0 ? 'u' : 'd']; if (n) { this.go(n); el.dispatchEvent(new CustomEvent('moved')); } at = null; });
   }
 
@@ -96,7 +92,7 @@ export class Phone {
   title(t, by, place) { this.$('.chat .t b').textContent = t; const b = this.$('.by'); b.className = `by ${place}`; b.innerHTML = `<i></i>${esc(by)}`; }
   draw() {
     const b = this.brew, log = this.$('.log'), v = this.view;
-    this.el.dataset.view = v;
+    this.el.dataset.view = v; if (TOOL[v]) return this.head();
     if (v === 'agent' || v === 'run') this.title(v === 'run' ? 'Runs' : 'tea-stall', v === 'run' ? 'What ran, and where' : 'Qwen2.5-Coder 7B, on this phone', v === 'run' ? '' : 'here');
     const ids = new Set(b.log.map((l) => l.id));
     [...log.children].forEach((c) => { if (!ids.has(c.dataset.id)) { c.remove(); this.seen.delete(c.dataset.id); } });
@@ -121,6 +117,12 @@ export class Phone {
     if (v === 'run') this.drawRun();
   }
 
+  /* ---- the bar over the working screens ---- */
+  head() {
+    const v = this.view, d = this.desk, e = this.tools.editor, s = this.tools.shell, c = v === 'edit' ? [e.path.split('/').at(-1), d.dirty(e.path) ? 'Not saved' : 'Saved'] : v === 'term' ? ['Terminal', s.on === 'flipper' ? 'Flipper' : 'This phone'] : v === 'hard' ? ['Hardware', 'Boards'] : v === 'ship' ? ['Builds', 'you/tea-stall'] : ['tea-stall', v === 'git' ? 'Changes and branches' : `${d.paths.length} files`];
+    this.title(c[0], c[1], ''); this.$('.sv').disabled = !d.dirty(e.path); this.$('[data-do=undo]').disabled = !d.undos[e.path]?.length; this.$('[data-do=redo]').disabled = !d.redos[e.path]?.length;
+  }
+
   /* ---- its record ---- */
   drawRun(text) {
     const src = text ?? this.shown ?? this.brew.record; if (!src) return; let r; try { r = readRecord(src); } catch { return; }
@@ -137,21 +139,6 @@ export class Phone {
       <h4>Cloud, your key</h4><p class="clouds">${CLOUD.map((c) => `<button type="button" data-do="cloud:${c}" aria-pressed="${w.cloud === c}">${c}</button>`).join('')}</p>`;
   }
   air(on) { this.plane = on; this.el.classList.toggle('plane', on); this.drawWho(); }
-
-  /* ---- what matters ---- */
-  drawWeigh() {
-    if (this.view === 'weigh') this.title('Splitting a bill', 'Gemma 3 4B, on this phone', 'here');
-    const v = this.$('.weigh'), was = TALK.reduce((n, t) => n + count(t[1]), 0), now = TALK.reduce((n, t, i) => n + count(this.weights[i] === 2 ? t[1] : t[2]), 0); this.words = [was, now];
-    v.innerHTML = TALK.map(([who, t, gist], i) => { const g = this.weights[i], [f, c] = FATES[g], short = this.packed && g !== 2; return `<div class="msg ${who} ${c}" data-i="${i}" tabindex="0" role="slider" aria-label="How much this message matters" aria-valuemin="-2" aria-valuemax="2" aria-valuenow="${g}" aria-valuetext="${f}"><p>${esc(short ? gist : t)}</p><small>${this.packed ? f : g === 2 ? 'Matters' : g === -2 ? 'Wrong' : g === 1 ? 'Useful' : g === -1 ? 'Off' : ''}</small></div>`; }).join('') + `<p class="two">${pill(this.packed ? 'Show it all' : 'Compact this chat', 'pack', 'main')}</p>`;
-    v.querySelectorAll('.msg').forEach((m) => {
-      const i = Number(m.dataset.i); let y0 = null, g = 0;
-      const set = (n) => { this.weights[i] = Math.max(-2, Math.min(2, n)); this.drawWeigh(); v.querySelector(`[data-i="${i}"]`)?.focus({ preventScroll: true }); this.el.dispatchEvent(new CustomEvent('weighed')); };
-      m.addEventListener('pointerdown', (e) => { if (this.packed) return; y0 = e.clientY; m.setPointerCapture(e.pointerId); });
-      m.addEventListener('pointermove', (e) => { if (y0 === null) return; const d = y0 - e.clientY; g = Math.abs(d) < 14 ? 0 : Math.sign(d) * (Math.abs(d) > 38 ? 2 : 1); m.style.transform = `translateY(${Math.max(-52, Math.min(52, -d))}px)`; m.classList.toggle('keep', g === 2); m.classList.toggle('bad', g === -2); m.querySelector('small').textContent = { 2: 'Matters', 1: 'Useful', '-1': 'Off', '-2': 'Wrong' }[g] ?? ''; });
-      const up = () => { if (y0 === null) return; y0 = null; set(g); }; m.addEventListener('pointerup', up); m.addEventListener('pointercancel', () => { y0 = null; this.drawWeigh(); });
-      m.addEventListener('keydown', (e) => { const n = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (n) { e.preventDefault(); set(this.weights[i] + n); } });
-    });
-  }
 
   /* ---- a loop ---- */
   drawLoop() {
