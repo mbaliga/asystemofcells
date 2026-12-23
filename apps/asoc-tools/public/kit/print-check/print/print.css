@@ -1,0 +1,132 @@
+/* Print: the plate fills the page, the controls float on it. No panels: a soft veil behind the lower controls keeps
+   them readable over the machine. Light and dark are both complete; the toggle sits top right. */
+.pr{--g:#eef0f2;--i:#0b0c0e;--m:#545c66;--h:#c9cfd6;--v:#6350d8;--veil:238 240 242;--on:#0b0c0e;--onink:#fff;
+  position:relative;height:calc(100svh - 74px);min-height:560px;overflow:hidden;background:var(--g);color:var(--i);font-weight:300;isolation:isolate}
+.pr-dark .pr{--g:#0a0b0d;--i:#f0f2f4;--m:#9aa3ae;--h:#333941;--v:#a79cff;--veil:10 11 13;--on:#f0f2f4;--onink:#0b0c0e;color-scheme:dark}
+html.pr-dark body{--ground:#0a0b0d;--ink:#f0f2f4;--mute:#9aa3ae;--hair:#333941;--glass:rgb(20 22 25/.72);background:#0a0b0d}
+.tp:has(.pr){width:100%;margin:0}
+.pr canvas{display:block}
+#prStage,#prFlat{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline-offset:-4px;cursor:grab}
+#prStage.is-on-model{cursor:move}#prStage:active{cursor:grabbing}
+.pr button,.pr input,.pr select{font:inherit;color:inherit}
+.pr button{background:none;border:0;padding:0;cursor:pointer}
+.pr [hidden]{display:none!important}
+.pr-veil{position:absolute;inset:auto 0 0;height:300px;pointer-events:none;background:linear-gradient(to top,rgb(var(--veil)/.96) 24%,rgb(var(--veil)/.72) 55%,rgb(var(--veil)/0))}
+
+.pr-top{position:absolute;inset:18px 4% auto;display:flex;justify-content:space-between;gap:20px;pointer-events:none}
+.pr-top>*{pointer-events:auto}
+.pr-title{min-width:0;max-width:min(560px,74%)}
+.pr h1{font-weight:200;font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.1;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
+#prFacts{margin:6px 0 0;color:var(--m);font-size:14.5px}
+#prFacts b{color:var(--i)}
+.pr-acts{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:6px;font-size:14.5px}
+.pr-acts>*{min-height:44px;display:inline-flex;align-items:center}
+.pr-acts button:hover,.pr-open:hover,.pr-text:hover{color:var(--v)}
+.pr-open{font-weight:500;cursor:pointer}
+.pr-open input{position:absolute;opacity:0;width:1px;height:1px}
+.pr-open:focus-within{outline:2px solid var(--v);outline-offset:-6px;border-radius:12px}
+.pr select{max-width:min(300px,64vw);border:0;border-bottom:1px solid var(--h);background:none;padding:4px 2px;border-radius:0;color:var(--i);text-overflow:ellipsis}
+.pr select option,.pr select optgroup{background:var(--g);color:var(--i)}
+.pr select:focus-visible{outline:0;border-color:var(--v)}
+.pr-num{gap:6px;color:var(--m)}
+.pr input[type=number]{width:4.2em;border:0;border-bottom:1px solid var(--h);background:none;padding:4px 2px;text-align:right;color:var(--i);font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield;border-radius:0}
+.pr input[type=number]::-webkit-inner-spin-button{display:none}
+.pr input:focus-visible{outline:0;border-color:var(--v)}
+#prScale{width:3.4em}
+.pr .cf-l{color:var(--m)}
+.pr-num i{font-style:normal;color:var(--m)}
+.pr-side{display:flex;gap:4px}
+.pr-round{width:44px;height:44px;border-radius:50%!important;display:grid;place-items:center;font-size:16px!important}
+.pr-round svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.pr-round svg path:first-child:nth-last-child(2){fill:currentColor;stroke:none}
+.pr-round:hover{color:var(--v)}
+.pr-about{position:absolute;top:70px;right:4%;width:min(340px,92%);padding:18px 22px;background:rgb(var(--veil)/.94);border-radius:22px;font-size:14.5px;box-shadow:0 18px 50px -24px rgb(0 0 0/.5);z-index:3}
+.pr-about p{margin:0 0 10px}.pr-about p:last-child{margin:0}.pr-about p:empty{display:none}
+
+/* the layer rail: how much is printed in each layer, bottom to top; drag anywhere on it */
+.pr-rail{position:absolute;right:max(8px,calc(4% - 14px));top:92px;bottom:210px;width:104px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.pr-rail output{font-size:13.5px;color:var(--m);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-rail output b{display:block;font-weight:200;font-size:1.9rem;line-height:1.1;color:var(--i)}
+#prRailC{flex:1;min-height:0;width:84px;touch-action:none;cursor:ns-resize;border-radius:12px}
+
+.pr-plates{position:absolute;left:4%;bottom:196px;display:flex;gap:2px;align-items:center;font-size:14px;color:var(--m)}
+.pr-plates button{min-width:44px;min-height:44px;font-variant-numeric:tabular-nums}
+.pr-plates [aria-current]{color:var(--i);font-weight:500}
+.pr-plates button:hover{color:var(--v)}
+
+.pr-dock{position:absolute;inset:auto 0 0;padding:0 4% calc(18px + env(safe-area-inset-bottom,0px))}
+.pr-row{display:flex;align-items:end;gap:28px}
+.pr-strip{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;margin-left:-10px}
+.pr-strip::-webkit-scrollbar{display:none}
+.pr-strip button{flex:none;scroll-snap-align:start;display:grid;justify-items:start;gap:1px;padding:8px 14px 8px 10px;min-width:92px;text-align:left;position:relative}
+.pr-strip svg{width:46px;height:46px;margin:0 0 6px -2px;overflow:visible}
+.pr-strip b{font-weight:500;font-size:15px;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.pr-strip span{color:var(--m);font-size:13px}
+.pr-strip button[aria-expanded=true]::after{content:"";position:absolute;left:10px;right:14px;bottom:2px;height:2px;border-radius:2px;background:var(--v)}
+.pr-strip button:hover b{color:var(--v)}
+.gl{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.gl .q{stroke:var(--m);opacity:.55}.gl .a{stroke:var(--v)}.gl .f{fill:currentColor;stroke:none}.gl .fa{fill:var(--v);stroke:none}
+.pr-go{flex:none;display:flex;align-items:center;gap:18px;padding-bottom:8px}
+.pr-main{min-height:52px;padding:0 30px!important;border-radius:999px!important;background:var(--on)!important;color:var(--onink)!important;font-weight:500!important;font-size:16px!important;position:relative;overflow:hidden}
+.pr-main:disabled{cursor:default;opacity:.92}
+.pr-main i{position:absolute;inset:0 auto 0 0;width:calc(var(--p,0)*100%);background:var(--v);opacity:.55;transition:width .25s}
+.pr-main span{position:relative}
+.pr-text{min-height:44px}
+
+.pr-tray{padding:4px 0 14px;max-width:760px}
+.pr-tray h2{font-weight:200;font-size:1.7rem;line-height:1.15;margin:0;letter-spacing:-.01em}
+.pr-tray .say{color:var(--m);font-size:14.5px;margin:2px 0 8px}
+.pr-tray .fields{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:4px}
+.pr-tray .fields label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14.5px;color:var(--m)}
+.pr-tray .cf{max-width:620px;margin:4px 0}
+.pr-tray .cseg{max-width:620px;margin:6px 0}
+.pr-dots{display:flex;flex-wrap:wrap;gap:2px;margin:2px 0 0 -8px}
+.pr-dots button{width:44px;height:44px;display:grid;place-items:center}
+.pr-dots i{width:24px;height:24px;border-radius:47% 53% 44% 56%/58% 46% 54% 42%;background:var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0/.14)}
+.pr-dots [aria-pressed=true] i{outline:2px solid var(--v);outline-offset:3px}
+
+.pr-read{flex:1;min-width:0;display:grid;gap:6px}
+.pr-read dl{display:flex;flex-wrap:wrap;gap:4px 34px;margin:0}
+.pr-read dl div{display:grid}
+.pr-read dt{color:var(--m);font-size:13px;order:2}
+.pr-read dd{margin:0;font-weight:200;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.pr-play{display:flex;align-items:center;gap:14px}
+.pr-play canvas{flex:1;min-width:0;height:44px;touch-action:none;cursor:ew-resize}
+.pr-play button{min-height:44px;font-size:14.5px;white-space:nowrap}
+.pr-play button:hover{color:var(--v)}
+.pr-warn{margin:0;font-size:13.5px;color:var(--m);max-width:64ch}
+.pr.is-busy .pr-strip,.pr.is-busy .pr-acts,.pr.is-busy .pr-plates{opacity:.4;pointer-events:none}
+.pr-warn b{color:var(--i)}
+
+.pr-pick{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:22px 4%;background:rgb(var(--veil)/.97);color:var(--i);overflow:auto;overscroll-behavior:contain}
+.pr-pick::backdrop{background:none}
+.pr-pick-head{display:flex;gap:16px;align-items:center;position:sticky;top:-22px;padding:12px 0 6px;background:linear-gradient(rgb(var(--veil)) 78%,rgb(var(--veil)/0));z-index:2}
+.pr-pick input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--h);background:none;font-weight:200!important;font-size:clamp(1.7rem,4.6vw,3rem)!important;padding:6px 0;border-radius:0}
+.pr-noz{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:14.5px;color:var(--m)}
+.pr-noz .cseg{max-width:100%}
+.pr-pick-n{color:var(--m);font-size:14.5px;margin:6px 0 0}
+.pr-pick h3{font-weight:500;font-size:15px;margin:34px 0 6px}
+.pr-pick ul{list-style:none;margin:0 0 0 -10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px}
+.pr-pick li button{width:100%;text-align:left;padding:10px;display:grid;gap:2px;border-radius:16px}
+.pr-pick li svg{width:100%;height:112px}
+.pr-pick li b{font-weight:400;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.pr-pick li span{color:var(--m);font-size:13px}
+.pr-pick li button:hover,.pr-pick li [aria-current]{color:var(--v)}
+.pr-drop{position:absolute;inset:0;margin:0;display:grid;place-items:center;font-weight:200;font-size:clamp(2rem,6vw,4rem);background:rgb(var(--veil)/.7);opacity:0;pointer-events:none;transition:opacity .2s;z-index:4}
+.pr.over .pr-drop{opacity:1}
+
+@media (max-width:760px){
+  .pr{height:calc(100svh - 70px)}
+  .pr-top{inset:8px 18px auto;gap:6px}.pr-dock{padding-inline:18px}
+  .pr-title{max-width:none;flex:1}
+  .pr-side{flex-direction:column;margin-right:-10px}
+  .pr-acts{gap:0 16px}
+  .pr-row{flex-direction:column;align-items:stretch;gap:6px}
+  .pr-go{justify-content:space-between;padding:0}.pr-main{flex:1}
+  .pr-strip button{min-width:84px}
+  .pr-plates{left:10px;bottom:228px}
+  .pr-veil{height:330px}
+  .pr[data-view=layers] .pr-rail{top:150px;bottom:290px}
+  .pr-pick ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.pr *{transition:none!important}}

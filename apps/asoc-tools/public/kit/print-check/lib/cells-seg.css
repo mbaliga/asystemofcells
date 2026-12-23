@@ -1,0 +1,48 @@
+/* asoc cell segments: a segmented choice drawn as cells packed into one tissue. Each option is a rounded polygon;
+   neighbours share a wall that leans by its own amount, either way, and sometimes bends, with a thin even strip of
+   ground between them, so the row reads as cell walls rather than a cut bar. Rows of one choice fit into each other
+   along a shared, gently uneven wall. The shapes come from a fixed seed, so they are the same on every visit. The chosen option is its name in violet
+   with an underline, and its wall in violet: no filled box.
+   cells-seg.js draws the walls (an SVG behind the buttons, redrawn when the row resizes) and mirrors the chosen
+   state into aria-pressed. Used by .seg (Texture, Cells), .nooz-seg (Nooz) and .cseg (anything new).
+   Light by default; .cseg-dark on a dark page. */
+:root{
+  --cseg-tile:#F5F4FA; --cseg-wall:rgb(7 7 10/.16); --cseg-wall-hover:rgb(7 7 10/.38);
+  --cseg-on:#7867E6;   /* Hyle deep violet */
+  --cseg-ink:#55555E;  --cseg-ink-hover:#07070A;
+}
+.cseg-dark{
+  --cseg-tile:rgb(255 255 255/.045); --cseg-wall:rgb(255 255 255/.16); --cseg-wall-hover:rgb(255 255 255/.4);
+  --cseg-on:#A29BFE;
+  --cseg-ink:#9A9AAB; --cseg-ink-hover:#F1F1F6;
+}
+:is(.seg,.nooz-seg,.cseg){
+  position:relative;display:flex!important;flex-wrap:nowrap!important;gap:0!important;
+  background:none!important;border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important;
+}
+:is(.seg,.nooz-seg,.cseg):has(+ :is(.seg,.nooz-seg,.cseg)){margin-bottom:3px!important}
+:is(.seg,.nooz-seg,.cseg)+:is(.seg,.nooz-seg,.cseg){margin-top:0!important}
+:is(.seg,.nooz-seg,.cseg)>.cseg-walls{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.cseg-walls path{fill:var(--cseg-tile);stroke:var(--cseg-wall);stroke-width:1;vector-effect:non-scaling-stroke;transition:stroke .18s}
+.cseg-walls path.is-hover{stroke:var(--cseg-wall-hover)}
+.cseg-walls path.is-on{stroke:var(--cseg-on)}
+.cseg-walls path.is-off{opacity:.45}
+:is(.seg,.nooz-seg,.cseg)>button{
+  position:relative;z-index:1;flex:1 1 0;min-width:0;min-height:40px;margin:0;
+  padding:6px 12px!important;background:transparent!important;border:0!important;border-radius:6px!important;
+  color:var(--cseg-ink)!important;font:inherit;font-size:12.5px;font-weight:500;line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:color .18s;
+}
+:is(.seg,.nooz-seg,.cseg)>button:hover{color:var(--cseg-ink-hover)!important}
+:is(.seg,.nooz-seg,.cseg)>button:is(.active,.is-active,[aria-pressed="true"],[aria-checked="true"]){
+  color:var(--cseg-on)!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;
+}
+:is(.seg,.nooz-seg,.cseg)>button:focus-visible{outline:2px solid var(--cseg-on);outline-offset:-5px}
+:is(.seg,.nooz-seg,.cseg)>button:disabled{opacity:.45;cursor:default}
+@media (pointer:coarse){:is(.seg,.nooz-seg,.cseg)>button{min-height:44px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.cseg-walls path,:is(.seg,.nooz-seg,.cseg)>button{transition:none}}
+/* Nooz keeps its own paper inks for the labels */
+.nooz-seg{--cseg-ink:var(--paper-ink-dim,#55555E);--cseg-ink-hover:var(--paper-ink,#07070A);margin-left:auto!important;margin-right:auto!important;min-width:min(420px,100%)}
+/* How to use it on a new page: <link rel="stylesheet" href="/kit/cells-seg.css"> and <script src="/kit/cells-seg.js" defer>,
+   then <div class="cseg" aria-label="What it chooses"><button class="active">One</button><button>Two</button></div>.
+   Mark the chosen button with .active (or aria-pressed="true"); add .cseg-dark on a dark page. */
