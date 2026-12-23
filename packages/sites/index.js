@@ -7,7 +7,7 @@
 
 export const SITES = Object.freeze({
   house: { key: 'house', label: 'Apps', origin: 'https://www.asystemofcells.com', mode: 'split' },
-  work: { key: 'work', label: 'Work', origin: 'https://asoc.works', mode: 'folded' },
+  work: { key: 'work', label: 'Works', origin: 'https://asoc.works', mode: 'folded' },
   tools: { key: 'tools', label: 'Tools', origin: 'https://asoc.tools', mode: 'split' },
   prints: { key: 'prints', label: 'Alloy Prints', origin: 'https://prints.asoc.works', mode: 'folded' },
   // Alloy Forge runs at its own address (built from mbaliga/Alloy). It has no legacy path of its own.

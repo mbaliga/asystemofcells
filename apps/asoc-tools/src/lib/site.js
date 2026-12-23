@@ -18,7 +18,7 @@ export const STUDIO = [
 ]
 export const SIBLINGS = [
   { label: 'Apps', href: L('house.home') },
-  { label: 'Work', href: L('work.home') },
+  { label: 'Works', href: L('work.home') },
   { label: 'Tools', href: L('tools.home'), current: true },
   { label: 'Alloy Prints', href: L('prints.home') },
 ]
