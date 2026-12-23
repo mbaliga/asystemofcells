@@ -30,15 +30,22 @@ function rounded(pts, r) {
   return d + 'Z'
 }
 
-// a cell wall for a card of w x h: five to seven corners, each pushed a little in or out, from a seed
-function cellPath(seed, w, h, r = 16) {
-  const rand = rng(seed), n = 5 + Math.floor(rand() * 3), pts = []
-  for (let i = 0; i < n; i++) {
-    const t = (i / n) * Math.PI * 2 + rand() * 0.35 - Math.PI / 2
-    const cx = Math.cos(t), cy = Math.sin(t), k = 1 / Math.max(Math.abs(cx), Math.abs(cy)) // onto the box edge
-    const j = 0.9 + rand() * 0.1
-    pts.push([w / 2 + (cx * k * j * (w / 2 - 2)), h / 2 + (cy * k * j * (h / 2 - 2))])
-  }
+// a cell wall for a card of w x h, composed like a plant cell rather than a blob: four corners near the card's own,
+// each nudged a little, and on some sides a shallow kink where the wall meets a neighbour. Same seed, same cell.
+function cellPath(seed, w, h, r = 14) {
+  const rand = rng(seed), j = (k) => (rand() - 0.5) * 2 * k
+  const dx = Math.min(w, h) * 0.05, dy = Math.min(w, h) * 0.05
+  const tl = [2 + Math.abs(j(dx)), 2 + Math.abs(j(dy))], tr = [w - 2 - Math.abs(j(dx)), 2 + Math.abs(j(dy))]
+  const br = [w - 2 - Math.abs(j(dx)), h - 2 - Math.abs(j(dy))], bl = [2 + Math.abs(j(dx)), h - 2 - Math.abs(j(dy))]
+  const pts = [tl]
+  const kink = (a, b, out) => { const t = 0.35 + rand() * 0.3; return [a[0] + (b[0] - a[0]) * t + out[0], a[1] + (b[1] - a[1]) * t + out[1]] }
+  if (rand() < 0.5) pts.push(kink(tl, tr, [0, -Math.abs(j(dy * 0.9))]))
+  pts.push(tr)
+  if (rand() < 0.5) pts.push(kink(tr, br, [Math.abs(j(dx * 0.9)), 0]))
+  pts.push(br)
+  if (rand() < 0.5) pts.push(kink(br, bl, [0, Math.abs(j(dy * 0.9))]))
+  pts.push(bl)
+  if (rand() < 0.5) pts.push(kink(bl, tl, [-Math.abs(j(dx * 0.9)), 0]))
   return rounded(pts, r)
 }
 
@@ -167,7 +174,7 @@ ul{list-style:none;margin:0;padding:0}
 .elev{display:block;width:100%;height:auto;overflow:visible}
 .elev .gl{stroke:var(--ink);stroke-width:1;opacity:.45}
 .elev path{stroke-width:1;transition:fill .6s var(--ease),stroke .6s var(--ease),opacity .6s var(--ease);transition-delay:var(--d)}
-.elev .s{fill:none;stroke:var(--hair);stroke-dasharray:3 4}
+.elev .s{fill:none;stroke:#C4C2D0;stroke-dasharray:3 4}
 .elev .b{fill:var(--tile);stroke:rgb(120 103 230/.55)}
 .elev .g{fill:var(--radium);stroke:#8DAA2A}
 .js .rise:not(.in) .elev .b{fill:transparent;stroke:var(--hair);opacity:.6}
@@ -220,6 +227,7 @@ ul{list-style:none;margin:0;padding:0}
 .tissue+.tissue{margin-top:clamp(36px,6vh,60px)}
 .tissue h3{font-size:15px;font-weight:500;letter-spacing:0;margin-bottom:12px;color:var(--mute)}
 .flow{display:flex;flex-wrap:wrap;gap:6px}
+.flow,.plans,.cover{scrollbar-width:none}.flow::-webkit-scrollbar,.plans::-webkit-scrollbar,.cover::-webkit-scrollbar{display:none}
 .flow li{flex:0 1 220px}
 .app{position:relative;display:grid;align-content:start;gap:4px;width:100%;aspect-ratio:22/15;padding:22px 24px 18px;text-decoration:none;isolation:isolate}
 .app svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
@@ -231,8 +239,7 @@ ul{list-style:none;margin:0;padding:0}
 .apps-more{margin-top:28px}
 
 /* Product Design: big pictures in one row that scrolls sideways, like a coverflow */
-#product-design .part-head{grid-template-columns:minmax(0,1fr) minmax(0,300px)}
-.cover{display:flex;gap:clamp(14px,2.4vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 5% 24px;margin:0 -5%;scrollbar-width:thin}
+.cover{display:flex;gap:clamp(14px,2.4vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 5% 24px;margin:0 -5%}
 .case{flex:0 0 min(78vw,420px);scroll-snap-align:center}
 .pic svg{display:block;width:100%;height:auto}
 .pic svg path{fill:var(--tile);stroke:var(--hair);stroke-width:1}
