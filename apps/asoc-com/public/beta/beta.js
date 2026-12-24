@@ -19,7 +19,7 @@ const done = (k) => !!app && (k === 'group' ? !!mem.group : !!mem.apps[app.slug]
 const mark = (k, on) => { if (k === 'group') mem.group = on ? 1 : 0; else (mem.apps[app.slug] ??= {})[k] = on ? (k === 'get' ? today() : 1) : 0; keep(); draw(); };
 const NAME = { group: 'Join the testers', test: 'Say yes to the test', get: 'Install it' };
 
-$('#names').innerHTML = apps.map((a) => `<button type="button" data-app="${a.slug}"><img src="${document.documentElement.dataset.up || '../'}logos/${a.slug}.webp" alt=""><span>${a.name}</span></button>`).join('');
+$('#names').innerHTML = apps.map((a) => `<button type="button" data-app="${a.slug}"><img src="${document.documentElement.dataset.up ?? '../'}logos/${a.slug}.webp" alt=""><span>${a.name}</span></button>`).join('');
 $('#days').innerHTML = '<i></i>'.repeat(DAYS);
 
 function draw() {
