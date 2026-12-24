@@ -1,4 +1,0 @@
-# The built Typewright web app served at asoc.tools/typewright/studio/, as a commit of https://github.com/mbaliga/Typewright
-# that holds the finished build in site/, kept there on a branch of its own (web-build-…). Bump this to publish a newer one;
-# apps/asoc-tools/scripts/fetch-typewright.mjs copies exactly this commit.
-0edfd495d361e13c67b6600d67b519e0be1d1ed9

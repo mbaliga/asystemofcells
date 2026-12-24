@@ -1,4 +1,4 @@
-// Typewright's online monoline font maker (desktop only). Draw each letter with
+// Candlepunch's online monoline font maker (desktop only). Draw each letter with
 // one constant stroke, space them, and download an installable TrueType font.
 // Everything runs in this page; nothing is uploaded.
 import { simplify, strokesToContours, bounds } from './outline.js'
@@ -6,7 +6,7 @@ import { buildTtf } from './ttf.js'
 
 const $ = (id) => document.getElementById(id)
 const gate = window.matchMedia('(min-width: 1024px) and (pointer: fine)')
-const KEY = 'asoc.typewright.maker.v1'
+const KEY = 'asoc.typewright.maker.v1' // from before the app was called Candlepunch: what people drew is kept under it
 
 const SETS = {
   'A to Z': 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
@@ -16,7 +16,7 @@ const SETS = {
 }
 
 const S = { // state
-  family: 'My Typewright Font', copyright: '', width: 70, snap: true, upm: 1000,
+  family: 'My Font', copyright: '', width: 70, snap: true, upm: 1000,
   asc: 800, desc: -200, xh: 500, cap: 700, side: 60, adv: 500,
   glyphs: {}, // cp -> { strokes, advance, redo }
   order: [], cur: 0x41,
@@ -183,8 +183,8 @@ function init() {
   $('tw-ttf').addEventListener('click', () => {
     try { download(`${(S.family.replace(/[^A-Za-z0-9]+/g, '-') || 'font')}.ttf`, buildTtf(opts(), fontGlyphs()), 'font/ttf'); $('tw-msg').textContent = '' } catch (e) { $('tw-msg').textContent = e.message }
   })
-  $('tw-save').addEventListener('click', () => { const { under, ...rest } = S; download(`${S.family.replace(/[^A-Za-z0-9]+/g, '-')}.typewright.json`, JSON.stringify(rest), 'application/json') })
-  $('tw-open').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; try { const r = JSON.parse(await f.text()); if (!r.glyphs) throw new Error('not a Typewright project'); Object.assign(S, r); document.querySelectorAll('#tw-form input[id]').forEach((el) => { const k = { 'tw-family': 'family', 'tw-copy': 'copyright', 'tw-width': 'width', 'tw-xh': 'xh', 'tw-cap': 'cap', 'tw-asc': 'asc', 'tw-desc': 'desc', 'tw-side': 'side' }[el.id]; if (k) el.value = S[k] }); changed() } catch (err) { $('tw-msg').textContent = `Could not open the project: ${err.message}` } })
+  $('tw-save').addEventListener('click', () => { const { under, ...rest } = S; download(`${S.family.replace(/[^A-Za-z0-9]+/g, '-')}.candlepunch.json`, JSON.stringify(rest), 'application/json') })
+  $('tw-open').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; try { const r = JSON.parse(await f.text()); if (!r.glyphs) throw new Error('not a project of this maker'); Object.assign(S, r); document.querySelectorAll('#tw-form input[id]').forEach((el) => { const k = { 'tw-family': 'family', 'tw-copy': 'copyright', 'tw-width': 'width', 'tw-xh': 'xh', 'tw-cap': 'cap', 'tw-asc': 'asc', 'tw-desc': 'desc', 'tw-side': 'side' }[el.id]; if (k) el.value = S[k] }); changed() } catch (err) { $('tw-msg').textContent = `Could not open the project: ${err.message}` } })
   document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('tw-undo').click() } })
   changed()
 }

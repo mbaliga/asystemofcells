@@ -35,7 +35,7 @@ const R = {
   // asoc.tools
   'tools.home': ['tools', '/', '/tools/'],
   'tools.viewer': ['tools', '/viewer/', '/tools/viewer/'],
-  'tools.typewright': ['tools', '/typewright/', '/tools/typewright/'],
+  'tools.candlepunch': ['tools', '/candlepunch/', '/tools/typewright/'],
   'tools.texture': ['tools', '/texture/', '/tools/texture-background.html'],
   'tools.cells': ['tools', '/cells/', '/tools/cells-logo.html'],
   'tools.nooz': ['tools', '/nooz/', '/nooz/read/'],

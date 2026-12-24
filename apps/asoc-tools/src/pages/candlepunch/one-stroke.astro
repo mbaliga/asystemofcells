@@ -1,12 +1,12 @@
 ---
 import ToolsLayout from '../../layouts/ToolsLayout.astro'
 import { L } from '../../lib/site.js'
-const related = [{label:'Typewright', href:L('tools.typewright')},{label:'Hyle fonts', href:L('house.fonts')}]
+const related = [{label:'Candlepunch', href:L('tools.candlepunch')},{label:'Hyle fonts', href:L('house.fonts')}]
 ---
 <!-- No analytics anywhere on asoc.tools. -->
-<ToolsLayout title="The one-stroke font maker" description="Draw each letter with one constant stroke, space them, and download an installable TrueType font. Desktop only. Nothing is uploaded." crumb={[{label:'Typewright', href:L('tools.typewright')},{label:'One stroke'}]} related={related}>
+<ToolsLayout title="The one-stroke font maker" description="Draw each letter with one constant stroke, space them, and download an installable TrueType font. Desktop only. Nothing is uploaded." crumb={[{label:'Candlepunch', href:L('tools.candlepunch')},{label:'One stroke'}]} related={related}>
   <h1>One stroke, one font.</h1>
-  <p>The first maker this site had: every letter in one constant stroke. What you drew in it is still here, in this browser. <a href={L('tools.typewright')}>Typewright</a> does far more, on any screen.</p>
+  <p>The first maker this site had: every letter in one constant stroke. What you drew in it is still here, in this browser. <a href={L('tools.candlepunch')}>Candlepunch</a> does far more, on any screen.</p>
 
   <p id="tw-nope" class="tw-nope" hidden>This tool needs a desktop screen and a mouse or pen. It is not built for phones or tablets. Open this page on a computer.</p>
 

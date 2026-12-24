@@ -1,0 +1,4 @@
+# The built Candlepunch web app served at asoc.tools/candlepunch/studio/, as a commit of https://github.com/mbaliga/Typewright
+# that holds the finished build in site/, kept there on a branch of its own (web-build-…). Bump this to publish a newer one;
+# apps/asoc-tools/scripts/fetch-candlepunch.mjs copies exactly this commit.
+c8144f3936cf3c2d06fd6ef0892d2248d424f20e
