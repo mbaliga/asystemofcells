@@ -13,3 +13,4 @@ apps/asoc-com/public/alloy/forge/
 
 # Cloudflare wrangler local state
 .wrangler/
+.preview/
