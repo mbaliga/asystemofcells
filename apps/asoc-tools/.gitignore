@@ -7,3 +7,5 @@ public/favicon.svg
 dist/
 .astro/
 public/_redirects
+# The Typewright app, fetched at the commit in typewright.ref by scripts/fetch-typewright.mjs.
+public/typewright/studio/

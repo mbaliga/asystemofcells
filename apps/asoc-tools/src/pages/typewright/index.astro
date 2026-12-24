@@ -1,0 +1,62 @@
+---
+// The front door of Typewright in the browser: what it is, what it looks like, and the way in. The app itself is the
+// static build at /typewright/studio/ (scripts/fetch-typewright.mjs), the same one that runs on phones and computers.
+import ToolsLayout from '../../layouts/ToolsLayout.astro'
+import { L } from '../../lib/site.js'
+const here = L('tools.typewright')
+const studio = `${here}studio/`
+const related = [
+  { label: 'Typewright, the app', href: L('house.app', { slug: 'typewright' }) },
+  { label: 'The one-stroke maker', href: `${here}one-stroke/` },
+  { label: 'Hyle fonts', href: L('house.fonts') },
+]
+const STEPS = [
+  ['Start', 'Open a font you have, photograph letters you drew on paper, or begin with an empty page.'],
+  ['Draw', 'A pen for outlines, and a pen of one width that keeps level lines level and slopes at the font’s own slope.'],
+  ['Fill the set', 'See what Google Fonts still asks for. Accented letters are built from your letters and marks in one press.'],
+  ['Space', 'Side bearings and kerning by hand, or suggested from the white between your own letters.'],
+  ['Check', 'Google Fonts’ own checker reads the finished font and says what a reviewer would.'],
+  ['Keep', 'Take the font, its sources, and the folder Google Fonts expects.'],
+]
+---
+<!-- No analytics anywhere on asoc.tools. -->
+<ToolsLayout title="Typewright: make a font" description="Draw, space, check and build a font in your browser, on a phone, a tablet or a computer. Google's own font compiler and checker run inside the page. Nothing is uploaded." crumb={[{ label: 'Typewright' }]} related={related} wide>
+  <header class="tw-top">
+    <h1>Make a font.</h1>
+    <p>From the first letter to a file you can install or send to Google Fonts. On a phone, a tablet or a computer, and nothing leaves it.</p>
+    <a class="tw-go" href={studio}>Open Typewright</a>
+  </header>
+
+  <figure class="tw-shot">
+    <picture>
+      <source media="(max-width: 640px)" srcset="/kit/typewright/phone.webp" width="786" height="1520" />
+      <img src="/kit/typewright/desktop.webp" width="1440" height="900" alt="Typewright in a browser, showing a font at every size" />
+    </picture>
+  </figure>
+
+  <ol class="tw-steps">
+    {STEPS.map(([name, line]) => <li><b>{name}</b><span>{line}</span></li>)}
+  </ol>
+
+  <details class="tw-more"><summary>ⓘ What it needs, and where your work is</summary>
+    <p>Chrome, Edge or Firefox from 2024 on, or Safari 18.2 (iOS and iPadOS 18.2). The first visit fetches about 6 MB, and about 7 MB more the first time you build a font.</p>
+    <p>Projects are kept by this browser, on this device. Clearing the browser’s data removes them, so download a project now and then: it is a zip of plain files that FontForge, Glyphs and RoboFont can open.</p>
+  </details>
+</ToolsLayout>
+
+<style>
+  .tw-top { margin: clamp(20px, 6vh, 64px) 0 clamp(28px, 6vh, 56px); padding-bottom: 28px; border-bottom: 3.4px solid var(--ink); }
+  .tw-top h1 { font-weight: 200; font-size: clamp(3rem, 11vw, 7rem); line-height: 1; letter-spacing: -.04em; margin: 0 0 18px; }
+  .tw-top p { font-size: 17px; max-width: 46ch; margin: 0 0 26px; color: var(--mute); }
+  .tw-go { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: var(--ink); color: var(--ground); font-size: 17px; font-weight: 500; text-decoration: none; }
+  .tw-go:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .tw-shot { margin: 0 0 clamp(32px, 7vh, 72px); }
+  .tw-shot img { display: block; width: 100%; height: auto; }
+  .tw-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 30px 44px; }
+  .tw-steps li { border-top: 1.2px solid var(--ink); padding-top: 10px; }
+  .tw-steps b { display: block; font-size: 22px; font-weight: 300; letter-spacing: -.01em; }
+  .tw-steps span { color: var(--mute); font-size: 15.5px; }
+  .tw-more { margin-top: 48px; max-width: 62ch; }
+  .tw-more p { font-size: 15.5px; color: var(--mute); }
+  @media (max-width: 640px) { .tw-shot img { width: 78%; margin: 0 auto; } }
+</style>

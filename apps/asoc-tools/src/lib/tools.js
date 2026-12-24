@@ -22,7 +22,7 @@ export const GROUPS = [
     tools: [
       { id: 'tools.texture', name: 'Texture and background', line: 'Grainy gradients and mesh fills, at full resolution.', marks: ['on device'] },
       { id: 'tools.cells', name: 'Cells and logo', line: 'The cell motif this house is drawn with, for marks and patterns.', marks: ['on device'] },
-      { id: 'tools.typewright', name: 'Typewright', line: 'Draw each letter, download a font you can install.', marks: ['desktop', 'on device'], app: 'typewright', appName: 'Typewright' },
+      { id: 'tools.typewright', name: 'Typewright', line: 'Draw a font, check it as Google Fonts does, and keep it.', marks: ['on device'], app: 'typewright', appName: 'Typewright' },
     ],
   },
   {
