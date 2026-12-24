@@ -182,6 +182,15 @@ form { margin-top: 40px; } form > label { display: block; margin: 24px 0 9px 4px
 .strata { margin-top: clamp(30px, 4vw, 60px); } .strata button { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; width: 100%; height: max(48px, var(--th)); border: 0; padding: 0 var(--gut) max(12px, min(18px, calc(var(--th) * .22))); cursor: copy; text-align: left; background: var(--bg); color: var(--fg); transition: height 180ms cubic-bezier(.2,.8,.2,1); } .strata button::after { content: ""; position: absolute; inset: 0; background: var(--grain); mix-blend-mode: overlay; opacity: .42; pointer-events: none; }
 .strata button:hover { height: calc(max(48px, var(--th)) + 14px); } .strata b { font: 400 clamp(20px, 2.6vw, 40px)/1 var(--deco); } .strata span { font-size: 15px; font-variant-numeric: tabular-nums; }
 .see { padding: 40px var(--gut) 0; } .see hy-cells { margin-top: 24px; } .see .lead:nth-of-type(n+2) { margin-top: 60px; }
+.themes { margin-top: clamp(96px, 13vw, 180px); padding: clamp(72px, 9vw, 130px) var(--gut) clamp(72px, 9vw, 130px); background: var(--hy-ground); color: var(--hy-ink); font-family: var(--hy-face); transition: background-color 180ms, color 180ms; }
+.wear { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(48px, 9vw, 170px); margin-top: clamp(40px, 5vw, 76px); align-items: start; }
+.worn, .genes { grid-template-columns: minmax(0, 1fr); } .worn hy-cells, .genes hy-cells { max-width: 100%; }
+.worn { display: grid; gap: calc(var(--hy-size, 48px) * .62); justify-items: start; } .worn hy-capsule, .worn hy-switch { width: 100%; max-width: 440px; }
+.worn .ttl { margin: 0; font: 400 clamp(54px, 7.4vw, 124px)/.9 var(--deco); text-transform: uppercase; } .themes .row { display: flex; flex-wrap: wrap; gap: 18px 20px; }
+.genes { display: grid; gap: 28px; } .genes > div > span, .genes label > span, .genes .pair span { display: block; margin-bottom: 10px; font-size: 15px; color: var(--hy-ink-2); } .genes hy-capsule { max-width: 340px; }
+.genes .pair { display: flex; flex-wrap: wrap; gap: 24px 34px; } .genes label { position: relative; cursor: pointer; } .genes label svg { display: block; width: 62px; height: 58px; } .genes label path { stroke: var(--hy-edge); stroke-width: 1; } .genes label input { position: absolute; inset: auto 0 0; width: 62px; height: 58px; opacity: 0; cursor: pointer; } .genes label:focus-within svg { outline: 2px solid var(--hy-accent-ink); outline-offset: 4px; }
+.moved { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; min-height: 30px; margin: 0; font-size: 16px; color: var(--hy-ink-2); } .moved i { width: 24px; height: 24px; border-radius: 2px; } .moved i + i { border-radius: 50%; }
+@media (max-width: 860px) { .wear { grid-template-columns: minmax(0, 1fr); } }
 .accents { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; } .accents button, .accents label { width: 62px; height: 58px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; } .accents svg { width: 100%; height: 100%; overflow: visible; } .accents path { stroke: var(--hy-edge); stroke-opacity: .6; } .accents [aria-pressed="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -9px; height: 2px; background: var(--hy-ink); } .accents input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .accents label:focus-within { outline: 2px solid var(--hy-accent-ink); outline-offset: 4px; }
 
 .deco { font: clamp(54px, 12.5vw, 236px)/.94 var(--deco); margin-top: clamp(28px, 4vw, 60px); outline: 0; overflow-wrap: anywhere; caret-color: var(--hy-accent); text-transform: uppercase; }
@@ -218,7 +227,7 @@ try { const m = localStorage.getItem('hyle-mode'), r = document.documentElement;
 <header class="bar">
   <a class="mark" href="#top" aria-label="Hyle, top of the page">HYLE</a>
   <nav id="nav" aria-label="Sections">
-    <a href="#bodies">State</a><a href="#light">Light</a><a href="#cells">Cells</a><a href="#hands">Hands</a><a href="#arrival">Arrival</a><a href="#voice">Voice</a><a href="#colour">Colour</a><a href="#type">Type</a>
+    <a href="#bodies">State</a><a href="#light">Light</a><a href="#cells">Cells</a><a href="#hands">Hands</a><a href="#arrival">Arrival</a><a href="#voice">Voice</a><a href="#colour">Colour</a><a href="#themes">Themes</a><a href="#type">Type</a>
   </nav>
   <div class="tools">
     <button id="sound" class="round" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cone" d="M9 16v8h5l7 6V10l-7 6z"/><path class="w1" d="M25.5 15.5a7 7 0 0 1 0 9"/><path class="w2" d="M29.5 11.5a13 13 0 0 1 0 17"/></svg></button>
@@ -337,6 +346,31 @@ try { const m = localStorage.getItem('hyle-mode'), r = document.documentElement;
     <p class="lead">Give it another accent. <button class="i" type="button" aria-label="About accents"></button></p>
     <p class="tip" hidden>One colour goes in. Its lit and shaded edges, the words on it and the words in it are worked out so they stay readable on both grounds. Local, elsewhere and needs-you never change with it.</p>
     <div class="accents" id="accents"></div>
+  </div>
+</section>
+
+<section id="themes" class="themes">
+  <h2>THEMES</h2>
+  <p class="lead">Six choices grow the rest. <button class="i" type="button" aria-label="About themes"></button></p>
+  <p class="tip" hidden>Square and round, the seams, a form for every state and the four lights stay Hyle's own. If words can't be read, or the accent looks like one of the lights to red-green eyes, the colour is moved until it doesn't. If nothing near it works, the theme is turned down.</p>
+  <div class="wear">
+    <div class="worn" aria-label="A sample wearing the theme">
+      <p class="ttl" id="wornName">Hyle</p>
+      <div class="row"><hy-cells><button data-act="send" data-form="primary">Publish</button></hy-cells><hy-cells><button data-act="copy">Duplicate</button></hy-cells><hy-cells><button data-act="keep">Save</button></hy-cells></div>
+      <hy-cells choice="one" shape="square" foldable label="State"><button>At rest</button><button data-where="local" aria-checked="true">Working here</button><button data-form="open">Needs you</button></hy-cells>
+      <hy-cells choice="one" foldable label="Range"><button>Day</button><button>Week</button><button aria-checked="true">Month</button><button>Year</button></hy-cells>
+      <hy-capsule><input required placeholder="Name" aria-label="Name"></hy-capsule>
+      <hy-switch on>Keep it on this device</hy-switch>
+    </div>
+    <div class="genes" id="genes">
+      <div><span id="gName">Theme</span><hy-cells id="gThemes" choice="one" foldable label="Theme"></hy-cells></div>
+      <div><span>Body</span><hy-cells id="gBody" choice="one" foldable label="Body"></hy-cells></div>
+      <div class="pair"><label><span>Accent</span><svg viewBox="0 0 62 58" aria-hidden="true"><path/></svg><input type="color" id="gAccent"></label><label><span>Matter</span><svg viewBox="0 0 62 58" aria-hidden="true"><path/></svg><input type="color" id="gMatter"></label>
+      <div><span>Size</span><hy-cells id="gSize" choice="one" foldable label="Size"><button>40</button><button>48</button><button>56</button></hy-cells></div></div>
+      <div><span>Organism</span><hy-capsule><input id="gTribe" maxlength="24" placeholder="Your app's name" aria-label="Organism"></hy-capsule></div>
+      <p class="moved" id="gMoved" role="status"></p>
+      <div class="row"><hy-cells mute><button id="gCopy" data-act="copy">Copy theme</button></hy-cells><hy-cells id="gAll" choice="any" shape="square"><button>Whole page</button></hy-cells></div>
+    </div>
   </div>
 </section>
 
@@ -592,17 +626,141 @@ const shift = (h        , d        , k = 1) => { const [L, a, b] = oklab(h); ret
 /** One colour in, a readable set out: 4.5:1 for words on it and in it, 3:1 for the fill against the ground. */
 function accentRamp(accent        , theme                  )         {
   const ground = theme === 'dark' ? '#212128' : '#e9e9ed', dir = theme === 'dark' ? 0.02 : -0.02;
+  // Each step is measured from where it began: stepping from the last rounded colour gets stuck at black.
   let base = accent;
-  for (let i = 0; i < 40 && contrast(base, theme === 'dark' ? '#07070a' : '#ffffff') < (theme === 'dark' ? 3 : 1.25); i++) base = shift(base, dir);
+  for (let i = 1; i <= 40 && contrast(base, theme === 'dark' ? '#07070a' : '#ffffff') < (theme === 'dark' ? 3 : 1.25); i++) base = shift(accent, dir * i);
   let ink = base;
-  for (let i = 0; i < 40 && contrast(ink, ground) < 4.5; i++) ink = shift(ink, dir);
+  for (let i = 1; i <= 40 && contrast(ink, ground) < 4.5; i++) ink = shift(base, dir * i);
   const on = contrast('#07070a', base) >= contrast('#ffffff', base) ? '#07070a' : '#ffffff';
   let lit = shift(base, 0.06), sh = shift(base, -0.07);
   for (let i = 0; i < 10 && contrast(on, sh) < 4.5; i++) sh = shift(sh, 0.01);
   for (let i = 0; i < 10 && contrast(on, lit) < 4.5; i++) lit = shift(lit, -0.01);
   return { base, lit, shade: sh, on, ink };
 }
-return { rgb, hex, contrast, VISION, seenAs, apart, accentRamp };
+return { rgb, hex, contrast, VISION, seenAs, oklab, unlab, apart, accentRamp };
+})();
+const _theming = (() => {
+const { accentRamp, apart, contrast, hex, oklab, rgb, unlab } = _colour;
+/**
+ * Themes. A theme is seven plain choices in a flat JSON file; everything else is worked out from them, the same way on
+ * the web and on Android. What makes it Hyle is not a choice: the square and round rule, seams that belong to two
+ * names, a form for every state, the four lights that carry meaning, and words that can be read.
+ * No DOM here. `wearTheme` in theme.ts puts a grown theme on a page or on a part of one.
+ */
+/** `moves`: 3 the whole field, 2 a loop, 1 one transition, 0 still. `lift`: how far below white the light ground stands. */
+const SPECIES                                                                                                    = {
+  glass: { lean: 0.55, moves: 3, grounds: 'both', lift: 0 },
+  instrument: { lean: 0.2, moves: 2, grounds: 'dark', lift: 0 },
+  paper: { lean: 0.05, moves: 1, grounds: 'both', lift: 0.035 },
+  glance: { lean: 0, moves: 1, grounds: 'void', lift: 0 },
+  plate: { lean: 0, moves: 0, grounds: 'dark', lift: 0 },
+};
+const HYLE        = { name: 'Hyle', species: 'glass', accent: '#8e7bff', size: 48, organism: 'hyle' };
+/** They say where a thing came from, that it needs you, that it is on. No theme changes them. */
+const LIGHTS = { local: '#ccec75', cloud: '#3ed4ff', signal: '#ff5c20', ok: '#30a568' }         ;
+const SURFACES = ['ground', 'pane', 'control', 'pressed', 'line', 'edge', 'badge'], INKS = ['ink', 'ink-2', 'ink-3'], WORDS = ['local-ink', 'cloud-ink', 'signal-ink', 'ok-ink'];
+/** Hyle's own values from tokens/theme.json. scripts/test-hyle.mjs fails if the two drift apart. */
+const OWN                                  = {
+  dark: { ground: '#07070a', pane: '#16161a', control: '#212128', pressed: '#2c2c34', line: '#3a3a44', edge: '#74747f', badge: '#34343d', ink: '#ece8e4eb', 'ink-2': '#ece8e4ad', 'ink-3': '#ece8e48f', accent: '#8e7bff', 'accent-lit': '#a593ff', 'accent-shade': '#7867e6', 'on-accent': '#07070a', 'accent-ink': '#a593ff', 'local-ink': '#ccec75', 'cloud-ink': '#3ed4ff', 'signal-ink': '#ff7a47', 'ok-ink': '#4fc486' },
+  light: { ground: '#ffffff', pane: '#f4f4f6', control: '#e9e9ed', pressed: '#dcdce2', line: '#cfcfd7', edge: '#7c7c87', badge: '#ffffff', ink: '#17171c', 'ink-2': '#4d4d57', 'ink-3': '#65656f', accent: '#8e7bff', 'accent-lit': '#a593ff', 'accent-shade': '#7867e6', 'on-accent': '#07070a', 'accent-ink': '#5b45d6', 'local-ink': '#4a5f00', 'cloud-ink': '#00617d', 'signal-ink': '#b23400', 'ok-ink': '#1a6e43' },
+};
+const alpha = (h        ) => (h.length === 9 ? parseInt(h.slice(7), 16) / 255 : 1);
+/** A colour with alpha, as it looks on a ground. */
+const onto = (h        , ground        ) => { const a = alpha(h), f = rgb(h), g = rgb(ground); return hex(f.map((v, i) => v * a + g[i] * (1 - a))); };
+const reads = (ink        , ground        ) => contrast(onto(ink, ground), ground);
+const two = (v        ) => Math.round(v * 255).toString(16).padStart(2, '0');
+const HEX = /^#[0-9a-f]{6}$/;
+/** What is wrong with a theme before anything is grown from it. Empty when it can be tried. */
+function faults(t                )           {
+  const out           = [];
+  if (!t.name || typeof t.name !== 'string' || t.name.length > 40) out.push('name: a few words, 40 letters at most');
+  if (!t.species || !(t.species in SPECIES)) out.push(`species: one of ${Object.keys(SPECIES).join(', ')}`);
+  for (const k of ['accent', 'matter']         ) if ((k === 'accent' || t[k] !== undefined) && !HEX.test(String(t[k]).toLowerCase())) out.push(`${k}: a colour like #8e7bff`);
+  if (t.size !== undefined && !(typeof t.size === 'number' && t.size >= 40 && t.size <= 64)) out.push('size: 40 to 64');
+  if (t.face !== undefined && !/^[\w\s,"'-]{1,120}$/.test(t.face)) out.push('face: the name of a typeface');
+  if (t.organism !== undefined && !/^[\w-]{1,40}$/.test(t.organism)) out.push('organism: one word');
+  return out;
+}
+const NAMES                         = { local: 'radium', cloud: 'alien', signal: 'carnelian', ok: 'olivine' };
+/** The light an accent is closest to, over ordinary and red-green vision, as it is drawn in both themes. */
+function nearest(accent        )                                 {
+  let light = '', gap = Infinity;
+  for (const th of ['dark', 'light']         ) {
+    const r = accentRamp(accent, th);
+    // The fill has to stand ten away. The form it takes in words and in a chosen cell sits in a square, never in a disc
+    // or a ring, so six is enough there.
+    for (const [k, v] of Object.entries(LIGHTS)) for (const d of [apart(r.base, v), apart(r.ink, v) + 4]) if (d < gap) { gap = d; light = k; }
+  }
+  return { light, gap };
+}
+/** The closest colour that cannot be mistaken for a light, or null when there is none nearby. */
+function separate(accent        )                {
+  const [L, a, b] = oklab(accent), C = Math.hypot(a, b), h = Math.atan2(b, a);
+  const tries                                = [];
+  for (let dl = -10; dl <= 10; dl++) for (let dh = -7; dh <= 7; dh++) for (const k of [1, 0.75, 1.25]) {
+    const l = L + dl * 0.02, t = h + (dh * 6 * Math.PI) / 180;
+    if (l < 0.3 || l > 0.93) continue;
+    const c = unlab(l, Math.cos(t) * C * k, Math.sin(t) * C * k), q = oklab(c);
+    tries.push({ c, cost: Math.round(1e6 * Math.hypot(q[0] - L, q[1] - a, q[2] - b)) });
+  }
+  tries.sort((x, y) => x.cost - y.cost || (x.c < y.c ? -1 : x.c > y.c ? 1 : 0));
+  // A little over ten, so rounding in a port cannot undo it.
+  for (const t of tries) { if (t.cost > 260000) break; if (nearest(t.c).gap >= 10.3) return t.c; }
+  return null;
+}
+/** Move a colour's lightness, and nothing else, until it can be read on every one of these. */
+function until(c        , grounds          , min        , up         )         {
+  const [L, a, b] = oklab(c);
+  let now = c;
+  for (let i = 1; i <= 90 && grounds.some((g) => contrast(now, g) < min); i++) now = unlab(Math.max(0, Math.min(1, L + (up ? 0.01 : -0.01) * i)), a, b);
+  return now;
+}
+function roles(t       , th                  , accent        , changes          )        {
+  const kind = SPECIES[t.species], base = kind.grounds === 'both' ? th : 'dark', own = OWN[base], up = base === 'dark', out        = {};
+  const [, ma, mb] = t.matter ? oklab(t.matter.toLowerCase()) : [0, 0, 0], mc = Math.hypot(ma, mb), hue                   = mc > 0.004 ? [ma / mc, mb / mc] : [0, 0];
+  const tint = (h        , k        , drop = 0) => {
+    const o = oklab(h), l = o[0] - drop;
+    if (!t.matter) return drop ? unlab(l, o[1], o[2]) : h.slice(0, 7);
+    // Tint goes in by hue. Near black and near white hold less of it, as real material does.
+    const c = Math.min(mc, 0.11) * k * Math.min(1, 4 * l * (1.06 - l));
+    return unlab(l, hue[0] * c, hue[1] * c);
+  };
+  for (const k of SURFACES) out[k] = tint(own[k], up ? 0.36 : 0.3, up ? 0 : kind.lift);
+  if (kind.grounds === 'void') out.ground = '#000000';
+  const under = [out.ground, out.pane, out.control];
+  out.edge = until(out.edge, under, 3, up);
+  for (const k of INKS) {
+    const a0 = Math.round(alpha(own[k]) * 255), c = tint(own[k], 0.16);
+    let a = a0, ink = `${c}${a0 < 255 ? two(a / 255) : ''}`;
+    if (a0 < 255) while (a < 255 && under.some((g) => reads(ink, g) < 4.5)) { a++; ink = `${c}${two(a / 255)}`; }
+    else ink = until(c, under, 4.5, up);
+    out[k] = ink;
+  }
+  for (const k of WORDS) out[k] = until(own[k], under, 4.5, up);
+  if (accent === OWN.dark.accent) for (const k of ['accent', 'accent-lit', 'accent-shade', 'on-accent', 'accent-ink']) out[k] = own[k];
+  else { const r = accentRamp(accent, base); Object.assign(out, { accent: r.base, 'accent-lit': r.lit, 'accent-shade': r.shade, 'on-accent': r.on, 'accent-ink': r.ink }); }
+  const said = out['accent-ink'];
+  out['accent-ink'] = until(said, under, 4.5, up);
+  if (th === base && out.accent !== accent) changes.push({ what: `accent, ${th}`, from: accent, to: out.accent, why: `could not be seen on the ${th} ground` });
+  return out;
+}
+/** Everything a theme decides, or why it cannot be worn. */
+function grow(raw                )          {
+  const problems = faults(raw);
+  if (problems.length) return { ok: false, problems };
+  const t = raw         , asked = t.accent.toLowerCase(), changes           = [];
+  let accent = asked;
+  const near = nearest(asked);
+  if (near.gap < 10) {
+    const moved = separate(asked);
+    if (!moved) return { ok: false, problems: [`accent: cannot be told from ${NAMES[near.light]}, and no colour near it can`] };
+    changes.push({ what: 'accent', from: asked, to: moved, why: `could be mistaken for ${NAMES[near.light]}` });
+    accent = moved;
+  }
+  const kind = SPECIES[t.species];
+  return { ok: true, grown: { theme: { ...t, accent: asked, size: t.size ?? 48, organism: t.organism ?? 'hyle' }, dark: roles(t, 'dark', accent, changes), light: roles(t, 'light', accent, changes), lean: kind.lean, moves: kind.moves, changes } };
+}
+return { SPECIES, HYLE, LIGHTS, OWN, onto, faults, grow };
 })();
 const _voice_pack = (() => {
 // Generated by scripts/build-voice.mjs. Do not edit by hand.
@@ -708,15 +866,15 @@ hy-light .ring { fill: none; stroke: var(--color-provenance-cloud); stroke-width
 hy-light .open { fill: none; stroke: var(--hy-signal); stroke-width: 17; stroke-linecap: round; stroke-dasharray: 118 80; }
 hy-light .dead { fill: var(--hy-signal); }
 hy-light .halo { opacity: .8; }
-hy-light[live] .halo { animation: hy-breath var(--duration-pulse, 2400ms) ease-in-out infinite; }
+hy-light[live] .halo { animation: hy-breath var(--duration-pulse, 2400ms) ease-in-out infinite; animation-play-state: var(--hy-loops, running); }
 @keyframes hy-breath { 50% { opacity: .3; transform: scale(.86); } }
 hy-light .halo { transform-box: fill-box; transform-origin: center; }
 /* Cells */
 hy-cells { position: relative; display: inline-flex; vertical-align: top; max-width: 100%; touch-action: manipulation; }
 hy-cells[data-col] { flex-direction: column; }
 hy-cells > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-hy-cells > svg path { fill: url(#hy-body); stroke: var(--hy-edge); stroke-opacity: .55; stroke-width: 1; }
-hy-cells > svg path.primary { fill: url(#hy-lit); stroke: none; }
+hy-cells > svg path { fill: var(--hy-fill-body, url(#hy-body)); stroke: var(--hy-edge); stroke-opacity: .55; stroke-width: 1; }
+hy-cells > svg path.primary { fill: var(--hy-fill-lit, url(#hy-lit)); stroke: none; }
 hy-cells > svg path.dormant { fill: none; stroke-opacity: .8; stroke-dasharray: 3 4; }
 hy-cells > svg path.body.open { stroke-opacity: .85; }
 hy-cells > svg path.twin { fill: var(--hy-pane); stroke-opacity: .8; } hy-cells > svg path.glass { fill: var(--hy-ground); stroke-opacity: .8; } hy-cells > svg path.held { fill: var(--hy-ink-3); stroke: none; } hy-cells > svg path.held.primary { fill: var(--hy-on-accent); }
@@ -725,7 +883,7 @@ hy-cells > svg path.frame { fill: var(--hy-ground); stroke: none; } hy-cells > s
 hy-cells > svg path.tile { stroke: none; } hy-cells > svg path.tile.on { fill: var(--hy-accent-ink); } hy-cells > svg path.tile.dormant { fill: none; }
 hy-cells > svg path.join { fill: var(--hy-control); stroke: none; }
 hy-cells > svg path.body.focus, hy-cells > svg path.ring { stroke: var(--hy-accent-ink); stroke-opacity: 1; stroke-width: 2; } hy-cells > svg path.ring { fill: none; } hy-cells > svg path.tile.on ~ path.ring { stroke: var(--hy-ink); }
-hy-cells { --cell: 48px; } hy-cells[size="large"] { --cell: 64px; }
+hy-cells { --cell: var(--hy-size, 48px); } hy-cells[size="large"] { --cell: calc(var(--hy-size, 48px) * 4 / 3); }
 hy-cells > button { position: relative; flex: 0 0 auto; height: var(--cell); min-width: 52px; margin: 0; padding: 0 calc(var(--cell) * .42); border: 0; background: none; color: var(--hy-ink-2); font: inherit; font-size: calc(var(--cell) * .18 + 6.4px); font-weight: 500; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 9px; outline: 0; transition: color 120ms, opacity 160ms; user-select: none; -webkit-user-select: none; }
 hy-cells > button[data-act="send"] { padding-right: calc(var(--cell) * .5); } hy-cells > button[data-act="back"] { padding-left: calc(var(--cell) * .5); }
 hy-cells > button[data-act="reduce"] { padding-right: calc(var(--cell) * .58); } hy-cells > button[data-act="join"], hy-cells > button[data-act="keep"], hy-cells > button[data-act="remove"] { padding-right: calc(var(--cell) * .84); } hy-cells > button[data-form="more"] { padding-right: calc(var(--cell) * .54); }
@@ -742,7 +900,7 @@ hy-cells > button.unborn, hy-cells > button[data-split] > * { opacity: 0; transi
 hy-cells .hy-menu { position: absolute; z-index: 30; top: calc(100% + 10px); left: 0; max-width: none; width: max-content; isolation: isolate; }
 hy-cells .hy-menu::before { content: ""; position: absolute; inset: -8px -10px; z-index: -1; border-radius: 30px; background: var(--hy-ground); filter: blur(7px); }
 /* Capsule: one silhouette for fields, choices and switches. All sizes hang off --h. */
-.hy-cap { --h: 52px; --reach: 55; position: relative; display: block; height: var(--h); border-radius: 999px; background: var(--hy-pane); color: var(--hy-ink); isolation: isolate; --hy-t: 0; --c: transparent; transition: --hy-t var(--duration-wash, 640ms) cubic-bezier(.22,.7,.2,1); font-size: calc(var(--h) * .35); }
+.hy-cap { --h: calc(var(--hy-size, 48px) * 13 / 12); --reach: 55; position: relative; display: block; height: var(--h); border-radius: 999px; background: var(--hy-pane); color: var(--hy-ink); isolation: isolate; --hy-t: 0; --c: transparent; transition: --hy-t var(--duration-wash, 640ms) cubic-bezier(.22,.7,.2,1); font-size: calc(var(--h) * .35); }
 .hy-cap::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; background: radial-gradient(circle farthest-corner at calc(var(--h) / 2) 50%, var(--c) 0, transparent calc(var(--hy-t) * var(--reach) * 1%)); transition: opacity 360ms; }
 .hy-cap[data-wash] { --hy-t: 1; }
 .hy-cap[data-wash]::before { opacity: 1; transition: opacity 50ms linear; }
@@ -789,7 +947,7 @@ hy-theme .wheel { position: absolute; left: 22px; top: 52px; width: 0; height: 0
 hy-theme .wheel i { position: absolute; left: -6px; top: -36px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transform-origin: 6px 36px; }
 hy-theme .sun { background: var(--color-provenance-native) !important; box-shadow: 0 0 20px 8px var(--color-provenance-native); } hy-theme .moon { transform: rotate(180deg); box-shadow: 0 0 14px 4px rgba(255,255,255,.55); }
 hy-theme .auto { width: 44px; color: var(--hy-ink-2); } hy-theme .auto svg { width: 28px; height: 28px; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; overflow: visible; }
-hy-theme .auto g { transform-origin: 20px 6px; } hy-theme .auto[aria-pressed="true"] { color: var(--hy-ink); } hy-theme .auto[aria-pressed="true"] g { animation: hy-swing .9s ease-in-out infinite alternate; }
+hy-theme .auto g { transform-origin: 20px 6px; } hy-theme .auto[aria-pressed="true"] { color: var(--hy-ink); } hy-theme .auto[aria-pressed="true"] g { animation: hy-swing .9s ease-in-out infinite alternate; animation-play-state: var(--hy-loops, running); }
 @keyframes hy-swing { from { transform: rotate(-27deg); } to { transform: rotate(27deg); } }
 /* Confirm: one large question, one filled answer, one plain way back. */
 dialog.hy-sheet { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0 24px max(28px, env(safe-area-inset-bottom)); border: 0; background: var(--hy-ground); color: var(--hy-ink); font-family: var(--hy-face, system-ui, sans-serif); }
@@ -831,7 +989,8 @@ function wear()       {
   addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.key.startsWith('Arrow')) root.classList.add('hy-kbd'); }, true);
   addEventListener('pointerdown', () => root.classList.remove('hy-kbd'), true);
 }
-const still = ()          => document.documentElement.hasAttribute('data-still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Nothing should move here: the person asked for less motion, or the theme's species holds still. */
+const still = (el          )          => (!!el && getComputedStyle(el).getPropertyValue('--hy-moves').trim() === '0') || document.documentElement.hasAttribute('data-still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 function define(name        , c                          )       {
   wear();
   if (!customElements.get(name)) customElements.define(name, c);
@@ -906,7 +1065,7 @@ class HyCells extends HTMLElement {
           ready = false;
   get cells()                      { return Array.from(this.children).filter((c)                         => c.tagName === 'BUTTON'); }
   connectedCallback() {
-    if (this.ready) { this.ro?.observe(this); return; }
+    if (this.ready) { this.ro?.observe(this); document.addEventListener('hy-worn', this.reworn); return; }
     // Children may still be arriving while the page is being read.
     if (!this.cells.length && document.readyState === 'loading') { addEventListener('DOMContentLoaded', () => this.connectedCallback(), { once: true }); return; }
     this.ready = true;
@@ -923,11 +1082,13 @@ class HyCells extends HTMLElement {
     this.addEventListener('keydown', (e) => this.key(e));
     this.ro = new ResizeObserver(() => this.fold());
     this.ro.observe(this);
+    document.addEventListener('hy-worn', this.reworn);
     if (this.parentElement) this.ro.observe(this.parentElement);
     document.fonts?.ready.then(() => this.fold());
     this.fold();
   }
-  disconnectedCallback() { this.ro?.disconnect(); cancelAnimationFrame(this.raf); this.raf = 0; }
+          reworn = () => this.fold();
+  disconnectedCallback() { this.ro?.disconnect(); document.removeEventListener('hy-worn', this.reworn); cancelAnimationFrame(this.raf); this.raf = 0; }
   /** Call after adding or removing buttons. */
   dress() {
     const one = this.getAttribute('choice') === 'one', any = this.getAttribute('choice') === 'any';
@@ -954,7 +1115,7 @@ class HyCells extends HTMLElement {
           deed(b                   )                  { return (b.dataset.act                   ) ?? (b.dataset.form === 'more' ? 'share' : undefined); }
   /** Carry the act out once, from the press. Under 100ms to start, 300ms in all. */
           perform(b                   ) {
-    if (this.acting || !this.deed(b) || this.cells.length !== 1 || still()) return;
+    if (this.acting || !this.deed(b) || this.cells.length !== 1 || still(this)) return;
     this.acting = 1e-6; this.actedAt = performance.now();
     b.setAttribute('data-acting', '');
     this.kick();
@@ -1077,10 +1238,11 @@ class HyCells extends HTMLElement {
       this.put(parts.map((x) => `<path class="${x.kind} ${this.marks(first)}" d="${x.d}"${x.opacity < 1 ? ` opacity="${x.opacity.toFixed(3)}"` : ''}/>`).join(''), W, H);
       return;
     }
+    const worn = getComputedStyle(this), lean = parseFloat(worn.getPropertyValue('--hy-lean')), tribe = worn.getPropertyValue('--hy-organism').trim();
     const unit = Math.min(h, first.offsetHeight || 48), said = this.getAttribute('shape')                , shape        = said ?? (this.hasAttribute('choice') ? 'capsule' : 'square');
     const edges = cells.slice(0, -1).map((c) => (col ? c.offsetTop + c.offsetHeight : c.offsetLeft + c.offsetWidth));
     const { now, left } = stand(w, h, this.grown, this.anchor), line = frame(now, h, shape, unit, left);
-    const bodies = tissue({ names: cells.map((c) => c.dataset.name ?? ''), edges, w, h, shape, unit, organism: this.getAttribute('organism') ?? undefined, variance: this.hasAttribute('variance') ? Number(this.getAttribute('variance')) : undefined, shift: this.shift, grown: this.grown, anchor: this.anchor, dividing: this.dividing });
+    const bodies = tissue({ names: cells.map((c) => c.dataset.name ?? ''), edges, w, h, shape, unit, organism: this.getAttribute('organism') ?? (tribe || undefined), variance: this.hasAttribute('variance') ? Number(this.getAttribute('variance')) : Number.isNaN(lean) ? undefined : lean, shift: this.shift, grown: this.grown, anchor: this.anchor, dividing: this.dividing });
     if (lone && this.dividing < 0.02) {
       const nick = first.dataset.form === 'open' ? ` style="stroke-dasharray:${(line.length - 11).toFixed(1)} 11;stroke-dashoffset:${(-line.length * 0.2).toFixed(1)}"` : '';
       this.put(`<path class="body ${this.marks(first)}" d="${line.d}"${nick}/>`, W, H);
@@ -1332,6 +1494,7 @@ return { HyCapsule, HySelect, HySwitch, confirmSheet };
 const _theme = (() => {
 const { voice } = _voice;
 const { accentRamp } = _colour;
+const { grow,                                      } = _theming;
 const { neck } = _membrane;
 const { define, still } = _style;
 const sys = () => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
@@ -1359,6 +1522,40 @@ function setAccent(hex               ) {
     document.head.append(s);
   }
   root.dispatchEvent(new CustomEvent('hy-theme', { bubbles: true }));
+}
+/** A grown theme as custom properties, for one ground. */
+function themeRoles(g       , th                  , id = '')         {
+  const own                              = [['size', `${g.theme.size}px`], ['lean', g.lean], ['moves', g.moves], ['loops', g.moves > 1 ? 'running' : 'paused'], ['organism', g.theme.organism], ['wash-focus', `${g[th].accent}60`]];
+  if (g.theme.face) own.push(['face', g.theme.face]);
+  if (id) own.push(['fill-body', `url(#hy-body-${id})`], ['fill-lit', `url(#hy-lit-${id})`]);
+  return [...Object.entries(g[th]), ...own].map(([k, v]) => `--hy-${k}:${v};`).join('');
+}
+/**
+ * Put a theme on the page, or on one part of it. A theme that cannot be worn changes nothing and says why.
+ * `wearTheme(null)` takes it off again. Parts can wear their own theme inside a page that wears another.
+ */
+function wearTheme(theme                       , on              = document.documentElement)                 {
+  const v = theme ? grow(theme) : null;
+  if (v && !v.ok) return v;
+  const id = (on.dataset.wears ??= `w${Math.random().toString(36).slice(2, 8)}`), mine = `[data-wears="${id}"]`;
+  document.getElementById(`hy-worn-${id}`)?.remove();
+  document.getElementById(`hy-fills-${id}`)?.remove();
+  if (v) {
+    const s = document.createElement('style');
+    s.id = `hy-worn-${id}`;
+    const at = (th        ) => `[data-theme="${th}"]${mine},[data-theme="${th}"] ${mine}`;
+    s.textContent = `${at('dark')}{${themeRoles(v.grown, 'dark', id)}}${at('light')}{${themeRoles(v.grown, 'light', id)}}`;
+    document.head.append(s);
+    // A gradient takes its colours where it stands, so each theme brings its own two.
+    const f = document.createElement('div');
+    f.id = `hy-fills-${id}`; f.setAttribute('aria-hidden', 'true'); f.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    const stop = (at        , k        ) => `<stop offset="${at}" style="stop-color:var(--hy-${k})"/>`;
+    f.innerHTML = `<svg width="0" height="0"><defs><linearGradient id="hy-body-${id}" x1="0" y1="0" x2=".25" y2="1">${stop(0, 'pressed')}${stop(0.55, 'control')}${stop(1, 'pane')}</linearGradient><linearGradient id="hy-lit-${id}" x1="0" y1="0" x2=".3" y2="1">${stop(0, 'accent-lit')}${stop(0.5, 'accent')}${stop(1, 'accent-shade')}</linearGradient></defs></svg>`;
+    (on === document.documentElement ? document.body : on).prepend(f);
+  } else delete on.dataset.wears;
+  document.dispatchEvent(new CustomEvent('hy-worn'));
+  document.documentElement.dispatchEvent(new CustomEvent('hy-theme', { bubbles: true }));
+  return v;
 }
 /** <hy-theme>: a capsule with the sun or the moon, and a clock that runs while the system decides.
  * The two are fused because one drives the other: the neck is full while Auto sets the switch, and draws thin once a
@@ -1403,7 +1600,7 @@ if (typeof document !== 'undefined') {
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { if (mode === 'auto') setMode('auto', false); });
   define('hy-theme', HyTheme);
 }
-return { setMode, getMode, setAccent, HyTheme };
+return { setMode, getMode, setAccent, themeRoles, wearTheme, HyTheme };
 })();
 const _loaders = (() => {
 const { define, still } = _style;
@@ -1636,12 +1833,12 @@ define('hy-mitosis', HyMitosis);
 define('hy-subsurface', HySubsurface);
 return { HyMitosis, HySubsurface };
 })();
-return { fnv: _gene.fnv, mulberry: _gene.mulberry, gene: _gene.gene, clamp: _membrane.clamp, n2: _membrane.n2, hard: _membrane.hard, soften: _membrane.soften, frame: _membrane.frame, stand: _membrane.stand, tissue: _membrane.tissue, neck: _membrane.neck, cellPath: _membrane.cellPath, ACTS: _acts.ACTS, act: _acts.act, rgb: _colour.rgb, hex: _colour.hex, contrast: _colour.contrast, VISION: _colour.VISION, seenAs: _colour.seenAs, apart: _colour.apart, accentRamp: _colour.accentRamp, pack: _voice_pack.pack, events: _voice.events, soundOn: _voice.soundOn, setSound: _voice.setSound, touchOn: _voice.touchOn, setTouch: _voice.setTouch, render: _voice.render, voice: _voice.voice, css: _style.css, wear: _style.wear, still: _style.still, define: _style.define, HyLight: _light.HyLight, HyCells: _cells.HyCells, HyCapsule: _capsule.HyCapsule, HySelect: _capsule.HySelect, HySwitch: _capsule.HySwitch, confirmSheet: _capsule.confirmSheet, setMode: _theme.setMode, getMode: _theme.getMode, setAccent: _theme.setAccent, HyTheme: _theme.HyTheme, HyMitosis: _loaders.HyMitosis, HySubsurface: _loaders.HySubsurface };
+return { fnv: _gene.fnv, mulberry: _gene.mulberry, gene: _gene.gene, clamp: _membrane.clamp, n2: _membrane.n2, hard: _membrane.hard, soften: _membrane.soften, frame: _membrane.frame, stand: _membrane.stand, tissue: _membrane.tissue, neck: _membrane.neck, cellPath: _membrane.cellPath, ACTS: _acts.ACTS, act: _acts.act, rgb: _colour.rgb, hex: _colour.hex, contrast: _colour.contrast, VISION: _colour.VISION, seenAs: _colour.seenAs, oklab: _colour.oklab, unlab: _colour.unlab, apart: _colour.apart, accentRamp: _colour.accentRamp, SPECIES: _theming.SPECIES, HYLE: _theming.HYLE, LIGHTS: _theming.LIGHTS, OWN: _theming.OWN, onto: _theming.onto, faults: _theming.faults, grow: _theming.grow, pack: _voice_pack.pack, events: _voice.events, soundOn: _voice.soundOn, setSound: _voice.setSound, touchOn: _voice.touchOn, setTouch: _voice.setTouch, render: _voice.render, voice: _voice.voice, css: _style.css, wear: _style.wear, still: _style.still, define: _style.define, HyLight: _light.HyLight, HyCells: _cells.HyCells, HyCapsule: _capsule.HyCapsule, HySelect: _capsule.HySelect, HySwitch: _capsule.HySwitch, confirmSheet: _capsule.confirmSheet, setMode: _theme.setMode, getMode: _theme.getMode, setAccent: _theme.setAccent, themeRoles: _theme.themeRoles, wearTheme: _theme.wearTheme, HyTheme: _theme.HyTheme, HyMitosis: _loaders.HyMitosis, HySubsurface: _loaders.HySubsurface };
 })();
 
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-const { voice, events, render, setSound, soundOn, setAccent, tissue, frame, cellPath, gene, mulberry, fnv, seenAs, VISION, contrast, confirmSheet } = Hyle;
+const { voice, events, render, setSound, soundOn, setAccent, tissue, frame, cellPath, gene, mulberry, fnv, seenAs, VISION, contrast, confirmSheet, wearTheme, SPECIES } = Hyle;
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 /* Neutral specimens: a cell with a nucleus, one face per name. No borrowed drawings. */
@@ -1924,6 +2121,35 @@ const ACC = [['Violet', null, '#8E7BFF'], ['Radium', '#CCEC75'], ['Clay', '#E08A
 const pick = (b, hex) => { $$('button', acc).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); setAccent(hex); };
 ACC.forEach(([n, hex, showHex], i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', String(i === 0)); b.innerHTML = `<svg viewBox="0 0 62 58"><path fill="${showHex ?? hex}" d="${cellPath(n, 62, 58)}"/></svg>`; b.onclick = () => { voice('detent', { step: i }); pick(b, hex); }; acc.append(b); });
 { const l = document.createElement('label'); l.innerHTML = `<svg viewBox="0 0 62 58"><path fill="none" stroke-dasharray="3 4" d="${cellPath('Any', 62, 58)}"/><path d="M31 22V36M24 29H38" style="stroke:var(--hy-ink);stroke-width:2"/></svg><input type="color" id="anyAccent" value="#8e7bff" aria-label="Any colour">`; $('input', l).oninput = (e) => { pick(null, e.target.value); $('path', l).setAttribute('fill', e.target.value); }; acc.append(l); }
+
+/* ---- themes: seven choices in a flat file, grown on the spot */
+{
+  const THEMES = [{"name":"Hyle","species":"glass","accent":"#8e7bff","size":48,"organism":"hyle"},{"name":"Brine","species":"instrument","accent":"#ffa500","matter":"#2f8aa8","size":42,"organism":"brine"},{"name":"Loam","species":"paper","accent":"#742253","matter":"#b98a4e","size":56,"face":"Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif","organism":"loam"},{"name":"Orchid","species":"glass","accent":"#ff5db5","matter":"#7b2fa8","size":48,"organism":"orchid"}], band = $('#themes'), all = $('#gAll'), fill = (el, names, on) => { el.replaceChildren(...names.map((n) => { const b = document.createElement('button'); b.textContent = n; b.setAttribute('aria-checked', String(n === on)); return b; })); if (el.isConnected) el.connectedCallback(); };
+  const title = (s) => s[0].toUpperCase() + s.slice(1), wells = { accent: $('#gAccent'), matter: $('#gMatter') };
+  let t = { ...THEMES[0] };
+  fill($('#gThemes'), THEMES.map((x) => x.name), t.name); fill($('#gBody'), Object.keys(SPECIES).map(title), title(t.species));
+  const paint = (k, hex) => { const p = $('path', wells[k].parentElement); p.setAttribute('d', cellPath(title(k), 62, 58)); p.setAttribute('fill', hex); wells[k].value = hex; };
+  const wear = () => {
+    const v = wearTheme(t, band), note = $('#gMoved');
+    if (all.cells[0].getAttribute('aria-pressed') === 'true') wearTheme(t);
+    note.replaceChildren();
+    const say = (words) => note.append(words), chip = (hex) => { const i = document.createElement('i'); i.style.background = hex; note.append(i); };
+    if (!v.ok) { say(v.problems[0]); return; }
+    const c = v.grown.changes[0];
+    if (c) { chip(c.from); chip(c.to); say(c.what === 'accent' ? `Moved. It ${c.why}` : `${c.what.endsWith('dark') ? 'Lighter in dark' : 'Darker in light'}, so it can be seen`); }
+    $('#wornName').textContent = t.name;
+  };
+  const show = () => { paint('accent', t.accent); paint('matter', t.matter ?? '#6b6b78'); $('#gBody').value = title(t.species); $('#gSize').value = String([40, 48, 56].reduce((a, b) => (Math.abs(b - (t.size ?? 48)) < Math.abs(a - (t.size ?? 48)) ? b : a))); $('#gTribe').value = t.organism ?? ''; wear(); };
+  const edit = (part) => { Object.assign(t, part); if (THEMES.some((x) => x.name === t.name)) { t.name = 'Yours'; $('#gThemes').value = ''; $$('button', $('#gThemes')).forEach((b) => b.setAttribute('aria-checked', 'false')); $('#gThemes').draw(); } wear(); };
+  $('#gThemes').addEventListener('hy-change', (e) => { t = { ...THEMES.find((x) => x.name === e.detail.value) }; show(); });
+  $('#gBody').addEventListener('hy-change', (e) => edit({ species: e.detail.value.toLowerCase() }));
+  $('#gSize').addEventListener('hy-change', (e) => edit({ size: Number(e.detail.value) }));
+  for (const k of ['accent', 'matter']) wells[k].oninput = (e) => { paint(k, e.target.value); edit({ [k]: e.target.value }); };
+  $('#gTribe').oninput = (e) => edit({ organism: e.target.value.toLowerCase().replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '') || 'hyle' });
+  all.addEventListener('hy-change', (e) => { if (e.detail.on) wearTheme(t); else wearTheme(null); });
+  $('#gCopy').onclick = async () => { try { await navigator.clipboard.writeText(`${JSON.stringify(t, null, 2)}\n`); voice('cell-divides'); $('#gMoved').textContent = 'Copied'; } catch { voice('failed'); $('#gMoved').textContent = JSON.stringify(t); } };
+  show();
+}
 
 /* ---- worlds: a slot, dormant until it is filled */
 const wc = $('#worldCell'), world = () => { const w = wc.clientWidth, h = wc.clientHeight; if (!w) return; wc.setAttribute('viewBox', `0 0 ${w} ${h}`); $('path', wc).setAttribute('d', cellPath('Worlds', w * 1.04, h * 1.5)); $('path', wc).setAttribute('transform', `translate(${w * 0.18} ${-h * 0.32})`); };
