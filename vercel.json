@@ -19,16 +19,6 @@
       "permanent": true
     },
     {
-      "source": "/hyle",
-      "destination": "/hyle-fonts",
-      "permanent": false
-    },
-    {
-      "source": "/hyle/",
-      "destination": "/hyle-fonts/",
-      "permanent": false
-    },
-    {
       "source": "/haptics-workbench",
       "destination": "/hafx",
       "permanent": true
