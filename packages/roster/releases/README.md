@@ -26,3 +26,11 @@ This repository is public. Facts about an app whose code is private go in here o
 
 The device is worked out in the visitor's browser by `kit/releases.js`. Nothing is stored or sent. Every other device
 stays one press away, because the guess can be wrong: an iPad says it is a Mac.
+
+## Where the facts come from
+
+A public app keeps its own facts, in `CHANGELOG.md` and `release/app.json` in its own repository. See `release-kit/README.md`.
+List it under `pull` in `_site.json`, as `"brwzr": "mbaliga/brwsr"`, and `scripts/releases-pull.mjs` brings its versions, files,
+plans and known issues over once a day, as a draft pull request. A question under `confirm` survives a pull.
+
+A private app is never pulled. Its file is written by hand.

@@ -1,0 +1,13 @@
+{
+  "slug": "app",
+  "name": "App",
+  "repo": "mbaliga/app",
+  "code": ["app/"],
+  "version": { "file": "app/build.gradle.kts", "name": "versionName = \"(.+?)\"", "code": "versionCode = (\\d+)" },
+  "playNotes": "fastlane/metadata/android/en-US/changelogs",
+  "platforms": [
+    { "id": "android", "state": "building", "text": "", "source": "" }
+  ],
+  "roadmap": [],
+  "issues": []
+}

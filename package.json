@@ -11,7 +11,7 @@
     "releases": "node scripts/releases.mjs",
     "releases:preview": "node scripts/releases.mjs --preview .preview",
     "roster:check": "node packages/roster/validate.mjs",
-    "test": "node --test scripts/*.test.mjs api/counter/__tests__/*.test.js workers/asoc/__tests__/*.test.js docs/handoff/tools/*.test.mjs apps/asoc-com/src/scripts/prints/*.test.mjs apps/asoc-com/src/scripts/arch/*.test.mjs apps/asoc-com/src/scripts/viewer/*.test.mjs apps/asoc-com/src/scripts/counter-api.test.mjs apps/asoc-com/src/scripts/daytheme.test.mjs apps/asoc-com/src/scripts/typewright/*.test.mjs",
+    "test": "node --test scripts/*.test.mjs release-kit/tools/release/*.test.mjs api/counter/__tests__/*.test.js workers/asoc/__tests__/*.test.js docs/handoff/tools/*.test.mjs apps/asoc-com/src/scripts/prints/*.test.mjs apps/asoc-com/src/scripts/arch/*.test.mjs apps/asoc-com/src/scripts/viewer/*.test.mjs apps/asoc-com/src/scripts/counter-api.test.mjs apps/asoc-com/src/scripts/daytheme.test.mjs apps/asoc-com/src/scripts/typewright/*.test.mjs",
     "dev:counter": "pnpm build && node scripts/counter-dev.mjs",
     "e2e:cabinet": "node scripts/e2e-cabinet.mjs",
     "e2e:prints": "node scripts/e2e-prints.mjs",
