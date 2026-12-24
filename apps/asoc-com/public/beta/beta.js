@@ -39,7 +39,7 @@ function draw() {
   const d = dayOf(app.slug);
   [...$('#days').children].forEach((c, i) => c.classList.toggle('on', i < d));
   $('#days').setAttribute('aria-label', d ? `Day ${d} of ${DAYS}, counted from when you marked Install as done` : `${DAYS} days, none counted yet`);
-  $('#mail').href = 'mailto:nooz@asystemofcells.com?subject=' + encodeURIComponent(app.name + ' beta') + '&body=' + ['What I did:', '', 'What happened:', '', 'What I expected:', '', 'Phone and Android version: ' + phone].map(encodeURIComponent).join('%0D%0A');
+  $('#mail').href = 'mailto:nooz@asystemofcells.com?subject=' + encodeURIComponent(app.name + ' beta') + '&body=' + ['What I did:', '', 'What happened:', '', 'What I expected:', '', 'My phone and its Android version: ' + phone].map(encodeURIComponent).join('%0D%0A');
   sheet.mine(d);
 }
 $('#names').addEventListener('click', (e) => { const b = e.target.closest('[data-app]'); if (b) { app = apps.find((a) => a.slug === b.dataset.app); draw(); } });
@@ -86,7 +86,7 @@ const sheet = (() => {
     W = svg.clientWidth; H = svg.clientHeight; if (!W || !H || (W === w0 && Math.abs(H - h0) < 90 && w0)) return; w0 = W; h0 = H;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
     const cw = W / DAYS, ch = H / PEOPLE, gap = W < 700 ? 1.3 : 2; let s = DEFS;
-    for (let r = 0; r < PEOPLE; r++) for (let c = 0; c < DAYS; c++) { const [d, x, y] = shape(r, c, cw, ch, gap); s += `<path class="o" d="${d}"/><path class="f" data-r="${r}" data-c="${c}" d="${d}"/><circle class="nuc" data-r="${r}" data-c="${c}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(Math.min(cw, ch) * .13).toFixed(1)}"/>`; }
+    for (let r = 0; r < PEOPLE; r++) for (let c = 0; c < DAYS; c++) { const [d, x, y] = shape(r, c, cw, ch, gap); s += `<path class="o" d="${d}"/><path class="f" data-r="${r}" data-c="${c}" d="${d}"/><circle class="nuc" data-r="${r}" data-c="${c}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(Math.min(cw, ch) * .2).toFixed(1)}"/>`; }
     svg.innerHTML = s; paint();
   }
   function paint() {
