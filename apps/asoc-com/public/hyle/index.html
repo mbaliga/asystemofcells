@@ -358,7 +358,7 @@ try { const m = localStorage.getItem('hyle-mode'), r = document.documentElement;
   <h2>USE IT</h2>
   <div class="codes">
     <div><b>Android</b><pre><code id="c1">HyleField(value, onChange, label = "Name", mandatory = true)
-rememberHyleHaptics().play(HyleEvent.DONE)</code></pre></div>
+HyleCellButton("Duplicate", onCopy, act = HyleAct.COPY)</code></pre></div>
     <div><b>Web</b><pre><code id="c2">&lt;hy-capsule&gt;&lt;input required placeholder="Name"&gt;&lt;/hy-capsule&gt;
 &lt;hy-cells&gt;&lt;button data-act="copy"&gt;Duplicate&lt;/button&gt;&lt;/hy-cells&gt;</code></pre></div>
   </div>
