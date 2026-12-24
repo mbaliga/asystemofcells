@@ -1,0 +1,137 @@
+{
+  "slug": "clackpad",
+  "name": "Clackpad",
+  "repo": "asystemofcells/Clackpad",
+  "checked": "2026-12-24",
+  "platforms": [
+    {
+      "id": "android",
+      "state": "testing",
+      "needs": "Android 9 and later",
+      "text": "It is on Google Play for people who have joined the test, and new versions arrive there by themselves. The test build on GitHub installs beside it and keeps its own settings.",
+      "links": [
+        { "store": "beta" },
+        { "store": "github-file", "href": "https://github.com/asystemofcells/Clackpad/releases/download/apk-debug-latest/app-debug.apk", "label": "Download the test build", "note": "APK, 148 MB" }
+      ],
+      "absent": ["fdroid"],
+      "source": "Play's public page for xyz.mdhv.clackpad answers 'not found' (24 Dec 2026, signed out) and the developer page lists only Animalcules. The repo says versionCode 171 was used on Play. GitHub release apk-debug-latest, built 11 Dec 2026 from 19f0fc0."
+    },
+    {
+      "id": "iphone",
+      "state": "building",
+      "text": "The whole keyboard already runs in Apple's iPhone simulator. It has not been on a real iPhone yet.",
+      "source": "Pull request 56",
+      "confirm": "Say in public that an iPhone version is being built?"
+    },
+    {
+      "id": "ipad",
+      "state": "building",
+      "text": "The whole keyboard already runs in Apple's iPad simulator. It has not been on a real iPad yet.",
+      "source": "Pull request 56",
+      "confirm": "Say in public that an iPad version is being built?"
+    },
+    {
+      "id": "mac",
+      "state": "building",
+      "text": "A Mac has keys of its own, so there Clackpad corrects as you type, suggests words under the cursor and keeps your clipboard, emoji and snippets close by.",
+      "source": "Pull request 58, unsigned build",
+      "confirm": "Say in public that a Mac version is being built?"
+    },
+    {
+      "id": "ubuntu-touch",
+      "state": "building",
+      "text": "It starts as a place to write with the Clackpad board, then send what you wrote anywhere. Ubuntu Touch does not let an app replace the system keyboard.",
+      "source": "Pull request 57",
+      "confirm": "Say in public that an Ubuntu Touch version is being built?"
+    },
+    { "id": "windows", "state": "none", "source": "Left out by the owner, 22 Dec 2026" },
+    { "id": "linux", "state": "none", "source": "Left out by the owner, 22 Dec 2026" }
+  ],
+  "releases": [
+    {
+      "version": "4.2.0",
+      "code": 173,
+      "state": "next",
+      "notes": [
+        "Keys can be anything from 0.6 to 2 times their normal height.",
+        "Clackpad no longer asks to draw over other apps. It does not need to.",
+        "Sideways, both arrows beside the suggestions work. Left opens GIFs and right opens emoji.",
+        "The Pro page shows Google Play's own price, and Restore tells you what it found.",
+        "Online GIF search is gone, because Google closed the service behind it. Your own GIFs stay."
+      ],
+      "source": "fastlane changelog 173, pull request 56",
+      "confirm": "Show 4.2.0 as the next version before it goes to testers?"
+    },
+    {
+      "version": "4.1.0",
+      "code": 172,
+      "date": "2026-12-11",
+      "state": "current",
+      "notes": [
+        "Layers. Draw your own in the browser and hold a key to switch to them.",
+        "A phone-style number pad, in a classic or a glowing look.",
+        "Glide typing reads your stroke with a new decoder, and backspace takes a wrong word back whole.",
+        "Swipe left from backspace to delete as far as you drag.",
+        "A list of your own corrections that you can edit.",
+        "Extensions, color themes and linked notes."
+      ],
+      "source": "Commits c9238d7 to 71cd969; built as 170, 171 and 172",
+      "confirm": "Is build 172 the one your testers have now?"
+    },
+    {
+      "version": "1.3.0",
+      "code": 50,
+      "date": "2026-09-04",
+      "notes": [
+        "Flashcards for the words you save, spaced so they stick.",
+        "Dictionary lookup in eight more languages, with stroke order for Japanese.",
+        "If the keyboard ever fails, it notices, recovers and tells you.",
+        "Fixes a keyboard that would not open after a Bluetooth one had been used."
+      ],
+      "source": "Commits c9238d7, ebb6833, cf277bf, b89ee0c",
+      "confirm": "Did 1.3.0 reach Google Play?"
+    },
+    {
+      "version": "1.2.0",
+      "code": 49,
+      "date": "2026-08-23",
+      "notes": [
+        "A dictionary and a thesaurus, both on the phone.",
+        "A map of how words relate, opened from any word you look up.",
+        "A floating keyboard you can resize.",
+        "Dvorak and Colemak, and a tray for the emoji you used last."
+      ],
+      "source": "Commit d6b02cd, fastlane changelog 49; the repo calls it published"
+    },
+    {
+      "version": "1.0.3",
+      "code": 46,
+      "date": "2026-08-22",
+      "notes": [
+        "Learns the words only you use, per app and per language, and never in a password field.",
+        "Hold the clipboard icon and pull down for a quick look at what you copied last.",
+        "Slide along the space bar to change how it behaves."
+      ],
+      "source": "Commit 628e9bd"
+    },
+    {
+      "version": "1.0.0",
+      "code": 42,
+      "date": "2026-08-05",
+      "notes": ["The first version made for Google Play."],
+      "source": "Commit 9c0e32e"
+    }
+  ],
+  "roadmap": [
+    { "state": "building", "title": "iPhone, iPad and Mac", "text": "All three share one typing engine with Android, so a word is corrected the same way everywhere.", "source": "Pull requests 56 and 58", "confirm": "Put Apple devices on the public list?" },
+    { "state": "building", "title": "Ubuntu Touch", "text": "The same board and the same corrections, in an app of its own.", "source": "Pull request 57", "confirm": "Put Ubuntu Touch on the public list?" },
+    { "state": "planned", "title": "A build for F-Droid", "text": "Without Google's libraries or Play's payments.", "source": "docs/store/play-console.md: planned only", "confirm": "Promise an F-Droid build?" },
+    { "state": "planned", "title": "Keys with two jobs", "text": "One thing on a tap, another when you hold it.", "source": "docs/KEYMAP.md: reserved", "confirm": "Promise tap and hold keys?" }
+  ],
+  "issues": [
+    { "title": "The Pro page can show a price in dollars", "text": "It should show the one Google Play charges where you are.", "fixed": "4.2.0", "source": "Pull request 56" },
+    { "title": "Online GIF search finds nothing", "text": "Google closed the service it used on June 30, 2026.", "fixed": "4.2.0", "source": "Pull request 56" },
+    { "title": "Sideways, an arrow beside the suggestions can lead nowhere", "text": "Some of the tools could not be reached from there.", "fixed": "4.2.0", "source": "Pull request 56" },
+    { "title": "A grid you drew yourself changes shape sideways", "text": "Upright it is exactly as drawn. Sideways, its letters are fitted into the standard rows.", "source": "web-config/STUDIO.md, phase 4", "confirm": "Is this still so in 4.1.0?" }
+  ]
+}

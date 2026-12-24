@@ -1,0 +1,49 @@
+name: New app versions
+
+# Once a day, looks at the public app repositories listed under "pull" in packages/roster/releases/_site.json.
+# If one has a new version, opens a draft pull request that updates its page. It never changes main by itself.
+# Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests" has to be on.
+
+on:
+  schedule:
+    - cron: '30 3 * * *' # 9 AM in India
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: releases-pull
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Look for new versions
+        run: |
+          node scripts/releases-pull.mjs | tee said.txt
+          node scripts/releases.mjs
+          node scripts/releases.mjs --check
+      - name: Open a draft pull request
+        run: |
+          set -euo pipefail
+          git add packages/roster/releases apps/asoc-com/public
+          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C releases/update
+          git commit -q -m "New app versions on the app pages"
+          git push -q --force origin releases/update
+          if [ -z "$(gh pr list --head releases/update --state open --json number --jq '.[].number')" ]; then
+            { echo "The app pages, brought up to date from the apps' own release notes:"; echo; grep updated said.txt | sed 's/^/- /'; echo; echo "Merging puts it on asystemofcells.com."; } > body.md
+            gh pr create --draft --base main --head releases/update --title "New app versions on the app pages" --body-file body.md
+          fi

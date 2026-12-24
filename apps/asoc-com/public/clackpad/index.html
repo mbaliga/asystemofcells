@@ -21,7 +21,7 @@
 <header class="bar pad">
   <a class="home" href="../"><img src="../logos/clackpad.webp" alt=""><span>Clackpad</span></a>
   <span class="sp"></span>
-  <button class="go sm" type="button" data-get>Get Clackpad</button>
+  <a class="go sm" href="#get">Get Clackpad</a>
 </header>
 
 <main>
@@ -99,7 +99,7 @@
   <div>
     <h2>Typing is free</h2>
     <p>Every key, every gesture, glide typing and the trackpad. Clackpad Pro is paid for once. It adds your own key sounds, colors and keyboard skins, and translates as you type.</p>
-    <button class="go" type="button" data-get>Get Clackpad</button>
+    <a class="go" href="#get">Get Clackpad</a>
   </div>
   <div class="qa">
     <details><summary>Does it need the internet?</summary><p>No. It asks for the permission because of things you start yourself: your own AI service, online GIFs, browsing extensions, and downloading a model.</p></details>
@@ -109,6 +109,52 @@
     <details><summary>Can I read the code?</summary><p>Yes, all of it is public to read. Reusing it needs permission.</p></details>
   </div>
 </section>
+
+<!-- releases: written by scripts/releases.mjs from packages/roster/releases, do not edit here -->
+<link rel="stylesheet" href="../kit/releases.css">
+<section class="rel pad" id="get" tabindex="-1" aria-label="Get Clackpad">
+  <noscript><style>.rel .pane[hidden]{display:block!important}.rel .row{display:none!important}</style></noscript>
+  <div class="part"><h2>Get Clackpad</h2><p class="guess" aria-live="polite"></p>
+    <div class="pane" data-pane="android">
+      <h3>Clackpad for Android is in testing.</h3>
+      <p class="meta">for Android 9 and later.</p><p>It is on Google Play for people who have joined the test, and new versions arrive there by themselves. The test build on GitHub installs beside it and keeps its own settings.</p>
+      <div class="acts"><a class="txt" href="https://github.com/asystemofcells/Clackpad/releases/download/apk-debug-latest/app-debug.apk">Download the test build <small>APK, 148 MB</small></a><a class="txt" href="https://github.com/asystemofcells/Clackpad"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Find it on GitHub</a></div><p class="fine">Not on F-Droid.</p>
+    </div>
+    <div class="pane" data-pane="windows" hidden>
+      <h3>There is no Clackpad for Windows.</h3>
+      
+      <div class="acts"><button class="go" type="button" data-to="android">See it for Android</button><a class="txt" href="https://github.com/asystemofcells/Clackpad"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Find it on GitHub</a></div><figure class="qr"><img src="../kit/qr/clackpad.svg" width="116" height="116" alt="A code that opens this page" loading="lazy"><figcaption>Point your Android phone here to open this page on it.</figcaption></figure>
+    </div>
+    <div class="pane" data-pane="linux" hidden>
+      <h3>There is no Clackpad for Linux.</h3>
+      
+      <div class="acts"><button class="go" type="button" data-to="android">See it for Android</button><a class="txt" href="https://github.com/asystemofcells/Clackpad"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Find it on GitHub</a></div><figure class="qr"><img src="../kit/qr/clackpad.svg" width="116" height="116" alt="A code that opens this page" loading="lazy"><figcaption>Point your Android phone here to open this page on it.</figcaption></figure>
+    </div>
+    <div class="pane" data-pane="else" hidden>
+      <h3>Clackpad is for Android.</h3>
+      <div class="acts"><button class="go" type="button" data-to="android">See it for Android</button><a class="txt" href="https://github.com/asystemofcells/Clackpad"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Find it on GitHub</a></div><figure class="qr"><img src="../kit/qr/clackpad.svg" width="116" height="116" alt="A code that opens this page" loading="lazy"><figcaption>Point your Android phone here to open this page on it.</figcaption></figure>
+    </div>
+    <div class="row plats" role="group" aria-label="Devices"><button type="button" aria-pressed="true" data-pick="android"><svg class="cell testing" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path transform="translate(14.59 13.63) scale(0.52)" d="M38.2 5.2Q51.4 9.2 54.4 22.1T47.8 43.4T28.3 51.2T10.9 41.8T6.4 22.5T17.3 6.5T38.2 5.2Z"/></svg><span>Android<small>In testing</small></span></button><button type="button" aria-pressed="false" data-pick="windows"><svg class="cell none" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/></svg><span>Windows<small>No version</small></span></button><button type="button" aria-pressed="false" data-pick="linux"><svg class="cell none" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/></svg><span>Linux<small>No version</small></span></button></div>
+  </div>
+  <div class="part" id="new">
+    <h2>What’s new</h2>
+    <div class="row vers" role="group" aria-label="Versions"><button type="button" aria-pressed="true" data-pick="v1-2-0">1.2.0</button><button type="button" aria-pressed="false" data-pick="v1-0-3">1.0.3</button><button type="button" aria-pressed="false" data-pick="v1-0-0">1.0.0</button></div>
+    <article class="pane ver" data-pane="v1-2-0">
+      <h3>1.2.0</h3><p class="meta">August 23, 2026.</p>
+      <ul><li>A dictionary and a thesaurus, both on the phone.</li><li>A map of how words relate, opened from any word you look up.</li><li>A floating keyboard you can resize.</li><li>Dvorak and Colemak, and a tray for the emoji you used last.</li></ul>
+    </article><article class="pane ver" data-pane="v1-0-3" hidden>
+      <h3>1.0.3</h3><p class="meta">August 22, 2026.</p>
+      <ul><li>Learns the words only you use, per app and per language, and never in a password field.</li><li>Hold the clipboard icon and pull down for a quick look at what you copied last.</li><li>Slide along the space bar to change how it behaves.</li></ul>
+    </article><article class="pane ver" data-pane="v1-0-0" hidden>
+      <h3>1.0.0</h3><p class="meta">August 5, 2026.</p>
+      <ul><li>The first version made for Google Play.</li></ul>
+    </article>
+  </div>
+  <div class="duo"><div class="part" id="issues"><h2>Known issues</h2><ul class="items plain"><li><div><b>The Pro page can show a price in dollars</b><p>It should show the one Google Play charges where you are.</p><p class="fine">Fixed in the next version</p></div></li><li><div><b>Online GIF search finds nothing</b><p>Google closed the service it used on June 30, 2026.</p><p class="fine">Fixed in the next version</p></div></li><li><div><b>Sideways, an arrow beside the suggestions can lead nowhere</b><p>Some of the tools could not be reached from there.</p><p class="fine">Fixed in the next version</p></div></li></ul>
+      <a class="txt" href="https://github.com/asystemofcells/Clackpad/issues/new">Report another one</a></div></div>
+</section>
+<script src="../kit/releases.js" defer></script>
+<!-- /releases -->
 
 <section class="next pad">
   <h2>If you like this one</h2>
@@ -121,15 +167,6 @@
 </main>
 <footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/clackpad/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/clackpad/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
 
-<dialog class="get" aria-labelledby="gt"><div class="in">
-  <h2 id="gt">Get Clackpad</h2><p>For Android 9 and later. Still early, for people who like trying things.</p>
-  <ul>
-    <li><span>Google Play <span>early testing, link coming</span></span></li>
-    <li><a href="https://github.com/asystemofcells/clackpad/releases/tag/apk-debug-latest">GitHub <small>APK, test build</small></a></li>
-    <li><span>F-Droid <span>not listed yet</span></span></li>
-  </ul>
-  <button class="txt" type="button" data-close>Close</button>
-</div></dialog>
 <script src="clackpad.bundle.js" defer></script>
 </body>
 </html>

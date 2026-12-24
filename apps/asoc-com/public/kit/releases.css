@@ -1,0 +1,54 @@
+/* Get it, what's new, what's next, known issues. Wears the page's own ground, ink, accent and type (story.css variables). */
+.rel{padding-block:clamp(90px,15vh,170px);outline:0;scroll-margin-top:0}
+.rel h2{font:600 18px/1.3 var(--text);color:var(--m);margin-bottom:14px}
+.rel h3{font-size:clamp(38px,6.9vw,112px);line-height:.99;max-width:11em;text-wrap:balance}
+.rel .part+.part,.rel .part+.duo{margin-top:clamp(90px,16vh,180px)}
+.rel .guess{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rel .pane>p{max-width:36em;color:var(--m);margin-top:14px;text-wrap:pretty}
+.rel .pane>.meta{color:var(--k);margin-top:22px;font-weight:500}
+.rel .pane>.meta+p{margin-top:4px}
+.rel .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;margin-top:30px}
+.rel .acts .txt{font-weight:500}.rel .txt small{font-size:15px;font-weight:400;color:var(--m)}
+.rel .gh{width:20px;height:20px;fill:currentColor;flex:none}
+.rel .pane>.fine,.rel .fine{font-size:16px;color:var(--m)}
+.rel .pane>.fine{margin-top:10px}
+.rel .qr{display:none;align-items:center;gap:20px;margin-top:34px;font-size:16px;line-height:1.4;color:var(--m)}
+.rel .qr img{width:116px;height:116px;padding:9px;background:#fff;border-radius:14px}.rel .qr figcaption{max-width:15em}
+@media(hover:hover) and (pointer:fine){.rel .qr{display:flex}}
+
+/* one line of words, one of them lit */
+.rel .row{display:flex;flex-wrap:wrap;gap:4px clamp(22px,3vw,44px);margin-top:clamp(44px,8vh,84px)}
+.rel .row button{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-size:19px;color:var(--m);position:relative;transition:color .2s}
+.rel .row button:hover,.rel .row [aria-pressed=true]{color:var(--k)}
+.rel .row [aria-pressed=true]{font-weight:600}
+.rel .row button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:var(--a);scale:0 1;transform-origin:0 50%;transition:scale .24s}
+.rel .row [aria-pressed=true]::after{scale:1 1}
+.rel .cell{width:24px;height:23px;fill:currentColor;flex:none}
+.rel .plats span{text-align:left;line-height:1.2}.rel .plats small{display:block;font-size:15px;font-weight:400;color:var(--m);margin-top:3px}
+.rel .plats button{min-height:60px;padding-bottom:10px}
+.rel .cell.none{opacity:.4}
+.rel .vers{margin-top:0;font-variant-numeric:tabular-nums}
+.rel .vers small{font-size:15px;font-weight:400;color:var(--m)}
+
+.rel .ver{margin-top:clamp(28px,5vh,54px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:10px 6vw;align-items:start}
+.rel .ver[hidden]{display:none}
+.rel .ver h3{font-size:clamp(64px,11vw,176px);line-height:.86;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.rel .ver .meta{grid-column:1;margin-top:12px;font-weight:400;color:var(--m)}
+.rel .ver ul{grid-column:2;grid-row:1/span 2;list-style:none;max-width:34em}
+.rel .ver li{font-size:clamp(18px,1.5vw,22px);line-height:1.42}.rel .ver li+li{margin-top:.8em}
+.rel .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:80px 7vw;align-items:start}
+.rel .duo .part+.part{margin:0}
+.rel .duo h2{font:var(--dw,500) clamp(28px,3vw,44px)/1.05 var(--disp);font-stretch:var(--ds,100%);color:var(--k);margin-bottom:30px}
+.rel .items{list-style:none}
+.rel .items li{display:flex;gap:16px}.rel .items li+li{margin-top:28px}
+.rel .items .cell{margin-top:3px;color:var(--a)}
+.rel .items b{font-weight:600}
+.rel .items p{color:var(--m);max-width:32em}.rel .items p.fine{color:var(--k);font-size:15px;margin-top:4px}
+.rel .items+.txt{margin-top:26px}
+.rel .ask>button{opacity:1;color:var(--a);border-style:dashed;font-size:13px}
+.rel h3 .ask{font:400 16px/1 var(--text);letter-spacing:0;vertical-align:super}
+.rel .fresh{animation:relin .4s cubic-bezier(.2,.8,.2,1)}@keyframes relin{from{opacity:0;translate:0 12px}}
+@media(max-width:860px){.rel .ver,.rel .duo{grid-template-columns:minmax(0,1fr)}.rel .ver{grid-template-rows:none}.rel .ver ul{grid-column:1;grid-row:auto;margin-top:22px}}
+@media(max-width:559px){.rel .acts{flex-direction:column;align-items:flex-start;gap:8px}.rel .acts .go{min-height:52px;padding:0 28px}
+ .rel .vers{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.rel .vers button{flex:none}.rel .vers::-webkit-scrollbar{display:none}}
+@media(prefers-reduced-motion:reduce){.rel .fresh{animation:none}}
