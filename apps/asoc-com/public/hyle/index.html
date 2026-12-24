@@ -65,7 +65,7 @@ button, input { font: inherit; color: inherit; }
 a { color: var(--hy-accent-ink); text-underline-offset: 4px; }
 :where(:focus-visible) { outline: 2px solid var(--hy-accent-ink); outline-offset: 4px; }
 h1, h2 { font-family: var(--deco); font-weight: 400; margin: 0; }
-h2 { font-size: clamp(44px, 9.6vw, 148px); line-height: .92; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: clamp(44px, 8.9vw, 148px); line-height: .92; text-wrap: balance; }
 .lead { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; color: var(--hy-ink-2); margin: 22px 0 0; max-width: 34em; }
 section { position: relative; }
 .wide { padding: clamp(96px, 15vw, 210px) var(--gut) 0; }
@@ -79,7 +79,7 @@ nav::-webkit-scrollbar { display: none; }
 nav a { flex: none; padding: 12px 0; font-size: 15px; color: var(--hy-ink-2); text-decoration: none; }
 nav a:hover { color: var(--hy-ink); }
 nav a[aria-current] { color: var(--hy-accent-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.tools { display: flex; gap: 8px; }
+.tools { display: flex; gap: 14px; }
 .round { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--hy-pane); color: var(--hy-ink-2); cursor: pointer; }
 .round svg { display: block; width: 26px; height: 26px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .round .cone { fill: currentColor; } .round path[class^="w"] { opacity: 0; transform: translateX(-4px); transition: opacity 120ms, transform 180ms; }
@@ -95,7 +95,7 @@ nav a[aria-current] { color: var(--hy-accent-ink); text-decoration: underline; t
 .hero { height: 100svh; min-height: 520px; overflow: hidden; background: var(--hy-ground); }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: pan-y; }
 .hero .over { position: absolute; inset: auto 0 0; padding: 18vh var(--gut) max(28px, env(safe-area-inset-bottom)); pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--hy-ground) 78%, transparent) 60%, var(--hy-ground)); }
-.hero h1 { font-size: clamp(110px, 31vw, 520px); line-height: .74; letter-spacing: -.02em; margin-left: -.03em; }
+.hero h1 { font-size: clamp(110px, 31vw, 520px); line-height: .74; margin-left: -.03em; }
 .hero p { font-size: clamp(20px, 2.4vw, 34px); line-height: 1.2; margin: clamp(22px, 3.4vw, 48px) 0 0; }
 
 /* Five bodies */
@@ -148,12 +148,12 @@ figure { margin: 0; } figcaption { margin-top: 18px; font-size: 15px; color: var
 
 /* Cells */
 .namer { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: clamp(30px, 5vw, 70px); }
-.face1 { position: relative; height: clamp(150px, 25vw, 380px); display: inline-grid; justify-self: start; max-width: 100%; }
-.face1 svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .face1 path { fill: url(#hy-body); stroke: var(--hy-edge); stroke-width: 1.4; }
-#cellName { position: relative; width: 100%; height: 100%; border: 0; background: none; text-align: center; font-size: clamp(56px, 11vw, 176px); font-weight: 500; letter-spacing: -.03em; padding: 0 .35em; outline: 0; caret-color: var(--hy-accent); } #cellName:focus-visible + *, .face1:focus-within path { stroke: var(--hy-accent-ink); stroke-width: 2.4; }
+.face1 { position: relative; height: clamp(130px, 20vw, 290px); display: inline-grid; justify-self: start; max-width: 100%; }
+.face1 svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .face1 path { fill: url(#hy-body); } .face1 .frame { fill: var(--hy-ground); } .face1 .rim { fill: none; stroke: var(--hy-edge); stroke-width: 1.2; }
+#cellName { position: relative; width: 100%; height: 100%; border: 0; background: none; text-align: left; font-size: 80px; font-weight: 500; padding: 0; outline: 0; caret-color: var(--hy-accent); } #cellName:focus-visible + *, .face1:focus-within .rim { stroke: var(--hy-accent-ink); stroke-width: 2.4; }
 .lead.acts { margin-top: clamp(64px, 8vw, 120px); }
 .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(44px, 5vw, 72px) 28px; margin-top: clamp(34px, 3.6vw, 54px); } .forms > div, .groups > div { display: grid; gap: 18px; align-content: start; justify-items: start; } .forms span, .groups span { font-size: 15px; color: var(--hy-ink-2); }
-@media (max-width: 430px) { .forms hy-cells[size="large"], .groups hy-cells[size="large"] { --cell: 56px; } }
+@media (max-width: 430px) { .forms hy-cells[size="large"], .groups hy-cells[size="large"] { --cell: 56px; } .forms { column-gap: 16px !important; } .forms hy-cells > button[data-act] { padding-left: 16px; } .forms hy-cells > button[data-act="find"] { padding-left: 21px; } }
 .groups { display: flex; flex-wrap: wrap; gap: 44px clamp(40px, 7vw, 110px); margin-top: clamp(34px, 3.6vw, 54px); } .groups > div { min-width: 0; max-width: 100%; }
 
 /* Hands: the badge of whichever field you are in, forty times over. */
@@ -184,7 +184,7 @@ form { margin-top: 40px; } form > label { display: block; margin: 24px 0 9px 4px
 .see { padding: 40px var(--gut) 0; } .see hy-cells { margin-top: 24px; } .see .lead:nth-of-type(n+2) { margin-top: 60px; }
 .accents { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; } .accents button, .accents label { width: 62px; height: 58px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; } .accents svg { width: 100%; height: 100%; overflow: visible; } .accents path { stroke: var(--hy-edge); stroke-opacity: .6; } .accents [aria-pressed="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -9px; height: 2px; background: var(--hy-ink); } .accents input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .accents label:focus-within { outline: 2px solid var(--hy-accent-ink); outline-offset: 4px; }
 
-.deco { font: clamp(54px, 13.4vw, 236px)/.94 var(--deco); letter-spacing: -.01em; margin-top: clamp(28px, 4vw, 60px); outline: 0; overflow-wrap: anywhere; caret-color: var(--hy-accent); text-transform: uppercase; }
+.deco { font: clamp(54px, 12.5vw, 236px)/.94 var(--deco); margin-top: clamp(28px, 4vw, 60px); outline: 0; overflow-wrap: anywhere; caret-color: var(--hy-accent); text-transform: uppercase; }
 .faces { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
 .worlds { margin-top: clamp(96px, 15vw, 210px); min-height: min(74vh, 720px); padding: 0 var(--gut) 60px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; } .worlds svg { position: absolute; inset: 0; width: 100%; height: 100%; } .worlds path { fill: none; stroke: var(--hy-edge); stroke-dasharray: 5 9; vector-effect: non-scaling-stroke; stroke-width: 1.4; } .worlds h2, .worlds p { position: relative; }
 .codes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5vw; margin-top: 44px; } .codes b { font-weight: 500; } pre { margin: 12px 0 0; overflow-x: auto; font: 14px/1.75 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--hy-ink-2); }
@@ -238,7 +238,7 @@ try { const m = localStorage.getItem('hyle-mode'), r = document.documentElement;
 <section id="bodies" class="wide">
   <h2>ONE STATE, FIVE BODIES</h2>
   <p class="lead">Change the state. Read it without words.</p>
-  <div class="drive"><hy-cells id="drive" choice="one" foldable label="State"><button aria-checked="true">At rest</button><button data-where="local">Working here</button><button data-where="cloud">Working elsewhere</button><button data-form="open">Needs you</button><button>Whole</button></hy-cells><button class="i" type="button" aria-label="About the five bodies"></button></div>
+  <div class="drive"><hy-cells id="drive" choice="one" shape="square" foldable label="State"><button aria-checked="true">At rest</button><button data-where="local">Working here</button><button data-where="cloud">Working elsewhere</button><button data-form="open">Needs you</button><button>Whole</button></hy-cells><button class="i" type="button" aria-label="About the five bodies"></button></div>
   <p class="tip" hidden>The same five states on five kinds of surface: an app over glass, an instrument, a reading page, a wrist, a poster. Each keeps its own body and says the same thing. These are drawings made with this page’s own parts, not screenshots of the apps.</p>
   <div class="stage" id="stage" data-state="rest">
     <figure class="glass"><div class="scr" data-theme="dark"><div class="ttl">Field notes</div><div class="hero2"><svg id="specimen" aria-hidden="true"></svg><hy-subsurface amount=".9"></hy-subsurface><hy-light></hy-light></div><div class="rows" id="glassRows"></div><div class="ask"><hy-light></hy-light><span>Name this specimen</span></div></div><figcaption>Glass</figcaption></figure>
@@ -264,25 +264,25 @@ try { const m = localStorage.getItem('hyle-mode'), r = document.documentElement;
 <section id="cells" class="wide">
   <h2>CELLS</h2>
   <div class="namer">
-    <div class="face1"><svg id="bigCell" aria-hidden="true"><path/></svg><input id="cellName" value="Save" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Type a name"></div>
-    <p class="lead">Type a name. Its shape comes from the name alone. <button class="i" type="button" aria-label="About shapes"></button></p>
-    <p class="tip" hidden>The same name has the same shape on every screen and in every app that shares an organism. Height, touch area, gap and the outer line are fixed. Only corners and the lean of a shared wall vary, by 55% for a cell alone down to 20% from four in a row.</p>
+    <div class="face1"><svg id="bigCell" aria-hidden="true"></svg><input id="cellName" value="Save" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Type a name"></div>
+    <p class="lead">Type a name. Each seam comes from the two letters beside it. <button class="i" type="button" aria-label="About shapes"></button></p>
+    <p class="tip" hidden>Two neighbours always share the same seam, on every screen and in every app that uses the same organism. Height, corners, gap and touch area never change. Only the seams are irregular, and none of it is random.</p>
   </div>
-  <p class="lead acts">Each button is shaped like what it does. Press one. <button class="i" type="button" aria-label="About the buttons"></button></p>
-  <p class="tip" hidden>The body shows the act before the press and carries it out on the press, in 0.4 seconds. Two can be told apart in greyscale, and with the words covered. A disc or a ring says where the work will run.</p>
+  <p class="lead acts">The square is the thing. The round part is what happens to it. <button class="i" type="button" aria-label="About the buttons"></button></p>
+  <p class="tip" hidden>The shapes come in opposites: out and back, a disc held inside and a disc bitten out, two squares and one. They can be told apart in greyscale and with the words covered. Nothing moves further than a quarter of the button’s height, and it is over in 0.3 seconds. A disc or ring beside the word says where the work will run.</p>
   <div class="forms" id="forms">
-    <div><hy-cells size="large"><button data-act="send" data-form="primary">Publish</button></hy-cells><span>Goes out</span></div>
-    <div><hy-cells size="large"><button data-act="copy">Duplicate</button></hy-cells><span>Makes a twin</span></div>
-    <div><hy-cells size="large"><button data-act="join">Merge</button></hy-cells><span>Two become one</span></div>
-    <div><hy-cells size="large" mute><button data-act="reduce" data-where="local" data-work="1500">Summarise</button></hy-cells><span>Makes it shorter, here</span></div>
-    <div><hy-cells size="large" mute><button data-act="find" data-where="cloud" data-work="2400">Search</button></hy-cells><span>Looks, elsewhere</span></div>
-    <div><hy-cells size="large"><button data-form="more" data-menu="Copy link,Message,Mail">Share</button></hy-cells><span>Holds three ways</span></div>
-    <div><hy-cells size="large"><button data-act="keep">Save</button></hy-cells><span>Closes around it</span></div>
-    <div><hy-cells size="large" mute><button data-act="remove" data-form="open" data-ask="1">Delete</button></hy-cells><span>Comes apart</span></div>
+    <div><hy-cells size="large"><button data-act="send" data-form="primary">Publish</button></hy-cells><span>Leaves by its round end</span></div>
+    <div><hy-cells size="large"><button data-act="copy">Duplicate</button></hy-cells><span>A second one steps out</span></div>
+    <div><hy-cells size="large"><button data-act="join">Merge</button></hy-cells><span>One fits into the other</span></div>
+    <div><hy-cells size="large" mute><button data-act="reduce" data-where="local" data-work="1500">Summarise</button></hy-cells><span>Much becomes little, here</span></div>
+    <div><hy-cells size="large" mute><button data-act="find" data-where="cloud" data-work="2400">Search</button></hy-cells><span>A lens, looking elsewhere</span></div>
+    <div><hy-cells size="large"><button data-form="more" data-menu="Copy link,Message,Mail">Share</button></hy-cells><span>Three ways out</span></div>
+    <div><hy-cells size="large"><button data-act="keep">Save</button></hy-cells><span>Held inside</span></div>
+    <div><hy-cells size="large" mute><button data-act="remove" data-form="open" data-ask="1">Delete</button></hy-cells><span>Bitten out</span></div>
     <div><hy-cells size="large"><button data-act="send" data-form="dormant">Export</button></hy-cells><span>Asleep</span></div>
   </div>
-  <p class="lead acts">Side by side, they share walls. The chosen one fills out. <button class="i" type="button" aria-label="About groups"></button></p>
-  <p class="tip" hidden>Every tile is its own cell, and each shared wall belongs to the two names beside it, so a group looks the same wherever it appears. The chosen tile is taller and pushes its neighbours aside, so it can be found without its colour. When two chosen tiles meet, the gap between them closes.</p>
+  <p class="lead acts">A capsule holds a value. The one you chose is filled. <button class="i" type="button" aria-label="About groups"></button></p>
+  <p class="tip" hidden>Fields, switches and values are capsules. States and actions are square, like the row under One state, five bodies. The filled tile stands out by lightness alone, so it can be found without its colour.</p>
   <div class="groups">
     <div><hy-cells size="large" choice="one" label="Range" foldable><button>Day</button><button aria-checked="true">Week</button><button>Month</button><button>Year</button></hy-cells><span>One of several</span></div>
     <div><hy-cells size="large" choice="any" label="Style" foldable><button aria-pressed="true">Bold</button><button aria-pressed="true">Italic</button><button>Link</button></hy-cells><span>Any of several</span></div>
@@ -399,57 +399,47 @@ function gene(name        , organism = 'hyle')       {
   const two = () => r() * 2 - 1;
   return { seed, corners: [two(), two(), two(), two()], tilt: two(), bow: two(), mouth: r() };
 }
-/** 55% for a cell alone, falling in a straight line to 20% from four in a row. */
-function variance(count        , alone = 0.55)         {
-  const t = Math.max(0, Math.min(1, (count - 1) / 3));
-  return alone * (1 + (20 / 55 - 1) * t);
-}
-return { fnv, mulberry, gene, variance };
+return { fnv, mulberry, gene };
 })();
 const _membrane = (() => {
-const { gene, variance,           } = _gene;
+const { gene,           } = _gene;
 /** Geometry only: names and sizes in, SVG path data out. No DOM. */
-/** A vertex: where it is, and how far back its corner starts to turn. */
+/** The outside of a group. Square holds states and actions; a capsule holds a value, as every field does. */
+/** A vertex: where it is, and how far back its corner starts to turn. An arc corner is a true quarter circle. */
 const clamp = (v        , a        , b        ) => Math.max(a, Math.min(b, v));
-const n2 = (v        ) => Math.round(v * 100) / 100;
+const n2 = (v        ) => Math.round(v * 100) / 100 + 0;
 const ease = (x        ) => { const v = clamp(x, 0, 1); return v * v * (3 - 2 * v); };
-/** Straight sides, soft corners: the one way every cell here is drawn. */
+/** Hard, but not sharp enough to shimmer on a screen. */
+const hard = (unit        ) => Math.max(2, unit * 0.05);
 function soften(pts          )                                {
   const n = pts.length;
   let d = '', length = 0;
   pts.forEach((V, i) => {
     const A = pts[(i + n - 1) % n], B = pts[(i + 1) % n], la = Math.hypot(A.x - V.x, A.y - V.y) || 1, lb = Math.hypot(B.x - V.x, B.y - V.y) || 1;
-    const ta = Math.min(V.r, la * 0.46) / la, tb = Math.min(V.r, lb * 0.46) / lb;
-    d += `${i ? 'L' : 'M'}${n2(V.x + (A.x - V.x) * ta)} ${n2(V.y + (A.y - V.y) * ta)}Q${n2(V.x)} ${n2(V.y)} ${n2(V.x + (B.x - V.x) * tb)} ${n2(V.y + (B.y - V.y) * tb)}`;
-    length += lb;
+    const most = V.arc ? 0.5 : 0.46, r = Math.min(V.r, la * most, lb * most);
+    const p = `${n2(V.x + ((A.x - V.x) * r) / la)} ${n2(V.y + ((A.y - V.y) * r) / la)}`, q = `${n2(V.x + ((B.x - V.x) * r) / lb)} ${n2(V.y + ((B.y - V.y) * r) / lb)}`;
+    d += `${i ? 'L' : 'M'}${p}${V.arc ? `A${n2(r)} ${n2(r)} 0 0 1 ` : `Q${n2(V.x)} ${n2(V.y)} `}${q}`;
+    length += lb - 0.43 * r;
   });
-  return { d: `${d}Z`, length: length * 0.96 };
+  return { d: `${d}Z`, length };
+}
+const corner = (x        , y        , shape       , unit        )         => ({ x, y, r: shape === 'capsule' ? unit / 2 : hard(unit), arc: true });
+/** The outer line of a group, one shape however many cells it holds. */
+function frame(w        , h        , shape        = 'square', unit = h, left = 0)                                {
+  return soften([corner(left, 0, shape, unit), corner(left + w, 0, shape, unit), corner(left + w, h, shape, unit), corner(left, h, shape, unit)]);
+}
+/** Where a group stands while it grows from one cell into its full width. */
+function stand(w        , h        , grown = 1, anchor = 0.5)                                {
+  const least = Math.min(w, h * 1.15), now = least + (w - least) * ease(grown);
+  return { now, left: (w - now) * clamp(anchor, 0, 1) };
 }
 /**
- * The free end of a tissue, top corner first: two leaning sides that meet, or one that does not.
- * `out` is +1 for a right end, -1 for a left end. No two ends match, and neither end is a mirror of the other.
+ * The cells inside a frame. The outside is hard and the same for everyone; only the seams are irregular, and a
+ * seam belongs to the two names beside it, so a group looks the same wherever it appears.
  */
-function end(at        , out        , h        , unit        , g      , v        , top        , foot        )           {
-  const c = out > 0 ? [g.corners[1], g.corners[2]] : [g.corners[0], g.corners[3]], k = v / 0.55;
-  const cut = (q        ) => unit * clamp(0.23 + 0.17 * k * q, 0.05, 0.4), mid = h * clamp(0.5 + 0.2 * k * (out > 0 ? g.tilt : g.bow), 0.28, 0.72);
-  return [
-    { x: at - out * cut(c[0]), y: top, r: unit * 0.24 },
-    { x: at, y: mid, r: unit * 0.26 },
-    { x: at - out * cut(c[1]), y: foot, r: unit * 0.24 },
-  ];
-}
-/** The outline of a cell alone, clockwise from its top left corner. Acts start from this. */
-function outline(name        , w        , h        , organism = 'hyle', v = 0.55, unit = h)           {
-  const g = gene(name, organism), lift = (q        ) => unit * 0.07 * (v / 0.55) * (0.5 + 0.5 * q);
-  const L = end(0, -1, h, unit, g, v, lift(g.corners[2]), h - lift(g.corners[1])), R = end(w, 1, h, unit, g, v, lift(g.corners[3]), h - lift(g.corners[0]));
-  return [L[0], R[0], R[1], R[2], L[2], L[1]];
-}
-/** The bodies of one tissue: usually one per cell, fewer while it is still dividing. */
 function tissue(s             )         {
-  const { names, edges, w, h, organism = 'hyle', gap = 3, shift = [], swell = [], grown = 1, anchor = 0.5, squeeze = 0, dividing = 0, unit = h } = s;
-  const count = names.length, alone = s.variance ?? 0.55, v = variance(count, alone);
-  const g = gene(names.join('+'), organism), e = ease(grown);
-  const now = Math.min(w, h * 1.15) + (w - Math.min(w, h * 1.15)) * e, left = (w - now) * clamp(anchor, 0, 1), k = now / w;
+  const { names, edges, w, h, shape = 'square', organism = 'hyle', variance = 0.55, gap = 2, shift = [], grown = 1, anchor = 0.5, dividing = 0, unit = h } = s;
+  const count = names.length, { now, left } = stand(w, h, grown, anchor), k = now / w;
   const rank           = [];
   let r = 0;
   for (const q                     = [[0, count - 2]]; q.length; ) {
@@ -459,35 +449,29 @@ function tissue(s             )         {
     rank[m] = r++;
     q.push([a, m - 1], [m + 1, b]);
   }
-  // A shared wall is two leaning sides, like every other side of a cell, so neighbours lock together.
-  const wall = (x        , sg      , gp        , open        )       => ({ x, tilt: alone * unit * 0.09 * sg.tilt, kink: (alone / 0.55) * unit * (0.055 + 0.05 * Math.abs(sg.bow)) * (sg.bow < 0 ? -1 : 1), mid: h * (0.5 + 0.17 * sg.corners[0]), gap: gp, open });
-  const seams = edges.map((edge, i) => {
-    const open = grown >= 1 ? 1 : ease((grown - 0.16 - (0.45 * rank[i]) / Math.max(1, count - 1)) / 0.3);
-    // Two chosen neighbours close the gap between them.
-    return wall(left + (edge + (shift[i] || 0)) * k, gene(`${names[i]}|${names[i + 1]}`, organism), gap - (gap - 1.2) * Math.min(swell[i] || 0, swell[i + 1] || 0), open);
-  });
-  if (dividing > 0 && count === 1) seams.push(wall(w / 2, g, 3.4 * dividing, 1));
+  // Two leaning sides that meet, so neighbours lock together.
+  const seam = (x        , g      , open        ) => ({ x, open, tilt: variance * unit * 0.09 * g.tilt, kink: (variance / 0.55) * unit * (0.055 + 0.05 * Math.abs(g.bow)) * (g.bow < 0 ? -1 : 1), mid: h * (0.5 + 0.17 * g.corners[0]) });
+  const seams = edges.map((edge, i) => seam(left + (edge + (shift[i] || 0)) * k, gene(`${names[i]}|${names[i + 1]}`, organism), grown >= 1 ? 1 : ease((grown - 0.16 - (0.45 * rank[i]) / Math.max(1, count - 1)) / 0.3)));
+  if (dividing > 0 && count === 1) seams.push(seam(w / 2, gene(names[0], organism), dividing));
   const groups                     = [];
   let from = 0;
   seams.forEach((sm, i) => { if (sm.open > 0.01) { groups.push([from, i]); from = i + 1; } });
   groups.push([from, seams.length]);
-  const lone = count === 1 ? outline(names[0], now, h, organism, v, unit) : null;
-  const chosen = swell.some((q) => q > 0.001);
+  const side = (m                        , dir        )           => { const x = m.x + (dir * gap * m.open) / 2, c = unit * 0.03; return [{ x: x + m.tilt, y: 0, r: c }, { x: x + m.kink * m.open, y: m.mid, r: unit * 0.16 }, { x: x - m.tilt, y: h, r: c }]; };
   return groups.map(([a, b]) => {
-    // In a group every tile keeps its own height, a pixel or two either way; the chosen one stands proud of the rest.
-    const own = gene(names[Math.min(a, count - 1)], organism), up = swell[a] || 0, slack = (q        ) => unit * 0.022 * (0.5 + 0.5 * q);
-    const rest = lone ? 0 : 1 + slack(own.corners[0]) + (chosen ? 1.2 : 0), low = lone ? 0 : 1 + slack(own.corners[2]) + (chosen ? 1.2 : 0);
-    const top = rest * (1 - up) - 2.4 * up * (unit / 48), foot = h - low * (1 - up) + 2.4 * up * (unit / 48);
-    const near = lone ? [lone[0], lone[5], lone[4]].map((p) => ({ ...p, x: p.x + left })) : end(left, -1, h, unit, g, v, top, foot);
-    const far = lone ? [lone[1], lone[2], lone[3]].map((p) => ({ ...p, x: p.x + left })) : end(left + now, 1, h, unit, g, v, top, foot);
-    const side = (m      , dir        )           => { const o = (dir * m.gap * m.open) / 2, x = m.x + o; return [{ x: x + m.tilt, y: top, r: unit * 0.17 }, { x: x + m.kink * m.open, y: m.mid, r: unit * 0.2 }, { x: x - m.tilt, y: foot, r: unit * 0.17 }]; };
-    const L = a > 0 ? side(seams[a - 1], 1) : near, R = b < seams.length ? side(seams[b], -1) : far;
-    if (lone && a > 0) { L[0].y = lone[0].y; L[2].y = lone[4].y; }
-    if (lone && b < seams.length) { R[0].y = lone[1].y; R[2].y = lone[3].y; }
-    let pts = [L[0], ...R, L[2], L[1]];
-    if (squeeze) { const f = 1 - (squeeze * 3.2) / h, cx = left + now / 2; pts = pts.map((p) => ({ x: cx + (p.x - cx) * (1 - (squeeze * 3.2) / now), y: h / 2 + (p.y - h / 2) * f, r: p.r })); }
-    return { ...soften(pts), from: a, to: Math.min(b, count - 1) };
+    const L = a > 0 ? side(seams[a - 1], 1) : [corner(left, 0, shape, unit), corner(left, h, shape, unit)];
+    const R = b < seams.length ? side(seams[b], -1) : [corner(left + now, 0, shape, unit), corner(left + now, h, shape, unit)];
+    return { ...soften([L[0], ...R, ...L.slice(1).reverse()]), from: a, to: Math.min(b, count - 1) };
   });
+}
+/**
+ * The join between two controls that work together: a neck whose sides are quarter circles. `hold` runs 0..1, from
+ * a thread (they know each other) to a full neck (one is driving the other now). Horizontal, between two round ends
+ * of radius r whose centres are `apart` px from each other; the first centre is at 0,0.
+ */
+function neck(r        , apart        , hold        )         {
+  const a = 0.38 + 0.5 * clamp(hold, 0, 1), y = Math.sin(a) * r, x = Math.cos(a) * r, mid = r * 0.2 + r * 0.38 * clamp(hold, 0, 1), c = 2 * mid - y;
+  return `M${n2(x)} ${n2(-y)}Q${n2(apart / 2)} ${n2(-c)} ${n2(apart - x)} ${n2(-y)}L${n2(apart - x)} ${n2(y)}Q${n2(apart / 2)} ${n2(c)} ${n2(x)} ${n2(y)}Z`;
 }
 /** A free-standing cell, five to seven straight sides with rounded corners: swatches, marks, info buttons. */
 function cellPath(name        , w        , h        , organism = 'cell')         {
@@ -501,88 +485,69 @@ function cellPath(name        , w        , h        , organism = 'cell')        
     return `${i ? 'L' : 'M'}${n2(V[0] + (A[0] - V[0]) * t)} ${n2(V[1] + (A[1] - V[1]) * t)}Q${n2(V[0])} ${n2(V[1])} ${n2(V[0] + (B[0] - V[0]) * t)} ${n2(V[1] + (B[1] - V[1]) * t)}`;
   }).join('')}Z`;
 }
-return { clamp, soften, outline, tissue, cellPath };
+return { clamp, n2, hard, soften, frame, stand, tissue, neck, cellPath };
 })();
 const _acts = (() => {
-const { clamp, outline, soften,             } = _membrane;
+const { clamp, frame, hard, n2 } = _membrane;
 /**
- * Acts: a button's body shows what it is about to do, at rest, and does it when it is pressed.
+ * Acts: what a button is about to do, in plain geometry. One rule makes every one of them:
  *
- *   send    leans out of its right side          goes out
- *   back    leans out of its left side           goes back
- *   copy    a twin stands behind it              the twin walks off, another takes its place
- *   join    two bodies, one waist                the waist closes
- *   reduce  tall on the left, short on the right it draws in
- *   find    a lens with a handle                 the lens opens and the light looks along it
- *   share   one bud for each way it holds        the buds become the choices
- *   keep    a second wall round the first        the wall closes on it
- *   remove  a piece is already coming loose      it comes apart
+ *   The square is the thing. The round part is what happens to it.
  *
- * Geometry only, no DOM. `u` runs 0..1 through the press; 0 and 1 are both at rest.
+ *   send    its right end is round               it goes out that way
+ *   back    its left end is round                it comes back that way
+ *   copy    a second square, rounded where it leaves
+ *   join    a round end sits in a round hollow   two become one
+ *   reduce  a square, then a small disc          much becomes little
+ *   find    a disc and a bar                     a lens and its handle
+ *   share   one round outlet for each way out    the outlets become the choices
+ *   keep    a disc inside the square             it is held
+ *   remove  a disc bitten out of the square      it is let go
+ *
+ * They come in opposites: send and back, copy and join, keep and remove, reduce and share.
+ * Geometry only, no DOM. `u` runs 0..1 through the press; 0 and 1 are both at rest, and nothing moves further than
+ * a fifth of the height.
  */
-const wave = (u        ) => Math.sin(Math.PI * clamp(u, 0, 1));
-const soft = (x        ) => { const v = clamp(x, 0, 1); return v * v * (3 - 2 * v); };
-const by = (p          , x        , y        )           => p.map((q) => ({ ...q, x: q.x + x, y: q.y + y }));
-const turn = (p          , a        )           => { const cx = p.reduce((m, q) => m + q.x, 0) / p.length, cy = p.reduce((m, q) => m + q.y, 0) / p.length, c = Math.cos(a), s = Math.sin(a); return p.map((q) => ({ ...q, x: cx + (q.x - cx) * c - (q.y - cy) * s, y: cy + (q.x - cx) * s + (q.y - cy) * c })); };
 const ACTS        = ['send', 'back', 'copy', 'join', 'reduce', 'find', 'share', 'keep', 'remove'];
-function act(verb     , name        , w        , h        , u = 0, held = 3, organism = 'hyle', v = 0.55)         {
-  const p = outline(name, w, h, organism, v), s = wave(u), out         = [];
-  const add = (kind              , pts          , opacity = 1) => out.push({ ...soften(pts), kind, opacity });
-  const lean = p[2].y;
+const disc = (x        , y        , r        ) => `M${n2(x - r)} ${n2(y)}A${n2(r)} ${n2(r)} 0 1 1 ${n2(x + r)} ${n2(y)}A${n2(r)} ${n2(r)} 0 1 1 ${n2(x - r)} ${n2(y)}Z`;
+function act(verb     , w        , h        , u = 0, held = 3)         {
+  const s = u > 0 && u < 1 ? Math.sin(Math.PI * u) : 0, r = h / 2, c = hard(h), out         = [];
+  const add = (kind              , d        , opacity = 1) => out.push({ kind, d, opacity });
+  /** Two hard corners on the left, then whatever the right side is. Starts at the top right, ends at the foot. */
+  const left = (x        , right        ) => `M${n2(c)} 0L${n2(x)} 0${right}L${n2(c)} ${n2(h)}A${n2(c)} ${n2(c)} 0 0 1 0 ${n2(h - c)}L0 ${n2(c)}A${n2(c)} ${n2(c)} 0 0 1 ${n2(c)} 0Z`;
   switch (verb) {
-    case 'send': case 'back': {
-      // A blunt point on the side it is heading for, and the other side drawn in behind it.
-      const point = (q        )           => [{ x: h * 0.03, y: p[0].y, r: h * 0.17 }, { x: w - h * 0.4, y: p[1].y, r: h * 0.22 }, { x: w + h * 0.05 + q, y: lean, r: h * 0.16 }, { x: w - h * 0.4, y: p[3].y, r: h * 0.22 }, { x: h * 0.03, y: p[4].y, r: h * 0.17 }, { x: h * 0.15 + q * 0.4, y: lean, r: h * 0.2 }];
-      const face = (a          ) => (verb === 'send' ? a : a.map((q) => ({ ...q, x: w - q.x })).reverse()), dir = verb === 'send' ? 1 : -1;
-      if (u > 0 && u < 1) add('echo', by(face(point(0)), dir * h * (0.08 + 0.95 * soft(u)), 0), 1 - u * u);
-      add('body', face(point(h * 0.1 * s)));
-      break;
-    }
+    case 'send': { const x = w - r + s * h * 0.12; add('body', left(x, `A${n2(r)} ${n2(r)} 0 0 1 ${n2(x)} ${n2(h)}`)); break; }
+    case 'back': { const x = r - s * h * 0.12; add('body', `M${n2(x)} 0L${n2(w - c)} 0A${n2(c)} ${n2(c)} 0 0 1 ${n2(w)} ${n2(c)}L${n2(w)} ${n2(h - c)}A${n2(c)} ${n2(c)} 0 0 1 ${n2(w - c)} ${n2(h)}L${n2(x)} ${n2(h)}A${n2(r)} ${n2(r)} 0 0 1 ${n2(x)} 0Z`); break; }
     case 'copy': {
-      const gone = soft(u / 0.62), back = soft((u - 0.62) / 0.38), rest = h * 0.12;
-      if (u < 0.62) add('twin', by(p, rest + gone * Math.min(w * 0.55, h * 1.5), rest), 1 - gone * gone);
-      else add('twin', by(p, rest * back, rest * back), back);
-      add('body', p);
+      const o = h * (0.11 + 0.12 * s), R = h * 0.42;
+      add('twin', `M${n2(o + c)} ${n2(o)}L${n2(o + w - c)} ${n2(o)}A${n2(c)} ${n2(c)} 0 0 1 ${n2(o + w)} ${n2(o + c)}L${n2(o + w)} ${n2(o + h - R)}A${n2(R)} ${n2(R)} 0 0 1 ${n2(o + w - R)} ${n2(o + h)}L${n2(o + c)} ${n2(o + h)}A${n2(c)} ${n2(c)} 0 0 1 ${n2(o)} ${n2(o + h - c)}L${n2(o)} ${n2(o + c)}A${n2(c)} ${n2(c)} 0 0 1 ${n2(o + c)} ${n2(o)}Z`);
+      add('body', frame(w, h).d);
       break;
     }
     case 'join': {
-      const pinch = h * 0.19 * (1 - s), half = w * (0.5 + 0.05 * (p[0].x / h - 0.23)), r = h * 0.2;
-      add('body', [p[0], { x: half - h * 0.24, y: p[0].y, r }, { x: half, y: p[0].y + pinch, r: h * 0.1 }, { x: half + h * 0.24, y: p[1].y, r }, p[1], p[2], p[3], { x: half + h * 0.24, y: p[3].y, r }, { x: half, y: p[3].y - pinch, r: h * 0.1 }, { x: half - h * 0.24, y: p[4].y, r }, p[4], p[5]]);
+      // The hollow is cut to the round end that goes into it, less the gap that closes.
+      const g = h * 0.075 * (1 - s), x = w - h * 0.86;
+      add('part', `M${n2(x + g)} 0L${n2(w - c)} 0A${n2(c)} ${n2(c)} 0 0 1 ${n2(w)} ${n2(c)}L${n2(w)} ${n2(h - c)}A${n2(c)} ${n2(c)} 0 0 1 ${n2(w - c)} ${n2(h)}L${n2(x + g)} ${n2(h)}A${n2(r)} ${n2(r)} 0 0 0 ${n2(x + g)} 0Z`);
+      add('body', left(x, `A${n2(r)} ${n2(r)} 0 0 1 ${n2(x)} ${n2(h)}`));
       break;
     }
-    case 'reduce': {
-      const small = h * (0.22 + 0.13 * s), x = w - s * h * 0.3;
-      add('body', [p[0], { x: w * 0.3, y: p[0].y, r: h * 0.3 }, { x: x - h * 0.12, y: small, r: h * 0.14 }, { x, y: lean, r: h * 0.16 }, { x: x - h * 0.12, y: h - small, r: h * 0.14 }, { x: w * 0.3, y: p[4].y, r: h * 0.3 }, p[4], p[5]]);
-      break;
-    }
+    case 'reduce': { const R = h * 0.17, x = w - 2 * R - h * 0.09; add('body', frame(x, h).d); add('held', disc(w - R - s * h * 0.05, h / 2, R * (1 + 0.22 * s))); break; }
     case 'find': {
-      const R = h * (0.54 + 0.05 * s), c = h * 0.5, a0 = 0.74, lens           = [];
-      for (let i = 0; i <= 18; i++) { const a = a0 + ((Math.PI * 2 - 2 * a0) * i) / 18; lens.push({ x: c + Math.cos(a) * R, y: h / 2 + Math.sin(a) * R, r: h * 0.06 }); }
-      const y = h * 0.2, nx = c + Math.cos(a0) * R + h * 0.1;
-      add('body', [{ x: nx, y, r: h * 0.1 }, { x: w - h * 0.16, y, r: h * 0.2 }, { x: w, y: lean, r: h * 0.2 }, { x: w - h * 0.12, y: h - y, r: h * 0.2 }, { x: nx, y: h - y, r: h * 0.1 }, ...lens]);
+      const t = h * 0.17, x = r + Math.sqrt(r * r - (r - t) * (r - t));
+      add('body', `M${n2(x)} ${n2(t)}L${n2(w - c)} ${n2(t)}A${n2(c)} ${n2(c)} 0 0 1 ${n2(w)} ${n2(t + c)}L${n2(w)} ${n2(h - t - c)}A${n2(c)} ${n2(c)} 0 0 1 ${n2(w - c)} ${n2(h - t)}L${n2(x)} ${n2(h - t)}A${n2(r)} ${n2(r)} 0 1 1 ${n2(x)} ${n2(t)}Z`);
+      add('glass', disc(r, r, r * (0.62 + 0.14 * s)));
       break;
     }
     case 'share': {
-      const b = h * 0.21, n = clamp(held, 1, 5);
-      for (let i = 0; i < n; i++) { const x = w - h * 0.32 - (n - 1 - i) * b * 1.32, y = p[3].y + b * 0.12 + b * 0.5 * s; add('bud', by(outline(`${name}${i}`, b * 1.16, b, 'bud'), x - b / 2, y - b * 0.3)); }
-      add('body', p);
+      const n = clamp(Math.round(held), 2, 5), q = h / n / 2, x = w - h / 6;
+      add('body', left(x, Array.from({ length: n }, (_, i) => `A${n2(q * (1 + 0.5 * s))} ${n2(q)} 0 0 1 ${n2(x)} ${n2((i + 1) * 2 * q)}`).join('')));
       break;
     }
-    case 'keep': {
-      const m = h * 0.105 * (1 - s), cx = w / 2, cy = h / 2;
-      add('wall', p.map((q) => ({ x: q.x + Math.sign(q.x - cx) * m, y: q.y + (Math.abs(q.y - cy) < h * 0.3 ? 0 : Math.sign(q.y - cy) * m), r: q.r * 1.15 })));
-      add('body', p);
-      break;
-    }
+    case 'keep': add('body', frame(w, h).d); add('held', disc(w - h * 0.42 + s * h * 0.16, h / 2, h * 0.24)); break;
     case 'remove': {
-      // The crack is the same crack every time: it comes from the name, like the rest.
-      const x = w - h * 0.5, j = h * 0.09, crack = (o        )           => [{ x: x + j + o, y: 0, r: 2 }, { x: x - j + o, y: h * 0.34, r: 2 }, { x: x + j * 0.9 + o, y: h * 0.58, r: 2 }, { x: x - j * 0.5 + o, y: h, r: 2 }];
-      const near = crack(0), far = crack(0), k = s;
-      near[0].y = p[0].y + ((p[1].y - p[0].y) * near[0].x) / w; near[3].y = p[4].y + ((p[3].y - p[4].y) * near[3].x) / w;
-      far[0].y = near[0].y; far[3].y = near[3].y;
-      const loose = [far[0], p[1], p[2], p[3], far[3], far[2], far[1]];
-      add('piece', turn(by(loose, h * (0.1 + 0.22 * k), h * (0.05 + 0.16 * k)), 0.09 + 0.34 * k), 1 - 0.5 * k);
-      add('body', [p[0], ...near, p[4], p[5]]);
+      const R = h * 0.29, x = w - R - h * 0.05, b = R + h * 0.06, m = r - b;
+      add('body', left(x, `L${n2(x)} ${n2(m)}A${n2(b)} ${n2(b)} 0 0 0 ${n2(x)} ${n2(h - m)}L${n2(x)} ${n2(h)}`));
+      add('loose', disc(x + h * (0.05 + 0.18 * s), h / 2, R), 1 - 0.35 * s);
       break;
     }
   }
@@ -745,28 +710,29 @@ hy-light .halo { transform-box: fill-box; transform-origin: center; }
 hy-cells { position: relative; display: inline-flex; vertical-align: top; max-width: 100%; touch-action: manipulation; }
 hy-cells[data-col] { flex-direction: column; }
 hy-cells > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-hy-cells > svg path { fill: url(#hy-body); stroke: var(--hy-edge); stroke-opacity: .5; stroke-width: 1; }
-hy-cells > svg path.on { stroke-opacity: 1; }
+hy-cells > svg path { fill: url(#hy-body); stroke: var(--hy-edge); stroke-opacity: .55; stroke-width: 1; }
 hy-cells > svg path.primary { fill: url(#hy-lit); stroke: none; }
-hy-cells > svg path.dormant { fill: none; stroke-dasharray: 3 4; }
-hy-cells > svg path.open { stroke-opacity: .85; stroke-linecap: round; }
-hy-cells > svg path.echo { fill: none; stroke: var(--hy-accent-ink); stroke-opacity: 1; stroke-width: 1.5; } hy-cells > svg path.wall { fill: none; }
-hy-cells > svg path.twin { fill: var(--hy-pane); stroke-opacity: .7; } hy-cells > svg path.piece.open { stroke: var(--hy-signal); stroke-opacity: 1; }
-hy-cells > svg path.focus { stroke: var(--hy-accent-ink); stroke-opacity: 1; stroke-width: 2; }
+hy-cells > svg path.dormant { fill: none; stroke-opacity: .8; stroke-dasharray: 3 4; }
+hy-cells > svg path.body.open { stroke-opacity: .85; }
+hy-cells > svg path.twin { fill: var(--hy-pane); stroke-opacity: .8; } hy-cells > svg path.glass { fill: var(--hy-ground); stroke-opacity: .8; } hy-cells > svg path.held { fill: var(--hy-ink-3); stroke: none; } hy-cells > svg path.held.primary { fill: var(--hy-on-accent); }
+hy-cells > svg path.loose { fill: none; stroke: var(--hy-signal); stroke-opacity: 1; stroke-width: 1.5; }
+hy-cells > svg path.frame { fill: var(--hy-ground); stroke: none; } hy-cells > svg path.rim { fill: none; stroke-opacity: .8; }
+hy-cells > svg path.tile { stroke: none; } hy-cells > svg path.tile.on { fill: var(--hy-accent-ink); } hy-cells > svg path.tile.dormant { fill: none; }
+hy-cells > svg path.join { fill: var(--hy-control); stroke: none; }
+hy-cells > svg path.body.focus, hy-cells > svg path.ring { stroke: var(--hy-accent-ink); stroke-opacity: 1; stroke-width: 2; } hy-cells > svg path.ring { fill: none; } hy-cells > svg path.tile.on ~ path.ring { stroke: var(--hy-ink); }
 hy-cells { --cell: 48px; } hy-cells[size="large"] { --cell: 64px; }
 hy-cells > button { position: relative; flex: 0 0 auto; height: var(--cell); min-width: 52px; margin: 0; padding: 0 calc(var(--cell) * .42); border: 0; background: none; color: var(--hy-ink-2); font: inherit; font-size: calc(var(--cell) * .18 + 6.4px); font-weight: 500; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 9px; outline: 0; transition: color 120ms, opacity 160ms; user-select: none; -webkit-user-select: none; }
-hy-cells > button[data-act="send"], hy-cells > button[data-act="reduce"] { padding-right: calc(var(--cell) * .56); } hy-cells > button[data-act="back"] { padding-left: calc(var(--cell) * .56); }
-hy-cells > button[data-act="find"] { padding-left: calc(var(--cell) * .5 - 7px); gap: calc(var(--cell) * .34); } hy-cells > button[data-act="find"]:not([data-where]) { padding-left: calc(var(--cell) * 1.05); }
-hy-cells > button[data-act="remove"] { padding-right: calc(var(--cell) * .78); }
-hy-cells > button[data-act="find"][data-acting] > hy-light { animation: hy-look 420ms cubic-bezier(.4,0,.3,1); } @keyframes hy-look { 45% { transform: translateX(calc(var(--cell) * 1.5)); } }
+hy-cells > button[data-act="send"] { padding-right: calc(var(--cell) * .5); } hy-cells > button[data-act="back"] { padding-left: calc(var(--cell) * .5); }
+hy-cells > button[data-act="join"], hy-cells > button[data-act="reduce"], hy-cells > button[data-act="keep"], hy-cells > button[data-act="remove"] { padding-right: calc(var(--cell) * .84); } hy-cells > button[data-form="more"] { padding-right: calc(var(--cell) * .54); }
+hy-cells > button[data-act="find"] { padding-left: calc(var(--cell) * .5 - 7px); gap: calc(var(--cell) * .64 - 7px); padding-right: calc(var(--cell) * .3); } hy-cells > button[data-act="find"]:not([data-where]) { padding-left: calc(var(--cell) * 1.14); }
 hy-cells[fill] { display: flex; } hy-cells[fill] > button { flex: 1 1 0; min-width: 0; padding-inline: 8px; }
 hy-cells[data-col] > button { justify-content: flex-start; } hy-cells[data-tight] > button { padding-inline: 13px; }
 hy-cells > button:hover { color: var(--hy-ink); }
 hy-cells > button[data-form="primary"] { color: var(--hy-on-accent); }
 hy-cells > button[data-form="dormant"] { color: var(--hy-ink-3); cursor: default; }
-hy-cells > button > b { font-weight: inherit; padding-block: 3px; background: linear-gradient(var(--hy-accent-ink), var(--hy-accent-ink)) 50% 100% / 0 2px no-repeat; transition: background-size 120ms; }
-hy-cells > button[aria-checked="true"], hy-cells > button[aria-pressed="true"] { color: var(--hy-accent-ink); }
-hy-cells > button[aria-checked="true"] > b, hy-cells > button[aria-pressed="true"] > b { background-size: 100% 2px; }
+hy-cells > button > b { font-weight: inherit; }
+hy-cells > button[aria-checked="true"], hy-cells > button[aria-pressed="true"] { color: var(--hy-ground); font-weight: 600; }
+hy-cells > button[aria-checked="true"] > hy-light, hy-cells > button[aria-pressed="true"] > hy-light { background: var(--color-palette-matter-black-silicon); border-radius: 50%; box-shadow: 0 0 0 4px var(--color-palette-matter-black-silicon); }
 hy-cells > button.unborn, hy-cells > button[data-split] > * { opacity: 0; transition: none; }
 hy-cells .hy-menu { position: absolute; z-index: 30; top: calc(100% + 10px); left: 0; max-width: none; width: max-content; isolation: isolate; }
 hy-cells .hy-menu::before { content: ""; position: absolute; inset: -8px -10px; z-index: -1; border-radius: 30px; background: var(--hy-ground); filter: blur(7px); }
@@ -810,7 +776,8 @@ hy-switch .name { position: absolute; inset: 0 calc(var(--h) * 1.05) 0 calc(var(
 hy-switch[loss] [aria-checked="false"] > .hy-disc { background: var(--hy-signal); }
 @media (min-width: 761px) and (pointer: fine) { .hy-disc { --d: calc(var(--h) * .56); } }
 /* Light and dark. The sun sets as the moon rises, always the same way round. */
-hy-theme { display: inline-flex; gap: 8px; }
+hy-theme { position: relative; display: inline-flex; gap: 4px; }
+hy-theme .neck { position: absolute; left: 70px; top: 22px; width: 1px; height: 1px; overflow: visible; pointer-events: none; } hy-theme .neck path { fill: var(--hy-pane); }
 hy-theme button { position: relative; height: 44px; border: 0; margin: 0; padding: 0; background: var(--hy-pane); color: var(--hy-ink); font: inherit; font-size: 15px; cursor: pointer; border-radius: 99px; outline: 0; }
 hy-theme .sky { width: 92px; padding-left: 44px; text-align: left; overflow: hidden; }
 hy-theme .wheel { position: absolute; left: 22px; top: 52px; width: 0; height: 0; transform: rotate(var(--a, 0deg)); transition: transform 900ms cubic-bezier(.45,.05,.3,1); }
@@ -895,7 +862,7 @@ return { HyLight };
 })();
 const _cells = (() => {
 const { act,          } = _acts;
-const { tissue } = _membrane;
+const { frame, stand, tissue,            } = _membrane;
 const { define, still } = _style;
 const { voice } = _voice;
 const NS = 'http://www.w3.org/2000/svg';
@@ -906,10 +873,11 @@ const NS = 'http://www.w3.org/2000/svg';
  *   <hy-cells choice="one" label="Range"><button>Day</button><button aria-checked="true">Week</button></hy-cells>
  *
  * data-act    send | back | copy | join | reduce | find | share | keep | remove
- *             the body shows what the press will do, and does it (a button on its own)
+ *             the body shows what the press will do, in squares and circles (a button on its own)
  * data-form   primary | more | open | dormant   (none: acts now)
  * data-where  local | cloud                     where the work will run, said before the press
- * choice      one | any                         the chosen name turns violet and underlined, and its tile fills out; no box
+ * choice      one | any                         the chosen tile is filled, its name set in contrast
+ * shape       square | capsule                  the outside. Without it, a choice is a capsule and actions are square
  * size        large                             64 high in place of 48
  * organism    another tissue from the same rule, one per app
  *
@@ -918,7 +886,6 @@ const NS = 'http://www.w3.org/2000/svg';
 class HyCells extends HTMLElement {
           svg                ;
           shift           = [];
-          swell           = [];
           acting = 0;
           actedAt = 0;
           pressed = -1;
@@ -952,8 +919,6 @@ class HyCells extends HTMLElement {
     this.ro = new ResizeObserver(() => this.fold());
     this.ro.observe(this);
     if (this.parentElement) this.ro.observe(this.parentElement);
-    const chosen = (b                   ) => (this.cells.length > 1 && (b.getAttribute('aria-checked') === 'true' || b.getAttribute('aria-pressed') === 'true') ? 1 : 0);
-    this.swell = this.cells.map(chosen);
     document.fonts?.ready.then(() => this.fold());
     this.fold();
   }
@@ -982,7 +947,7 @@ class HyCells extends HTMLElement {
   get value()         { return this.cells.find((b) => b.getAttribute('aria-checked') === 'true')?.dataset.name ?? ''; }
   set value(name        ) { const i = this.cells.findIndex((b) => b.dataset.name === name); if (i >= 0) this.choose(i, false); }
           deed(b                   )                  { return (b.dataset.act                   ) ?? (b.dataset.form === 'more' ? 'share' : undefined); }
-  /** Carry the act out once, from the press. Under 100ms to start, 420ms in all. */
+  /** Carry the act out once, from the press. Under 100ms to start, 300ms in all. */
           perform(b                   ) {
     if (this.acting || !this.deed(b) || this.cells.length !== 1 || still()) return;
     this.acting = 1e-6; this.actedAt = performance.now();
@@ -1072,17 +1037,12 @@ class HyCells extends HTMLElement {
     const dt = Math.min(0.05, Math.max(0, now - this.last) / 1000), a = still() ? 1 : 1 - Math.exp(-dt / 0.035), cells = this.cells;
     this.last = now;
     let moving = false;
-    const on = (i        ) => cells[i].getAttribute('aria-checked') === 'true' || cells[i].getAttribute('aria-pressed') === 'true';
     for (let k = 0; k < cells.length - 1; k++) {
-      const want = (on(k) ? 3 : 0) - (on(k + 1) ? 3 : 0) - (this.pressed === k ? 3 : 0) + (this.pressed === k + 1 ? 3 : 0);
+      const want = (this.pressed === k + 1 ? 2 : 0) - (this.pressed === k ? 2 : 0);
       const cur = (this.shift[k] || 0) + (want - (this.shift[k] || 0)) * a;
       if (Math.abs(want - cur) > 0.04) { this.shift[k] = cur; moving = true; } else this.shift[k] = want;
     }
-    for (let k = 0; k < cells.length; k++) {
-      const want = cells.length > 1 && on(k) ? 1 : 0, cur = (this.swell[k] ?? 0) + (want - (this.swell[k] ?? 0)) * a;
-      if (Math.abs(want - cur) > 0.01) { this.swell[k] = cur; moving = true; } else this.swell[k] = want;
-    }
-    if (this.acting) { this.acting = Math.min(1, (now - this.actedAt) / 420); if (this.acting >= 1) { this.acting = 0; cells[0]?.removeAttribute('data-acting'); } else moving = true; }
+    if (this.acting) { this.acting = Math.min(1, (now - this.actedAt) / 300); if (this.acting >= 1) { this.acting = 0; cells[0]?.removeAttribute('data-acting'); } else moving = true; }
     const sq = this.pressed >= 0 && cells.length === 1 ? 1 : 0;
     this.squeeze += (sq - this.squeeze) * a; if (Math.abs(sq - this.squeeze) > 0.02) moving = true; else this.squeeze = sq;
     const dv = this.working && !this.acting ? 1 : 0; // the act first, then the work
@@ -1092,36 +1052,51 @@ class HyCells extends HTMLElement {
     this.draw();
     if (moving) this.raf = requestAnimationFrame((t) => this.frame(t));
   }
-  /** One button whose body is its verb. */
-          play(deed     , c                   , w        , h        ) {
-    const form = c.dataset.form ?? '', focus = document.documentElement.classList.contains('hy-kbd') && document.activeElement === c;
-    const parts = act(deed, c.dataset.name ?? '', w, h, this.acting, (c.dataset.menu ?? ',,').split(',').length, this.getAttribute('organism') ?? undefined);
-    this.svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    const f = 1 - (this.squeeze * 3.2) / h;
-    this.svg.innerHTML = `<g transform="translate(${(w / 2) * (1 - f)} ${(h / 2) * (1 - f)}) scale(${f})">${parts.filter((x) => x.kind !== 'bud' || c.getAttribute('aria-expanded') !== 'true').map((x) => `<path class="${x.kind} ${form === 'more' ? '' : form}${focus && x.kind === 'body' ? ' focus' : ''}" d="${x.d}"${x.opacity < 1 ? ` opacity="${x.opacity.toFixed(3)}"` : ''}/>`).join('')}</g>`;
+          put(inner        , W        , H        , col = false) {
+    const f = 1 - (this.squeeze * 2.4) / H;
+    this.svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    this.svg.innerHTML = `<g transform="translate(${(W / 2) * (1 - f)} ${(H / 2) * (1 - f)}) scale(${f})">${col ? `<g transform="matrix(0 1 1 0 0 0)">${inner}</g>` : inner}</g>`;
+  }
+          marks(c                   )         {
+    const form = c.dataset.form ?? '', kbd = document.documentElement.classList.contains('hy-kbd') && document.activeElement === c;
+    const on = c.getAttribute('aria-checked') === 'true' || c.getAttribute('aria-pressed') === 'true';
+    return [form === 'more' ? '' : form, on ? 'on' : '', kbd ? 'focus' : ''].filter(Boolean).join(' ');
   }
   draw() {
     const W = this.offsetWidth, H = this.offsetHeight, cells = this.cells;
     if (!this.ready || W < 2 || !cells.length) return;
-    const col = this.hasAttribute('data-col'), w = col ? H : W, h = col ? W : H;
+    const col = this.hasAttribute('data-col'), w = col ? H : W, h = col ? W : H, lone = cells.length === 1, first = cells[0];
+    const deed = lone && this.dividing < 0.02 && this.grown >= 1 ? this.deed(first) : undefined;
+    if (deed) {
+      const parts = act(deed, W, H, this.acting, (first.dataset.menu ?? ',,').split(',').length);
+      this.put(parts.map((x) => `<path class="${x.kind} ${this.marks(first)}" d="${x.d}"${x.opacity < 1 ? ` opacity="${x.opacity.toFixed(3)}"` : ''}/>`).join(''), W, H);
+      return;
+    }
+    const unit = Math.min(h, first.offsetHeight || 48), said = this.getAttribute('shape')                , shape        = said ?? (this.hasAttribute('choice') ? 'capsule' : 'square');
     const edges = cells.slice(0, -1).map((c) => (col ? c.offsetTop + c.offsetHeight : c.offsetLeft + c.offsetWidth));
-    const deed = cells.length === 1 && this.dividing < 0.02 && this.grown >= 1 ? this.deed(cells[0]) : undefined;
-    if (deed) { this.play(deed, cells[0], W, H); return; }
-    const bodies = tissue({ names: cells.map((c) => c.dataset.name ?? ''), edges, w, h, organism: this.getAttribute('organism') ?? undefined, variance: this.hasAttribute('variance') ? Number(this.getAttribute('variance')) : undefined, shift: this.shift, swell: this.swell, grown: this.grown, anchor: this.anchor, squeeze: this.squeeze, dividing: this.dividing, unit: Math.min(h, cells[0].offsetHeight || 48) });
-    const kbd = document.documentElement.classList.contains('hy-kbd');
-    let out = '';
+    const { now, left } = stand(w, h, this.grown, this.anchor), line = frame(now, h, shape, unit, left);
+    const bodies = tissue({ names: cells.map((c) => c.dataset.name ?? ''), edges, w, h, shape, unit, organism: this.getAttribute('organism') ?? undefined, variance: this.hasAttribute('variance') ? Number(this.getAttribute('variance')) : undefined, shift: this.shift, grown: this.grown, anchor: this.anchor, dividing: this.dividing });
+    if (lone && this.dividing < 0.02) {
+      const nick = first.dataset.form === 'open' ? ` style="stroke-dasharray:${(line.length - 11).toFixed(1)} 11;stroke-dashoffset:${(-line.length * 0.2).toFixed(1)}"` : '';
+      this.put(`<path class="body ${this.marks(first)}" d="${line.d}"${nick}/>`, W, H);
+      return;
+    }
+    let out = `<path class="frame" d="${line.d}"/>`, over = '';
     bodies.forEach((b, i) => {
-      const lone = cells.length === 1, c = cells[Math.min(b.from, cells.length - 1)], form = c.dataset.form ?? '', single = lone || b.from === b.to;
-      const cls = !single ? '' : [form === 'more' ? '' : form, c.getAttribute('aria-checked') === 'true' || c.getAttribute('aria-pressed') === 'true' ? 'on' : '', kbd && document.activeElement === c ? 'focus' : ''].join(' ').trim();
-      const nick = form === 'open' && single ? ` style="stroke-dasharray:${(b.length - 11).toFixed(1)} 11;stroke-dashoffset:${(-b.length * 0.2).toFixed(1)}"` : '';
-      out += `<path class="${cls}" d="${b.d}"${nick}/>`;
-      if (this.dividing > 0.02 && lone) {
-        const cx = i === 0 ? w * 0.27 : w * 0.73, cloud = c.dataset.where === 'cloud', r = 4.5 * this.dividing;
-        out += cloud ? `<circle cx="${cx}" cy="${h / 2}" r="${r}" style="fill:none;stroke:var(--color-provenance-cloud);stroke-width:2"/>` : `<circle cx="${cx}" cy="${h / 2}" r="${r}" style="fill:${form === 'primary' ? 'var(--hy-on-accent)' : 'var(--color-provenance-native)'}"/>`;
+      const c = cells[Math.min(b.from, cells.length - 1)], m = lone || b.from === b.to ? this.marks(c) : '';
+      out += `<path class="tile ${m}" d="${b.d}"/>`;
+      if (/focus/.test(m)) over += `<path class="ring" d="${b.d}"/>`;
+      if (lone) {
+        const cx = i === 0 ? w * 0.27 : w * 0.73, r = 4.5 * this.dividing;
+        over += c.dataset.where === 'cloud' ? `<circle cx="${cx}" cy="${h / 2}" r="${r}" style="fill:none;stroke:var(--color-provenance-cloud);stroke-width:2"/>` : `<circle cx="${cx}" cy="${h / 2}" r="${r}" style="fill:${c.dataset.form === 'primary' ? 'var(--hy-on-accent)' : 'var(--color-provenance-native)'}"/>`;
       }
     });
-    this.svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    this.svg.innerHTML = col ? `<g transform="matrix(0 1 1 0 0 0)">${out}</g>` : out;
+    // An open menu is joined to the button it came out of.
+    if (this.classList.contains('hy-menu') && this.parentElement) {
+      const x = this.parentElement.offsetWidth * 0.4 - this.offsetLeft, g = this.offsetTop - this.parentElement.offsetHeight, y = g / 2 + 0.5;
+      over += `<path class="join" d="M${x - 13} ${-g - 1}A${y} ${y} 0 0 1 ${x - 13} 1L${x + 13} 1A${y} ${y} 0 0 1 ${x + 13} ${-g - 1}Z"/>`;
+    }
+    this.put(`${out}<path class="rim" d="${line.d}"/>${over}`, W, H, col);
   }
 }
 define('hy-cells', HyCells);
@@ -1350,9 +1325,10 @@ define('hy-switch', HySwitch);
 return { HyCapsule, HySelect, HySwitch, confirmSheet };
 })();
 const _theme = (() => {
-const { define } = _style;
 const { voice } = _voice;
 const { accentRamp } = _colour;
+const { neck } = _membrane;
+const { define, still } = _style;
 const sys = () => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 const KEY = 'hyle-mode';
 const recall = ()       => { try { const m = localStorage.getItem(KEY); return m === 'light' || m === 'dark' ? m : 'auto'; } catch { return 'auto'; } };
@@ -1379,12 +1355,16 @@ function setAccent(hex               ) {
   }
   root.dispatchEvent(new CustomEvent('hy-theme', { bubbles: true }));
 }
-/** <hy-theme>: a capsule with the sun or the moon, and a clock that runs while the system decides. */
+/** <hy-theme>: a capsule with the sun or the moon, and a clock that runs while the system decides.
+ * The two are fused because one drives the other: the neck is full while Auto sets the switch, and draws thin once a
+ * hand has. */
 class HyTheme extends HTMLElement {
           turns = 0;
+          hold = -1;
+          raf = 0;
   connectedCallback() {
     if (this.firstChild) return;
-    this.innerHTML = `<button class="sky hy-round" type="button"><span class="wheel"><i class="sun"></i><i class="moon"></i></span><span class="w"></span></button>
+    this.innerHTML = `<svg class="neck" aria-hidden="true"><path/></svg><button class="sky hy-round" type="button"><span class="wheel"><i class="sun"></i><i class="moon"></i></span><span class="w"></span></button>
       <button class="auto hy-round" type="button" aria-label="Follow the system"><svg viewBox="0 0 40 40" aria-hidden="true"><g><path d="M20 6V23.4"/><circle cx="20" cy="28.2" r="4.7"/></g></svg></button>`;
     const [sky, auto] = Array.from(this.querySelectorAll('button'));
     sky.onclick = () => { setMode(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); voice('toggle-on'); };
@@ -1396,9 +1376,17 @@ class HyTheme extends HTMLElement {
       this.querySelector('.w') .textContent = dark ? 'Dark' : 'Light';
       sky.setAttribute('aria-label', dark ? 'Dark. Press for light.' : 'Light. Press for dark.');
       auto.setAttribute('aria-pressed', String(getMode() === 'auto'));
+      this.fuse(getMode() === 'auto' ? 1 : 0);
     };
     document.addEventListener('hy-theme', paint);
     paint();
+  }
+          fuse(to        ) {
+    const path = this.querySelector('.neck path') , from = this.hold, t0 = performance.now(), show = (v        ) => { this.hold = v; path.setAttribute('d', neck(22, 48, v)); };
+    cancelAnimationFrame(this.raf);
+    if (from < 0 || from === to || still()) { show(to); return; }
+    const step = (t        ) => { const k = Math.min(1, Math.max(0, t - t0) / 180), e = 1 - (1 - k) ** 3; show(k === 1 ? to : from + (to - from) * e); if (k < 1) this.raf = requestAnimationFrame(step); };
+    this.raf = requestAnimationFrame(step);
   }
 }
 if (typeof document !== 'undefined') {
@@ -1643,12 +1631,12 @@ define('hy-mitosis', HyMitosis);
 define('hy-subsurface', HySubsurface);
 return { HyMitosis, HySubsurface };
 })();
-return { fnv: _gene.fnv, mulberry: _gene.mulberry, gene: _gene.gene, variance: _gene.variance, clamp: _membrane.clamp, soften: _membrane.soften, outline: _membrane.outline, tissue: _membrane.tissue, cellPath: _membrane.cellPath, ACTS: _acts.ACTS, act: _acts.act, rgb: _colour.rgb, hex: _colour.hex, contrast: _colour.contrast, VISION: _colour.VISION, seenAs: _colour.seenAs, apart: _colour.apart, accentRamp: _colour.accentRamp, pack: _voice_pack.pack, events: _voice.events, soundOn: _voice.soundOn, setSound: _voice.setSound, touchOn: _voice.touchOn, setTouch: _voice.setTouch, render: _voice.render, voice: _voice.voice, css: _style.css, wear: _style.wear, still: _style.still, define: _style.define, HyLight: _light.HyLight, HyCells: _cells.HyCells, HyCapsule: _capsule.HyCapsule, HySelect: _capsule.HySelect, HySwitch: _capsule.HySwitch, confirmSheet: _capsule.confirmSheet, setMode: _theme.setMode, getMode: _theme.getMode, setAccent: _theme.setAccent, HyTheme: _theme.HyTheme, HyMitosis: _loaders.HyMitosis, HySubsurface: _loaders.HySubsurface };
+return { fnv: _gene.fnv, mulberry: _gene.mulberry, gene: _gene.gene, clamp: _membrane.clamp, n2: _membrane.n2, hard: _membrane.hard, soften: _membrane.soften, frame: _membrane.frame, stand: _membrane.stand, tissue: _membrane.tissue, neck: _membrane.neck, cellPath: _membrane.cellPath, ACTS: _acts.ACTS, act: _acts.act, rgb: _colour.rgb, hex: _colour.hex, contrast: _colour.contrast, VISION: _colour.VISION, seenAs: _colour.seenAs, apart: _colour.apart, accentRamp: _colour.accentRamp, pack: _voice_pack.pack, events: _voice.events, soundOn: _voice.soundOn, setSound: _voice.setSound, touchOn: _voice.touchOn, setTouch: _voice.setTouch, render: _voice.render, voice: _voice.voice, css: _style.css, wear: _style.wear, still: _style.still, define: _style.define, HyLight: _light.HyLight, HyCells: _cells.HyCells, HyCapsule: _capsule.HyCapsule, HySelect: _capsule.HySelect, HySwitch: _capsule.HySwitch, confirmSheet: _capsule.confirmSheet, setMode: _theme.setMode, getMode: _theme.getMode, setAccent: _theme.setAccent, HyTheme: _theme.HyTheme, HyMitosis: _loaders.HyMitosis, HySubsurface: _loaders.HySubsurface };
 })();
 
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-const { voice, events, render, setSound, soundOn, setAccent, tissue, cellPath, gene, mulberry, fnv, seenAs, VISION, contrast, confirmSheet } = Hyle;
+const { voice, events, render, setSound, soundOn, setAccent, tissue, frame, cellPath, gene, mulberry, fnv, seenAs, VISION, contrast, confirmSheet } = Hyle;
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 /* Neutral specimens: a cell with a nucleus, one face per name. No borrowed drawings. */
@@ -1784,8 +1772,8 @@ $('#faceCell').setAttribute('d', '');
 const bars = $$('#meters div').map((d) => $$('i', d));
 let state = 'rest', beat = 0;
 const face = (split) => {
-  const w = 150, h = 150, b = tissue({ names: ['Glance'], edges: [], w, h, dividing: split, round: 14 });
-  ['#faceCell', '#faceCell2'].forEach((id, i) => { const p = $(id); p.setAttribute('d', b[i]?.d ?? ''); p.setAttribute('transform', 'translate(-75 -75)'); });
+  const w = 122, h = 122, b = tissue({ names: ['Glance'], edges: [], w, h, dividing: split, gap: 4 });
+  ['#faceCell', '#faceCell2'].forEach((id, i) => { const p = $(id); p.setAttribute('d', b[i]?.d ?? ''); p.setAttribute('transform', 'translate(-61 -61)'); });
 };
 function meters(t) {
   const lamp = { here: 'var(--color-provenance-native)', away: 'var(--color-provenance-cloud)', needs: 'var(--color-palette-signal-danger)' }[state] ?? '#ece8e4';
@@ -1816,13 +1804,15 @@ $$('.four button').forEach((b) => { b.onclick = () => voice(b.dataset.say, { for
 /* ---- cells */
 const nameIn = $('#cellName'), big = $('#bigCell');
 const drawName = () => {
-  const box = $('.face1'), name = nameIn.value.trim() || ' ';
-  const probe = document.createElement('canvas').getContext('2d'), f = getComputedStyle(nameIn);
-  probe.font = `${f.fontWeight} ${f.fontSize} ${f.fontFamily}`;
-  const fs = parseFloat(f.fontSize), room = box.parentElement.clientWidth, w = Math.min(room, Math.max(box.offsetHeight * 1.1, probe.measureText(nameIn.value || ' ').width * 0.96 + fs * 0.86)), h = box.offsetHeight;
-  box.style.width = `${w}px`;
+  const box = $('.face1'), letters = [...nameIn.value], h = box.offsetHeight, room = box.parentElement.clientWidth, f = getComputedStyle(nameIn), probe = document.createElement('canvas').getContext('2d');
+  const at = (fs) => { probe.font = `${f.fontWeight} ${fs}px ${f.fontFamily}`; const pad = fs * 0.36, gap = fs * 0.3; return { fs, pad, gap, ends: letters.map((_, i) => pad + probe.measureText(letters.slice(0, i + 1).join('')).width + gap * (i + 0.5)) }; };
+  let m = at(h * 0.46); const wide = (m.ends.at(-1) ?? 0) + m.pad;
+  if (wide > room) m = at((m.fs * room) / wide * 0.98);
+  const w = Math.max(h, (m.ends.at(-1) ?? 0) - m.gap / 2 + m.pad);
+  box.style.width = `${w}px`; nameIn.style.fontSize = `${m.fs}px`; nameIn.style.letterSpacing = `${m.gap}px`; nameIn.style.paddingLeft = `${letters.length < 2 && w === h ? (w - (m.ends[0] ?? 0) + m.gap / 2 + m.pad) / 2 : m.pad}px`;
   big.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  $('path', big).setAttribute('d', tissue({ names: [name], edges: [], w, h })[0].d);
+  const line = frame(w, h, 'square', 64).d;
+  big.innerHTML = `<path class="frame" d="${line}"/>${tissue({ names: letters.length ? letters : [' '], edges: m.ends.slice(0, -1), w, h, unit: h * 0.62, gap: 3 }).map((b) => `<path d="${b.d}"/>`).join('')}<path class="rim" d="${line}"/>`;
 };
 let typed = 0;
 nameIn.addEventListener('input', () => { drawName(); voice('detent', { step: typed++ }); });
