@@ -23,18 +23,16 @@ function* files(dir) {
   }
 }
 
-/** Puts the build in [site] in place, once it is whole, small enough to serve and free of analytics. */
+/** Puts the build in [site] in place, once it is whole and small enough to serve, and then reads it for analytics as the rest of asoc.tools is read. */
 function place(site) {
   for (const name of NEEDED) if (!existsSync(join(site, name))) throw new Error(`the build has no ${name}`)
   for (const file of files(site)) {
     if (statSync(file).size > LARGEST) throw new Error(`${file} is over 25 MB, too large to serve`)
-    if (/\.(html|m?js)$/.test(file) && /(vercel[^\n]{0,40}(insights|analytics)|cloudflareinsights)/i.test(readFileSync(file, 'utf8'))) {
-      throw new Error(`analytics boundary: ${file} references analytics`)
-    }
   }
   rmSync(target, { recursive: true, force: true })
   mkdirSync(dirname(target), { recursive: true })
   cpSync(site, target, { recursive: true })
+  execFileSync('bash', ['docs/handoff/tools/check-analytics-boundary.sh'], { cwd: resolve(app, '../..'), stdio: 'inherit' })
 }
 
 if (process.env.TYPEWRIGHT_SKIP === '1') {
