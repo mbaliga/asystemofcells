@@ -9,6 +9,7 @@
 // A line with "confirm" is a question for the owner. It never reaches the public page until the key is taken out.
 import fs from 'node:fs'
 import path from 'node:path'
+import vm from 'node:vm'
 import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -18,6 +19,16 @@ const args = process.argv.slice(2)
 const check = args.includes('--check')
 const preview = args.includes('--preview') ? path.resolve(args[args.indexOf('--preview') + 1]) : ''
 const site = JSON.parse(fs.readFileSync(path.join(DATA, '_site.json'), 'utf8'))
+
+// The beta page keeps the one list of apps people can join today (public/beta/apps.js). The button follows it.
+export function joinable(slug, src) {
+  if (!src) return false
+  const window = {}
+  vm.runInNewContext(src, { window })
+  const b = window.ASOC_BETA || {}, app = (b.apps || []).find((a) => a.slug === slug)
+  return Boolean(app?.ready && (app.via === 'open' || b.group?.open))
+}
+const BETA = path.join(PUB, 'beta/apps.js'), betaList = fs.existsSync(BETA) ? fs.readFileSync(BETA, 'utf8') : ''
 
 export const PLATFORMS = {
   android: 'Android', 'wear-os': 'Wear OS', iphone: 'iPhone', ipad: 'iPad', mac: 'Mac', windows: 'Windows', linux: 'Linux', 'ubuntu-touch': 'Ubuntu Touch', web: 'the web',
@@ -81,7 +92,7 @@ const GROWN = { released: .84, testing: .52, building: .24, planned: 0, none: 0 
 const cell = (s) => `<svg class="cell ${s}" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="${WALL}"/>${GROWN[s] ? `<path transform="translate(${(30.4 * (1 - GROWN[s])).toFixed(2)} ${(28.4 * (1 - GROWN[s])).toFixed(2)}) scale(${GROWN[s]})" d="${CORE}"/>` : ''}</svg>`
 const GITHUB = '<svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>'
 
-export function render(d, { ask = false, base = '..', betaHref = '' } = {}) {
+export function render(d, { ask = false, base = '..', betaHref = '', beta = joinable(d.slug, betaList) } = {}) {
   const keep = (x) => ask || !x.confirm
   const q = (x) => (ask && x.confirm ? `<span class="i ask"><button type="button" aria-expanded="false" aria-label="To confirm">?</button><span>${esc(x.confirm)}</span></span>` : '')
   const plats = (d.platforms || []).filter(keep)
@@ -95,7 +106,7 @@ export function render(d, { ask = false, base = '..', betaHref = '' } = {}) {
     released: (P) => `${N} for ${P} is out.`, testing: (P) => `${N} for ${P} is in testing.`, building: (P) => `${N} for ${P} isn’t out yet.`, none: (P) => `There is no ${N} for ${P}.`,
   }
   const link = (l) => {
-    if (l.store === 'beta') return site.beta.live || ask ? `<span><a class="go" href="${esc(betaHref || site.beta.path + '#' + d.slug)}">Join the beta</a>${site.beta.live ? '' : q(site.beta)}</span>` : ''
+    if (l.store === 'beta') return beta || ask ? `<span><a class="go" href="${esc(betaHref || site.beta.path + '#' + d.slug)}">Join the beta</a>${beta ? '' : q(site.beta)}</span>` : ''
     if (l.store === 'github-file') return `<a class="txt" href="${esc(l.href)}">${esc(l.label || 'Download it')}${l.note ? ` <small>${esc(l.note)}</small>` : ''}</a>`
     if (l.store === 'web') return `<a class="go" href="${esc(l.href)}">${esc(l.label || 'Open it')}</a>`
     return `<a class="go" href="${esc(l.href)}">Get it on ${esc(STORES[l.store].name.replace(/^the /, 'the '))}</a>`

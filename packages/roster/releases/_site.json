@@ -1,5 +1,5 @@
 {
   "origin": "https://www.asystemofcells.com",
-  "beta": { "path": "/beta/", "live": false, "confirm": "The beta page is being drafted. This button appears in public once that page is live." },
+  "beta": { "path": "/beta/", "confirm": "This button appears in public once the beta page lists this app as open to join." },
   "pull": {}
 }

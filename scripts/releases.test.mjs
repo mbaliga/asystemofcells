@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import vm from 'node:vm'
 import { parseHTML } from 'linkedom'
-import { problems, render, place, PLATFORMS } from './releases.mjs'
+import { problems, render, place, joinable, PLATFORMS } from './releases.mjs'
 
 const read = (p) => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8')
 const clackpad = JSON.parse(read('packages/roster/releases/clackpad.json'))
@@ -81,3 +81,13 @@ test('bad facts are refused', () => {
 })
 test('a page without the two comments is left alone', () => assert.equal(place('<html></html>', 'x'), null))
 test('every platform has a name', () => { for (const p of clackpad.platforms) assert.ok(PLATFORMS[p.id]) })
+test('Join the beta follows the beta page\'s own list', () => {
+  const list = (open, ready, via = 'group') => `window.ASOC_BETA = { group: { open: ${open} }, apps: [{ slug: 'clackpad', via: '${via}', ready: ${ready} }] }`
+  assert.equal(joinable('clackpad', list(true, true)), true)
+  assert.equal(joinable('clackpad', list(false, true)), false)
+  assert.equal(joinable('clackpad', list(true, false)), false)
+  assert.equal(joinable('clackpad', list(false, true, 'open')), true)
+  assert.equal(joinable('nooz', list(true, true)), false)
+  assert.equal(joinable('clackpad', ''), false)
+  assert.ok(render(clackpad, { beta: true }).includes('/beta/#clackpad')); assert.ok(!render(clackpad, { beta: false }).includes('Join the beta'))
+})

@@ -22,7 +22,8 @@ This repository is public. Facts about an app whose code is private go in here o
 - `source`: where the fact comes from. Every entry needs one. It is never shown.
 - `confirm`: a question for the owner. While it is there the entry stays off the public page. Take the key out to show it.
 
-`_site.json` holds the beta page's address. "Join the beta" stays off the site until `live` is `true`.
+`_site.json` holds the beta page's address. "Join the beta" shows only for an app that `public/beta/apps.js`, the beta page's own list,
+has as ready to join. Run `pnpm releases` after changing that list. The build stops if you forget.
 
 The device is worked out in the visitor's browser by `kit/releases.js`. Nothing is stored or sent. Every other device
 stays one press away, because the guess can be wrong: an iPad says it is a Mac.
