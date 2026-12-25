@@ -16,7 +16,7 @@ const near = EXTENSIONS.filter((x) => x !== e && x.ready && x.app.slug === app.s
 const item = { name: e.name, app: app.slug, key: p.key, demo: p.demo || {}, manifest: e.manifest, version: e.version }
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: `${e.name} for ${app.name}`, description: p.social,
-  applicationCategory: 'UtilitiesApplication', operatingSystem: app.system || undefined, softwareVersion: e.version, isAccessibleForFree: true,
+  applicationCategory: 'UtilitiesApplication', operatingSystem: app.system || undefined, softwareVersion: e.version, isAccessibleForFree: e.free,
   author: { '@type': 'Organization', name: e.author || 'A System of Cells' }, url: new URL(e.href, Astro.site).href,
 }
 const steps = app.install || []
@@ -28,7 +28,7 @@ const steps = app.install || []
       <h1>{p.headline}</h1>
       <p class="lead">{p.lead}</p>
       <p class="do"><button class="go" type="button" data-get>Get {e.name}</button><a class="txt" href={app.page}>What is {app.name}?</a></p>
-      <p class="fine">Free. An extension for {app.name}, {kb(e.size)}.</p>
+      <p class="fine">{e.free && 'Free. '}An extension for {app.name}, {kb(e.size)}.</p>
     </div>
     <div class="demo">
       <div data-demo>{e.logo && <img class="still" src={e.logo} alt="" />}</div>
@@ -83,7 +83,7 @@ const steps = app.install || []
   </section>
 
   <dialog class="get" aria-labelledby="gt" slot="dialog"><div class="in">
-    <h2 id="gt">Get {e.name}</h2><p>Free, for {app.name}. Needs {e.requires}.</p>
+    <h2 id="gt">Get {e.name}</h2><p>{e.free ? 'Free, for' : 'For'} {app.name}. Needs {e.requires}.</p>
     <ol class="steps">{steps.map((s) => <li><span>{s.replaceAll('{name}', e.name)}</span></li>)}</ol>
     <p class="do"><a class="go" href={e.package}>Download {app.file}</a><a class="txt" href={app.page}>Get {app.name}</a><button class="txt" type="button" data-close>Close</button></p>
   </div></dialog>

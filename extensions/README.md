@@ -46,6 +46,8 @@ An Alloy Forge `catalog.json` starts like this:
 }
 ```
 
+Pages say an extension is free. If its license asks for payment, put `"free": false` on its line in `catalog.json`.
+
 Forge's manifest rules are stricter than the ones here. Run `ALLOY_REPO=/path/to/Alloy node extensions/tools/build.mjs alloy-forge` to open every package with Forge's own loader too. The package ships everything in its folder, so keep its `CHANGELOG.md` in `listing/<name>/`.
 
 `tools/` is shared by every app. `sdk/` is copied from the Clackpad repository (`clackpad/extensions-sdk`). Reviewers of a Clackpad package also use `docs/EXTENSIONS_REVIEW.md` there.

@@ -79,7 +79,7 @@ async function build(app) {
     schema: 'asoc-extension-store/1', app: src.app, name: src.name,
     extensions: items.map(({ e, f, slug, sha256, size, log, permissions, review, url, icon, dir }) => ({
       id: f.id, slug, name: f.name, version: f.version, author: f.author, summary: e.summary || f.summary,
-      category: e.category, tags: e.tags || [], status: e.status, noncommercial: !!e.noncommercial, license: f.license,
+      category: e.category, tags: e.tags || [], status: e.status, noncommercial: !!e.noncommercial, free: e.free !== false, license: f.license,
       minAppVersionCode: f.minAppVersionCode, requires: f.requires, homepage: f.homepage || src.source || null,
       permissions, icon,
       // The page is built once it is started. The store links to it, and search engines may list it, once it is ready.
