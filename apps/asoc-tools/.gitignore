@@ -1,0 +1,11 @@
+# Written by scripts/sync-static.mjs at build time from their one source in the repo. Never edit or commit.
+public/fonts/
+public/texture/
+public/cells/
+public/nooz/
+public/fylz/
+public/fotoz/
+public/favicon.svg
+dist/
+.astro/
+public/_redirects

@@ -1,0 +1,11 @@
+{
+  // asoc.works on Cloudflare Workers, for now: the house's Architecture pages served at asoc.works (see worker.js).
+  // Deployed on Dec 23 through the Cloudflare API with this same file; to deploy by hand:
+  //   npx wrangler deploy --config apps/asoc-works/wrangler.jsonc
+  // No bindings, no secrets, no analytics.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "asoc-works",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": false
+}

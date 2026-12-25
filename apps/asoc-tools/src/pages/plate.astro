@@ -1,0 +1,83 @@
+---
+// Plate: the free half of the house's print slicer. A model on the A1 mini plate, its weight and print time, and the
+// downloads to print it yourself. The order form stays with Alloy Prints; this page only links to it. The model
+// never leaves the browser. The heavy modules (three.js, the Worker) load only after a file is chosen.
+import ToolsLayout from '../layouts/ToolsLayout.astro'
+import { L } from '../lib/site.js'
+import pricing from '../../../../data/pricing.prints.json'
+const related = [
+  { label: 'Have it printed by Alloy Prints', href: L('prints.slicer') },
+  { label: 'Alloy, the slicer app', href: L('house.alloy') },
+]
+---
+<ToolsLayout title="Plate" description="Put a 3D model on the Bambu Lab A1 mini plate and see its weight and print time. STL, 3MF and OBJ, read in your browser and never uploaded." crumb={[{ label: 'Plate' }]} related={related}>
+  <h1>Put it on the plate.</h1>
+  <p class="tp-lede">An STL, 3MF or OBJ on the A1 mini plate, with its weight and print time. Read in your browser, never uploaded.</p>
+
+  <label class="pl-drop" id="drop" for="file">
+    <span>Drop a model here, or choose one<small class="mono">STL · 3MF · OBJ · up to 100 MB</small></span>
+    <input id="file" type="file" accept=".stl,.3mf,.obj,model/stl,model/3mf" />
+  </label>
+
+  <div id="app" hidden>
+    <section class="pl-pane" aria-labelledby="h-plate">
+      <h2 id="h-plate">Plate <span id="fileName" class="mono pl-mute"></span></h2>
+      <canvas id="plate" aria-label="The model on the print plate. Drag to turn, pinch or scroll to zoom."></canvas>
+      <p id="noGl" class="pl-mute" hidden>This browser cannot draw the 3D view. The estimate works without it.</p>
+      <p id="error" role="alert" hidden></p>
+      <div id="workspace" hidden>
+        <p><span id="fits" role="status"></span> <span id="tris" class="mono pl-mute"></span></p>
+        <p class="pl-actions">
+          <button class="cab-link" id="layFlat" type="button">Lay flat</button>
+          <button class="cab-link" id="rotate" type="button">Turn 90°</button>
+          <button class="cab-link" id="fitBtn" type="button" hidden>Scale to fit</button>
+          <button class="cab-link" id="recentre" type="button">Recentre view</button>
+          <button class="cab-link" id="another" type="button">Another file</button>
+        </p>
+        <p id="facts" class="pl-facts"></p>
+        <p id="unitHint" class="pl-mute" role="status"></p>
+      </div>
+    </section>
+
+    <section class="pl-pane" aria-labelledby="h-set">
+      <h2 id="h-set">Settings</h2>
+      <div class="pl-grid">
+        <label>Material <select id="filament">{pricing.filaments.map((f) => <option value={f.id}>{f.label}</option>)}</select></label>
+        <label>Colour <select id="colour"></select></label>
+        <label>Layer height <select id="layer">{pricing.layerHeights.map((h) => <option value={h} selected={h === 0.2}>{h} mm</option>)}</select></label>
+        <label>Infill <select id="infill">{pricing.infillPresets.map((p) => <option value={p} selected={p === 15}>{p} %</option>)}</select></label>
+        <label>Supports <select id="supports"><option value="auto">Where needed</option><option value="none">None</option></select></label>
+      </div>
+      <details><summary>ⓘ About these numbers</summary><p class="pl-mute">Weight and time are worked out from the shape, in your browser, for a Bambu Lab A1 mini with a 0.4 mm nozzle. They are estimates, not a slice. For exact figures, slice the model in Bambu Studio or Orca.</p></details>
+    </section>
+
+    <section class="pl-pane" aria-labelledby="h-self">
+      <h2 id="h-self">Print it</h2>
+      <p class="pl-actions">
+        <button class="cab-link" id="dlModel" type="button">Download the model</button>
+        <button class="cab-link" id="dlBrief" type="button">Download print-brief.json</button>
+        <a class="cab-btn" href={L('prints.slicer')}>Have it printed</a>
+      </p>
+      <p class="pl-mute">Slice it in your own slicer, or have Alloy Prints print it. Ordering happens on Alloy Prints; the model goes there only if you choose it again on that page.</p>
+    </section>
+  </div>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+</ToolsLayout>
+<script>import '../scripts/plate-boot.js'</script>
+<style is:global>
+  .pl-drop { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 220px; margin: 32px 0; border: 1px dashed var(--hair); border-radius: 22px; cursor: pointer; transition: border-color .2s, background .2s; }
+  .pl-drop span { display: grid; gap: 6px; font-size: 1.2rem; }
+  .pl-drop small { color: var(--mute); }
+  .pl-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .pl-drop:hover, .pl-drop.over, .pl-drop:focus-within { border-color: var(--ink); background: color-mix(in srgb, var(--radium) 10%, transparent); }
+  .pl-pane { border-top: 1px solid var(--hair); padding: 8px 0 20px; }
+  #plate { width: 100%; aspect-ratio: 4 / 3; max-height: 70vh; display: block; border-radius: 16px; background: #f3f4f5; touch-action: none; }
+  .pl-mute { color: var(--mute); font-size: 14px; }
+  .pl-facts { font-size: 1.15rem; }
+  #fits[data-ok="0"] { color: #b3261e; }
+  .pl-actions { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
+  .pl-grid { display: grid; gap: 12px 18px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 10px 0 14px; }
+  .pl-grid label { display: grid; gap: 4px; font-size: 14px; font-weight: 500; }
+  .pl-grid select { font: inherit; font-weight: 300; padding: 9px 10px; border: 1px solid var(--hair); border-radius: 10px; background: #fff; color: inherit; }
+  #error { color: #b3261e; }
+</style>

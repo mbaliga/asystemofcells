@@ -16,7 +16,8 @@ import { send, sendError, HttpError } from '../../api/counter/_util.js'
 import { ctx as counterCtx, requireOwner } from '../../api/counter/_ctx.js'
 import { ownerListOrdersStep, ownerRebuildStep, sortOrderSummaries, STEP_BUDGET } from '../../api/counter/_service.js'
 import { setLedgerD1 } from '../../api/counter/_ledger.js'
-import { handleFeed, handleArticle } from './proxy.js'
+import { handleFeed, handleArticle, sameSite } from './proxy.js'
+export { sameSite }
 
 export const MAX_SLICES = 30 // one request may cause at most 32 Worker invocations (itself included)
 
@@ -132,18 +133,6 @@ export async function handleCounter(request, env, slice) {
   const res = nodeRes()
   await dispatch(nodeReq(request), res)
   return res.toResponse()
-}
-
-/** Same-origin only for the two proxies: they cost a Worker request each, and the free plan allows 100,000 a day for the whole account. */
-export function sameSite(request) {
-  const site = request.headers.get('sec-fetch-site')
-  if (site) return site === 'same-origin' || site === 'same-site'
-  const host = new URL(request.url).host
-  for (const h of ['origin', 'referer']) {
-    const v = request.headers.get(h)
-    if (v) { try { return new URL(v).host === host } catch { return false } }
-  }
-  return false
 }
 
 export async function handleRequest(request, env, slice) {

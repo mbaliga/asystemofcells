@@ -1,0 +1,47 @@
+---
+import ToolsLayout from '../layouts/ToolsLayout.astro'
+import { L } from '../lib/site.js'
+import { FORMATS, IDENTIFIED_ONLY } from '../../../asoc-com/src/scripts/viewer/formats.js'
+import '../../../asoc-com/src/styles/viewer.css'
+const open = Object.keys(FORMATS).sort()
+const related = [{label:'Fylz, our file manager for Android', href:L('house.app',{slug:'fylz'})}]
+---
+<!-- No analytics anywhere on asoc.tools. -->
+<ToolsLayout title="File viewer" description="Drop a file you cannot open. It opens in your browser, on your device, and nothing is uploaded." crumb={[{label:'File viewer'}]} related={related}>
+  <h1>Open a file.</h1>
+  <p>Drop a file you cannot open. It is read inside this page, on your device, and never uploaded. Where the format allows, make a small change and save a copy.</p>
+
+  <div class="viewer">
+    <label id="v-drop" class="v-drop" for="v-input">
+      <span class="v-drop-title">Drop a file here</span>
+      <span class="v-drop-sub">or choose one</span>
+      <input id="v-input" type="file" class="v-pick" aria-label="Choose a file" />
+    </label>
+    <div id="v-crumbs" class="v-crumbs" hidden></div>
+    <p id="v-meta" class="v-meta" role="status"></p>
+    <div id="v-bar" class="v-bar"></div>
+    <div id="v-stage" class="v-stage"></div>
+  </div>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Pictures</strong> (JPG, PNG, GIF, WebP, AVIF, BMP, ICO, and TIFF, PSD and HDR/EXR/TGA, which this page decodes itself): rotate, flip, crop, resize, brightness and contrast, black and white, and save as PNG, JPEG or WebP. Saving removes the metadata, location included.</li>
+    <li><strong>Camera raw</strong> (DNG, CR2, CR3, NEF, ARW, RAF, ORF and more): the full-size preview the camera saved inside, with camera and date. HEIC opens where the browser can decode it (Safari does; Chrome and Firefox do not yet), and otherwise shows what the file holds.</li>
+    <li><strong>3D models</strong> (STL, OBJ, PLY, GLB, glTF, 3MF, FBX, DAE, 3DS, AMF, VRML, VTK, PCD, XYZ, LWO, KMZ, G-code): turn and zoom, wireframe, and save as STL, GLB or a picture. The 3D code loads only when you open a 3D file.</li>
+    <li><strong>CAD:</strong> STEP, IGES and BREP parts and assemblies are drawn in 3D, in their own colours and in millimetres, by Open CASCADE (occt-import-js, <a href="/vendor/occt/license.occt-import-js.txt">LGPL 2.1</a>; <a href="/vendor/occt/license.occt.txt">Open CASCADE licence</a>), which loads only when you open one (about 3 MB). Turn and zoom them, see their overall size, and save them as STL, GLB or a picture. DXF is drawn and can be saved as SVG. DWG shows its version and the preview picture saved inside it.</li>
+    <li><strong>Video and audio</strong> (MP4, MOV, WebM, MKV, AVI, WMV, FLV, 3GP, MPEG-TS, MP3, FLAC, WAV and more): played by your browser, with a button to save any frame as a picture.</li>
+    <li><strong>Text, code, JSON, CSV, SVG:</strong> edit and save. JSON can be formatted or minified, CSV edited as a table.</li>
+    <li><strong>Office files:</strong> Word and OpenDocument text, Excel sheets as a table, PowerPoint slides as their words. Old .doc, .xls and .ppt show the readable text inside.</li>
+    <li><strong>Archives</strong> (ZIP, 7z, RAR, TAR, GZ, tar.xz, tar.bz2, ISO, CAB, APK, EPUB, JAR and more): list what is inside and open or save any item. 7z, RAR and ISO are unpacked by libarchive, which loads only when you open one.</li>
+    <li><strong>SQLite databases</strong> (.sqlite, .db): browse each table, run your own query, and save a result as CSV. The database reader loads only when you open one.</li>
+    <li><strong>PDF:</strong> shown by your browser. Viewing only.</li>
+    <li><strong>Fonts:</strong> drawn with the font, with a line you can type into.</li>
+    <li><strong>Everything else:</strong> identified from its first bytes, then the readable text inside it and its bytes. Nothing is ever run.</li>
+  </ul>
+  <h2>What it cannot do</h2>
+  <p>Some formats are closed or need decoders too heavy for a web page. DWG is not drawn (only its preview picture), STEP and IGES are drawn as triangles rather than exact curves and are not edited, password-protected archives only show their names, a single file squeezed with .xz or .bz2 is not unpacked (a .tar.xz is), camera raw is not developed (you see the camera's own preview), PSD layers are not separated, most USDZ files from Apple apps only show what is inside them, and Blender, SketchUp and 3ds Max files only show their readable text. Whether a video or audio file plays depends on what your browser can decode: few browsers play AVI, WMV or FLV, and when one cannot, the page says so and shows what the file holds. Large files can be slow in a browser tab, more so on a phone.</p>
+  <details class="v-ext"><summary>Extensions it opens ({open.length})</summary><p>{open.join(' · ')}</p></details>
+  <details class="v-ext"><summary>Extensions it only identifies</summary><p>{IDENTIFIED_ONLY.join(' · ')}</p></details>
+</ToolsLayout>
+
+<script>import '../../../asoc-com/src/scripts/viewer/viewer.js'</script>

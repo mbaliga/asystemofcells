@@ -1,0 +1,66 @@
+/* asoc.tools. The house's home page language, made quiet: white ground, Poppins light, JetBrains Mono for labels,
+   hairlines instead of boxes. Fonts are served from this site's own /fonts (copied at build). Light only for now. */
+@font-face{font-family:'Poppins';font-weight:200;font-display:swap;src:url(/fonts/Poppins-200-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-weight:200;font-display:swap;src:url(/fonts/Poppins-200-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+20A0-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-weight:300;font-display:swap;src:url(/fonts/Poppins-300-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-weight:300;font-display:swap;src:url(/fonts/Poppins-300-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+20A0-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-weight:500;font-display:swap;src:url(/fonts/Poppins-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-weight:500;font-display:swap;src:url(/fonts/Poppins-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+20A0-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(/fonts/JetBrainsMono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(/fonts/JetBrainsMono-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+20A0-20C4,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --sans:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --ground:#FFFFFF;--ink:#07070A;--mute:#55555E;--hair:#DADADF;--glass:rgb(255 255 255/.72);
+  --vio:#8E7BFF;--radium:#CCEC75;--ease:cubic-bezier(.2,.7,.2,1);
+  /* names the house's tool pages already use */
+  --line:var(--hair);--muted:var(--mute);--font-ui:var(--sans);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);font-weight:300;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+b,strong{font-weight:500}
+.mono{font-family:var(--mono);font-weight:400;font-size:12.5px;letter-spacing:.02em}
+:focus-visible{outline:2px solid var(--vio);outline-offset:3px;border-radius:4px}
+
+/* a tool page */
+.tp{width:min(980px,92vw);margin:28px auto 0}
+.tp-head{margin:0 0 28px}
+.tp-crumb{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin:0 0 14px}
+.tp-crumb a{text-decoration:none}.tp-crumb a:hover{color:var(--ink)}
+.tp-crumb i{font-style:normal;margin:0 8px;opacity:.6}
+.tp h1{font-weight:200;font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px}
+.tp h2{font-weight:500;font-size:1.05rem;margin:40px 0 10px}
+.tp-lede{max-width:62ch;color:var(--mute);margin:0}
+.tp-body{max-width:none}
+.tp-body ul{padding-left:1.1em}
+.tp-rel{margin:64px 0 0;display:flex;flex-wrap:wrap;gap:10px 24px;font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.tp-rel a{text-decoration:none;border-bottom:1px solid var(--hair);padding-bottom:2px}
+.tp-rel a:hover{color:var(--ink);border-color:var(--ink)}
+
+/* the classes the house's tool pages use, restyled here */
+.eyebrow{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin:0 0 10px}
+.cab-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--ground)!important;font:inherit;font-weight:500;text-decoration:none;cursor:pointer}
+.cab-link{font:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:3px;cursor:pointer}
+.cab-link:hover{text-decoration-color:var(--ink)}
+details>summary{cursor:pointer;color:var(--mute);font-size:14px}
+details[open]>summary{color:var(--ink)}
+input,select,textarea,button{font-family:inherit}
+.tp .arch-tool{width:auto;left:auto;transform:none;margin:0}
+
+/* the architect tools' field grids: fields keep to their column (a long Place name or a file picker no longer
+   runs into the next field), rows stay as tall as their own fields, and a group of checkboxes or a file picker takes
+   a whole row */
+.tp .arch-site,.tp .arch-controls{align-items:start}
+.tp .arch-site>*,.tp .arch-controls>*{min-width:0}
+.tp .arch-site label,.tp .arch-controls label{align-content:start}
+.tp .arch-site :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select),
+.tp .arch-controls :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select){width:100%;min-width:0;box-sizing:border-box}
+.tp .arch-controls input[type=range]{width:100%;min-width:0}
+.tp .arch-controls>fieldset,.tp .arch-controls>label:has(input[type=file]){grid-column:1/-1}
+.tp .arch-controls>fieldset{margin:0}
+.tp .arch-controls input[type=file]{padding:6px 8px}
+.tp .arch-site>button{justify-self:start;align-self:end;min-height:40px}

@@ -1,0 +1,21 @@
+---
+import ToolsLayout from '../layouts/ToolsLayout.astro'
+import { L } from '../lib/site.js'
+import { GROUPS } from '../lib/tools.js'
+const tools = GROUPS.find((g) => g.key === 'architects').tools
+const related = [{ label: 'Architecture work', href: L('work.home') }, { label: 'Commission a project', href: L('work.commission') }, { label: 'Hyle Deco, a hairline face for drawings', href: L('house.fonts') }]
+---
+<ToolsLayout title="Tools for architects" description="Free tools for architects that run in your browser: sun path and shadows, wind, the Mahoney tables and the Vastu grid. Nothing you enter is sent anywhere." crumb={[{ label: 'For architects' }]} related={related}>
+  <h1>Tools for architects.</h1>
+  <p class="tp-lede">They run in your browser. Nothing you enter is sent anywhere.</p>
+  <ul class="arch">
+    {tools.map((t) => <li><a href={L(t.id)}><b>{t.name}</b><span>{t.line}</span></a></li>)}
+  </ul>
+</ToolsLayout>
+<style>
+  .arch { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 28px; }
+  .arch a { text-decoration: none; display: grid; gap: 2px; }
+  .arch b { font-weight: 300; font-size: clamp(1.3rem, 2.4vw, 1.7rem); letter-spacing: -.01em; }
+  .arch span { color: var(--mute); }
+  .arch a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+</style>

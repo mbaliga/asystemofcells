@@ -1,0 +1,4 @@
+# Pinned commits of the apps served whole on asoc.tools. scripts/fetch-online-apps.mjs builds exactly these.
+# Bump a line to publish a newer version. Columns: address on asoc.tools, repository, folder, full commit SHA.
+fylz   https://github.com/mbaliga/Fyl-Manager.git  viewer  d90b53649348d79c9167f1e8db6d9f2ad16a8069
+fotoz  https://github.com/mbaliga/Foto-Xplorr.git  web     7ea1376d0169253a33331c22b29aa72e4e983354

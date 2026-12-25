@@ -1,0 +1,21 @@
+{
+  "name": "@asoc/tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/sync-static.mjs && node ../../scripts/vendor-viewer.mjs . && node ../../scripts/fetch-online-apps.mjs && astro dev",
+    "build": "node scripts/sync-static.mjs && node ../../scripts/vendor-viewer.mjs . && node ../../scripts/fetch-online-apps.mjs && astro build && node scripts/keep-previous-assets.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@asoc/kit": "workspace:*",
+    "@asoc/sites": "workspace:*",
+    "@astrojs/sitemap": "3.2.1",
+    "astro": "^4.16.0",
+    "libarchive.js": "2.0.2",
+    "occt-import-js": "0.0.23",
+    "sql.js": "1.17.0",
+    "three": "0.170.0"
+  }
+}

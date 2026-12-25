@@ -1,6 +1,6 @@
 name: Site build
 
-# Build gate for both sites plus the hygiene checks. Nothing is uploaded or
+# Build gate for the sites (house, .dev, asoc.tools) plus the hygiene checks. Nothing is uploaded or
 # deployed from here; Vercel owns deploys. This proves the build and the lints
 # only, not any PWA install (that check stays owner-run).
 
@@ -32,4 +32,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm build:dev
+      - run: pnpm build:tools
+      - run: node --test packages/sites/*.test.mjs apps/asoc-tools/worker/*.test.mjs
       - run: node scripts/check-hygiene.mjs

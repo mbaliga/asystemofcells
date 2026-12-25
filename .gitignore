@@ -13,3 +13,7 @@ apps/asoc-com/public/alloy/forge/
 
 # Cloudflare wrangler local state
 .wrangler/
+
+# The file viewer's libarchive worker, copied from node_modules at build time (scripts/vendor-viewer.mjs)
+apps/*/public/vendor/libarchive/
+apps/*/public/vendor/occt/

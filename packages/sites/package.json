@@ -1,0 +1,10 @@
+{
+  "name": "@asoc/sites",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The one list of the house's sites and routes. Every link from one site to another is a route id resolved here, never a typed address.",
+  "exports": {
+    ".": "./index.js"
+  }
+}

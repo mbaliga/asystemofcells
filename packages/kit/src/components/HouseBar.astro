@@ -1,0 +1,41 @@
+---
+// component: HouseBar
+// The bar shared by asystemofcells.com, asoc.works and asoc.tools: Apps / Work / Tools.
+// Plain links, works with JavaScript off, never collapsed into a menu. The current site is carried by weight and
+// an underline, not by colour alone. Addresses come from @asoc/sites in the calling app; this component types none.
+//   items: [{ key, label, href, current }]   (bar(from) from @asoc/sites)
+//   home:  where the wordmark goes (always the house)
+//   name:  the site's own short name, shown beside the wordmark (e.g. "tools")
+const { items = [], home, name } = Astro.props
+---
+<header class="hb">
+  <a class="hb-mark" href={home} aria-label="asystemofcells, home">
+    <svg viewBox="0 0 60 56" aria-hidden="true"><path class="r" fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path class="n" d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg>
+    {name && <span class="hb-name">asoc<b>.{name}</b></span>}
+  </a>
+  <nav class="hb-bar" aria-label="asystemofcells sites">
+    {items.map((it) => <a href={it.href} aria-current={it.current ? 'true' : undefined}>{it.label}</a>)}
+  </nav>
+  <slot />
+</header>
+
+<style>
+  .hb { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: calc(12px + env(safe-area-inset-top, 0px)) 4% 12px; pointer-events: none; }
+  .hb > * { pointer-events: auto; }
+  .hb-mark { justify-self: start; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink, #07070a); min-height: 44px; }
+  .hb-mark svg { width: 26px; height: 24px; }
+  .hb-mark .r { fill: currentColor; }
+  .hb-mark .n { fill: var(--vio, #8e7bff); }
+  .hb-name { font-family: var(--mono, ui-monospace, monospace); font-size: 13px; letter-spacing: .02em; color: var(--mute, #55555e); }
+  .hb-name b { font-weight: 400; color: var(--ink, #07070a); }
+  .hb-bar { display: flex; align-items: center; gap: clamp(14px, 4vw, 26px); height: 50px; padding: 0 clamp(16px, 4vw, 26px); border-radius: 999px; border: 1px solid var(--hair, #dadadf); background: var(--glass, rgb(255 255 255 / .72)); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 10px 28px -14px rgb(7 7 10 / .35), 0 1px 2px rgb(7 7 10 / .06); }
+  .hb-bar a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 300; color: var(--mute, #55555e); text-decoration: none; }
+  .hb-bar a:hover { color: var(--ink, #07070a); }
+  .hb-bar a[aria-current] { color: var(--ink, #07070a); font-weight: 500; }
+  .hb-bar a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 1px; background: currentColor; }
+  @media (max-width: 620px) {
+    .hb { grid-template-columns: auto 1fr; }
+    .hb-name { display: none; }
+    .hb-bar { justify-self: center; }
+  }
+</style>

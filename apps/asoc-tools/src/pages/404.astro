@@ -1,0 +1,8 @@
+---
+import ToolsLayout from '../layouts/ToolsLayout.astro'
+import { L } from '../lib/site.js'
+---
+<ToolsLayout title="Not here" description="There is no tool at this address." crumb={false}>
+  <h1>Nothing grows here.</h1>
+  <p class="tp-lede">There is no tool at this address. <a href={L('tools.home')}>All tools</a>.</p>
+</ToolsLayout>

@@ -17,5 +17,9 @@ done < <(grep -rlE '(^|\s)analytics(\s|$|=|/>)' "$ROOT" --include='*.astro' || t
 if grep -rlE '(vercel.*(insights|analytics)|cloudflareinsights)' apps/asoc-com/public 2>/dev/null | grep -q .; then
   echo "BOUNDARY VIOLATION: analytics script referenced under public/" >&2; bad=1
 fi
+# asoc.tools imports no analytics module at all, on any page (docs/DOMAIN_SPLIT_HANDOFF.md, section 6).
+if grep -rlE '(@vercel/analytics|vercel.*insights|cloudflareinsights|cdn-cgi/rum|PUBLIC_CF_WEB_ANALYTICS)' apps/asoc-tools --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.astro 2>/dev/null | grep -q .; then
+  echo "BOUNDARY VIOLATION: analytics referenced in apps/asoc-tools" >&2; bad=1
+fi
 [[ $bad -eq 0 ]] && echo "analytics boundary OK"
 exit $bad
