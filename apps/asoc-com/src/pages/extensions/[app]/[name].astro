@@ -1,0 +1,101 @@
+---
+// The page of one extension: /extensions/<app>/<name>/. Built for every listing that has a page.json. Until the marketing checklist
+// (extensions/MARKETING.md) passes, the page exists but asks search engines to stay away, and the store does not link to it.
+import StoreLayout from '../../../layouts/StoreLayout.astro'
+import { EXTENSIONS, kb } from '../../../store/data.js'
+
+export function getStaticPaths() {
+  return EXTENSIONS.filter((e) => e.listing).map((e) => ({ params: { app: e.app.slug, name: e.slug }, props: { e } }))
+}
+const { e } = Astro.props
+const { app, listing: p } = e
+const RISK = { low: 'Low risk', medium: 'Some risk', high: 'Read this one' }
+const order = { high: 0, medium: 1, low: 2 }
+const perms = [...e.permissions].sort((a, b) => order[a.risk] - order[b.risk])
+const near = EXTENSIONS.filter((x) => x !== e && x.ready && x.app.slug === app.slug).slice(0, 3)
+const item = { name: e.name, app: app.slug, key: p.key, demo: p.demo || {}, manifest: e.manifest, version: e.version }
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: `${e.name} for ${app.name}`, description: p.social,
+  applicationCategory: 'UtilitiesApplication', operatingSystem: app.system || undefined, softwareVersion: e.version, isAccessibleForFree: true,
+  author: { '@type': 'Organization', name: e.author || 'A System of Cells' }, url: new URL(e.href, Astro.site).href,
+}
+const steps = app.install || []
+---
+<StoreLayout title={`${e.name} for ${app.name}`} description={p.social} colors={p.colors} image={p.card} jsonLd={jsonLd} noindex={!e.ready}
+  name={e.name} logo={e.logo} get="Get it">
+  <section class="hero pad">
+    <div>
+      <h1>{p.headline}</h1>
+      <p class="lead">{p.lead}</p>
+      <p class="do"><button class="go" type="button" data-get>Get {e.name}</button><a class="txt" href={app.page}>What is {app.name}?</a></p>
+      <p class="fine">Free. An extension for {app.name}, {kb(e.size)}.</p>
+    </div>
+    <div class="demo">
+      <div data-demo>{e.logo && <img class="still" src={e.logo} alt="" />}</div>
+      {p.demo?.said && <p class="said">{p.demo.said}</p>}
+    </div>
+  </section>
+
+  <section class="pad" id="more">
+    <h2>What it does</h2>
+    <ul class="does">{(p.does || []).map((d) => <li><h3>{d.title}</h3><p>{d.text}</p></li>)}</ul>
+  </section>
+
+  {p.shots.length > 0 && <section class="pics pad" aria-label={`${e.name} in ${app.name}`}>
+    <div class="shots" tabindex="0">{p.shots.map((s) => <figure><img src={s.src} alt={s.alt} loading="lazy" />{s.caption && <figcaption>{s.caption}</figcaption>}</figure>)}</div>
+  </section>}
+
+  <section class="may pad">
+    <div class="top">
+      <h2>What it is allowed to do</h2>
+      <p>{perms.length ? `${app.name} shows you this list before it installs anything, and holds the extension to it.` : `Nothing beyond what it adds. It asks ${app.name} for no permissions.`}</p>
+    </div>
+    {perms.length > 0 && <dl>{perms.map((x) => <div><dt data-risk={x.risk}><small>{RISK[x.risk]}</small>{x.label}</dt><dd><p>{x.summary}</p>{p.why?.[x.id] && <p>{p.why[x.id]}</p>}</dd></div>)}</dl>}
+  </section>
+
+  <section class="put pad">
+    <div>
+      <h2>Put it in {app.name}</h2>
+      <ol class="steps">{steps.map((s) => <li><span>{s.replaceAll('{name}', e.name)}</span></li>)}</ol>
+      <a class="go" href={e.package}>Download {app.file}</a>
+    </div>
+    <dl class="facts">
+      <dt>Version</dt><dd>{e.version}</dd>
+      <dt>Needs</dt><dd>{e.requires}</dd>
+      <dt>Size</dt><dd>{kb(e.size)}</dd>
+      <dt>Made by</dt><dd>{e.author}</dd>
+      <dt>License</dt><dd>{e.license}</dd>
+      {e.homepage && <><dt>Source</dt><dd><a href={e.homepage}>Read it on GitHub</a></dd></>}
+      <dt>Checksum</dt><dd><code>{e.sha256}</code></dd>
+    </dl>
+  </section>
+
+  {p.questions?.length > 0 && <section class="pad"><h2>Good to know</h2><div class="qa">{p.questions.map((q) => <details><summary>{q.q}</summary><p>{q.a}</p></details>)}</div></section>}
+
+  {e.changelog.length > 0 && <section class="pad"><h2>What changed</h2><div class="log">{e.changelog.map((c) => <article><h3>{c.version}</h3><ul>{c.notes.map((n) => <li set:html={n.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>')} />)}</ul></article>)}</div></section>}
+
+  <section class="pad">
+    <h2>{near.length ? `More for ${app.name}` : `Made for ${app.name}`}</h2>
+    <div class="near">
+      <a href={app.page}><img class="app" src={`/logos/${app.logo}.webp`} alt="" /><span><b>{app.name}</b><span>{app.line}</span></span></a>
+      {near.map((x) => <a href={x.href}><img src={x.logo} alt="" /><span><b>{x.name}</b><span>{x.summary}</span></span></a>)}
+    </div>
+  </section>
+
+  <dialog class="get" aria-labelledby="gt" slot="dialog"><div class="in">
+    <h2 id="gt">Get {e.name}</h2><p>Free, for {app.name}. Needs {e.requires}.</p>
+    <ol class="steps">{steps.map((s) => <li><span>{s.replaceAll('{name}', e.name)}</span></li>)}</ol>
+    <p class="do"><a class="go" href={e.package}>Download {app.file}</a><a class="txt" href={app.page}>Get {app.name}</a><button class="txt" type="button" data-close>Close</button></p>
+  </div></dialog>
+  <script type="application/json" id="item" is:inline set:html={JSON.stringify(item).replace(/</g, '\\u003c')}></script>
+</StoreLayout>
+
+<script>
+  // A listing's own demo.js wins. Otherwise "demo": { "kit": "…" } names one of the shared ones.
+  const own = import.meta.glob('../../../../../../extensions/*/listing/*/demo.js')
+  const kits = import.meta.glob('../../../store/kits/*.js')
+  const el = document.querySelector('[data-demo]'), item = JSON.parse(document.querySelector('#item').textContent)
+  const [app, name] = item.key.split('/')
+  const load = own[Object.keys(own).find((k) => k.endsWith(`/extensions/${app}/listing/${name}/demo.js`))] || kits[`../../../store/kits/${item.demo.kit}.js`]
+  if (load) load().then((m) => { el.textContent = ''; m.default(el, item) }).catch((err) => console.error('demo', err))
+</script>

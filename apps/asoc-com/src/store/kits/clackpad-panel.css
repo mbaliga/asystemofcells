@@ -1,0 +1,15 @@
+/* Clackpad's own dark board, so the panel reads as the app's and not the page's. Its colors stay put in every site theme. */
+.cpp{--keep-b:#0C0C10;--keep-f:#1B1B24;--keep-t:#EDEBFA;--keep-d:#A9A4C6;--keep-v:#A99BFF;--keep-1:#2B2B38;--keep-2:#383848;--keep-3:#BDB2FF;background:var(--keep-b);color:var(--keep-t);border-radius:30px;padding:clamp(16px,2vw,26px);display:grid;gap:14px;font-size:17px;line-height:1.4}
+.cpp :focus-visible{outline-color:var(--keep-v)}
+.cpp textarea{width:100%;resize:none;border:0;background:none;color:inherit;font:500 clamp(20px,1.75vw,26px)/1.35 var(--text);padding:6px 4px;caret-color:var(--keep-v);border-radius:8px}
+.cpp-opts{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding:0 4px;font-size:15.5px}.cpp-opts span{color:var(--keep-d)}
+.cpp-opts button{min-height:44px;text-decoration:underline transparent;text-underline-offset:6px;text-decoration-thickness:2px;color:var(--keep-d)}.cpp-opts button[aria-pressed=true]{color:var(--keep-t);text-decoration-color:var(--keep-v)}
+.cpp-panel{background:var(--keep-f);border-radius:18px;padding:16px;display:grid;gap:10px}
+.cpp-title,.cpp-tabs{font-weight:600;font-size:16px}.cpp-tabs{display:flex;gap:18px}.cpp-tabs button{min-height:44px;color:var(--keep-d)}.cpp-tabs button[aria-pressed=true]{color:var(--keep-t)}
+.cpp-f{display:flex;justify-content:space-between;gap:16px;font-size:15.5px}.cpp-f span{color:var(--keep-d)}.cpp-f b{font-weight:500}
+.cpp-b{min-height:48px;padding:8px 14px;border-radius:12px;background:var(--keep-1);font-weight:500;width:100%;text-align:center}.cpp-b:hover{background:var(--keep-2)}
+.cpp-b.main{background:var(--keep-v);color:var(--keep-b);font-weight:600}.cpp-b.main:hover{background:var(--keep-3)}
+.cpp-row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}.cpp-list{display:flex;flex-wrap:wrap;gap:8px}.cpp-list .cpp-b{width:auto}
+.cpp-t.caption{font-size:14.5px;color:var(--keep-d)}.cpp-t.title{font-weight:600}.cpp hr{width:100%;border:0;border-top:1px solid var(--keep-2)}
+.cpp-out{min-height:176px;padding:4px}.cpp-head{font-weight:600;font-size:15.5px;overflow-wrap:anywhere}.cpp-note{font-size:14.5px;color:var(--keep-d);margin-top:8px}
+.cpp-out pre{margin:8px 0 0;font:400 14.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--keep-d)}
