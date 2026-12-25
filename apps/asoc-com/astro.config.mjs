@@ -1,5 +1,13 @@
 import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+
+// Extension and theme pages that have not passed the checklist (extensions/MARKETING.md) are built, but not offered to search engines.
+const repo = new URL('../../', import.meta.url), read = (p) => (existsSync(new URL(p, repo)) ? JSON.parse(readFileSync(new URL(p, repo), 'utf8')) : null)
+const unready = new Set([
+  ...readdirSync(new URL('extensions/', repo)).flatMap((a) => (read(`extensions/${a}/store.json`)?.extensions || []).filter((e) => !e.page?.ready).map((e) => `/extensions/${a}/${e.slug}/`)),
+  ...(read('themes/store.json')?.themes || []).filter((t) => !t.page?.ready).map((t) => `/themes/${t.slug}/`),
+])
 
 export default defineConfig({
   // The host the site is actually served from: the bare domain 308-redirects
@@ -9,7 +17,7 @@ export default defineConfig({
   site: 'https://www.asystemofcells.com',
   trailingSlash: 'always',
   output: 'static',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !unready.has(new URL(page).pathname) })],
   vite: {
     resolve: {
       preserveSymlinks: true,

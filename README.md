@@ -11,6 +11,9 @@ apps/fonebrew-app   fonebrew.app       - the Fonebrew product site + loop galler
 packages/kit        shared Astro components, layout, SEO, design tokens (from Hyle)
 packages/roster     the single roster.public.json + a typed loader
 packages/loops      the single loops.public.json + a loader (the Fonebrew gallery)
+packages/theme-drawings  small drawings of the apps, painted from a theme's files
+extensions          the extension store: packages, listings and their tools (extensions/README.md)
+themes              the themes, one folder each (themes/README.md)
 ```
 
 Fonebrew is a hub cell: it has its own authoritative site rather than a product

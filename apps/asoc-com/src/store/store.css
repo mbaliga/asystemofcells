@@ -1,0 +1,83 @@
+/* One extension or one theme. Sits on top of public/kit/story.css, which sets the frame, the bar, the buttons and the questions. */
+.store{--text:Archivo,system-ui,sans-serif;--disp:Archivo,system-ui,sans-serif;--dw:600;--ds:108%;--m:color-mix(in srgb,var(--k) 76%,var(--g));--s:color-mix(in srgb,var(--k) 7%,var(--g));--line:color-mix(in srgb,var(--k) 18%,transparent)}
+.store .bar .logo{width:30px;height:30px;border-radius:0}
+.store .bar .home{font-weight:600}
+.store section h2{font-size:clamp(30px,3.6vw,52px)}
+.store section{padding-block:clamp(56px,8vw,112px)}
+
+/* the first screen: say it, then let them use it */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,5vw,84px);align-items:center;min-height:min(100svh,900px);padding-block:92px 48px!important}
+.hero h1{font-size:clamp(42px,5.7vw,88px);line-height:.98}
+.hero .lead{font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:32em;margin-top:26px;color:var(--m)}
+.hero .do{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:30px}
+.hero .fine{margin-top:18px;font-size:15px;color:var(--m)}
+.hero .demo{align-self:center}
+.demo .said{margin-top:14px;font-size:15px;line-height:1.45;color:var(--m);max-width:44em}
+.demo .still{width:min(280px,60vw);margin:auto}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:86px 40px!important}}
+
+/* two or more things it does, as lines you can scan */
+.does{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0}
+.does li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px clamp(20px,4vw,64px);padding:24px 0;border-top:1px solid var(--line);align-items:baseline}
+.does li:last-child{border-bottom:1px solid var(--line)}
+.does h3{font-size:clamp(21px,2vw,28px);line-height:1.15}
+.does p{color:var(--m);max-width:52ch}
+@media(max-width:700px){.does li{grid-template-columns:minmax(0,1fr)}}
+
+.shots{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-block:4px 18px}
+.shots figure{flex:none;scroll-snap-align:start}
+.shots img{height:min(68svh,640px);width:auto;border-radius:22px;border:1px solid var(--line)}
+.shots figcaption{margin-top:12px;font-size:15px;color:var(--m);max-width:34ch}
+.store section.pics{padding-top:0}
+
+/* what it may do. The dark-on-light swap marks it as the part to read */
+.may{background:var(--k);color:var(--g)}
+.may p,.may small{color:color-mix(in srgb,var(--g) 80%,var(--k))}
+.may .top{max-width:44em}.may .top p{margin-top:16px}
+.may dl{margin-top:clamp(28px,4vw,52px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:34px clamp(24px,4vw,64px)}
+.may dt{font-size:21px;font-weight:600;line-height:1.2}
+.may dt small{display:block;font-size:14px;font-weight:500;margin-bottom:8px}
+.may dd p{font-size:16.5px;margin-top:8px}
+.may dd p+p{color:var(--g)}
+.may dt[data-risk=high]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:color-mix(in srgb,var(--g) 55%,transparent)}
+.may :focus-visible{outline-color:currentColor}
+
+.put{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px clamp(32px,6vw,110px)}
+@media(max-width:860px){.put{grid-template-columns:minmax(0,1fr)}}
+.steps{margin:28px 0 30px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:1.7em 1fr;padding:9px 0;font-size:19px}
+.steps li::before{content:counter(s);font-weight:600;color:var(--a)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:12px 28px;font-size:16.5px;align-content:start}
+.facts dt{color:var(--m)}.facts a{display:inline-block;padding-block:11px;margin-block:-11px}.facts dd{overflow-wrap:anywhere}
+.facts code{font:500 13.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+
+.log{margin-top:28px;max-width:860px}
+.log article{display:grid;grid-template-columns:7em 1fr;gap:6px 24px;padding:20px 0;border-top:1px solid var(--line)}
+.log h3{font-size:20px;line-height:1.4}
+.log ul{padding-left:1.1em;color:var(--m)}.log li+li{margin-top:6px}
+@media(max-width:560px){.log article{grid-template-columns:1fr}}
+.store .qa{margin-top:28px}
+.store .near{margin-top:28px}.store .near img{border-radius:0}.store .near img.app{border-radius:13px}
+.get .steps{margin:16px 0 20px}.get .steps li{font-size:17px;padding:6px 0;display:grid;border:0;line-height:1.4}.get .steps li>*{display:block;padding:0;font-size:inherit}
+.get .do{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+
+/* theme pages: the page wears the theme, half at a time */
+.sketches{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:clamp(12px,1.8vw,28px)}
+.sk{width:100%;height:auto;font-family:var(--text)}
+.sketches figcaption{margin-top:12px;font-size:15px}.sketches small{display:block;color:var(--m);font-size:14px}
+.wearing{min-height:100svh;display:grid;align-content:center;gap:clamp(26px,4vw,52px);padding-block:92px 40px!important}
+.wearing .say{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px 64px;align-items:end}
+.wearing h1{font-size:clamp(44px,5.6vw,92px);line-height:.98}
+.wearing .lead{font-size:clamp(18px,1.4vw,21px);color:var(--m)}
+.wearing .do{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:22px}
+@media(max-width:860px){.wearing .say{grid-template-columns:minmax(0,1fr)}.wearing{min-height:0}
+  .sketches{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(clamp(20px,5vw,84px)*-1);padding:0 clamp(20px,5vw,84px) 10px;scroll-padding-left:clamp(20px,5vw,84px);scrollbar-width:none}.sketches figure{flex:0 0 46%;scroll-snap-align:start}}
+.paints{display:grid;grid-template-columns:repeat(8,1fr);margin-top:36px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.paints div{min-height:150px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.35}
+.paints code{font:500 12.5px/1.4 ui-monospace,Menlo,Consolas,monospace}
+@media(max-width:860px){.paints{grid-template-columns:repeat(4,1fr)}.paints div{min-height:104px;padding:10px;font-size:12px}}
+.files{width:100%;border-collapse:collapse;margin-top:28px;font-size:17px}
+.files td{padding:14px 16px 14px 0;border-top:1px solid var(--line);vertical-align:baseline}.files td:last-child{text-align:right;padding-right:0}
+.files small{color:var(--m);display:block;font-size:15px}
+.mode{display:inline-flex;border:1px solid var(--line);border-radius:23px;padding:3px}
+.mode button{min-height:44px;padding:0 18px;border-radius:20px;font-size:16px}.mode button[aria-pressed=true]{background:var(--k);color:var(--g)}

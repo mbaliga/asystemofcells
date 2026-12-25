@@ -1,0 +1,41 @@
+---
+// The frame of a page for one extension or one theme. It is the frame of the app pages (public/kit/story.css and theme.js), so an
+// extension looks like it belongs to the house and to its app. Each page brings its own ground, ink and accent.
+//
+// No page counting: every one of these pages lets a visitor run something. See the boundary note in BaseLayout.
+import Seo from '@asoc/kit/Seo.astro'
+import '../store/store.css'
+
+const { title, description, colors, image, jsonLd, noindex = false, name, logo, get, themeBits = 'all', bodyClass = '' } = Astro.props
+const root = `:root{--g:${colors.ground};--k:${colors.ink};--a:${colors.accent};--on-a:${colors.onAccent}}`
+const CELL = 'M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z'
+---
+<!doctype html>
+<html lang="en" data-theme-bits={themeBits}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <Seo title={title} description={description} image={image ? new URL(image, Astro.site).href : undefined} jsonLd={jsonLd} noindex={noindex} />
+  <meta name="theme-color" content={colors.ground} />
+  <link rel="stylesheet" href="/kit/story.css" />
+  <style is:inline set:html={root}></style>
+  <script is:inline src="/kit/theme.js"></script>
+</head>
+<body class={`store ${bodyClass}`}>
+<a class="skip" href="#more">Skip the demonstration</a>
+<header class="bar pad">
+  <a class="home" href="/" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d={CELL} /><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z" /></svg></a>
+  <a class="home" href="#top">{logo && <img class="logo" src={logo} alt="" width="30" height="30" />}<span>{name}</span></a>
+  <span class="sp"></span>
+  <button class="go sm" type="button" data-get>{get}</button>
+</header>
+<main id="top"><slot /></main>
+<footer class="foot pad"><a href="/">asystemofcells</a><nav aria-label="Studio"><a href="/extensions/">extensions</a><span>/</span><a href="/privacy/">privacy</a><span>/</span><a href="/terms/">terms</a><span>/</span><a href="/contact/">contact</a></nav></footer>
+<slot name="dialog" />
+<script>
+  import { chrome } from '../../app-pages/_src/lib.js'
+  chrome()
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "headline": "Still water, all over your phone",
+  "lead": "Pond is a quiet green with reed yellow at its edges. One set of colors, made into the right file for each app.",
+  "social": "Pond, a free green theme for Clackpad, Liftoff, Fotoz and Runout, in light and dark. Try it on this whole site before you download it.",
+  "opens": "dark",
+  "note": "A few colors shift slightly in one app or another, where that app needs more contrast.",
+  "shots": [],
+  "questions": [
+    { "q": "Can I use it in just one app?", "a": "Yes. Each app has its own file, and none of them knows about the others." },
+    { "q": "How do I go back?", "a": "Choose the app’s own look again in the same place. Nothing else in the app is changed." },
+    { "q": "Can I change the colors?", "a": "Yes. The files are plain text, and the license lets you edit and share them." }
+  ]
+}

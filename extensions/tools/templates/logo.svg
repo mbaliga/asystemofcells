@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 550">
+  <defs><clipPath id="cell"><path transform="translate(-24.15 -6) scale(9.87)" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49Z"/></clipPath></defs>
+  <g clip-path="url(#cell)">
+    <!-- 1. The ground. One flat color, taken from the page's "ground" or "ink". -->
+    <rect width="550" height="550" fill="#1B1B24"/>
+    <!-- 2. The mark. One idea in at most three colors, inside the 330 square. Nothing thinner than 18. -->
+    <rect x="175" y="175" width="200" height="200" rx="36" fill="#EDEBFA"/>
+  </g>
+  <!-- Delete this group when the mark is done. -->
+  <g data-guide="1" fill="none" stroke="#FF3B7F" stroke-width="2"><rect x="110" y="110" width="330" height="330"/><path d="M275 0V550M0 275H550"/></g>
+</svg>
