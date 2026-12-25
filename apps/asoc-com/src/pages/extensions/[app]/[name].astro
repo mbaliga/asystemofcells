@@ -19,7 +19,7 @@ const jsonLd = {
   applicationCategory: 'UtilitiesApplication', operatingSystem: app.system || undefined, softwareVersion: e.version, isAccessibleForFree: e.free,
   author: { '@type': 'Organization', name: e.author || 'A System of Cells' }, url: new URL(e.href, Astro.site).href,
 }
-const steps = app.install || []
+const steps = [...(app.install || []), ...(p.then || [])]
 ---
 <StoreLayout title={`${e.name} for ${app.name}`} description={p.social} colors={p.colors} image={p.card} jsonLd={jsonLd} noindex={!e.ready}
   name={e.name} logo={e.logo} get="Get it">

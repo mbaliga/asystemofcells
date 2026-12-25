@@ -20,7 +20,7 @@ const font = fs.readFileSync(path.join(root, 'apps/asoc-com/public/kit/Archivo.w
 for (const n of names) {
   const [app, item] = n.split('/'), theme = app === 'themes', dir = theme ? path.join(root, 'themes', item) : path.join(root, 'extensions', app, 'listing', item);
   const p = json(path.join(dir, 'page.json')); let c = p.colors, under;
-  if (theme) { const t = json(path.join(dir, 'colours.json')), m = t.colors[p.opens === 'light' ? 'light' : 'dark']; c = { ground: m.background, ink: m.onBackground }; under = `${t.name}, a theme for every app`; }
+  if (theme) { const t = json(path.join(dir, 'colours.json')), m = t.colors[p.opens === 'light' ? 'light' : 'dark']; c = { ground: p.opens === 'light' ? m.surfaceVariant : m.background, ink: m.onBackground }; under = `${t.name}, a theme for every app`; }
   else { const s = json(path.join(root, 'extensions', app, 'store.json')); under = `${s.extensions.find((e) => e.page?.dir === item)?.name || item} for ${s.app.name}`; }
   const logo = fs.readFileSync(path.join(dir, 'logo.svg')).toString('base64');
   await page.setContent(`<style>@font-face{font-family:Archivo;src:url(data:font/woff2;base64,${font});font-weight:300 900;font-stretch:62% 125%}

@@ -45,6 +45,9 @@
     }
   ],
   "why": {},
+  "then": [
+    "In Settings, Appearance, Theme, choose Brine or Orchid, light or dark."
+  ],
   "shots": [
     {
       "file": "brine.webp",

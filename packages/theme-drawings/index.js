@@ -18,7 +18,7 @@ function clackpad() {
   const key = (x, y, w, fill = 'var(--face)') => el('rect', { x: x + 0.9, y, width: w - 1.8, height: 28, rx: 4.5, fill })
   rows.forEach(([r, shift], j) => [...r].forEach((ch, i) => {
     const x = x0 + shift + i * u, y = y0 + j * 34
-    k += key(x, y, u); letters += el('text', { x: x + u / 2, y: y + 18, 'text-anchor': 'middle', 'font-size': 9.5, fill: 'var(--ink)' }, ch)
+    k += key(x, y, u); letters += el('text', { x: x + u / 2, y: y + 18, 'text-anchor': 'middle', 'font-size': 9.5, fill: 'var(--key)' }, ch)
   }))
   k += key(x0, y0 + 68, 27.6) + key(x0 + 156.4, y0 + 68, 27.6)
   ;[0, 1].forEach((j) => { k += el('rect', { x: x0, y: y0 + 29.4 + j * 34, width: W - 16, height: 3, rx: 1.5, fill: 'var(--fret)' }) })
@@ -75,6 +75,11 @@ function typewright() {
 export const DRAWINGS = { clackpad, liftoff, fotoz, fonebrew, typewright }
 export const NAMES = { clackpad: 'Clackpad', liftoff: 'Liftoff', fotoz: 'Fotoz', fonebrew: 'Fonebrew', typewright: 'Typewright' }
 
+// Clackpad's own key and fret colors, near enough for a drawing. A theme names them, and the app paints them.
+const KEYS = { black: ['#1A1A1C', '#EDEBFA'], silver: ['#E4E6EA', '#1D1F24'], violet: { light: ['#D3CDF6', '#25223A'], dark: ['#4A3F86', '#FFFFFF'] }, forest: { light: ['#B9D6C1', '#1C241E'], dark: ['#17301C', '#DDEBDD'] }, red: ['#9C2318', '#FFF3E6'], chalk: ['#F5F3ED', '#26262A'] }
+const FRET = { gold: '#D4AD48', silver: '#B9BCC4', violet: '#6A5BD0' }
+const keysOf = (keys, mode) => { const k = KEYS[keys?.style === 'chalk' ? 'chalk' : keys?.colorway]; return k && (Array.isArray(k) ? k : k[mode]) }
+
 const FIXED = { dark: { ok: '#5BBF7A', phone: '#CCEC75', warn: '#E0941A' }, light: { ok: '#17652F', phone: '#35600F', warn: '#7D5200' } }
 export const on = (c) => (1.05 / (lum(c) + 0.05) >= 4.5 ? '#FFFFFF' : '#0B0B10')
 
@@ -85,10 +90,11 @@ export const on = (c) => (1.05 / (lum(c) + 0.05) >= 4.5 ? '#FFFFFF' : '#0B0B10')
 export function paint(colors, mode, files = {}) {
   const c = colors[mode], out = {}
   const base = { bg: c.background, sf: c.surface, sv: c.surfaceVariant, ink: c.onBackground, accent: c.primary, on: on(c.primary), sec: c.secondary, ter: c.tertiary, edge: mix(c.background, c.onBackground, 0.22) }
-  const k = files.clackpad?.palette
-  out.clackpad = { ...base, sf: k?.surface ?? c.surface, ink: k?.ink ?? c.onSurface, accent: k?.accent ?? c.primary, on: k?.['accent-ink'] ?? base.on, face: mode === 'dark' ? '#1A1A1C' : '#F5F3ED', fret: mode === 'dark' ? '#3B3B40' : '#C9C6BE' }
+  const k = files.clackpad?.palette, own = keysOf(files.clackpad?.keys, mode)
+  out.clackpad = { ...base, sf: k?.surface ?? c.surface, ink: k?.ink ?? c.onSurface, accent: k?.accent ?? c.primary, on: k?.['accent-ink'] ?? base.on, face: own?.[0] ?? (mode === 'dark' ? '#1A1A1C' : '#F5F3ED'), key: own?.[1] ?? k?.ink ?? c.onSurface, fret: FRET[files.clackpad?.keys?.fret] ?? (mode === 'dark' ? '#3B3B40' : '#C9C6BE') }
   out.liftoff = { ...base, wall: c.surfaceVariant }
-  out.fotoz = { ...base }
+  // Fotoz keeps a black ground in light mode as well (GalleryContent.kt), so only the accents follow the theme there.
+  out.fotoz = mode === 'light' ? { ...base, bg: '#000000', sf: '#111113', sv: '#26262A', ink: '#FFFFFF', edge: '#38383D' } : { ...base, bg: '#000000' }
   const f = files.fonebrew?.theme
   out.fonebrew = { ...base, field: c.surfaceVariant, quiet: mix(c.background, c.onBackground, 0.68), ...(f && { bg: f.colors.background, sf: f.colors.surface, field: f.colors.field, ink: f.colors.text, quiet: f.colors.quiet, accent: f.accent, on: on(f.accent), edge: f.colors.outline }), ...FIXED[mode] }
   const t = files.typewright?.colors

@@ -34,7 +34,7 @@ const data = { name: t.name, colors: t.colors, looks, grounds: { light: ground('
       </div>
     </div>
     <div class="sketches" style={`--n:${drawn.length}`}>
-      {drawn.map((a) => <figure><Fragment set:html={DRAWINGS[a]().replace('<svg ', `<svg style="${css(looks[first][a])}" `)} /><figcaption>{APP[a]}{t.files.find((f) => f.app === a).state === 'waiting' && <small>From its next release</small>}</figcaption></figure>)}
+      {drawn.map((a) => <figure><Fragment set:html={DRAWINGS[a]().replace('<svg ', `<svg style="${css(looks[first][a])}" `)} /><figcaption>{APP[a]}{t.files.find((f) => f.app === a).state === 'waiting' && <small>Once it takes themes</small>}</figcaption></figure>)}
     </div>
   </section>
 
@@ -50,7 +50,7 @@ const data = { name: t.name, colors: t.colors, looks, grounds: { light: ground('
 
   <section class="pad">
     <h2>Put it in your apps</h2>
-    <table class="files"><tbody>{apps.map(({ a, files }) => <tr><td><b>{APP[a]}</b><small>{files[0].state === 'waiting' ? 'Reads themes from its next release' : HOW[a]}</small></td><td>{files.map((f, i) => <>{i > 0 && ' '}<a class="txt" href={f.url} download>{f.mode ? `${f.mode === 'light' ? 'Light' : 'Dark'} file` : 'Download'}</a></>)}</td></tr>)}</tbody></table>
+    <table class="files"><tbody>{apps.map(({ a, files }) => <tr><td><b>{APP[a]}</b><small>{files[0].state === 'waiting' ? 'Not yet. This file is ready for when it takes themes' : HOW[a]}</small></td><td>{files.map((f, i) => <>{i > 0 && ' '}<a class="txt" href={f.url} download>{f.mode ? `${f.mode === 'light' ? 'Light' : 'Dark'} file` : 'Download'}</a></>)}</td></tr>)}</tbody></table>
   </section>
 
   {p.questions?.length > 0 && <section class="pad"><h2>Good to know</h2><div class="qa">{p.questions.map((q) => <details><summary>{q.q}</summary><p>{q.a}</p></details>)}</div></section>}

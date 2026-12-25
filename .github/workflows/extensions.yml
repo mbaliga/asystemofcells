@@ -22,6 +22,8 @@ jobs:
       - run: git fetch --depth=1 origin +refs/heads/main:refs/remotes/origin/main
       - name: Validate, rebuild and compare every app's extensions
         run: node extensions/tools/build.mjs --check
+      - name: The house themes match their recipes
+        run: node themes/build.mjs --check
       - name: Check the themes
         run: node extensions/tools/themes.mjs --check
       - run: node --test extensions/tools/test/*.test.mjs

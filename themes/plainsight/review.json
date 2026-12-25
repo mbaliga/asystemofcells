@@ -1,0 +1,95 @@
+{
+  "version": "1.0.0",
+  "look": {
+    "E1": {
+      "ok": false,
+      "how": "needs a phone with the four apps. Until then: each app's own reader accepted the files and drew them in its test renderer, and the Runout web build loaded them"
+    },
+    "E2": {
+      "ok": false,
+      "how": "needs a phone"
+    },
+    "E3": {
+      "ok": false,
+      "how": "needs a phone for the largest text and a screen reader. In Runout's light mode, words on accent buttons can't be read until mbaliga/Music_Player pull request 21 is in a release"
+    },
+    "E4": {
+      "ok": true,
+      "how": "a theme is a file of colors: it has nothing to set up, asks for no permission and uses no connection"
+    },
+    "E5": {
+      "ok": true,
+      "how": "the drawings are painted from the files, say they are drawings, and the note says what Fotoz and Runout keep. Real pictures are below them"
+    },
+    "E6": {
+      "ok": false,
+      "how": "needs someone who has never seen it"
+    },
+    "E7": {
+      "ok": true,
+      "how": "logo sheet at 96, 64 and 32 on light and dark, beside the other logos, 2026-12-25"
+    },
+    "E8": {
+      "ok": true,
+      "how": "360, 768 and 1440 with motion reduced, in this page's colors and in all six site themes, every stop reached by keyboard with a visible ring, 2026-12-25"
+    },
+    "E9": {
+      "ok": true,
+      "how": "import paths, light and dark behavior and black backgrounds read in each app's code. Contrast and color blindness measured by themes/build.mjs"
+    },
+    "E10": {
+      "ok": true,
+      "how": "drawn on 2026-12-25 from the apps' main branches with these files and made-up notifications"
+    }
+  },
+  "rounds": [
+    {
+      "date": "2026-12-25",
+      "found": [
+        "Five of the six light Clackpad keyboards looked the same",
+        "Liftoff printed pale words on three of the dark accents",
+        "Lichen's font was too faint in Liftoff",
+        "Runout printed black words on dark accents"
+      ],
+      "fixed": [
+        "Each keyboard has its own key shape",
+        "Those accents are lighter in Liftoff's file",
+        "Lichen uses DM Sans",
+        "Fixed in Runout itself, in Music_Player pull request 21"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "found": [
+        "The Clackpad drawing had the same keys for every theme",
+        "The Fotoz drawing was light in light mode. The app is black",
+        "The page promised themes in the next release of apps that have no date",
+        "The Fotoz steps were not the app's",
+        "The two file links ran together"
+      ],
+      "fixed": [
+        "All five"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "found": [
+        "The light half of the logo vanished on a light card",
+        "The keyboard picture was cut off on a phone"
+      ],
+      "fixed": [
+        "Both"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "found": [],
+      "fixed": []
+    },
+    {
+      "date": "2026-12-25",
+      "found": [],
+      "fixed": []
+    }
+  ]
+}

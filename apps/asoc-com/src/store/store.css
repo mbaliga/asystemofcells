@@ -26,7 +26,7 @@
 
 .shots{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-block:4px 18px}
 .shots figure{flex:none;scroll-snap-align:start}
-.shots img{height:min(68svh,640px);width:auto;border-radius:22px;border:1px solid var(--line)}
+.shots img{width:auto;height:auto;max-height:min(68svh,640px);max-width:calc(100vw - 2*clamp(20px,5vw,84px));border-radius:22px;border:1px solid var(--line)}
 .shots figcaption{margin-top:12px;font-size:15px;color:var(--m);max-width:34ch}
 .store section.pics{padding-top:0}
 
@@ -78,6 +78,6 @@
 @media(max-width:860px){.paints{grid-template-columns:repeat(4,1fr)}.paints div{min-height:104px;padding:10px;font-size:12px}}
 .files{width:100%;border-collapse:collapse;margin-top:28px;font-size:17px}
 .files td{padding:14px 16px 14px 0;border-top:1px solid var(--line);vertical-align:baseline}.files td:last-child{text-align:right;padding-right:0}
-.files small{color:var(--m);display:block;font-size:15px}
+.files td:last-child a+a{margin-left:14px}.files small{color:var(--m);display:block;font-size:15px}
 .mode{display:inline-flex;border:1px solid var(--line);border-radius:23px;padding:3px}
 .mode button{min-height:44px;padding:0 18px;border-radius:20px;font-size:16px}.mode button[aria-pressed=true]{background:var(--k);color:var(--g)}

@@ -45,6 +45,9 @@
     }
   ],
   "why": {},
+  "then": [
+    "In Settings, Appearance, Theme, choose Lichen or Plainsight, light or dark."
+  ],
   "shots": [
     {
       "file": "lichen.webp",

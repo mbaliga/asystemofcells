@@ -13,6 +13,7 @@ The worked example is `clackpad/listing/send-to-obsidian/`. For a theme it is `t
 | `demo` | See below |
 | `does` | Two to five of `{ "title", "text" }` |
 | `why` | For each permission, the reason this extension needs it |
+| `then` | Steps after installing, if there are any, such as where to choose the theme |
 | `shots` | `{ "file", "alt", "caption" }`, files in `shots/` |
 | `questions` | Three to six of `{ "q", "a" }` |
 

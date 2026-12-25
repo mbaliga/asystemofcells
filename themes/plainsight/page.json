@@ -1,6 +1,6 @@
 {
   "headline": "Nothing hides",
-  "lead": "Plainsight is black on white, or white on black, with one strong color for what you can press. Its text has at least seven times the contrast of its ground.",
+  "lead": "Plainsight is black on white, or white on black, with one strong color for what you can press. Its text colors have a contrast of at least 7 to 1.",
   "social": "Plainsight, a free high contrast theme for Clackpad, Liftoff, Fotoz and Runout, in light and dark. Try it on this whole site first.",
   "opens": "light",
   "note": "Two things stay as the apps made them: Fotoz keeps its black background in light mode too, and so do Runout’s players. There the theme colors the rest.",
@@ -34,7 +34,7 @@
   "questions": [
     {
       "q": "Is it made for low vision?",
-      "a": "It was made with it in mind: all text is at least 7 to 1 against its ground, and the three colors stay apart for the common kinds of color blindness. No app’s own layout or text size changes."
+      "a": "It was made with it in mind: its text colors are at least 7 to 1 against their grounds, and the three colors stay apart for the common kinds of color blindness. No app’s own layout or text size changes."
     },
     {
       "q": "Can I use it in just one app?",

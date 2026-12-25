@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "look": {
+    "E1": {
+      "ok": false,
+      "how": "needs a phone with Clackpad build 172 or newer. Until then: Clackpad's own store code installed this package, and added its four themes once it was switched on"
+    },
+    "E2": {
+      "ok": false,
+      "how": "needs a phone. In Clackpad's own store code, switching it off took the four themes away, and removing it left nothing"
+    },
+    "E3": {
+      "ok": false,
+      "how": "needs a phone for the largest text size and a screen reader"
+    },
+    "E4": {
+      "ok": true,
+      "how": "it has nothing to set up, asks for no permission and uses no connection"
+    },
+    "E5": {
+      "ok": true,
+      "how": "the pictures are Clackpad's own drawing of each theme. Typed on by mouse and by keyboard alone. The line under it says what the real one adds"
+    },
+    "E6": {
+      "ok": false,
+      "how": "needs someone who has never seen it"
+    },
+    "E7": {
+      "ok": true,
+      "how": "logo sheet at 96, 64 and 32 on light and dark, beside the other logos, 2026-12-25"
+    },
+    "E8": {
+      "ok": true,
+      "how": "360, 768 and 1440 with motion reduced, in this page's colors and in all six site themes, every stop reached by keyboard with a visible ring, 2026-12-25"
+    },
+    "E9": {
+      "ok": true,
+      "how": "what it adds, and what happens when it is off, read in Clackpad's docs and code, and run in its store code"
+    },
+    "E10": {
+      "ok": true,
+      "how": "drawn on 2026-12-25 from Clackpad's main branch with these files"
+    }
+  },
+  "rounds": [
+    {
+      "date": "2026-12-25",
+      "found": [
+        "The steps stopped at switching it on, and never said where to choose the theme",
+        "The keyboard picture was cut off on a phone"
+      ],
+      "fixed": [
+        "Both"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "found": [],
+      "fixed": []
+    },
+    {
+      "date": "2026-12-25",
+      "found": [],
+      "fixed": []
+    }
+  ]
+}

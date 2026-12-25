@@ -17,6 +17,8 @@ In `theme.json`, `app` is one of `clackpad`, `liftoff`, `fotoz`, `runout`, `fone
 
 `node extensions/tools/themes.mjs` checks the colors, hashes the files and writes `store.json`. It refuses a theme with text under 4.5 to 1, or an accent under 3 to 1, in either half.
 
+The six house themes (Brine, Loam, Orchid, Lichen, Kiln, Plainsight) also have a `recipe.json`. `node themes/build.mjs` writes their `colours.json`, `theme.json` and `files/` from it, and the three Clackpad packs in `extensions/clackpad/`. It checks every pair of colors the apps put together, and that the three accents stay apart for people with color blindness. Change the recipe, never the files it writes, then run it and `pnpm store:build`.
+
 `_sample` is Pond, one of the site's own four, there to copy from. It is not listed. To look at its page, run `node extensions/tools/themes.mjs --samples`, build the site and open `/themes/_sample/`. Then run it again without `--samples` before you commit.
 
 Ready means the same as for an extension: [the checklist](../extensions/MARKETING.md).

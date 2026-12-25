@@ -45,6 +45,9 @@
     }
   ],
   "why": {},
+  "then": [
+    "In Settings, Appearance, Theme, choose Loam or Kiln, light or dark."
+  ],
   "shots": [
     {
       "file": "loam.webp",
