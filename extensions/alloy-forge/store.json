@@ -1,0 +1,1132 @@
+{
+  "schema": "asoc-extension-store/1",
+  "app": {
+    "slug": "alloy-forge",
+    "name": "Alloy Forge",
+    "page": "/alloy/",
+    "logo": "alloy",
+    "line": "Design an enclosure in the browser",
+    "file": ".alloyext",
+    "install": [
+      "In Forge, open Settings, then Extensions. {name} is in the list.",
+      "Press install. If your copy of Forge does not list it, download the file here and choose it there.",
+      "Read what it is allowed to do, then agree. You can take it off again in the same place."
+    ]
+  },
+  "name": "Alloy Forge extensions",
+  "updated": "2026-12-25",
+  "extensions": [
+    {
+      "id": "xyz.mdhv.airflow",
+      "slug": "airflow",
+      "name": "Airflow",
+      "version": "0.3.1",
+      "author": "Madhav Baliga",
+      "summary": "Air through the vents, and the corners it misses",
+      "category": "analysis",
+      "tags": [
+        "air",
+        "vents",
+        "fan"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.read",
+          "label": "Read your design",
+          "risk": "low",
+          "summary": "Can read the parameters, features, bodies and board data of the open design."
+        },
+        {
+          "id": "geometry.read",
+          "label": "Read the built shapes",
+          "risk": "low",
+          "summary": "Can read the finished geometry of the open design."
+        },
+        {
+          "id": "storage",
+          "label": "Keep its own settings",
+          "risk": "low",
+          "summary": "Can save its own settings in the project and in this browser."
+        },
+        {
+          "id": "agent.tools",
+          "label": "Give the AI assistant tools",
+          "risk": "medium",
+          "summary": "Can add tools that the AI assistant may call while it works on your design."
+        },
+        {
+          "id": "compute.gpu",
+          "label": "Use your graphics card",
+          "risk": "medium",
+          "summary": "Can run its sums on your graphics card, which uses power while it works."
+        },
+        {
+          "id": "scene.overlay",
+          "label": "Draw over the 3D view",
+          "risk": "low",
+          "summary": "Can draw points, lines and colors over the model."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "airflow",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.3.1",
+          "notes": [
+            "New logo, and a plainer description."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.airflow-0.3.1.alloyext",
+      "size": 59452,
+      "sha256": "a50b63ca298d54c00497d7a86f09b521911598a1ebf8a2dc2fa517c79577c92d"
+    },
+    {
+      "id": "xyz.mdhv.battery-bay",
+      "slug": "battery-bay",
+      "name": "Battery bay",
+      "version": "0.1.0",
+      "author": "Madhav Baliga",
+      "summary": "Round cells in a holder under the case",
+      "category": "mounts",
+      "tags": [
+        "battery",
+        "18650",
+        "aa"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.ops",
+          "label": "Edit your design",
+          "risk": "medium",
+          "summary": "Can change the design through checked steps. Every one can be undone, and locked parts stay locked."
+        },
+        {
+          "id": "checks",
+          "label": "Add checks",
+          "risk": "low",
+          "summary": "Can add rows to the scorecard and to the design loop."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "battery-bay",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version: one to four AAA, AA, CR123A, 18650 or 21700 cells, in series or in parallel.",
+            "Checks for the fit, the bend of the arms and clear vents."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.battery-bay-0.1.0.alloyext",
+      "size": 8647,
+      "sha256": "4854454c1ddf86c4518df42fe256819c34ec4e06725e11e3e79154c055e12bcf"
+    },
+    {
+      "id": "xyz.mdhv.component-library",
+      "slug": "component-library",
+      "name": "Component library",
+      "version": "0.1.1",
+      "author": "Madhav Baliga",
+      "summary": "Tells Forge what a part on the board is",
+      "category": "parts",
+      "tags": [
+        "connectors",
+        "buttons"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.ops",
+          "label": "Edit your design",
+          "risk": "medium",
+          "summary": "Can change the design through checked steps. Every one can be undone, and locked parts stay locked."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "component-library",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.1",
+          "notes": [
+            "New logo, and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.component-library-0.1.1.alloyext",
+      "size": 2826,
+      "sha256": "45f839502275dc4cec8b6a7d1b2753c84437d71febcd9b561c988bd96f2ca27a"
+    },
+    {
+      "id": "xyz.mdhv.desk-stand",
+      "slug": "desk-stand",
+      "name": "Desk stand",
+      "version": "0.1.1",
+      "author": "Madhav Baliga",
+      "summary": "Four feet, level or tilted toward you",
+      "category": "mounts",
+      "tags": [
+        "feet",
+        "tilt"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.ops",
+          "label": "Edit your design",
+          "risk": "medium",
+          "summary": "Can change the design through checked steps. Every one can be undone, and locked parts stay locked."
+        },
+        {
+          "id": "checks",
+          "label": "Add checks",
+          "risk": "low",
+          "summary": "Can add rows to the scorecard and to the design loop."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "desk-stand",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.1",
+          "notes": [
+            "New logo, and a plainer description.",
+            "The check for an 8 mm foot now reads properly."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.desk-stand-0.1.1.alloyext",
+      "size": 6223,
+      "sha256": "8ba0227e18e87a304a7a48f31ce56511f1ab0a5eeea6d9445757a19616eb316a"
+    },
+    {
+      "id": "xyz.mdhv.din-rail",
+      "slug": "din-rail",
+      "name": "DIN rail mount",
+      "version": "0.1.1",
+      "author": "Madhav Baliga",
+      "summary": "A clip for a 35 mm rail",
+      "category": "mounts",
+      "tags": [
+        "din-rail",
+        "cabinet"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.ops",
+          "label": "Edit your design",
+          "risk": "medium",
+          "summary": "Can change the design through checked steps. Every one can be undone, and locked parts stay locked."
+        },
+        {
+          "id": "checks",
+          "label": "Add checks",
+          "risk": "low",
+          "summary": "Can add rows to the scorecard and to the design loop."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "din-rail",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.1",
+          "notes": [
+            "New name and logo, and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.din-rail-0.1.1.alloyext",
+      "size": 7185,
+      "sha256": "d315015eb7f661e3b919114809b9241947b3cf6c57fe2d8764ea131d089b4e0a"
+    },
+    {
+      "id": "xyz.mdhv.fatigue",
+      "slug": "fatigue",
+      "name": "Fatigue",
+      "version": "0.1.1",
+      "author": "Madhav Baliga",
+      "summary": "How long a print lasts under repeated knocks",
+      "category": "analysis",
+      "tags": [
+        "life",
+        "wear"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.read",
+          "label": "Read your design",
+          "risk": "low",
+          "summary": "Can read the parameters, features, bodies and board data of the open design."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "fatigue",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.1",
+          "notes": [
+            "Shorter name, a new logo and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.fatigue-0.1.1.alloyext",
+      "size": 32082,
+      "sha256": "d8ac550cbabd7eb23c88c91a6e5ec6cc7dc4d7e7a9669dd4aee5ad97c459af6a"
+    },
+    {
+      "id": "xyz.mdhv.joint-creep",
+      "slug": "joint-creep",
+      "name": "Joints and creep",
+      "version": "0.1.1",
+      "author": "Madhav Baliga",
+      "summary": "Screws in plastic: slip, crushing and loosening",
+      "category": "analysis",
+      "tags": [
+        "screws",
+        "bolts"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.read",
+          "label": "Read your design",
+          "risk": "low",
+          "summary": "Can read the parameters, features, bodies and board data of the open design."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "joint-creep",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.1",
+          "notes": [
+            "New name and logo, and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.joint-creep-0.1.1.alloyext",
+      "size": 18007,
+      "sha256": "a95c24de2f1ae676d3ebdb44f6830265191582914c131eaff35ad5bc84ac5280"
+    },
+    {
+      "id": "xyz.mdhv.modal",
+      "slug": "modal",
+      "name": "Modes and vibration",
+      "version": "0.1.1",
+      "author": "Madhav Baliga",
+      "summary": "The frequencies a part rings at",
+      "category": "analysis",
+      "tags": [
+        "vibration",
+        "resonance"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.read",
+          "label": "Read your design",
+          "risk": "low",
+          "summary": "Can read the parameters, features, bodies and board data of the open design."
+        },
+        {
+          "id": "geometry.read",
+          "label": "Read the built shapes",
+          "risk": "low",
+          "summary": "Can read the finished geometry of the open design."
+        },
+        {
+          "id": "storage",
+          "label": "Keep its own settings",
+          "risk": "low",
+          "summary": "Can save its own settings in the project and in this browser."
+        },
+        {
+          "id": "agent.tools",
+          "label": "Give the AI assistant tools",
+          "risk": "medium",
+          "summary": "Can add tools that the AI assistant may call while it works on your design."
+        },
+        {
+          "id": "compute.gpu",
+          "label": "Use your graphics card",
+          "risk": "medium",
+          "summary": "Can run its sums on your graphics card, which uses power while it works."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "modal",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.1",
+          "notes": [
+            "New logo, and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.modal-0.1.1.alloyext",
+      "size": 57273,
+      "sha256": "ff74d26c1a93c55948e33d8d08151917b15fd02770da276eb6c0659c6c297d4d"
+    },
+    {
+      "id": "xyz.mdhv.print-cost",
+      "slug": "print-cost",
+      "name": "Print cost",
+      "version": "0.1.0",
+      "author": "Madhav Baliga",
+      "summary": "Filament, time and money, before you slice",
+      "category": "analysis",
+      "tags": [
+        "cost",
+        "filament",
+        "time"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.read",
+          "label": "Read your design",
+          "risk": "low",
+          "summary": "Can read the parameters, features, bodies and board data of the open design."
+        },
+        {
+          "id": "geometry.read",
+          "label": "Read the built shapes",
+          "risk": "low",
+          "summary": "Can read the finished geometry of the open design."
+        },
+        {
+          "id": "agent.tools",
+          "label": "Give the AI assistant tools",
+          "risk": "medium",
+          "summary": "Can add tools that the AI assistant may call while it works on your design."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "print-cost",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version: filament, supports, time and cost for the open design, at your own prices.",
+            "The overhang map, and limits for cost and time.",
+            "Compared with PrusaSlicer 2.7.2 on nine invented boards."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.print-cost-0.1.0.alloyext",
+      "size": 12566,
+      "sha256": "0b19f1813fe507317608e1a26bd86684bef34e6923755e93d578cbd5aa503f24"
+    },
+    {
+      "id": "xyz.mdhv.runner",
+      "slug": "runner",
+      "name": "Alloy Runner",
+      "version": "0.1.1",
+      "author": "Madhav Baliga",
+      "summary": "Full 3D results from a solver you host",
+      "category": "analysis",
+      "tags": [
+        "solver",
+        "server"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.read",
+          "label": "Read your design",
+          "risk": "low",
+          "summary": "Can read the parameters, features, bodies and board data of the open design."
+        },
+        {
+          "id": "geometry.read",
+          "label": "Read the built shapes",
+          "risk": "low",
+          "summary": "Can read the finished geometry of the open design."
+        },
+        {
+          "id": "storage",
+          "label": "Keep its own settings",
+          "risk": "low",
+          "summary": "Can save its own settings in the project and in this browser."
+        },
+        {
+          "id": "agent.tools",
+          "label": "Give the AI assistant tools",
+          "risk": "medium",
+          "summary": "Can add tools that the AI assistant may call while it works on your design."
+        },
+        {
+          "id": "compute.remote",
+          "label": "Talk to your Alloy Runner",
+          "risk": "high",
+          "summary": "Can send the design to the Alloy Runner address you typed in Settings, and nowhere else."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "runner",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.1",
+          "notes": [
+            "New logo, and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.runner-0.1.1.alloyext",
+      "size": 15733,
+      "sha256": "116f74ad9dd328339e547ed07faba09302e24b83f20c1dd42ba38f98c4d48fef"
+    },
+    {
+      "id": "xyz.mdhv.shock",
+      "slug": "shock",
+      "name": "Shock",
+      "version": "0.1.1",
+      "author": "Madhav Baliga",
+      "summary": "What a drop does to the case and the parts in it",
+      "category": "analysis",
+      "tags": [
+        "drop",
+        "impact"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.read",
+          "label": "Read your design",
+          "risk": "low",
+          "summary": "Can read the parameters, features, bodies and board data of the open design."
+        },
+        {
+          "id": "geometry.read",
+          "label": "Read the built shapes",
+          "risk": "low",
+          "summary": "Can read the finished geometry of the open design."
+        },
+        {
+          "id": "storage",
+          "label": "Keep its own settings",
+          "risk": "low",
+          "summary": "Can save its own settings in the project and in this browser."
+        },
+        {
+          "id": "agent.tools",
+          "label": "Give the AI assistant tools",
+          "risk": "medium",
+          "summary": "Can add tools that the AI assistant may call while it works on your design."
+        },
+        {
+          "id": "compute.gpu",
+          "label": "Use your graphics card",
+          "risk": "medium",
+          "summary": "Can run its sums on your graphics card, which uses power while it works."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "shock",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.1",
+          "notes": [
+            "New logo, and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.shock-0.1.1.alloyext",
+      "size": 64953,
+      "sha256": "d051589ae49bf4615ca8b1ab30595ccda0d6630b1ee6974ecc5db59d1d3b16fd"
+    },
+    {
+      "id": "xyz.mdhv.strain-relief",
+      "slug": "strain-relief",
+      "name": "Strain relief",
+      "version": "0.1.0",
+      "author": "Madhav Baliga",
+      "summary": "Holds a cable with an ordinary cable tie",
+      "category": "mounts",
+      "tags": [
+        "cable",
+        "cable-tie"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.ops",
+          "label": "Edit your design",
+          "risk": "medium",
+          "summary": "Can change the design through checked steps. Every one can be undone, and locked parts stay locked."
+        },
+        {
+          "id": "checks",
+          "label": "Add checks",
+          "risk": "low",
+          "summary": "Can add rows to the scorecard and to the design loop."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "strain-relief",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version: a tongue with a saddle and two slots, at a hole of its own or behind a plug.",
+            "Checks for the grip, a 60 N pull and a clear way in."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.strain-relief-0.1.0.alloyext",
+      "size": 7442,
+      "sha256": "354853b979038d7bcea8842726a3adc294de528fbf093eacdcc1cdbc98ac65a3"
+    },
+    {
+      "id": "xyz.mdhv.structural",
+      "slug": "structural",
+      "name": "Strength",
+      "version": "0.1.1",
+      "author": "Madhav Baliga",
+      "summary": "Stress and bending from a drop or a load",
+      "category": "analysis",
+      "tags": [
+        "stress",
+        "drop"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.read",
+          "label": "Read your design",
+          "risk": "low",
+          "summary": "Can read the parameters, features, bodies and board data of the open design."
+        },
+        {
+          "id": "geometry.read",
+          "label": "Read the built shapes",
+          "risk": "low",
+          "summary": "Can read the finished geometry of the open design."
+        },
+        {
+          "id": "storage",
+          "label": "Keep its own settings",
+          "risk": "low",
+          "summary": "Can save its own settings in the project and in this browser."
+        },
+        {
+          "id": "agent.tools",
+          "label": "Give the AI assistant tools",
+          "risk": "medium",
+          "summary": "Can add tools that the AI assistant may call while it works on your design."
+        },
+        {
+          "id": "compute.gpu",
+          "label": "Use your graphics card",
+          "risk": "medium",
+          "summary": "Can run its sums on your graphics card, which uses power while it works."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "structural",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.1",
+          "notes": [
+            "Now called Strength, with a new logo and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.structural-0.1.1.alloyext",
+      "size": 43407,
+      "sha256": "e1e0865b6d3b2b0a8a8afbbd7f43b78758a83cc9f310c340b6ca2f9f1d6c62f8"
+    },
+    {
+      "id": "xyz.mdhv.style-kiln",
+      "slug": "style-kiln",
+      "name": "Kiln",
+      "version": "0.1.0",
+      "author": "Madhav Baliga",
+      "summary": "Plain walls, round corners, terracotta",
+      "category": "appearance",
+      "tags": [
+        "style",
+        "terracotta"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [],
+      "icon": null,
+      "page": {
+        "dir": "style-kiln",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version, in the terracotta of the Kiln app theme."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.style-kiln-0.1.0.alloyext",
+      "size": 1521,
+      "sha256": "91227aa81c6e0bcbf1a2e5046448e48a546afdd0097e70d1ddb5853aa60d5c44"
+    },
+    {
+      "id": "xyz.mdhv.style-lichen",
+      "slug": "style-lichen",
+      "name": "Lichen",
+      "version": "0.1.0",
+      "author": "Madhav Baliga",
+      "summary": "Small shallow cells, soft corners, pale green",
+      "category": "appearance",
+      "tags": [
+        "style",
+        "green"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [],
+      "icon": null,
+      "page": {
+        "dir": "style-lichen",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version, in the light and dark of the Lichen app theme."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.style-lichen-0.1.0.alloyext",
+      "size": 1558,
+      "sha256": "6d87c221b8ece68c471fe855ccb081b7b0e0a351e362bacce8b30ebfaa039f37"
+    },
+    {
+      "id": "xyz.mdhv.style-workshop",
+      "slug": "style-workshop",
+      "name": "Workshop",
+      "version": "0.1.1",
+      "author": "Madhav Baliga",
+      "summary": "Deep cells, tight corners, safety orange",
+      "category": "appearance",
+      "tags": [
+        "style",
+        "orange"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [],
+      "icon": null,
+      "page": {
+        "dir": "style-workshop",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.1",
+          "notes": [
+            "The color now covers the lid as well as the base.",
+            "New logo, and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.style-workshop-0.1.1.alloyext",
+      "size": 1506,
+      "sha256": "7cddb5498e31db132afe4eed432588676ba3ae55e3bdd3a90f99778b74b110ac"
+    },
+    {
+      "id": "xyz.mdhv.thermal-3d",
+      "slug": "thermal-3d",
+      "name": "Heat 3D",
+      "version": "0.1.2",
+      "author": "Madhav Baliga",
+      "summary": "Heat through the walls and parts, in 3D",
+      "category": "analysis",
+      "tags": [
+        "heat",
+        "3d"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.read",
+          "label": "Read your design",
+          "risk": "low",
+          "summary": "Can read the parameters, features, bodies and board data of the open design."
+        },
+        {
+          "id": "geometry.read",
+          "label": "Read the built shapes",
+          "risk": "low",
+          "summary": "Can read the finished geometry of the open design."
+        },
+        {
+          "id": "storage",
+          "label": "Keep its own settings",
+          "risk": "low",
+          "summary": "Can save its own settings in the project and in this browser."
+        },
+        {
+          "id": "agent.tools",
+          "label": "Give the AI assistant tools",
+          "risk": "medium",
+          "summary": "Can add tools that the AI assistant may call while it works on your design."
+        },
+        {
+          "id": "compute.gpu",
+          "label": "Use your graphics card",
+          "risk": "medium",
+          "summary": "Can run its sums on your graphics card, which uses power while it works."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "thermal-3d",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.2",
+          "notes": [
+            "New logo, and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.thermal-3d-0.1.2.alloyext",
+      "size": 48926,
+      "sha256": "e564ba1f0f8afe5c460be42c58147361857b9192b9b90dd9f26d86c56f0471d2"
+    },
+    {
+      "id": "xyz.mdhv.thermal-estimate",
+      "slug": "thermal-estimate",
+      "name": "Heat",
+      "version": "0.1.1",
+      "author": "Madhav Baliga",
+      "summary": "How hot the board and the case get, in seconds",
+      "category": "analysis",
+      "tags": [
+        "heat",
+        "vents"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.read",
+          "label": "Read your design",
+          "risk": "low",
+          "summary": "Can read the parameters, features, bodies and board data of the open design."
+        },
+        {
+          "id": "geometry.read",
+          "label": "Read the built shapes",
+          "risk": "low",
+          "summary": "Can read the finished geometry of the open design."
+        },
+        {
+          "id": "storage",
+          "label": "Keep its own settings",
+          "risk": "low",
+          "summary": "Can save its own settings in the project and in this browser."
+        },
+        {
+          "id": "agent.tools",
+          "label": "Give the AI assistant tools",
+          "risk": "medium",
+          "summary": "Can add tools that the AI assistant may call while it works on your design."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "thermal-estimate",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.1",
+          "notes": [
+            "Now called Heat, with a new logo and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.thermal-estimate-0.1.1.alloyext",
+      "size": 22543,
+      "sha256": "4a96d818fffce6a408d8a917d4f8aee462b4ecf4a62f4124aa9bd7afcf1e652f"
+    },
+    {
+      "id": "xyz.mdhv.wall-mount",
+      "slug": "wall-mount",
+      "name": "Wall mount",
+      "version": "0.1.1",
+      "author": "Madhav Baliga",
+      "summary": "Ears for screws, or keyholes to hang it by",
+      "category": "mounts",
+      "tags": [
+        "screws",
+        "keyhole"
+      ],
+      "status": "house",
+      "noncommercial": false,
+      "free": false,
+      "license": "Alloy Paid Commercial Licence",
+      "requires": "Alloy Forge with extension API ^1.0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+      "permissions": [
+        {
+          "id": "doc.ops",
+          "label": "Edit your design",
+          "risk": "medium",
+          "summary": "Can change the design through checked steps. Every one can be undone, and locked parts stay locked."
+        },
+        {
+          "id": "checks",
+          "label": "Add checks",
+          "risk": "low",
+          "summary": "Can add rows to the scorecard and to the design loop."
+        }
+      ],
+      "icon": null,
+      "page": {
+        "dir": "wall-mount",
+        "ready": false
+      },
+      "readme": "",
+      "changelog": [
+        {
+          "version": "0.1.1",
+          "notes": [
+            "New logo, and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "notes": [
+            "First version."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.wall-mount-0.1.1.alloyext",
+      "size": 5533,
+      "sha256": "e4c3f5a30000f7dfdfd64169a9b8df1e7ab90e37ed97d86c5f10d30b53dc3443"
+    }
+  ]
+}

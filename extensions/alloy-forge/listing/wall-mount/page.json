@@ -1,0 +1,71 @@
+{
+  "headline": "Screw it to the wall, or hang it up",
+  "lead": "Wall mount adds four ears level with the back of the case. Screw through them, or choose keyholes and hang the case on the screw heads.",
+  "social": "An Alloy Forge extension that adds screw ears or keyholes to an enclosure, so it mounts flat on a wall.",
+  "colors": {
+    "ground": "#C9E4C5",
+    "ink": "#0E2410",
+    "accent": "#1E6B2A",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      38,
+      -34
+    ],
+    "said": "These shapes and numbers were recorded from Alloy Forge. In the app they follow your own design."
+  },
+  "does": [
+    {
+      "title": "Round holes or keyholes",
+      "text": "Round holes take a screw straight through. Keyholes slide over heads you leave standing out of the wall."
+    },
+    {
+      "title": "Three screw sizes",
+      "text": "M3, M4 and M5 pan-head screws, with holes and pockets at typical sizes for each."
+    },
+    {
+      "title": "Ears where there is room",
+      "text": "Each ear finds a place along the side that blocks no opening. If a side has no room, the check says which one."
+    }
+  ],
+  "why": {
+    "doc.ops": "It adds its shapes to the design as one step. Undo takes that step back.",
+    "checks": "Its results join the other checks, so a design that would not work is marked."
+  },
+  "shots": [
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: a case with round screw holes in its ears.",
+      "caption": "Plain screw holes"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: a case with three keyhole ears, and the check that says the screw head seats.",
+      "caption": "Keyhole ears, sized for the screw"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Can I use wood screws?",
+      "a": "Yes, if the thread and head are close to M3, M4 or M5. A pan head sits best. A countersunk head will not sit flat."
+    },
+    {
+      "q": "How much weight will it carry?",
+      "a": "That is not worked out. It depends on the print, the screws and above all the wall."
+    },
+    {
+      "q": "What happens to my design if I take it off?",
+      "a": "Nothing is lost. The part it added stays in the file, marked as needing the extension, and comes back when you install it again."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

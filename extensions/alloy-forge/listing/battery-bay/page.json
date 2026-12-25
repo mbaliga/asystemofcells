@@ -1,0 +1,75 @@
+{
+  "headline": "Somewhere for the batteries to go",
+  "lead": "Battery bay adds a holder under the case for one to four round cells. They snap in from below, and a hole takes the wires up to the board.",
+  "social": "An Alloy Forge extension that adds a snap-in holder for AAA, AA, CR123A, 18650 or 21700 cells under an enclosure.",
+  "colors": {
+    "ground": "#1C3A1E",
+    "ink": "#EFFBE9",
+    "accent": "#A6E35B",
+    "onAccent": "#132A14"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      38,
+      -28
+    ],
+    "said": "These shapes and numbers were recorded from Alloy Forge. In the app they follow your own design."
+  },
+  "does": [
+    {
+      "title": "Five sizes of cell",
+      "text": "AAA, AA, CR123A, 18650 and 21700, and the longer 18650 with a protection circuit on its end."
+    },
+    {
+      "title": "Room for ordinary contacts",
+      "text": "Slots at each end take common contact plates, and the plus and minus marks follow your wiring, in series or in parallel."
+    },
+    {
+      "title": "Arms that bend and do not break",
+      "text": "The clips are checked against the plastic you print in, so a cell can go in and out without cracking them."
+    },
+    {
+      "title": "It keeps out of the way",
+      "text": "The bay lies the way that sticks out least, and stands off the case where there are vents below."
+    }
+  ],
+  "why": {
+    "doc.ops": "It adds its shapes to the design as one step. Undo takes that step back.",
+    "checks": "Its results join the other checks, so a design that would not work is marked."
+  },
+  "shots": [
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: a holder for one 18650 cell under a case.",
+      "caption": "One 18650"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: a holder for two AA cells on the case, and the checks for the contacts and the arms.",
+      "caption": "Two AA cells, about 3 V"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Is it safe with lithium cells?",
+      "a": "The bay holds the cell and nothing more. It has no fuse, charger or protection circuit. Use protected cells or a protection board, and never charge a bare cell in it."
+    },
+    {
+      "q": "What else do I need?",
+      "a": "Contact plates or springs, and two wires. The bay leaves 4 mm for the contacts, and you can change that."
+    },
+    {
+      "q": "What if a cell does not fit?",
+      "a": "Cells differ by a few tenths of a millimeter. The sizes used are typical maximums. Print the bay once and try your own cell first."
+    },
+    {
+      "q": "What happens to my design if I take it off?",
+      "a": "Nothing is lost. The part it added stays in the file, marked as needing the extension, and comes back when you install it again."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

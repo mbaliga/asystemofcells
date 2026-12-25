@@ -1,0 +1,90 @@
+{
+  "version": "0.1.1",
+  "look": {
+    "E1": {
+      "ok": true,
+      "how": "Store file installed through Settings in Chromium on a clean copy of Forge, and run on an invented board, 2026-12-25"
+    },
+    "E2": {
+      "ok": true,
+      "how": "Removed through Settings. Forge kept only its own notes, nothing of the package, 2026-12-25"
+    },
+    "E3": {
+      "ok": false,
+      "how": "Dark, at computer and phone size, is done. A person should use it with a screen reader, in light and with the largest text"
+    },
+    "E4": {
+      "ok": true,
+      "how": "With no board and no case. The rest does not apply: it asks for no permission later and uses no connection, 2026-12-25"
+    },
+    "E5": {
+      "ok": true,
+      "how": "Shapes and numbers are recorded from the app by tools/forge-scenes, and the page says so, 2026-12-25"
+    },
+    "E6": {
+      "ok": false,
+      "how": "Needs someone who has not seen it. Only its maker has looked"
+    },
+    "E7": {
+      "ok": true,
+      "how": "All 19 side by side at 32 pixels, next to the Forge logo, 2026-12-25"
+    },
+    "E8": {
+      "ok": true,
+      "how": "360, 768 and 1440, every control by keyboard, motion reduced, and one site theme, 2026-12-25"
+    },
+    "E9": {
+      "ok": true,
+      "how": "Every sentence against the package, the app or its test results, 2026-12-25"
+    },
+    "E10": {
+      "ok": true,
+      "how": "Taken from this version on an invented board, 2026-12-25"
+    }
+  },
+  "rounds": [
+    {
+      "date": "2026-12-25",
+      "found": [
+        "It had no icon of its own, and the description was written for engineers"
+      ],
+      "fixed": [
+        "New logo and a plainer description"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "found": [
+        "Small cases kept no cells or a few stray ones",
+        "The description promised a coarse cell pattern, which can be read as large holes"
+      ],
+      "fixed": [
+        "The pattern now uses fewer, larger cells there",
+        "It now says a deep cell texture"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "found": [
+        "At 360 the demonstration was wider than the page",
+        "A number could stand on another line than its unit",
+        "On a phone the first picture showed only the panel of the app"
+      ],
+      "fixed": [
+        "It fits",
+        "They stay together",
+        "The phone picture comes first"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "found": [],
+      "fixed": []
+    },
+    {
+      "date": "2026-12-25",
+      "found": [],
+      "fixed": []
+    }
+  ]
+}

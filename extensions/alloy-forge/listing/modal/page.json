@@ -1,0 +1,70 @@
+{
+  "headline": "Find the note your case rings at",
+  "lead": "Modes and vibration finds the frequencies a part rings at and shows how it moves at each one, so a motor does not find them for you.",
+  "social": "An Alloy Forge extension that finds the frequencies a printed case rings at and flags trouble with motors and vehicles.",
+  "colors": {
+    "ground": "#DCD6FB",
+    "ink": "#1B1340",
+    "accent": "#4B34C4",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      40,
+      24
+    ],
+    "said": "Recorded from Alloy Forge on an invented board. In the app the same picture is worked out for your own design. The colors show how far each place moves, compared with the place that moves most."
+  },
+  "does": [
+    {
+      "title": "Every way it can ring",
+      "text": "Pick a frequency from the list, and the model shows which parts move and which stay still."
+    },
+    {
+      "title": "Trouble with a motor",
+      "text": "Type the frequency of a motor or a fan. If the case rings near it, you get a warning and something to change."
+    },
+    {
+      "title": "Parts that rattle",
+      "text": "Give the parts on the board a weight, and it tells you when one could shake loose before the case moves."
+    }
+  ],
+  "why": {
+    "doc.read": "It works from the board, the parts and the openings in your design.",
+    "geometry.read": "It needs the finished walls, not just the list of features that made them.",
+    "storage": "Its settings are saved with the design, so a colleague who opens it gets the same result.",
+    "agent.tools": "So you can ask for it in words, if you have connected an AI model. Without one this does nothing.",
+    "compute.gpu": "The sum is a large one and a graphics card makes it quicker. Without one it uses a coarser grid."
+  },
+  "shots": [
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: the case colored by how far each place moves.",
+      "caption": "On a phone"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: the case colored by how far each place moves at its lowest frequency, with the list of frequencies.",
+      "caption": "The lowest frequency, on a computer"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How exact are the frequencies?",
+      "a": "They are an estimate. On a coarse grid thin walls come out too stiff, so the real figure is often lower. The result says by how much the walls were thickened."
+    },
+    {
+      "q": "What do I need first?",
+      "a": "A material and one face that is held still. For the warnings, also say how the thing is used and what shakes it."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "headline": "A real solver, on a computer you own",
+  "lead": "Alloy Runner sends the design to a solver on your own computer or server, and brings the strength or heat result back onto the model.",
+  "social": "An Alloy Forge extension that sends a design to a solver you host yourself, and only when you say yes.",
+  "colors": {
+    "ground": "#12352B",
+    "ink": "#E8FBF1",
+    "accent": "#7BE0AE",
+    "onAccent": "#0C2620"
+  },
+  "demo": {
+    "said": "This only plays the steps. No design is sent, here or anywhere. In Forge the list shows your own parts and the address you typed."
+  },
+  "does": [
+    {
+      "title": "Finer than a browser can",
+      "text": "The design is meshed with Gmsh and solved with Elmer, two open programs that engineers know."
+    },
+    {
+      "title": "Nothing goes until you say so",
+      "text": "Before each run you see the address, every part and the size. Cancel, and nothing is sent."
+    },
+    {
+      "title": "Your address and no other",
+      "text": "It can talk to the one address you typed in Settings. The key for it is added by Forge, and the extension never sees it."
+    },
+    {
+      "title": "Check the mesh too",
+      "text": "Ask for a second, finer run, and the result says how far each number moved."
+    }
+  ],
+  "why": {
+    "doc.read": "It works from the board, the parts and the openings in your design.",
+    "geometry.read": "It needs the finished walls, not just the list of features that made them.",
+    "storage": "Its settings are saved with the design, so a colleague who opens it gets the same result.",
+    "agent.tools": "So an AI model you connected can change the settings or read the state of a run. It can never start an upload.",
+    "compute.remote": "This is the whole point of it. It works only with the address you typed, and asks before every upload."
+  },
+  "shots": [
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: the settings for the address of your own runner.",
+      "caption": "Your own address"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: the window that lists what would be sent, and to which address, before anything leaves.",
+      "caption": "Nothing is sent until you say so"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What do I need?",
+      "a": "A computer that can run the Alloy Runner, which comes with the Alloy source code. Forge connects to it once you type its address and key."
+    },
+    {
+      "q": "Has it been tried with real Elmer?",
+      "a": "Yes, in automatic tests on Ubuntu, against four cases with known answers. Treat your own first run as a trial and compare it with something you know."
+    },
+    {
+      "q": "Does it send the board and its heat?",
+      "a": "It sends the shapes of the case. Heat from parts on the board is left out, and the result says how many watts that is."
+    },
+    {
+      "q": "Does anything go to Alloy?",
+      "a": "No. There is no Alloy server. The design goes from your browser to your own machine."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

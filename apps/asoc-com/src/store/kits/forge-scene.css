@@ -1,0 +1,18 @@
+/* The model sits on the page's own ground, so each package keeps its color. */
+.fs{display:grid;gap:10px;font-size:16.5px;line-height:1.4}
+.fs-stage{position:relative;aspect-ratio:1.42;min-height:270px}
+.fs-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;border-radius:18px}.fs-stage canvas:active{cursor:grabbing}
+.fs-pin{position:absolute;margin:-13px 0 0 18px;padding:3px 10px;border-radius:13px;background:var(--k);color:var(--g);font-size:14px;line-height:20px;white-space:nowrap;pointer-events:none}.fs-pin[hidden]{display:none}
+.fs-pin::before{content:'';position:absolute;left:-27px;top:4px;width:18px;height:18px;box-sizing:border-box;border:3px solid var(--k);border-radius:50%;box-shadow:0 0 0 2px var(--g),inset 0 0 0 2px var(--g)}
+.fs-pin.end{margin-left:-18px;transform:translateX(-100%)}.fs-pin.end::before{left:auto;right:-27px}
+.fs-turn{position:absolute;right:0;bottom:0;display:flex}.fs-turn button{width:44px;height:44px;font-size:19px;color:var(--m)}.fs-turn button:hover{color:var(--k)}
+.fs-opts{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}.fs-opts span{color:var(--m)}
+.fs-opts button{min-height:44px;font-weight:500;color:var(--m);text-decoration:underline transparent;text-underline-offset:7px;text-decoration-thickness:2px}.fs-opts button:hover{color:var(--k)}
+.fs-opts button[aria-pressed=true]{color:var(--k);text-decoration-color:var(--a)}
+.fs-scale{display:grid;grid-template-columns:auto minmax(60px,220px) auto 1fr;gap:12px;align-items:center;font-size:15px;color:var(--m);font-variant-numeric:tabular-nums}.fs-scale i{height:10px;border-radius:5px}.fs-scale b{font-weight:500}
+.fs-out{min-height:132px;border-top:1px solid var(--line);padding-top:14px}
+.fs-say{font-weight:500;font-size:clamp(18px,1.35vw,20px);max-width:36em}
+.fs-out dl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 20px;margin-top:12px;font-size:15.5px}.fs-out dl:first-child{margin-top:0}
+.fs-out dt{color:var(--m)}.fs-out dd{margin:0;font-variant-numeric:tabular-nums}.fs-mark{color:var(--k)}
+.fs-none{padding:40px 0;max-width:30em}
+@media(max-width:560px){.fs-stage{aspect-ratio:auto;height:270px}.fs-out dl{grid-template-columns:minmax(0,1fr);gap:2px}.fs-out dd{margin-bottom:10px}.fs-scale b{grid-column:1/-1}}

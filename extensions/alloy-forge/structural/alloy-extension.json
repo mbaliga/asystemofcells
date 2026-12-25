@@ -1,0 +1,298 @@
+{
+  "id": "xyz.mdhv.structural",
+  "name": "Strength",
+  "version": "0.1.1",
+  "forgeApi": "^1.0",
+  "author": "Madhav Baliga",
+  "licence": "Alloy Paid Commercial Licence",
+  "description": "Stress, bending and safety factor in 3D, for a drop, a recoil or your own loads. Colors the weak spots on the model. An estimate for comparing designs.",
+  "main": "main.js",
+  "permissions": [
+    "doc.read",
+    "geometry.read",
+    "storage",
+    "agent.tools",
+    "compute.gpu"
+  ],
+  "contributes": {
+    "analyses": [
+      {
+        "id": "structural",
+        "label": "Structural",
+        "validity": "estimate",
+        "description": "Displacement, von Mises stress and safety factor under your loads. Add a fixed mount and loads under Conditions; peaks on boundary voxels are likely edge artefacts.",
+        "fields": [
+          "von_mises",
+          "displacement",
+          "safety_factor"
+        ],
+        "settings": [
+          {
+            "key": "quality",
+            "label": "Resolution",
+            "kind": "enum",
+            "opts": [
+              "auto",
+              "draft",
+              "normal",
+              "fine"
+            ],
+            "def": "auto",
+            "tip": "Auto picks draft without WebGPU, otherwise normal. Finer is slower and truer to thin walls; the voxel size is in the result."
+          },
+          {
+            "key": "backend",
+            "label": "Compute",
+            "kind": "enum",
+            "opts": [
+              "auto",
+              "gpu",
+              "cpu"
+            ],
+            "def": "auto",
+            "tip": "Auto uses WebGPU when available; the CPU solver is the fallback."
+          },
+          {
+            "key": "print_axis",
+            "label": "Print axis",
+            "kind": "enum",
+            "opts": [
+              "x",
+              "y",
+              "z"
+            ],
+            "def": "z",
+            "tip": "Direction the layers stack when printed. Tension along it is weakened by the inter-layer factor."
+          },
+          {
+            "key": "self_weight",
+            "label": "Self weight",
+            "kind": "enum",
+            "opts": [
+              "off",
+              "on"
+            ],
+            "def": "off",
+            "tip": "Adds the bodies' weight along gravity. Off by default: small next to a drop load."
+          },
+          {
+            "key": "preset",
+            "label": "Load preset",
+            "kind": "enum",
+            "opts": [
+              "none",
+              "drop",
+              "recoil"
+            ],
+            "def": "none",
+            "tip": "An equivalent quasi-static acceleration on top of your loads. Impact dynamics are not modelled."
+          },
+          {
+            "key": "drop_m",
+            "when": {
+              "preset": "drop"
+            },
+            "label": "Drop height",
+            "kind": "num",
+            "unit": "m",
+            "def": 1,
+            "min": 0.01,
+            "max": 100,
+            "tip": "Height of the fall. The speed at impact is the square root of 2 g H."
+          },
+          {
+            "key": "drop_stop_mm",
+            "when": {
+              "preset": "drop"
+            },
+            "label": "Stopping distance",
+            "kind": "num",
+            "unit": "mm",
+            "def": 2,
+            "min": 0.05,
+            "max": 1000,
+            "tip": "Distance the part decelerates over (crush, case flex). A shorter stop is a much harder hit."
+          },
+          {
+            "key": "preset_g",
+            "when": {
+              "preset": "recoil"
+            },
+            "label": "Recoil",
+            "kind": "num",
+            "unit": "g",
+            "def": 1000,
+            "min": 0,
+            "max": 100000,
+            "tip": "A constant acceleration you choose. The default is a placeholder, not a measurement."
+          },
+          {
+            "key": "preset_dir",
+            "label": "Preset direction",
+            "kind": "enum",
+            "opts": [
+              "+x",
+              "-x",
+              "+y",
+              "-y",
+              "+z",
+              "-z"
+            ],
+            "def": "-z",
+            "tip": "The inertial load pushes the mass this way, like gravity."
+          }
+        ],
+        "checks": [
+          {
+            "id": "min-safety-factor",
+            "label": "Safety factor ≥ limit",
+            "metric": "min_safety_factor",
+            "op": ">=",
+            "limit": 2,
+            "unit": ""
+          },
+          {
+            "id": "max-displacement",
+            "label": "Largest displacement ≤ limit",
+            "metric": "max_displacement",
+            "op": "<=",
+            "limit": 1,
+            "unit": "mm"
+          }
+        ]
+      }
+    ],
+    "agentTools": [
+      {
+        "id": "set-structural",
+        "label": "Structural settings",
+        "description": "Set the Structural settings in the project: quality, backend, print_axis (x|y|z), self_weight, knockdown, preset (none|drop|recoil) with preset_g, drop_m, drop_stop_mm, preset_dir, voxelizer, stress_recovery, h_mm, smooth_voxels, preloads [{ axis, center [x,y,z] mm, radius_mm, force_N, body? }]. Only keys given change. Mounts (fixed or slider) and loads use set_condition ops. Does not run it.",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "quality": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "draft",
+                "normal",
+                "fine"
+              ]
+            },
+            "backend": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "gpu",
+                "cpu"
+              ]
+            },
+            "print_axis": {
+              "type": "string",
+              "enum": [
+                "x",
+                "y",
+                "z"
+              ]
+            },
+            "self_weight": {
+              "type": "string",
+              "enum": [
+                "off",
+                "on"
+              ]
+            },
+            "knockdown": {
+              "type": "string",
+              "enum": [
+                "on",
+                "off"
+              ]
+            },
+            "preset": {
+              "type": "string",
+              "enum": [
+                "none",
+                "drop",
+                "recoil"
+              ]
+            },
+            "preset_g": {
+              "type": "number"
+            },
+            "drop_m": {
+              "type": "number"
+            },
+            "drop_stop_mm": {
+              "type": "number"
+            },
+            "preset_dir": {
+              "type": "string",
+              "enum": [
+                "+x",
+                "-x",
+                "+y",
+                "-y",
+                "+z",
+                "-z"
+              ]
+            },
+            "voxelizer": {
+              "type": "string",
+              "enum": [
+                "hybrid",
+                "conservative",
+                "centre"
+              ]
+            },
+            "stress_recovery": {
+              "type": "string",
+              "enum": [
+                "surface",
+                "nodal"
+              ]
+            },
+            "h_mm": {
+              "type": "number"
+            },
+            "smooth_voxels": {
+              "type": "number"
+            },
+            "preloads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "axis": {
+                    "type": "string"
+                  },
+                  "center": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "radius_mm": {
+                    "type": "number"
+                  },
+                  "force_N": {
+                    "type": "number"
+                  },
+                  "body": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "axis",
+                  "center",
+                  "radius_mm",
+                  "force_N"
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

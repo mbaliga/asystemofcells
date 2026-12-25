@@ -1,0 +1,256 @@
+{
+  "id": "xyz.mdhv.runner",
+  "name": "Alloy Runner",
+  "version": "0.1.1",
+  "forgeApi": "^1.0",
+  "author": "Madhav Baliga",
+  "licence": "Alloy Paid Commercial Licence",
+  "description": "Sends the design to a solver you run on your own computer or server, for full 3D strength and heat results. Nothing leaves the browser until you confirm, and it goes only to the address you set.",
+  "main": "main.js",
+  "permissions": [
+    "doc.read",
+    "geometry.read",
+    "storage",
+    "agent.tools",
+    "compute.remote"
+  ],
+  "contributes": {
+    "analyses": [
+      {
+        "id": "runner-structural",
+        "label": "Structural (Runner)",
+        "validity": "estimate",
+        "description": "Linear elasticity with Elmer on your Alloy Runner. Every body needs a fixed mount; the geometry is sent only after you confirm.",
+        "fields": [
+          "runner_von_mises",
+          "runner_displacement",
+          "runner_safety_factor"
+        ],
+        "settings": [
+          {
+            "key": "adapter",
+            "label": "Solver",
+            "kind": "enum",
+            "opts": [
+              "auto",
+              "elmer"
+            ],
+            "def": "auto",
+            "tip": "Auto lets the runner pick, Elmer if installed. The simulated solver is a fallback and its results say SIMULATED and are experimental."
+          },
+          {
+            "key": "mesh_size_mm",
+            "label": "Mesh size",
+            "kind": "num",
+            "unit": "mm",
+            "def": 0,
+            "min": 0,
+            "max": 1000,
+            "tip": "Tetrahedral element size. 0 lets the runner choose. Smaller is slower and closer to the true solution."
+          },
+          {
+            "key": "mesh_study",
+            "label": "Mesh study",
+            "kind": "enum",
+            "opts": [
+              "off",
+              "on"
+            ],
+            "def": "off",
+            "tip": "Solves at the mesh size and at 1.5 times finer, and reports the change. Takes about four times as long."
+          },
+          {
+            "key": "keep",
+            "label": "Keep job on runner",
+            "kind": "enum",
+            "opts": [
+              "off",
+              "on"
+            ],
+            "def": "off",
+            "tip": "Normally the runner deletes the job once you have the result. Keep leaves the files there."
+          },
+          {
+            "key": "self_weight",
+            "label": "Self weight",
+            "kind": "enum",
+            "opts": [
+              "off",
+              "on"
+            ],
+            "def": "off",
+            "tip": "Add the weight of the bodies toward the gravity direction of the Conditions."
+          }
+        ],
+        "checks": [
+          {
+            "id": "min-safety-factor",
+            "label": "Safety factor ≥ limit",
+            "metric": "min_safety_factor",
+            "op": ">=",
+            "limit": 2,
+            "unit": ""
+          },
+          {
+            "id": "max-displacement",
+            "label": "Largest displacement ≤ limit",
+            "metric": "max_displacement",
+            "op": "<=",
+            "limit": 1,
+            "unit": "mm"
+          }
+        ]
+      },
+      {
+        "id": "runner-thermal",
+        "label": "Thermal (Runner)",
+        "validity": "estimate",
+        "description": "Steady heat conduction with Elmer on your Alloy Runner. Heat on bodies and on box PCB parts; with PCB parts the case, the parts and the air inside are meshed together. Contact mounts conduct to the ambient.",
+        "fields": [
+          "runner_temperature"
+        ],
+        "settings": [
+          {
+            "key": "adapter",
+            "label": "Solver",
+            "kind": "enum",
+            "opts": [
+              "auto",
+              "elmer"
+            ],
+            "def": "auto",
+            "tip": "Auto lets the runner pick, Elmer if installed. The simulated solver is a fallback and its results say SIMULATED and are experimental."
+          },
+          {
+            "key": "mesh_size_mm",
+            "label": "Mesh size",
+            "kind": "num",
+            "unit": "mm",
+            "def": 0,
+            "min": 0,
+            "max": 1000,
+            "tip": "Tetrahedral element size. 0 lets the runner choose. Smaller is slower and closer to the true solution."
+          },
+          {
+            "key": "mesh_study",
+            "label": "Mesh study",
+            "kind": "enum",
+            "opts": [
+              "off",
+              "on"
+            ],
+            "def": "off",
+            "tip": "Solves at the mesh size and at 1.5 times finer, and reports the change. Takes about four times as long."
+          },
+          {
+            "key": "keep",
+            "label": "Keep job on runner",
+            "kind": "enum",
+            "opts": [
+              "off",
+              "on"
+            ],
+            "def": "off",
+            "tip": "Normally the runner deletes the job once you have the result. Keep leaves the files there."
+          },
+          {
+            "key": "h_conv_W_m2K",
+            "label": "Air film coefficient",
+            "kind": "num",
+            "unit": "W/m2K",
+            "def": 10,
+            "min": 0,
+            "max": 100000,
+            "tip": "Convection from every surface that is not a contact mount. Still indoor air is about 5 to 10."
+          },
+          {
+            "key": "enclosed_air",
+            "label": "Air inside",
+            "kind": "enum",
+            "opts": [
+              "conduction",
+              "none"
+            ],
+            "def": "conduction",
+            "tip": "With PCB parts, the air enclosed by the case is meshed and conducts heat as still air (no convection or radiation inside), so internal temperatures read high where the air would move. None leaves the space empty."
+          },
+          {
+            "key": "board_k_inplane",
+            "label": "Board k in plane",
+            "kind": "num",
+            "unit": "W/(m K)",
+            "def": 20,
+            "min": 0.29,
+            "max": 400,
+            "tip": "Conductivity of the PCB along its plane (copper planes); through its thickness it is FR-4, 0.29 W/(m K). The same assumption as Thermal 3D."
+          }
+        ],
+        "checks": [
+          {
+            "id": "max-temp",
+            "label": "Hottest point ≤ limit",
+            "metric": "max_temp",
+            "op": "<=",
+            "limit": 85,
+            "unit": "°C"
+          }
+        ]
+      }
+    ],
+    "agentTools": [
+      {
+        "id": "set-runner",
+        "label": "Runner settings",
+        "description": "Set the Alloy Runner analysis settings in the project: adapter (auto|elmer), mesh_size_mm (0 = automatic), mesh_study (off|on), keep (off|on), self_weight (off|on), h_conv_W_m2K. Only keys given change. Does not run anything and cannot send geometry: running a runner analysis needs the user to confirm in the Analyze pane.",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "adapter": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "elmer"
+              ]
+            },
+            "mesh_size_mm": {
+              "type": "number"
+            },
+            "mesh_study": {
+              "type": "string",
+              "enum": [
+                "off",
+                "on"
+              ]
+            },
+            "keep": {
+              "type": "string",
+              "enum": [
+                "off",
+                "on"
+              ]
+            },
+            "self_weight": {
+              "type": "string",
+              "enum": [
+                "off",
+                "on"
+              ]
+            },
+            "h_conv_W_m2K": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      {
+        "id": "runner-status",
+        "label": "Runner status",
+        "description": "Read the health of the configured Alloy Runner: reachable, version, which solvers it has. Sends no geometry.",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    ]
+  }
+}

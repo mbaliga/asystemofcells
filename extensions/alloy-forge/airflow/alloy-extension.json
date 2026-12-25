@@ -1,0 +1,281 @@
+{
+ "id": "xyz.mdhv.airflow",
+ "name": "Airflow",
+ "version": "0.3.1",
+ "forgeApi": "^1.0",
+ "author": "Madhav Baliga",
+ "licence": "Alloy Paid Commercial Licence",
+ "description": "Shows how air moves through and around the design: the flow through each vent, still corners, and streamlines from a fan or a breeze. An estimate; natural convection is experimental.",
+ "main": "main.js",
+ "permissions": [
+  "doc.read",
+  "geometry.read",
+  "storage",
+  "agent.tools",
+  "compute.gpu",
+  "scene.overlay"
+ ],
+ "contributes": {
+  "analyses": [
+   {
+    "id": "airflow",
+    "label": "Airflow",
+    "validity": "estimate",
+    "description": "Air speed, flow per vent, dead zones and streamlines. Natural mode is experimental and never decides a pass or fail.",
+    "fields": [
+     "speed",
+     "velocity",
+     "pressure",
+     "dead_zone",
+     "temperature"
+    ],
+    "settings": [
+     {
+      "key": "quality",
+      "label": "Resolution",
+      "kind": "enum",
+      "opts": [
+       "auto",
+       "draft",
+       "normal",
+       "fine"
+      ],
+      "def": "auto",
+      "tip": "Auto sizes the grid from the narrowest vent. Draft, normal and fine trade speed for detail."
+     },
+     {
+      "key": "detail",
+      "label": "Detail",
+      "kind": "enum",
+      "opts": [
+       "fast",
+       "more"
+      ],
+      "def": "fast",
+      "tip": "Fast uses a coarse grid and is labelled COARSE, with lower confidence. More detail is slower and uses your time limit."
+     },
+     {
+      "key": "backend",
+      "label": "Compute",
+      "kind": "enum",
+      "opts": [
+       "auto",
+       "gpu",
+       "cpu"
+      ],
+      "def": "auto",
+      "tip": "Auto uses WebGPU when available; the CPU solver is the fallback. Natural convection runs on the CPU."
+     },
+     {
+      "key": "mode",
+      "label": "Mode",
+      "kind": "enum",
+      "opts": [
+       "forced",
+       "natural"
+      ],
+      "def": "forced",
+      "tip": "Forced: a free stream or fans drive the air. Natural: buoyancy from the heat sources (experimental, CPU only)."
+     },
+     {
+      "key": "flow_dir",
+      "when": {
+       "mode": "forced"
+      },
+      "label": "Flow direction",
+      "kind": "enum",
+      "opts": [
+       "+x",
+       "-x",
+       "+y",
+       "-y",
+       "+z",
+       "-z"
+      ],
+      "def": "+x",
+      "tip": "The direction the free stream blows in."
+     },
+     {
+      "key": "speed_ms",
+      "when": {
+       "mode": "forced"
+      },
+      "label": "Air speed",
+      "kind": "num",
+      "unit": "m/s",
+      "def": 0,
+      "min": 0,
+      "max": 100,
+      "tip": "Free-stream speed. 0 uses the ambient air speed; with no fan, nothing drives the air."
+     },
+     {
+      "key": "flow_throughs",
+      "label": "Flow-throughs",
+      "kind": "num",
+      "unit": "",
+      "def": 6,
+      "min": 1,
+      "max": 200,
+      "tip": "Times the air crosses the box before the result is taken. The run stops early once it settles."
+     },
+     {
+      "key": "max_seconds",
+      "label": "Time limit",
+      "kind": "num",
+      "unit": "s",
+      "def": 90,
+      "min": 5,
+      "max": 7200,
+      "tip": "The run stops after this long and says if it did not settle. The CPU fallback is slow."
+     },
+     {
+      "key": "dead_frac",
+      "label": "Dead-zone threshold",
+      "kind": "num",
+      "unit": "",
+      "def": 0.05,
+      "min": 0.005,
+      "max": 0.5,
+      "tip": "Air slower than this fraction of the reference speed counts as dead."
+     }
+    ],
+    "checks": [
+     {
+      "id": "dead-zone-fraction",
+      "label": "Dead-zone fraction \u2264 limit",
+      "metric": "dead_zone_fraction",
+      "op": "<=",
+      "limit": 0.35,
+      "unit": ""
+     },
+     {
+      "id": "through-flow",
+      "label": "Through flow \u2265 limit",
+      "metric": "through_flow",
+      "op": ">=",
+      "limit": 0.5,
+      "unit": "L/s"
+     }
+    ]
+   }
+  ],
+  "overlays": [
+   {
+    "id": "streamlines",
+    "label": "Airflow streamlines"
+   }
+  ],
+  "agentTools": [
+   {
+    "id": "set-airflow",
+    "label": "Airflow settings",
+    "description": "Set the Airflow settings in the project: quality, backend, mode (forced|natural), flow_dir, speed_ms, margin_mm, flow_throughs, max_seconds, smagorinsky, min_tau, dead_frac, streamlines (count), h_mm, fans [{center [x,y,z] mm, dir, radius_mm, dp_Pa, q_m3s?}]. Only given keys change. Does not run it.",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "quality": {
+       "type": "string",
+       "enum": [
+        "auto",
+        "draft",
+        "normal",
+        "fine"
+       ]
+      },
+      "backend": {
+       "type": "string",
+       "enum": [
+        "auto",
+        "gpu",
+        "cpu"
+       ]
+      },
+      "mode": {
+       "type": "string",
+       "enum": [
+        "forced",
+        "natural"
+       ]
+      },
+      "flow_dir": {
+       "type": "string",
+       "enum": [
+        "+x",
+        "-x",
+        "+y",
+        "-y",
+        "+z",
+        "-z"
+       ]
+      },
+      "speed_ms": {
+       "type": "number"
+      },
+      "margin_mm": {
+       "type": "number"
+      },
+      "flow_throughs": {
+       "type": "number"
+      },
+      "max_seconds": {
+       "type": "number"
+      },
+      "smagorinsky": {
+       "type": "number"
+      },
+      "dead_frac": {
+       "type": "number"
+      },
+      "streamlines": {
+       "type": "number"
+      },
+      "h_mm": {
+       "type": "number"
+      },
+      "delta_T_guess_K": {
+       "type": "number"
+      },
+      "fans": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "center": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         },
+         "dir": {
+          "type": "string"
+         },
+         "radius_mm": {
+          "type": "number"
+         },
+         "dp_Pa": {
+          "type": "number"
+         },
+         "q_m3s": {
+          "type": "number"
+         },
+         "thickness_mm": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "center",
+         "dir",
+         "radius_mm",
+         "dp_Pa"
+        ]
+       }
+      },
+      "min_tau": {
+       "type": "number"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

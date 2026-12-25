@@ -1,0 +1,68 @@
+{
+  "headline": "A case that sits quietly in the room",
+  "lead": "Lichen gives your case small shallow cells, soft corners and a pale green. It changes the look and leaves the fit alone.",
+  "social": "A style pack for Alloy Forge: small shallow cells, soft corners and a pale green, like lichen on stone.",
+  "colors": {
+    "ground": "#2C5A41",
+    "ink": "#F6FAF3",
+    "accent": "#A6D0AF",
+    "onAccent": "#15301F"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      38,
+      26
+    ],
+    "said": "These shapes and numbers were recorded from Alloy Forge. In the app they follow your own design."
+  },
+  "does": [
+    {
+      "title": "Cells like growth on stone",
+      "text": "They are 0.4 mm deep and evenly spread. A low case gets fewer and larger ones."
+    },
+    {
+      "title": "Corners you can hold",
+      "text": "Corners are half as round again as they were, as far as the case has room. A corner that has none stays as it is, and Forge says so."
+    },
+    {
+      "title": "Put on and taken off",
+      "text": "One tap each way. Openings, screws and clearances stay where they were."
+    }
+  ],
+  "why": {},
+  "shots": [
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: a pale green sleeve case with small cells.",
+      "caption": "Lichen on a sleeve"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: a pale green case in two halves with small shallow cells along its edge.",
+      "caption": "Lichen on two halves"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Does it make the case weaker?",
+      "a": "The cells are cut into the wall, so it is 0.4 mm thinner there. Forge runs its checks again after the change."
+    },
+    {
+      "q": "Do I have to print it in green?",
+      "a": "No. The color is only how it looks on the screen and in exported files that carry color. Print it in what you like."
+    },
+    {
+      "q": "What if I send the file to someone without it?",
+      "a": "They see the same look. It is saved in the design."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

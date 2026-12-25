@@ -1,0 +1,67 @@
+{
+  "id": "xyz.mdhv.fatigue",
+  "name": "Fatigue",
+  "version": "0.1.1",
+  "forgeApi": "^1.0",
+  "author": "Madhav Baliga",
+  "licence": "Alloy Paid Commercial Licence",
+  "description": "How long a printed part lasts under repeated drops or shots, hot and cold cycles and damp. Colors the weak spots and ranks the risks. An estimate for comparing designs, never a sign-off.",
+  "main": "main.js",
+  "permissions": [
+    "doc.read"
+  ],
+  "contributes": {
+    "analyses": [
+      {
+        "id": "fatigue",
+        "label": "Fatigue and thermal cycling",
+        "validity": "estimate",
+        "flags": true,
+        "upstreamFields": true,
+        "upstream": [
+          "xyz.mdhv.structural/structural",
+          "xyz.mdhv.thermal-3d/thermal-3d",
+          "xyz.mdhv.modal/modal",
+          "xyz.mdhv.shock/shock"
+        ],
+        "description": "Run Strength first (recoil preset; Heat 3D for temperature), set duty and materials, then run. Run Modes and Shock first to add vibration and amplification.",
+        "fields": [
+          "fatigue_life_years"
+        ],
+        "settings": [
+          {
+            "key": "mean_stress",
+            "label": "Mean stress",
+            "kind": "enum",
+            "opts": [
+              "goodman",
+              "gerber"
+            ],
+            "def": "goodman",
+            "tip": "How tensile mean stress lowers the allowed amplitude. Goodman is conservative; Gerber is closer to ductile data."
+          },
+          {
+            "key": "thermal_restraint",
+            "label": "Thermal restraint",
+            "kind": "num",
+            "def": 1,
+            "min": 0,
+            "max": 1,
+            "tip": "Thermal mismatch held as stress: 1 is rigid (default), 0 slides freely. Measure before relying on less."
+          },
+          {
+            "key": "thermal_interlayer",
+            "label": "Thermal stress across layers",
+            "kind": "enum",
+            "opts": [
+              "on",
+              "off"
+            ],
+            "def": "on",
+            "tip": "The stress direction is unknown, so by default the inter-layer knock-down applies (large). Off assumes in-plane only, with no knock-down."
+          }
+        ]
+      }
+    ]
+  }
+}

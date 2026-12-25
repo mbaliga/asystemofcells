@@ -1,0 +1,78 @@
+{
+  "headline": "Drop it on the screen, not on the floor",
+  "lead": "Strength shows how a case bends and where it is stressed when it is dropped, pushed or knocked, with the weak spots in color.",
+  "social": "An Alloy Forge extension that shows stress, bending and the safety factor of a printed case, for a drop or your own loads.",
+  "colors": {
+    "ground": "#1E2A44",
+    "ink": "#EAF0FF",
+    "accent": "#8FB6FF",
+    "onAccent": "#111B30"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      40,
+      24
+    ],
+    "said": "Recorded from Alloy Forge on an invented board. In the app the same picture is worked out for your own design."
+  },
+  "does": [
+    {
+      "title": "Drops, knocks and loads",
+      "text": "Start with a drop from one meter, or add your own forces, pressures and mounts."
+    },
+    {
+      "title": "Weak spots in color",
+      "text": "Switch between stress, movement and safety factor, and tap the model to read any point."
+    },
+    {
+      "title": "It knows a print has layers",
+      "text": "A print is weaker between its layers than along them. Say which way is up on the printer, and that is counted."
+    },
+    {
+      "title": "One sentence first",
+      "text": "It tells you whether the case survives with a wide margin, a small one, or is at risk."
+    }
+  ],
+  "why": {
+    "doc.read": "It works from the board, the parts and the openings in your design.",
+    "geometry.read": "It needs the finished walls, not just the list of features that made them.",
+    "storage": "Its settings are saved with the design, so a colleague who opens it gets the same result.",
+    "agent.tools": "So you can ask for it in words, if you have connected an AI model. Without one this does nothing.",
+    "compute.gpu": "The sum is a large one and a graphics card makes it quicker. Without one it uses a coarser grid."
+  },
+  "shots": [
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: a case colored by stress after a drop on its flat side.",
+      "caption": "A 1 m drop onto its flat side"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: the case colored by stress after a drop on its long edge, with the verdict and the safety factor.",
+      "caption": "A 2 m drop onto a long edge"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Can I rely on it for safety?",
+      "a": "No. It compares designs and finds weak spots. It is never a sign-off. In one comparison its highest stress came out a third below another solver’s. Test a real part if anyone could be hurt."
+    },
+    {
+      "q": "How is a drop worked out?",
+      "a": "As a steady push as strong as the stop, with the stopping distance you give. Shock looks at the short, sharp blow itself."
+    },
+    {
+      "q": "What if I have not set anything up?",
+      "a": "It runs anyway. Forge fills in ordinary values, marks each one as assumed, and lists them with the result so you can change them."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

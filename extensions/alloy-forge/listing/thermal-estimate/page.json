@@ -1,0 +1,81 @@
+{
+  "headline": "Will it get too hot? Ask in seconds",
+  "lead": "Heat estimates how hot the board, the air inside and the outside of the case get, and answers in one plain sentence.",
+  "social": "An Alloy Forge extension that estimates how hot a board and its case get, in seconds, and sizes the vents.",
+  "colors": {
+    "ground": "#FFD9C2",
+    "ink": "#2A0F06",
+    "accent": "#B8320C",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      40,
+      24
+    ],
+    "start": [
+      "2",
+      "open"
+    ],
+    "said": "Recorded from Alloy Forge on an invented board. In the app the same picture is worked out for your own design."
+  },
+  "does": [
+    {
+      "title": "The answer first",
+      "text": "You read whether it looks fine, runs close to the limit or is too hot to hold. The figures are underneath."
+    },
+    {
+      "title": "It sees your vents",
+      "text": "Vents are measured from the design. Close them, widen them or move them, and the temperature follows."
+    },
+    {
+      "title": "It sizes the vents for you",
+      "text": "Give it the temperature you want inside, and it works out the open area that takes."
+    },
+    {
+      "title": "Nothing hidden",
+      "text": "Every result lists what it assumed, from the room temperature to the plastic."
+    }
+  ],
+  "why": {
+    "doc.read": "It works from the board, the parts and the openings in your design.",
+    "geometry.read": "It needs the finished walls, not just the list of features that made them.",
+    "storage": "Its settings are saved with the design, so a colleague who opens it gets the same result.",
+    "agent.tools": "So you can ask for it in words, if you have connected an AI model. Without one this does nothing."
+  },
+  "shots": [
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: the case with its vents closed and 4 watts on the board, colored by temperature.",
+      "caption": "Vents closed, 4 W"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: the case colored by temperature, and a verdict that the outside is too hot to hold comfortably.",
+      "caption": "A clear answer, then the numbers"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How exact is it?",
+      "a": "It is an estimate that treats the case as a few joined blocks. Good for choosing between designs. Measure the finished thing before you rely on it."
+    },
+    {
+      "q": "When should I use Heat 3D instead?",
+      "a": "When you need to know where the hot spot is. Heat gives one temperature for each side of the problem, and Heat 3D follows the heat through the walls."
+    },
+    {
+      "q": "What if I have not set anything up?",
+      "a": "It runs anyway. Forge fills in ordinary values, marks each one as assumed, and lists them with the result so you can change them."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

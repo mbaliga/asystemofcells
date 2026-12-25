@@ -1,0 +1,12 @@
+/* Forge's own dark panel. Its colors stay put in every site theme. */
+.rn{--keep-b:#0A1110;--keep-f:#15201D;--keep-t:#E8FBF1;--keep-d:#A3BDB2;--keep-v:#7BE0AE;background:var(--keep-b);color:var(--keep-t);border-radius:28px;padding:clamp(18px,2.4vw,32px);display:grid;gap:22px;font-size:17px;line-height:1.45}
+.rn :focus-visible{outline-color:var(--keep-v)}
+.rn-where{display:flex;gap:16px;align-items:center;color:var(--keep-d);font-size:15.5px}
+.rn-where input{flex:1;min-width:0;min-height:44px;border:0;border-bottom:1px solid var(--keep-d);background:none;color:var(--keep-t);font:500 16px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.rn-body{min-height:300px;display:grid;gap:18px;align-content:start;justify-items:start}
+.rn-say{font-size:clamp(21px,1.8vw,27px);font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.rn-note{color:var(--keep-d);max-width:36em}
+.rn dl{display:grid;grid-template-columns:auto auto;gap:6px 28px}.rn dt{font-weight:500}.rn dd{margin:0;color:var(--keep-d);font-variant-numeric:tabular-nums}
+.rn-row{display:flex;gap:10px}
+.rn button{min-height:48px;padding:8px 24px;border-radius:12px;background:var(--keep-f);color:var(--keep-t);font-weight:600}.rn button.main{background:var(--keep-v);color:var(--keep-b)}
+.rn ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:19px}.rn li{color:var(--keep-d);display:flex;gap:12px}.rn li::before{content:'○';width:1em}.rn li.now{color:var(--keep-t);font-weight:600}.rn li.now::before{content:'●';color:var(--keep-v)}.rn li.done{color:var(--keep-t)}.rn li.done::before{content:'✓';color:var(--keep-v)}
