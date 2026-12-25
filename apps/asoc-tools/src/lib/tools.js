@@ -9,6 +9,8 @@ export const GROUPS = [
     key: 'files', name: 'Files',
     tools: [
       { id: 'tools.viewer', name: 'File viewer', line: 'Open a file your device cannot, and save a small change.', marks: ['on device'] },
+      { id: 'tools.fylz', name: 'Fylz', line: 'A file manager: folders, search, convert, zip and lock.', marks: ['on device', 'works offline'], app: 'fylz', appName: 'Fylz' },
+      { id: 'tools.fotoz', name: 'Fotoz', line: 'Your photos by day, to look at, edit and convert.', marks: ['on device', 'works offline'], app: 'fotoz', appName: 'Fotoz' },
     ],
   },
   {
