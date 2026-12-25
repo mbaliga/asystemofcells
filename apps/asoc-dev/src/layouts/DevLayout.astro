@@ -1,76 +1,81 @@
 ---
 /*
- * The shell for asystemofcells.dev.
+ * The shell for asystemofcells.dev: the path, the file list, the page and the command line. The look and the behaviour are
+ * packages/dev-shell, which fonebrew.dev shares; this file only fills it in.
  *
- * Note what is deliberately NOT imported: @asoc/kit/hyle-fonts.css. Those
- * @font-face rules point at absolute paths (/fonts/hyle/*.ttf) served out of
- * apps/asoc-com/public, so importing them here would request four faces that
- * 404 on this host. .dev does not want them anyway: one surface, one voice,
- * and that voice is a real monospace.
- *
- * tokens.css comes first and terminal.css second, because terminal.css works
- * by rebinding kit tokens (--font-mono above all) for this surface only.
+ * No analytics. This site has a theme maker on it, and pages where someone makes something are not counted
+ * (README, "Analytics boundary"). One rule for the whole site is easier to keep than one per page.
  */
 import '@fontsource-variable/jetbrains-mono'
-import '@asoc/kit/tokens.css'
-import '../styles/terminal.css'
-import Analytics from '@vercel/analytics/astro'
+import '../../../../packages/dev-shell/shell.css'
+import '../styles/dev.css'
 import Seo from '@asoc/kit/Seo.astro'
-import SiteFooter from '@asoc/kit/SiteFooter.astro'
+import FileList from '../components/FileList.astro'
+import { pageAt, rawOf, sourceOf, around, PAGES } from '../lib/nav.js'
+import { LINKS } from '../lib/links.js'
+import { HOUSE, PRESETS } from '../lib/theme-maker.js'
 
-/*
- * Analytics defaults ON here, unlike asoc-com's BaseLayout where it defaults
- * off. .dev has no usage surfaces at all: every page on it describes the house,
- * and there is nothing here that anyone makes, reads, or runs. If that ever
- * changes the new page passes analytics={false}, and anything genuinely
- * interactive should ship as a static file under public/, where Astro cannot
- * reach it in the first place.
- */
-const { title, description, canonical, jsonLd, analytics = true } = Astro.props
-
-const FOOTER_COLS = [
-  {
-    title: 'Surface',
-    links: [
-      { label: 'Roster', href: '/roster/' },
-      { label: 'Hyle', href: '/hyle/' },
-      { label: 'Rules', href: '/rules/' },
-      { label: 'Colophon', href: '/colophon/' },
-    ],
-  },
-  {
-    title: 'House',
-    links: [
-      { label: 'asystemofcells.com', href: 'https://www.asystemofcells.com' },
-      { label: 'The making of it', href: 'https://mdhv.xyz' },
-      { label: 'Generators', href: 'https://www.asystemofcells.com/tools' },
-    ],
-  },
-  {
-    title: 'Terms',
-    links: [
-      { label: 'Privacy policy', href: 'https://www.asystemofcells.com/privacy' },
-      { label: 'Contact', href: 'https://www.asystemofcells.com/contact' },
-    ],
-  },
-]
+const { title, description, canonical, jsonLd, headings = [] } = Astro.props
+const here = Astro.url.pathname.replace(/([^/])$/, '$1/')
+const page = pageAt(here), raw = rawOf(page), { prev, next } = around(here)
+// The branch the site is published from. Change it to main once this work is merged there.
+const BRANCH = 'claude/asoc-dev'
+const source = page ? `${LINKS.repo}/blob/${BRANCH}/apps/asoc-dev/src/pages/${sourceOf(page)}` : null
+// the path: every folder on the way is a link when it is a page
+const parts = here.split('/').filter(Boolean)
+const crumbs = parts.map((part, i) => { const href = `/${parts.slice(0, i + 1).join('/')}/`, last = i === parts.length - 1; return { part: last && page ? page.name.replace(/\/$/, '') : part, href: !last && pageAt(href) ? href : null, last } })
+const config = { index: 'index.json', grep: 'grep.json', raw, source, prev: prev ? prev.href.slice(1) : page ? '' : null, next: here === '/' ? PAGES[0].href.slice(1) : next?.href.slice(1), themes: [HOUSE, ...PRESETS] }
+if (config.prev === '') config.prev = './'
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0b0c" />
+  <meta name="color-scheme" content="dark light" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  {raw && <link rel="alternate" type="text/markdown" href={`/${raw}`} />}
   <Seo title={title} description={description} canonical={canonical} jsonLd={jsonLd} />
-  {analytics && <Analytics />}
+  <script is:inline>
+    // Before first paint: light or dark, the face for reading, and the theme file this site was last asked to wear.
+    (function () {
+      var d = document.documentElement, g = function (k) { try { return localStorage.getItem(k) } catch (e) { return null } }, t = g('theme')
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+      d.dataset.theme = t; if (g('dev-font') === 'sans') d.dataset.font = 'sans'
+      try { var c = JSON.parse(g('dev-colours')).colors[t]; for (var k in c) if (/^#[0-9a-f]{6}$/i.test(c[k])) d.style.setProperty('--' + k, c[k]) } catch (e) {}
+    })()
+  </script>
 </head>
-<body>
-  <slot />
-  <SiteFooter
-    cols={FOOTER_COLS}
-    motto="cells interlinked within one stem"
-    note="No cookies, no cross-site tracking, no profiles. Cookieless page counts only."
-  />
+<body class="sh">
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="sh-top">
+    <nav class="sh-path" aria-label="Path">
+      <a href="/" data-home aria-label="asystemofcells.dev, home" aria-current={here === '/' ? 'page' : undefined}>asystemofcells.dev</a>{crumbs.map((c) => <Fragment><i aria-hidden="true">/</i>{c.href ? <a href={c.href}>{c.part}</a> : c.last ? <b aria-current="page">{c.part}</b> : <span>{c.part}</span>}</Fragment>)}{(page?.dir || here === '/') && <i aria-hidden="true">/</i>}
+    </nav>
+    <div class="sh-acts">
+      {raw && <a href={`/${raw}`}>raw</a>}
+      {raw && <button type="button" data-copy-page>copy</button>}
+      {source && <a href={source}>source</a>}
+      <button type="button" data-mode-switch aria-label="Switch between light and dark">light/dark</button>
+    </div>
+  </header>
+  <FileList here={here} headings={headings} />
+  <main id="main"><slot /></main>
+  <footer class="sh-foot">
+    <span>cells interlinked within one stem. No cookies, no page counts. What you make here stays in your browser.</span>
+    <a href={LINKS.house}>asystemofcells.com</a><a href={LINKS.store}>extension store</a><a href={LINKS.repo}>source</a><a href={LINKS.privacy}>privacy</a><a href={LINKS.contact}>contact</a>
+  </footer>
+  <div class="sh-out" id="sh-out" hidden></div>
+  <div class="sh-line" role="search">
+    <button class="sh-ls" type="button" aria-expanded="false" aria-controls="sh-files" aria-label="Files">ls</button>
+    <label for="sh-in" aria-hidden="true">&gt;</label>
+    <input id="sh-in" type="text" role="combobox" aria-expanded="false" aria-controls="sh-list" aria-autocomplete="list" aria-label="Find a page, a file or a command" placeholder="find a page, an app or a file" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" />
+    <span class="sh-where" aria-hidden="true"></span>
+    <button class="sh-help" type="button" aria-label="Commands">?</button>
+  </div>
+  <script type="application/json" id="sh-config" set:html={JSON.stringify(config).replace(/</g, '\\u003c')} />
+  <script>
+    import '../../../../packages/dev-shell/shell.js'
+  </script>
 </body>
 </html>

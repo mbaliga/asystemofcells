@@ -6,14 +6,15 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node --test test/*.test.mjs",
+    "test:links": "node test/links.mjs"
   },
   "dependencies": {
     "@asoc/kit": "workspace:*",
     "@asoc/roster": "workspace:*",
     "@astrojs/sitemap": "3.2.1",
     "@fontsource-variable/jetbrains-mono": "^5.1.1",
-    "@vercel/analytics": "^2.0.1",
     "astro": "^4.16.0"
   }
 }

@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asystemofcells.dev/schemas/colours.schema.json",
+  "title": "Shared colour file",
+  "description": "Read by Fotoz and Runout, and by Fylz, Brwzr and You've got Mail from their next releases.",
+  "type": "object",
+  "required": [
+    "version",
+    "name",
+    "colors"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "colors": {
+      "type": "object",
+      "required": [
+        "light",
+        "dark"
+      ],
+      "properties": {
+        "light": {
+          "type": "object",
+          "required": [
+            "primary",
+            "secondary",
+            "tertiary",
+            "background",
+            "surface",
+            "surfaceVariant",
+            "onBackground",
+            "onSurface"
+          ],
+          "properties": {
+            "primary": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            },
+            "secondary": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            },
+            "tertiary": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            },
+            "background": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            },
+            "surface": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            },
+            "surfaceVariant": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            },
+            "onBackground": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            },
+            "onSurface": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            }
+          }
+        },
+        "dark": {
+          "type": "object",
+          "required": [
+            "primary",
+            "secondary",
+            "tertiary",
+            "background",
+            "surface",
+            "surfaceVariant",
+            "onBackground",
+            "onSurface"
+          ],
+          "properties": {
+            "primary": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            },
+            "secondary": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            },
+            "tertiary": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            },
+            "background": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            },
+            "surface": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            },
+            "surfaceVariant": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            },
+            "onBackground": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            },
+            "onSurface": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+              "description": "#RRGGBB, or #AARRGGBB"
+            }
+          }
+        }
+      }
+    }
+  }
+}

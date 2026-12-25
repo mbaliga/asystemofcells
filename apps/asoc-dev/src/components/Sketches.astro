@@ -1,0 +1,29 @@
+---
+// The row of drawings. Painted at build time in the site's own colours, so the page is right before any script runs.
+import { DRAWINGS, NAMES, paint, css } from '../lib/sketches.js'
+import { HOUSE } from '../lib/theme-maker.js'
+const { id = 'sketches' } = Astro.props
+const dark = paint(HOUSE, 'dark')
+---
+<div class="sketches" id={id}>
+  {Object.entries(DRAWINGS).map(([app, draw]) => (
+    <figure>
+      <Fragment set:html={draw().replace('<svg ', `<svg style="${css(dark[app])}" `)} />
+      <figcaption>{NAMES[app]}</figcaption>
+    </figure>
+  ))}
+</div>
+<style is:global>
+  .sketches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(0.9rem, 1.8vw, 1.6rem); }
+  .sketches figure { margin: 0; }
+  .sk { display: block; width: 100%; height: auto; font-family: var(--mono); }
+  .sk * { transition: fill 0.45s var(--ease), stroke 0.45s var(--ease), stop-color 0.45s var(--ease); }
+  .sketches figcaption { font: 0.8125rem/1.4 var(--mono); color: var(--dim); margin-top: 0.8rem; }
+  .sketches .cant svg { opacity: 0.25; }
+  .sketches .cant figcaption::after { content: ': these colours don\2019t work here'; }
+  @media (max-width: 760px) {
+    .sketches { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--pad) * -1); padding: 0 var(--pad) 0.6rem; scroll-padding-left: var(--pad); scrollbar-width: none; }
+    .sketches figure { flex: 0 0 46%; scroll-snap-align: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sk * { transition: none; } }
+</style>

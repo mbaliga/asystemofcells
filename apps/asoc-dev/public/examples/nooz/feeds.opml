@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head><title>My reading list</title></head>
+  <body>
+    <outline text="Science">
+      <outline type="rss" text="Quanta Magazine" xmlUrl="https://www.quantamagazine.org/feed/" htmlUrl="https://www.quantamagazine.org/"/>
+    </outline>
+    <outline type="rss" text="NASA" xmlUrl="https://www.nasa.gov/feed/"/>
+  </body>
+</opml>

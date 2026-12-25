@@ -1,0 +1,31 @@
+/*
+ * What asystemofcells.dev adds to packages/dev-shell/shell.css. `font sans` reads in Hyle Grotesk here, the house face.
+ */
+@font-face { font-family: 'Hyle Grotesk'; src: url('../../../asoc-com/public/fonts/hyle/hyle_grotesk_classic_regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Hyle Grotesk'; src: url('../../../asoc-com/public/fonts/hyle/hyle_grotesk_classic_bold.ttf') format('truetype'); font-weight: 600 700; font-display: swap; }
+:root { --sans: 'Hyle Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; --ease: cubic-bezier(0.4, 0, 0.2, 1); }
+:root[data-font='sans'] .doc { font-size: 1.0625rem; line-height: 1.7; }
+
+.st { white-space: nowrap; }
+.st i { display: inline-block; width: 0.6em; height: 0.6em; border-radius: 50%; border: 1.5px solid var(--go); margin-right: 1ch; }
+.st i.in { background: var(--go); }
+.st i.next { background: linear-gradient(90deg, var(--go) 50%, transparent 50%); }
+.key { display: flex; flex-wrap: wrap; gap: 0 3ch; color: var(--dim); font-size: 0.8125rem; }
+
+/* names on the left, what they hold on the right, as `ls -l` would */
+.rows { margin: 0 0 1.6rem; font-family: var(--mono); }
+.rows > div { display: grid; grid-template-columns: 24ch minmax(0, 1fr); gap: 0 3ch; padding: 0.35rem 0; }
+.rows dt { color: var(--ink); } .rows dt span { display: block; color: var(--dim); font-size: 0.8125rem; } .rows dt a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--go); text-decoration-thickness: 1px; text-underline-offset: 0.28em; }
+.rows dt a:hover { color: var(--go); }
+.rows dd { margin: 0; } .rows dd > span { display: block; } .rows dd code { margin-left: 2ch; }
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.1rem 3ch; font-family: var(--mono); font-size: 0.875rem; margin: 0 0 2.4rem; }
+.facts dt { color: var(--dim); } .facts dd { margin: 0; } .facts dd > span { display: block; } .facts dd code { margin: 0 1ch; }
+.sw { display: inline-block; width: 1.1ch; height: 1.1ch; border-radius: 50%; margin-right: 1ch; vertical-align: -0.05em; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent); }
+.small { font-size: 0.8125rem; color: var(--dim); }
+.nextup { margin-top: 3.6rem !important; } .nextup .cmd, .doc a.cmd { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+.doc .doc-list { padding: 0; } .doc .doc-list li::before { content: none; } .doc .doc-list a { text-decoration: none; display: block; padding: 0.4rem 0; color: var(--mute); } .doc .doc-list strong { display: block; }
+.doc .note { color: var(--ink); }
+@media (max-width: 640px) { .rows > div { grid-template-columns: 1fr; padding: 0.55rem 0; } }
+
+/* token names stay whole where there is room */
+@media (min-width: 921px) { .tok td:first-child { white-space: nowrap; } }

@@ -1,0 +1,22 @@
+{
+  "id": "com.example.spacer",
+  "name": "Spacer",
+  "version": "1.0.0",
+  "forgeApi": "^1.0",
+  "author": "Your Name",
+  "licence": "MIT",
+  "description": "A tube to hold a board off a wall, and a check that its wall will print.",
+  "main": "main.js",
+  "permissions": ["checks"],
+  "contributes": {
+    "featureTypes": [
+      { "id": "spacer", "label": "Spacer", "icon": "◎", "fields": [
+        { "k": "bore", "kind": "num", "def": "3.4" },
+        { "k": "wall", "kind": "num", "def": "1.8" },
+        { "k": "height", "kind": "num", "def": "8" },
+        { "k": "pos", "kind": "vec3", "def": ["0", "0", "0"] }
+      ] }
+    ],
+    "checks": [ { "id": "spacer-wall", "label": "Spacer walls will print" } ]
+  }
+}

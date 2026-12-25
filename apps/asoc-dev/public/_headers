@@ -1,0 +1,22 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), payment=(), geolocation=()
+  X-Frame-Options: SAMEORIGIN
+
+# Schemas and samples are read by editors and tools on other sites.
+/schemas/*
+  Access-Control-Allow-Origin: *
+/clackpad/schemas/*
+  Access-Control-Allow-Origin: *
+/examples/*
+  Access-Control-Allow-Origin: *
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Guides as plain text, so every browser shows them and reads the marks right.
+/*.md
+  Content-Type: text/plain; charset=utf-8
+/llms.txt
+  Content-Type: text/plain; charset=utf-8

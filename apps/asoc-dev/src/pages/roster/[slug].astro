@@ -1,12 +1,14 @@
 ---
-import DevLayout from '../../layouts/DevLayout.astro'
+import DocLayout from '../../layouts/DocLayout.astro'
 import { getRoster, displayName, cellHref, TISSUES, STATUS_MEANING } from '@asoc/roster'
+import { APPS } from '../../data/apps.js'
 
 export function getStaticPaths() {
   return getRoster().map((cell) => ({ params: { slug: cell.slug }, props: { cell } }))
 }
 
 const { cell } = Astro.props
+const makes = APPS.find((a) => a.slug === cell.slug && a.page)
 const tissue = TISSUES.find((t) => t.slug === cell.tissue)
 
 /*
@@ -24,71 +26,16 @@ const tissue = TISSUES.find((t) => t.slug === cell.tissue)
  * this page states what is known and says nothing about what is not.
  */
 ---
-<DevLayout
-  title={`${displayName(cell)}: asystemofcells.dev`}
-  description={cell.oneLiner}
-  canonical={`https://asystemofcells.dev/roster/${cell.slug}/`}
->
-  <div class="shell" style="padding-top:3.4rem;padding-bottom:1rem">
-    <a class="back-link" href="/roster/">&larr; roster</a>
-
-    <p class="eyebrow">{tissue?.label} &middot; type {cell.type}</p>
-    <h1 style="font-size:var(--fs-h1);font-weight:500;letter-spacing:var(--track-tight);margin:0 0 0.9rem;display:flex;align-items:center;gap:0.7rem">
-      <span class="stream-swatch" style={`background:${cell.accent};width:12px;height:12px`} aria-hidden="true"></span>
-      {displayName(cell)}
-    </h1>
-    <p class="dev-tagline" style="margin-bottom:0">{cell.oneLiner}</p>
-
-    <div class="record">
-      <div class="record__row">
-        <span class="record__key">status</span>
-        <span class="record__val">
-          <span class={`tag tag--${cell.status}`}>{cell.status}</span>
-          <span style="margin-left:0.6rem;color:var(--ink-faint)">{STATUS_MEANING[cell.status]}</span>
-        </span>
-      </div>
-      <div class="record__row">
-        <span class="record__key">tissue</span>
-        <span class="record__val">
-          <a href={`/roster/?tissue=${cell.tissue}`} style="color:var(--sect-roster);text-decoration:none">{tissue?.label}</a>
-          <span style="color:var(--ink-faint)"> (type {cell.type})</span>
-        </span>
-      </div>
-      <div class="record__row">
-        <span class="record__key">accent</span>
-        <span class="record__val"><span class="swatch" style={`background:${cell.accent}`}></span>{cell.accent}</span>
-      </div>
-      <div class="record__row">
-        <span class="record__key">elsewhere</span>
-        <span class="record__val">
-          {cell.isHub ? (
-            <a href={cell.hubUrl} target="_blank" rel="noopener noreferrer" style="color:var(--sect-roster);text-decoration:none">
-              {cell.hubUrl.replace('https://', '')} &nearr;
-            </a>
-            <span style="color:var(--ink-faint)"> leaves this site</span>
-          ) : cell.readerUrl ? (
-            <a href={`https://www.asystemofcells.com${cell.readerUrl}`} style="color:var(--sect-roster);text-decoration:none">
-              asystemofcells.com{cell.readerUrl}
-            </a>
-          ) : (
-            <span style="color:var(--ink-faint)">No separate hub. Lives on the product site.</span>
-          )}
-        </span>
-      </div>
-      <div class="record__row">
-        <span class="record__key">product page</span>
-        <span class="record__val">
-          <a href={`https://www.asystemofcells.com${cellHref(cell)}`} style="color:var(--sect-roster);text-decoration:none">
-            asystemofcells.com{cellHref(cell)}
-          </a>
-        </span>
-      </div>
-    </div>
-
-    <p style="margin-top:1.6rem;font-size:var(--fs-micro);color:var(--ink-faint);line-height:var(--lh-body);max-width:62ch">
-      This record is generated from the shared roster package, not written per
-      page, which is why it is short: it says what is actually recorded and
-      stops. Anything richer belongs on the product page.
-    </p>
-  </div>
-</DevLayout>
+<DocLayout title={displayName(cell)} description={cell.oneLiner} headings={[]}>
+  <h1>{displayName(cell)}</h1>
+  <p>{cell.oneLiner}</p>
+  <dl class="facts">
+    <dt>status</dt><dd>{cell.status}. {STATUS_MEANING[cell.status]}</dd>
+    <dt>tissue</dt><dd><a href={`/roster/?tissue=${cell.tissue}`}>{tissue?.label.toLowerCase()}</a>, type {cell.type}</dd>
+    <dt>accent</dt><dd><span class="sw" style={`background:${cell.accent}`} aria-hidden="true"></span>{cell.accent}</dd>
+    {cell.isHub && <Fragment><dt>own site</dt><dd><a href={cell.hubUrl}>{cell.hubUrl.replace('https://', '')}</a></dd></Fragment>}
+    {!cell.isHub && cell.readerUrl && <Fragment><dt>reader</dt><dd><a href={`https://www.asystemofcells.com${cell.readerUrl}`}>asystemofcells.com{cell.readerUrl}</a></dd></Fragment>}
+    <dt>page</dt><dd><a href={`https://www.asystemofcells.com${cellHref(cell)}`}>asystemofcells.com{cellHref(cell)}</a></dd>
+    {makes && <Fragment><dt>make for it</dt><dd><a href={makes.page}>{makes.page.slice(1)}</a></dd></Fragment>}
+  </dl>
+</DocLayout>

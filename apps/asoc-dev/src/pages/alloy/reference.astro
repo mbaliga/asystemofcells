@@ -1,0 +1,77 @@
+---
+// Built from src/data/alloy-api.json, which is read out of Alloy's own API table (forge/src/ext/api-spec.js).
+import DocLayout from '../../layouts/DocLayout.astro'
+import { READ_ON } from '../../data/apps.js'
+import spec from '../../data/alloy-api.json'
+
+const id = (n: string) => n.replace(/\./g, '-').toLowerCase()
+const groups = [...new Set(spec.api.map((a) => a.name.split('.')[0]))]
+const TITLES: Record<string, string> = { doc: 'The design', pcb: 'The board', geometry: 'Built shapes', analysis: 'Analyses', checks: 'Checks', featureType: 'Feature types', agent: 'AI tools', loop: 'Design loop', scene: 'Overlays', ui: 'Panes', storage: 'Saved settings', compute: 'GPU and runner', net: 'Network' }
+const headings = [{ depth: 2, slug: 'manifest', text: 'Manifest' }, ...groups.map((g) => ({ depth: 2, slug: g.toLowerCase(), text: TITLES[g] ?? g })), { depth: 2, slug: 'panes', text: 'Inside a pane' }, { depth: 2, slug: 'limits', text: 'Limits' }]
+// The source notes use `code` marks and point at files in Alloy's repository; keep the marks and drop the pointers.
+const DROP: [string, string][] = [[' A GPU version replaces it in A2 behind the same call.', ''], [' (docs/EXTENSIONS_SPEC.md section 3.3)', ''], [' (see EXTENSION_API.md, "Panes")', ', shown below']]
+const tidy = (s: string) => DROP.reduce((t, [a, b]) => t.replace(a, b), s)
+const parts = (s: string) => s.split(/(`[^`]+`)/).filter(Boolean).map((t) => (t.startsWith('`') ? { code: t.slice(1, -1) } : { text: t }))
+---
+<DocLayout title="Alloy Forge reference" description={`Every call in the Alloy Forge extension API, version ${spec.version}, with the permission it needs, the manifest keys and the limits.`} headings={headings}>
+  <h1>Forge reference</h1>
+  <p>API version {spec.version}, read from Alloy's code on {READ_ON}. Every call returns a promise unless it registers something.</p>
+
+  <h2 id="manifest">Manifest</h2>
+  <table>
+    <thead><tr><th>Key</th><th>Needed</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>yes</td><td>Lower case, parts joined by dots</td></tr>
+      <tr><td><code>name</code></td><td>yes</td><td>What people see</td></tr>
+      <tr><td><code>version</code></td><td>yes</td><td><code>1.0.0</code></td></tr>
+      <tr><td><code>forgeApi</code></td><td>yes</td><td><code set:text={`^${spec.version}`} /></td></tr>
+      <tr><td><code>licence</code></td><td>yes</td><td>A short licence name. Spelled with a c</td></tr>
+      <tr><td><code>main</code></td><td>yes</td><td>Your script, usually <code>main.js</code></td></tr>
+      <tr><td><code>permissions</code></td><td>yes</td><td>A list, which may be empty. <a href="/safety/#alloy-forge">What each allows</a></td></tr>
+      <tr><td><code>contributes</code></td><td></td><td>What it adds. <a href="/alloy/#what-a-package-can-add">The kinds</a></td></tr>
+      <tr><td><code>author</code>, <code>description</code></td><td></td><td>Shown before installing</td></tr>
+      <tr><td><code>integrity</code></td><td>yes</td><td>The packer writes it. Leave it out of your source</td></tr>
+    </tbody>
+  </table>
+  <p>Anything you register in code has to be listed under <code>contributes</code> with the same id.</p>
+
+  {groups.map((g) => (
+    <Fragment>
+      <h2 id={g.toLowerCase()}>{TITLES[g] ?? g}</h2>
+      {spec.api.filter((a) => a.name.split('.')[0] === g).map((a) => (
+        <Fragment>
+          <h3 id={id(a.name)}>forge.{a.name}</h3>
+          <pre><code>{`forge.${a.name}${a.args}${a.returns && a.returns !== 'void' ? `\n  → ${a.returns}` : ''}`}</code></pre>
+          <p>
+            {parts(tidy(a.doc)).map((p) => (p.code ? <code>{p.code}</code> : p.text))}
+            {a.perm && <Fragment> Needs <code>{a.perm === 'network' ? 'network:<host>' : a.perm}</code>.</Fragment>}
+          </p>
+        </Fragment>
+      ))}
+    </Fragment>
+  ))}
+
+  <h2 id="panes">Inside a pane</h2>
+  <p>A pane is an HTML file from your package in a sandboxed frame. It has no network and can't see Forge. It can talk to your worker.</p>
+  <pre><code>{`// in the pane
+const out = await alloy.call('scan', { max: 4000 })
+alloy.on('message', (m) => { /* from forge.ui.pane.post */ })
+alloy.on('theme', (t) => { /* { ink, dim, acc, dark } */ })
+
+// in main.js
+forge.ui.pane.onCall(async (paneId, method, data) => { /* return a value */ })`}</code></pre>
+
+  <h2 id="limits">Limits</h2>
+  <table>
+    <tbody>
+      <tr><td>Package</td><td>24 MB zipped, 32 MB open, 256 files, 12 MB each</td></tr>
+      <tr><td>Shapes from one feature</td><td>64</td></tr>
+      <tr><td>Steps in one <code>applyOps</code></td><td>200</td></tr>
+      <tr><td>A saved value</td><td>256 KB</td></tr>
+      <tr><td>A reply from the network</td><td>20 MB</td></tr>
+      <tr><td>Overlay points</td><td>2,000,000</td></tr>
+      <tr><td>A check</td><td>20 seconds</td></tr>
+      <tr><td>Expanding a feature</td><td>10 seconds</td></tr>
+    </tbody>
+  </table>
+</DocLayout>

@@ -1,0 +1,31 @@
+---
+import DocLayout from '../layouts/DocLayout.astro'
+import { APPS, STATE, READ_ON } from '../data/apps.js'
+const taking = APPS.filter((a) => a.takes?.some((t) => t.state !== 'plan'))
+const planned = APPS.filter((a) => a.takes && !taking.includes(a))
+const none = APPS.filter((a) => a.none)
+---
+<DocLayout title="Apps" description="Every app, what it takes from other people, and why some take nothing." headings={[{ depth: 2, slug: 'now', text: 'Something to make' }, { depth: 2, slug: 'planned', text: 'Planned' }, { depth: 2, slug: 'none', text: 'Nothing to add' }]}>
+  <h1>What each app takes</h1>
+  <p>Read in each app's code on {READ_ON}.</p>
+  <p class="key">{Object.values(STATE).map((s) => <span class="st"><i class={s.key}></i>{s.label}</span>)}</p>
+
+  <h2 id="now">Something to make</h2>
+  <dl class="rows">
+    {taking.map((a) => (
+      <div><dt><a href={a.page}>{a.name}</a><span>{a.what}</span></dt><dd>{a.takes!.map((t) => <span><span class="st"><i class={t.state} title={STATE[t.state].label}></i></span>{t.kind}{t.file && <code>{t.file}</code>}</span>)}</dd></div>
+    ))}
+  </dl>
+
+  <h2 id="planned">Planned</h2>
+  <p>Nothing to use here yet.</p>
+  <dl class="rows">
+    {planned.map((a) => <div><dt>{a.name}<span>{a.what}</span></dt><dd>{a.takes!.map((t) => <span><span class="st"><i class={t.state} title={STATE[t.state].label}></i></span>{t.kind}</span>)}</dd></div>)}
+  </dl>
+
+  <h2 id="none">Nothing to add</h2>
+  <dl class="rows">
+    {none.map((a) => <div><dt>{a.name}<span>{a.what}</span></dt><dd>{a.none}</dd></div>)}
+  </dl>
+  <p>Watch faces and the Figma plugins are finished pieces too, and take nothing.</p>
+</DocLayout>
