@@ -22,6 +22,7 @@ const STEPS = [
 <!-- No analytics anywhere on asoc.tools. -->
 <ToolsLayout title="Candlepunch: make a font" description="Draw, space, check and build a font in your browser, on a phone, a tablet or a computer. Google's own font compiler and checker run inside the page. Nothing is uploaded." crumb={[{ label: 'Candlepunch' }]} related={related} wide>
   <header class="tw-top">
+    <img class="tw-icon" src="/kit/candlepunch/icon.svg" width="88" height="88" alt="" />
     <h1>Make a font.</h1>
     <p>From the first letter to a file you can install or send to Google Fonts. On a phone, a tablet or a computer, and nothing leaves it.</p>
     <a class="tw-go" href={studio}>Open Candlepunch</a>
@@ -46,6 +47,7 @@ const STEPS = [
 
 <style>
   .tw-top { margin: clamp(20px, 6vh, 64px) 0 clamp(28px, 6vh, 56px); padding-bottom: 28px; border-bottom: 3.4px solid var(--ink); }
+  .tw-icon { display: block; width: 88px; height: 88px; margin: 0 0 26px; }
   .tw-top h1 { font-weight: 200; font-size: clamp(3rem, 11vw, 7rem); line-height: 1; letter-spacing: -.04em; margin: 0 0 18px; }
   .tw-top p { font-size: 17px; max-width: 46ch; margin: 0 0 26px; color: var(--mute); }
   .tw-go { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: var(--ink); color: var(--ground); font-size: 17px; font-weight: 500; text-decoration: none; }
