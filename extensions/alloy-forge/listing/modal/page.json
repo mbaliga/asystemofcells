@@ -39,14 +39,14 @@
   },
   "shots": [
     {
-      "file": "desktop.webp",
-      "alt": "Alloy Forge on a computer: the case colored by how far each place moves at its lowest frequency, with the list of frequencies.",
-      "caption": "The lowest frequency"
-    },
-    {
       "file": "phone.webp",
       "alt": "Alloy Forge on a phone: the case colored by how far each place moves.",
-      "caption": "The same shape on a phone"
+      "caption": "On a phone"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: the case colored by how far each place moves at its lowest frequency, with the list of frequencies.",
+      "caption": "The lowest frequency, on a computer"
     }
   ],
   "questions": [

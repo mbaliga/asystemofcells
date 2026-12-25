@@ -40,14 +40,14 @@
   },
   "shots": [
     {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: a holder for one 18650 cell under a case.",
+      "caption": "One 18650"
+    },
+    {
       "file": "desktop.webp",
       "alt": "Alloy Forge on a computer: a holder for two AA cells on the case, and the checks for the contacts and the arms.",
       "caption": "Two AA cells, about 3 V"
-    },
-    {
-      "file": "phone.webp",
-      "alt": "Alloy Forge on a phone: a holder for one 18650 cell on the same case.",
-      "caption": "One 18650"
     }
   ],
   "questions": [

@@ -47,20 +47,20 @@
   },
   "shots": [
     {
-      "file": "desktop.webp",
-      "alt": "Alloy Forge on a computer: the case colored by temperature in 3D, with the hottest places in yellow and the verdict on the left.",
-      "caption": "Heat 3D shows where it gets hot"
-    },
-    {
       "file": "phone.webp",
       "alt": "Alloy Forge on a phone: the case with its vents closed and 4 watts on the board, colored by temperature.",
       "caption": "Vents closed, 4 W"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: the case colored by temperature in 3D, with the hottest places in yellow and the verdict on the left.",
+      "caption": "Heat 3D shows where it gets hot"
     }
   ],
   "questions": [
     {
       "q": "How exact is it?",
-      "a": "It agrees with worked examples from textbooks. It has not been compared with a measured case or another 3D solver, so read it as an estimate."
+      "a": "It agrees with worked examples from textbooks, and on one small case it was 1.4 % above Elmer, another solver. It has not been compared with a measured case, so read it as an estimate."
     },
     {
       "q": "How long does it take?",

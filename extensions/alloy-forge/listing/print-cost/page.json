@@ -41,20 +41,20 @@
   },
   "shots": [
     {
-      "file": "desktop.webp",
-      "alt": "Alloy Forge on a computer: the case colored by how far each face leans over air, and a panel that says about 0.61 euros and 2.5 hours, 12 grams of it supports.",
-      "caption": "The price, the time and the faces that need supports"
-    },
-    {
       "file": "phone.webp",
       "alt": "Alloy Forge on a phone: a case in two halves, colored by overhang, with a legend that says faces past 45 degrees print on supports.",
       "caption": "Two halves need far less support"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: the case colored by how far each face leans over air, and a panel that says about 0.61 euros and 2.5 hours, 12 grams of it supports.",
+      "caption": "The price, the time and the faces that need supports"
     }
   ],
   "questions": [
     {
       "q": "How close is it to my slicer?",
-      "a": "We compared it with PrusaSlicer 2.7 on nine invented boards. On the cases it had not been tuned on, filament was within 6 %, supports within 14 % and time within 24 %. Your slicer has the last word."
+      "a": "We compared it with PrusaSlicer 2.7 on nine invented boards. On the cases it had not been tuned on, filament was within 6 %, supports within 14 % and time within 24 %. The worst time of all was 36 % off. Your slicer has the last word."
     },
     {
       "q": "Which printers does it know?",

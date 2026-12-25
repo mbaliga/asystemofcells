@@ -39,14 +39,14 @@
   },
   "shots": [
     {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: the case colored by stress after the drop.",
+      "caption": "On a phone"
+    },
+    {
       "file": "desktop.webp",
       "alt": "Alloy Forge on a computer: the case colored by stress after a 2 meter drop onto concrete, with the numbers on the left.",
       "caption": "A 2 m drop onto concrete"
-    },
-    {
-      "file": "phone.webp",
-      "alt": "Alloy Forge on a phone: the case colored by stress after the drop.",
-      "caption": "The same drop on a phone"
     }
   ],
   "questions": [

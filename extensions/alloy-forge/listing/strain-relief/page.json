@@ -43,14 +43,14 @@
   },
   "shots": [
     {
-      "file": "desktop.webp",
-      "alt": "Alloy Forge on a computer: a tongue with a slot for a cable tie stands on the case, and the checks list the pull it takes.",
-      "caption": "A tongue for a 5 mm cable"
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: a smaller tongue for a 3 mm cable on a case.",
+      "caption": "A tongue for a 3 mm cable"
     },
     {
-      "file": "phone.webp",
-      "alt": "Alloy Forge on a phone: a smaller tongue for a 3 mm cable on the same case.",
-      "caption": "And for a 3 mm cable"
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: a tongue with a slot for a cable tie stands on the case, and the checks list the pull it takes.",
+      "caption": "And for a 5 mm cable"
     }
   ],
   "questions": [

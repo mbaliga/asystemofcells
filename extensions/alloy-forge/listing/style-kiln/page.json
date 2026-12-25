@@ -33,14 +33,14 @@
   "why": {},
   "shots": [
     {
-      "file": "desktop.webp",
-      "alt": "Alloy Forge on a computer: a terracotta case in two halves with plain walls and round corners.",
-      "caption": "Kiln on two halves"
-    },
-    {
       "file": "phone.webp",
       "alt": "Alloy Forge on a phone: a terracotta sleeve case with plain walls.",
       "caption": "Kiln on a sleeve"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: a terracotta case in two halves with plain walls and round corners.",
+      "caption": "Kiln on two halves"
     }
   ],
   "questions": [

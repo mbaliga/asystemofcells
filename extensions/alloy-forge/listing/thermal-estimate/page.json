@@ -46,14 +46,14 @@
   },
   "shots": [
     {
-      "file": "desktop.webp",
-      "alt": "Alloy Forge on a computer: the case colored by temperature, and a verdict that the outside is too hot to hold comfortably.",
-      "caption": "A clear answer, then the numbers"
-    },
-    {
       "file": "phone.webp",
       "alt": "Alloy Forge on a phone: the case with its vents closed and 4 watts on the board, colored by temperature.",
       "caption": "Vents closed, 4 W"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: the case colored by temperature, and a verdict that the outside is too hot to hold comfortably.",
+      "caption": "A clear answer, then the numbers"
     }
   ],
   "questions": [

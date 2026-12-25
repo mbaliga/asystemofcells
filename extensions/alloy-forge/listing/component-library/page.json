@@ -42,14 +42,14 @@
   },
   "shots": [
     {
-      "file": "desktop.webp",
-      "alt": "Alloy Forge on a computer: a wide opening for a USB-C plug in the end of the case, and the checks that the plug fits.",
-      "caption": "Checked against the plug, not the socket"
-    },
-    {
       "file": "phone.webp",
       "alt": "Alloy Forge on a phone: the narrow opening the same connector gets when Forge is not told what it is.",
       "caption": "Before Forge knows it is USB-C"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: a wide opening for a USB-C plug in the end of the case, and the checks that the plug fits.",
+      "caption": "Checked against the plug, not the socket"
     }
   ],
   "questions": [

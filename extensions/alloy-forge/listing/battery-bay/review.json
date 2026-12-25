@@ -56,12 +56,24 @@
       "date": "2026-12-25",
       "found": [
         "At 360 the demonstration was wider than the page",
-        "A number could stand on another line than its unit"
+        "A number could stand on another line than its unit",
+        "On a phone the first picture showed only the panel of the app"
       ],
       "fixed": [
         "It fits",
-        "They stay together"
+        "They stay together",
+        "The phone picture comes first"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "found": [],
+      "fixed": []
+    },
+    {
+      "date": "2026-12-25",
+      "found": [],
+      "fixed": []
     }
   ]
 }

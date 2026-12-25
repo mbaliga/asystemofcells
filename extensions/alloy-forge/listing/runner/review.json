@@ -51,6 +51,27 @@
       "fixed": [
         "New logo and a plainer description"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "found": [
+        "On a phone the first picture was the wide one, cut off",
+        "A picture showed an older description of Workshop"
+      ],
+      "fixed": [
+        "The phone picture comes first",
+        "Taken again"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "found": [],
+      "fixed": []
+    },
+    {
+      "date": "2026-12-25",
+      "found": [],
+      "fixed": []
     }
   ]
 }

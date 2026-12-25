@@ -38,14 +38,14 @@
   },
   "shots": [
     {
-      "file": "desktop.webp",
-      "alt": "Alloy Forge on a computer: the window that lists what would be sent, and to which address, before anything leaves.",
-      "caption": "Nothing is sent until you say so"
-    },
-    {
       "file": "phone.webp",
       "alt": "Alloy Forge on a phone: the settings for the address of your own runner.",
       "caption": "Your own address"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: the window that lists what would be sent, and to which address, before anything leaves.",
+      "caption": "Nothing is sent until you say so"
     }
   ],
   "questions": [

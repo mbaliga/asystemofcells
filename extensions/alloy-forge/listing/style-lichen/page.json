@@ -33,14 +33,14 @@
   "why": {},
   "shots": [
     {
-      "file": "desktop.webp",
-      "alt": "Alloy Forge on a computer: a pale green case in two halves with small shallow cells along its edge.",
-      "caption": "Lichen on two halves"
-    },
-    {
       "file": "phone.webp",
       "alt": "Alloy Forge on a phone: a pale green sleeve case with small cells.",
       "caption": "Lichen on a sleeve"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: a pale green case in two halves with small shallow cells along its edge.",
+      "caption": "Lichen on two halves"
     }
   ],
   "questions": [

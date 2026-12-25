@@ -39,14 +39,14 @@
   },
   "shots": [
     {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: a case with gentle knocks, colored by how many years each place lasts.",
+      "caption": "Gentle knocks"
+    },
+    {
       "file": "desktop.webp",
       "alt": "Alloy Forge on a computer: the case colored by how many years each place lasts, and a verdict that the cap is at risk.",
       "caption": "Where it would crack first"
-    },
-    {
-      "file": "phone.webp",
-      "alt": "Alloy Forge on a phone: the same case with gentler knocks, colored by how many years each place lasts.",
-      "caption": "Gentler knocks"
     }
   ],
   "questions": [

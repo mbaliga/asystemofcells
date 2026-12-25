@@ -36,14 +36,14 @@
   },
   "shots": [
     {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: a case with round screw holes in its ears.",
+      "caption": "Plain screw holes"
+    },
+    {
       "file": "desktop.webp",
       "alt": "Alloy Forge on a computer: a case with three keyhole ears, and the check that says the screw head seats.",
       "caption": "Keyhole ears, sized for the screw"
-    },
-    {
-      "file": "phone.webp",
-      "alt": "Alloy Forge on a phone: the same case with round screw holes in its ears.",
-      "caption": "Plain screw holes"
     }
   ],
   "questions": [

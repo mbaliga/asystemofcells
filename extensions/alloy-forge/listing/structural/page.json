@@ -43,14 +43,14 @@
   },
   "shots": [
     {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: a case colored by stress after a drop on its flat side.",
+      "caption": "A 1 m drop onto its flat side"
+    },
+    {
       "file": "desktop.webp",
       "alt": "Alloy Forge on a computer: the case colored by stress after a drop on its long edge, with the verdict and the safety factor.",
       "caption": "A 2 m drop onto a long edge"
-    },
-    {
-      "file": "phone.webp",
-      "alt": "Alloy Forge on a phone: the same case colored by stress after a drop on its flat side.",
-      "caption": "A 1 m drop onto its flat side"
     }
   ],
   "questions": [

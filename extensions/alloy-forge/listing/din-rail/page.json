@@ -36,14 +36,14 @@
   },
   "shots": [
     {
-      "file": "desktop.webp",
-      "alt": "Alloy Forge on a computer: a rail clip with a snap latch on the back of a case, and its checks on the left.",
-      "caption": "The snap latch, with its strain worked out"
-    },
-    {
       "file": "phone.webp",
       "alt": "Alloy Forge on a phone: the slide-on clip on the back of the case, with the vents left open.",
       "caption": "The slide-on clip"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: a rail clip with a snap latch on the back of a case, and its checks on the left.",
+      "caption": "The snap latch, with its strain worked out"
     }
   ],
   "questions": [

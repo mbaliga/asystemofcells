@@ -37,14 +37,14 @@
   "why": {},
   "shots": [
     {
-      "file": "desktop.webp",
-      "alt": "Alloy Forge on a computer: an orange case in two halves with deep cells along its edge.",
-      "caption": "Workshop on two halves"
-    },
-    {
       "file": "phone.webp",
       "alt": "Alloy Forge on a phone: an orange sleeve case with deep cells.",
       "caption": "Workshop on a sleeve"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: an orange case in two halves with deep cells along its edge.",
+      "caption": "Workshop on two halves"
     }
   ],
   "questions": [
