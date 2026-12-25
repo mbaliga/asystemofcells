@@ -1,0 +1,23 @@
+{
+  "format": "liftoff-theme",
+  "formatVersion": 1,
+  "name": "Brine dark",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "settings": {
+    "themeMode": "dark",
+    "accent": "#FFA500",
+    "iconShape": "squircle",
+    "iconTint": "none",
+    "iconPlate": false,
+    "dockStyle": "transparent",
+    "uiFont": "dm_sans",
+    "calmStyle": "bottomglow",
+    "wallpaper": {
+      "kind": "gradient",
+      "from": "#0C2A38",
+      "to": "#040B10",
+      "angle": 90
+    }
+  }
+}

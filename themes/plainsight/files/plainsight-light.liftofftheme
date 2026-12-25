@@ -1,0 +1,21 @@
+{
+  "format": "liftoff-theme",
+  "formatVersion": 1,
+  "name": "Plainsight light",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "settings": {
+    "themeMode": "light",
+    "accent": "#003A94",
+    "iconShape": "original",
+    "iconTint": "none",
+    "iconPlate": true,
+    "dockStyle": "standard",
+    "uiFont": "atkinson",
+    "calmStyle": "none",
+    "wallpaper": {
+      "kind": "solid",
+      "color": "#FFFFFF"
+    }
+  }
+}

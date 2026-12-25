@@ -1,0 +1,52 @@
+{
+  "headline": "The loud one",
+  "lead": "Orchid is hot pink on violet, with a flash of mint. If you want people to ask what is on your phone, start here.",
+  "social": "Orchid, a free pink and violet theme for Clackpad, Liftoff, Fotoz and Runout, in light and dark. Try it on this whole site first.",
+  "opens": "dark",
+  "note": "Two things stay as the apps made them: Fotoz keeps its black background in light mode too, and so do Runout’s players. There the theme colors the rest.",
+  "shots": [
+    {
+      "file": "clackpad.webp",
+      "alt": "Two Clackpad keyboards in Orchid. The light one has lilac keys that fan outward. The dark one has violet keys with pink symbols.",
+      "caption": "Clackpad, light and dark"
+    },
+    {
+      "file": "liftoff-light.webp",
+      "alt": "Liftoff’s home screen in light Orchid: a large clock on a pale pink running into lilac background, with three app icons at the left edge.",
+      "caption": "Liftoff, light"
+    },
+    {
+      "file": "liftoff-dark.webp",
+      "alt": "Liftoff’s home screen in dark Orchid: a large pale clock on a deep violet background, with three app icons at the left edge.",
+      "caption": "Liftoff, dark"
+    },
+    {
+      "file": "fotoz.webp",
+      "alt": "Fotoz settings on black, with the chosen tabs and icons in hot pink.",
+      "caption": "Fotoz"
+    },
+    {
+      "file": "runout.webp",
+      "alt": "Runout’s radio page in dark Orchid, with Play buttons in hot pink.",
+      "caption": "Runout, dark"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Can I use it in just one app?",
+      "a": "Yes. Each app has its own file, and none of them knows about the others."
+    },
+    {
+      "q": "Why are there two files for some apps?",
+      "a": "Clackpad and Liftoff keep one look at a time, so light and dark are separate files. Fotoz and Runout hold both in one."
+    },
+    {
+      "q": "How do I go back?",
+      "a": "Choose the app’s own look again in the same place. Your photos, music and settings for other things stay as they are."
+    },
+    {
+      "q": "Can I change the colors?",
+      "a": "Yes. The files are plain text, and the license lets you edit and share them."
+    }
+  ]
+}

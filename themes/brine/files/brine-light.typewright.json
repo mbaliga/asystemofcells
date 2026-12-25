@@ -1,0 +1,29 @@
+{
+  "format": "typewright-theme",
+  "version": 1,
+  "id": "brine-light",
+  "name": "Brine",
+  "dark": false,
+  "grain": 0.1,
+  "gridOpacity": 0.09,
+  "colors": {
+    "canvas": "#EDF5F7",
+    "ink": "#0A1E27",
+    "muted": "#627177",
+    "accent": "#8A5000",
+    "cornerNode": "#0A1E27",
+    "smoothNode": "#0A1E27",
+    "offCurve": "#627177",
+    "handleLine": "#627177",
+    "selectedNode": "#8A5000",
+    "snapTarget": "#1F5438",
+    "metricLines": "#627177",
+    "guides": "#627177",
+    "constructionLines": "#627177",
+    "gridLines": "#627177",
+    "comparison1": "#B57A00",
+    "comparison2": "#B8248F",
+    "comparison3": "#0A1E27",
+    "comparison4": "#627177"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format": "typewright-theme",
+  "version": 1,
+  "id": "kiln-light",
+  "name": "Kiln",
+  "dark": false,
+  "grain": 0.1,
+  "gridOpacity": 0.09,
+  "colors": {
+    "canvas": "#FBF7F2",
+    "ink": "#2A1911",
+    "muted": "#7B6F68",
+    "accent": "#962C0F",
+    "cornerNode": "#2A1911",
+    "smoothNode": "#2A1911",
+    "offCurve": "#7B6F68",
+    "handleLine": "#7B6F68",
+    "selectedNode": "#962C0F",
+    "snapTarget": "#314823",
+    "metricLines": "#7B6F68",
+    "guides": "#7B6F68",
+    "constructionLines": "#7B6F68",
+    "gridLines": "#7B6F68",
+    "comparison1": "#B57A00",
+    "comparison2": "#B8248F",
+    "comparison3": "#2A1911",
+    "comparison4": "#7B6F68"
+  }
+}

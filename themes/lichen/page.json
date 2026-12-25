@@ -1,0 +1,52 @@
+{
+  "headline": "Quiet in daylight",
+  "lead": "Lichen is soft gray green, the kind that grows on north walls. It has less contrast between its parts than the others, and its text is still easy to read.",
+  "social": "Lichen, a free gray green theme for Clackpad, Liftoff, Fotoz and Runout, in light and dark. Try it on this whole site first.",
+  "opens": "light",
+  "note": "Two things stay as the apps made them: Fotoz keeps its black background in light mode too, and so do Runout’s players. There the theme colors the rest.",
+  "shots": [
+    {
+      "file": "clackpad.webp",
+      "alt": "Two Clackpad keyboards in Lichen. The light one has pale green keys. The dark one has letters straight on deep green, with no key edges.",
+      "caption": "Clackpad, light and dark"
+    },
+    {
+      "file": "liftoff-light.webp",
+      "alt": "Liftoff’s home screen in light Lichen: a large clock on a pale gray green background, with three app icons at the left edge.",
+      "caption": "Liftoff, light"
+    },
+    {
+      "file": "liftoff-dark.webp",
+      "alt": "Liftoff’s home screen in dark Lichen: a large pale clock on a deep moss green background, with three app icons at the left edge.",
+      "caption": "Liftoff, dark"
+    },
+    {
+      "file": "fotoz.webp",
+      "alt": "Fotoz settings on black, with the chosen tabs and icons in soft green.",
+      "caption": "Fotoz"
+    },
+    {
+      "file": "runout.webp",
+      "alt": "Runout’s radio page in dark Lichen, with Play buttons in soft green.",
+      "caption": "Runout, dark"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Can I use it in just one app?",
+      "a": "Yes. Each app has its own file, and none of them knows about the others."
+    },
+    {
+      "q": "Why are there two files for some apps?",
+      "a": "Clackpad and Liftoff keep one look at a time, so light and dark are separate files. Fotoz and Runout hold both in one."
+    },
+    {
+      "q": "How do I go back?",
+      "a": "Choose the app’s own look again in the same place. Your photos, music and settings for other things stay as they are."
+    },
+    {
+      "q": "Can I change the colors?",
+      "a": "Yes. The files are plain text, and the license lets you edit and share them."
+    }
+  ]
+}

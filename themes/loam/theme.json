@@ -1,0 +1,82 @@
+{
+  "name": "Loam",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "summary": "Warm paper, plum ink.",
+  "files": [
+    {
+      "app": "clackpad",
+      "file": "loam-light.clackpad.json",
+      "mode": "light",
+      "state": "released"
+    },
+    {
+      "app": "clackpad",
+      "file": "loam-dark.clackpad.json",
+      "mode": "dark",
+      "state": "released"
+    },
+    {
+      "app": "liftoff",
+      "file": "loam-light.liftofftheme",
+      "mode": "light",
+      "state": "released"
+    },
+    {
+      "app": "liftoff",
+      "file": "loam-dark.liftofftheme",
+      "mode": "dark",
+      "state": "released"
+    },
+    {
+      "app": "fotoz",
+      "file": "loam.json",
+      "state": "released"
+    },
+    {
+      "app": "runout",
+      "file": "loam.json",
+      "state": "released"
+    },
+    {
+      "app": "fylz",
+      "file": "loam.json",
+      "state": "waiting"
+    },
+    {
+      "app": "brwzr",
+      "file": "loam.json",
+      "state": "waiting"
+    },
+    {
+      "app": "mail",
+      "file": "loam.json",
+      "state": "waiting"
+    },
+    {
+      "app": "fonebrew",
+      "file": "loam-light.fonebrew.json",
+      "mode": "light",
+      "state": "waiting"
+    },
+    {
+      "app": "fonebrew",
+      "file": "loam-dark.fonebrew.json",
+      "mode": "dark",
+      "state": "waiting"
+    },
+    {
+      "app": "typewright",
+      "file": "loam-light.typewright.json",
+      "mode": "light",
+      "state": "waiting"
+    },
+    {
+      "app": "typewright",
+      "file": "loam-dark.typewright.json",
+      "mode": "dark",
+      "state": "waiting"
+    }
+  ]
+}

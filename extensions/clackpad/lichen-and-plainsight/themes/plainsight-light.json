@@ -1,0 +1,18 @@
+{
+  "format": "clackpad-theme/1",
+  "id": "plainsight-light",
+  "name": "Plainsight light",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "description": "Nothing hides.",
+  "palette": {
+    "background": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "accent": "#003A94",
+    "accent-ink": "#FFFFFF"
+  },
+  "keys": {
+    "style": "jelly",
+    "colorway": "silver"
+  }
+}

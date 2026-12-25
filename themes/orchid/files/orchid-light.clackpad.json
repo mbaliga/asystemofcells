@@ -1,0 +1,18 @@
+{
+  "format": "clackpad-theme/1",
+  "id": "orchid-light",
+  "name": "Orchid light",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "description": "The loud one.",
+  "palette": {
+    "background": "#FBF2FB",
+    "surface": "#FFFFFF",
+    "accent": "#AD1069",
+    "accent-ink": "#FFFFFF"
+  },
+  "keys": {
+    "style": "jelly",
+    "colorway": "violet"
+  }
+}

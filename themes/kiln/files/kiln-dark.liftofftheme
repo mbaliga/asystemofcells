@@ -1,0 +1,23 @@
+{
+  "format": "liftoff-theme",
+  "formatVersion": 1,
+  "name": "Kiln dark",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "settings": {
+    "themeMode": "dark",
+    "accent": "#FFA680",
+    "iconShape": "square",
+    "iconTint": "none",
+    "iconPlate": false,
+    "dockStyle": "standard",
+    "uiFont": "inter",
+    "calmStyle": "bottomglow",
+    "wallpaper": {
+      "kind": "gradient",
+      "from": "#150B07",
+      "to": "#5A1F0D",
+      "angle": 90
+    }
+  }
+}

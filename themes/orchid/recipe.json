@@ -1,0 +1,76 @@
+{
+  "name": "Orchid",
+  "version": "1.0.0",
+  "summary": "The loud one.",
+  "colors": {
+    "light": {
+      "primary": "#AD1069",
+      "secondary": "#6432B0",
+      "tertiary": "#0C644F",
+      "background": "#FBF2FB",
+      "surface": "#FFFFFF",
+      "surfaceVariant": "#F1DFF2",
+      "onBackground": "#27102E",
+      "onSurface": "#27102E"
+    },
+    "dark": {
+      "primary": "#FF5DB5",
+      "secondary": "#BD96FF",
+      "tertiary": "#63DCCB",
+      "background": "#0F0718",
+      "surface": "#1A0E29",
+      "surfaceVariant": "#2B1941",
+      "onBackground": "#F6ECFB",
+      "onSurface": "#F6ECFB"
+    }
+  },
+  "clackpad": {
+    "light": {
+      "keys": {
+        "style": "jelly",
+        "colorway": "violet"
+      }
+    },
+    "dark": {
+      "keys": {
+        "style": "angled",
+        "colorway": "violet",
+        "fret": "violet",
+        "roles": {
+          "alt": "#FF8CCB"
+        }
+      }
+    }
+  },
+  "liftoff": {
+    "light": {
+      "iconShape": "circle",
+      "iconTint": "none",
+      "iconPlate": true,
+      "dockStyle": "3d",
+      "uiFont": "lexend",
+      "calmStyle": "cornerbloom",
+      "wallpaper": {
+        "kind": "gradient",
+        "from": "#FFE3F3",
+        "to": "#D9C2F5",
+        "angle": 45
+      }
+    },
+    "dark": {
+      "accent": "#FF96D2",
+      "iconShape": "circle",
+      "iconTint": "none",
+      "iconPlate": false,
+      "dockStyle": "3d",
+      "uiFont": "lexend",
+      "calmStyle": "cornerbloom",
+      "wallpaper": {
+        "kind": "gradient",
+        "from": "#3A1258",
+        "to": "#0F0718",
+        "angle": 45
+      }
+    }
+  }
+}

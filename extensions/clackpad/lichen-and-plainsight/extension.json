@@ -1,0 +1,29 @@
+{
+  "schema": "clackpad-extension/1",
+  "id": "dev.asystemofcells.themes.lichen-plainsight",
+  "name": "Lichen and Plainsight",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "description": "Two easy-to-read keyboard themes in light and dark: Lichen, soft greens, and Plainsight, black on white or white on black.",
+  "minClackpad": 172,
+  "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/lichen-and-plainsight",
+  "license": "MIT",
+  "icon": "icon.png",
+  "permissions": [],
+  "contributes": {
+    "theme": [
+      {
+        "file": "themes/lichen-light.json"
+      },
+      {
+        "file": "themes/lichen-dark.json"
+      },
+      {
+        "file": "themes/plainsight-light.json"
+      },
+      {
+        "file": "themes/plainsight-dark.json"
+      }
+    ]
+  }
+}

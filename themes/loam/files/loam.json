@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Loam",
+  "colors": {
+    "light": {
+      "primary": "#742253",
+      "secondary": "#73500F",
+      "tertiary": "#475942",
+      "background": "#F6EFE3",
+      "surface": "#FCF8F0",
+      "surfaceVariant": "#E9DECB",
+      "onBackground": "#2A1C18",
+      "onSurface": "#2A1C18"
+    },
+    "dark": {
+      "primary": "#E79CC6",
+      "secondary": "#DDBF6E",
+      "tertiary": "#B3C4A0",
+      "background": "#17100E",
+      "surface": "#211815",
+      "surfaceVariant": "#33261F",
+      "onBackground": "#F3E8DC",
+      "onSurface": "#F3E8DC"
+    }
+  }
+}

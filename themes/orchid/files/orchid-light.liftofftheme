@@ -1,0 +1,23 @@
+{
+  "format": "liftoff-theme",
+  "formatVersion": 1,
+  "name": "Orchid light",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "settings": {
+    "themeMode": "light",
+    "accent": "#AD1069",
+    "iconShape": "circle",
+    "iconTint": "none",
+    "iconPlate": true,
+    "dockStyle": "3d",
+    "uiFont": "lexend",
+    "calmStyle": "cornerbloom",
+    "wallpaper": {
+      "kind": "gradient",
+      "from": "#FFE3F3",
+      "to": "#D9C2F5",
+      "angle": 45
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "name": "Lichen",
+  "version": "1.0.0",
+  "summary": "Quiet in daylight.",
+  "colors": {
+    "light": {
+      "primary": "#2C5A41",
+      "secondary": "#5E556C",
+      "tertiary": "#704610",
+      "background": "#E2E8DE",
+      "surface": "#EBF0E7",
+      "surfaceVariant": "#D3DCCE",
+      "onBackground": "#1E2921",
+      "onSurface": "#1E2921"
+    },
+    "dark": {
+      "primary": "#A6D0AF",
+      "secondary": "#BBB7CD",
+      "tertiary": "#E1B670",
+      "background": "#111613",
+      "surface": "#1A211C",
+      "surfaceVariant": "#28322B",
+      "onBackground": "#DEE7DD",
+      "onSurface": "#DEE7DD"
+    }
+  },
+  "clackpad": {
+    "light": {
+      "keys": {
+        "style": "candy",
+        "colorway": "forest"
+      }
+    },
+    "dark": {
+      "keys": {
+        "style": "holo",
+        "colorway": "forest"
+      }
+    }
+  },
+  "liftoff": {
+    "light": {
+      "iconShape": "rounded",
+      "iconTint": "mono",
+      "iconPlate": true,
+      "dockStyle": "transparent",
+      "uiFont": "dm_sans",
+      "calmStyle": "none",
+      "wallpaper": {
+        "kind": "gradient",
+        "from": "#E2E8DE",
+        "to": "#C3D0BF",
+        "angle": 90
+      }
+    },
+    "dark": {
+      "iconShape": "rounded",
+      "iconTint": "mono",
+      "iconPlate": false,
+      "dockStyle": "transparent",
+      "uiFont": "dm_sans",
+      "calmStyle": "none",
+      "wallpaper": {
+        "kind": "gradient",
+        "from": "#28352C",
+        "to": "#0E1310",
+        "angle": 90
+      }
+    }
+  }
+}

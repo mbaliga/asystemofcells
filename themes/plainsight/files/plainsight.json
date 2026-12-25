@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Plainsight",
+  "colors": {
+    "light": {
+      "primary": "#003A94",
+      "secondary": "#6A0A5E",
+      "tertiary": "#522C00",
+      "background": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "surfaceVariant": "#E8EDF4",
+      "onBackground": "#000000",
+      "onSurface": "#000000"
+    },
+    "dark": {
+      "primary": "#FFD400",
+      "secondary": "#7FE3FF",
+      "tertiary": "#FFA7D5",
+      "background": "#000000",
+      "surface": "#0B0B0C",
+      "surfaceVariant": "#1D1D20",
+      "onBackground": "#FFFFFF",
+      "onSurface": "#FFFFFF"
+    }
+  }
+}

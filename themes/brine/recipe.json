@@ -1,0 +1,72 @@
+{
+  "name": "Brine",
+  "version": "1.0.0",
+  "summary": "Deep water, amber light.",
+  "colors": {
+    "light": {
+      "primary": "#8A5000",
+      "secondary": "#036084",
+      "tertiary": "#345A44",
+      "background": "#EDF5F7",
+      "surface": "#FAFDFE",
+      "surfaceVariant": "#D8E7EC",
+      "onBackground": "#0A1E27",
+      "onSurface": "#0A1E27"
+    },
+    "dark": {
+      "primary": "#FFA500",
+      "secondary": "#72C4DD",
+      "tertiary": "#9ADAB8",
+      "background": "#061118",
+      "surface": "#0C1D27",
+      "surfaceVariant": "#15303D",
+      "onBackground": "#E4F1F5",
+      "onSurface": "#E4F1F5"
+    }
+  },
+  "clackpad": {
+    "light": {
+      "keys": {
+        "style": "candy",
+        "colorway": "silver"
+      }
+    },
+    "dark": {
+      "keys": {
+        "style": "soft",
+        "colorway": "black",
+        "fret": "gold"
+      }
+    }
+  },
+  "liftoff": {
+    "light": {
+      "iconShape": "squircle",
+      "iconTint": "none",
+      "iconPlate": true,
+      "dockStyle": "standard",
+      "uiFont": "dm_sans",
+      "calmStyle": "none",
+      "wallpaper": {
+        "kind": "gradient",
+        "from": "#EDF5F7",
+        "to": "#BCD7E0",
+        "angle": 90
+      }
+    },
+    "dark": {
+      "iconShape": "squircle",
+      "iconTint": "none",
+      "iconPlate": false,
+      "dockStyle": "transparent",
+      "uiFont": "dm_sans",
+      "calmStyle": "bottomglow",
+      "wallpaper": {
+        "kind": "gradient",
+        "from": "#0C2A38",
+        "to": "#040B10",
+        "angle": 90
+      }
+    }
+  }
+}

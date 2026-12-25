@@ -1,0 +1,23 @@
+{
+  "format": "liftoff-theme",
+  "formatVersion": 1,
+  "name": "Loam light",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "settings": {
+    "themeMode": "light",
+    "accent": "#742253",
+    "iconShape": "rounded",
+    "iconTint": "none",
+    "iconPlate": true,
+    "dockStyle": "standard",
+    "uiFont": "atkinson",
+    "calmStyle": "none",
+    "wallpaper": {
+      "kind": "gradient",
+      "from": "#F6EFE3",
+      "to": "#E3D3B8",
+      "angle": 90
+    }
+  }
+}

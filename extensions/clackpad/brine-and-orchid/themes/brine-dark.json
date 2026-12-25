@@ -1,0 +1,23 @@
+{
+  "format": "clackpad-theme/1",
+  "id": "brine-dark",
+  "name": "Brine dark",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "description": "Deep water, amber light.",
+  "palette": {
+    "background": "#061118",
+    "surface": "#0C1D27",
+    "ink": "#E4F1F5",
+    "accent": "#FFA500",
+    "accent-ink": "#0B0B10"
+  },
+  "keys": {
+    "style": "soft",
+    "colorway": "black",
+    "fret": "gold",
+    "roles": {
+      "alt": "#72C4DD"
+    }
+  }
+}

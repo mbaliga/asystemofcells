@@ -1,0 +1,28 @@
+{
+  "format": "fonebrew-extension",
+  "formatVersion": 1,
+  "id": "theme.a-system-of-cells.plainsight-dark",
+  "name": "Plainsight dark",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "description": "",
+  "capabilities": [
+    "appearance.write"
+  ],
+  "theme": {
+    "mode": "DARK",
+    "accent": "#FFD400",
+    "texture": 0.15,
+    "colors": {
+      "background": "#000000",
+      "surface": "#0B0B0C",
+      "field": "#1D1D20",
+      "outline": "#414144",
+      "line": "#1F1F1F",
+      "text": "#FFFFFF",
+      "quiet": "#A6A6A6"
+    }
+  }
+}

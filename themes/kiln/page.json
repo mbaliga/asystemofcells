@@ -1,0 +1,52 @@
+{
+  "headline": "Fired clay, white chalk",
+  "lead": "Kiln is terracotta on chalk by day. At night the clay glows and everything around it goes dark, with a little gold and cool blue for balance.",
+  "social": "Kiln, a free terracotta and chalk theme for Clackpad, Liftoff, Fotoz and Runout, in light and dark. Try it on this whole site first.",
+  "opens": "light",
+  "note": "Two things stay as the apps made them: Fotoz keeps its black background in light mode too, and so do Runout’s players. There the theme colors the rest.",
+  "shots": [
+    {
+      "file": "clackpad.webp",
+      "alt": "Two Clackpad keyboards in Kiln. The light one has chalk keys above a terracotta strip. The dark one has brick red keys and gold bars.",
+      "caption": "Clackpad, light and dark"
+    },
+    {
+      "file": "liftoff-light.webp",
+      "alt": "Liftoff’s home screen in light Kiln: a large clock on a chalk running into peach background, with three app icons at the left edge.",
+      "caption": "Liftoff, light"
+    },
+    {
+      "file": "liftoff-dark.webp",
+      "alt": "Liftoff’s home screen in dark Kiln: a large pale clock on a dark brick red background, with three app icons at the left edge.",
+      "caption": "Liftoff, dark"
+    },
+    {
+      "file": "fotoz.webp",
+      "alt": "Fotoz settings on black, with the chosen tabs and icons in clay orange.",
+      "caption": "Fotoz"
+    },
+    {
+      "file": "runout.webp",
+      "alt": "Runout’s radio page in dark Kiln, with Play buttons in clay orange.",
+      "caption": "Runout, dark"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Can I use it in just one app?",
+      "a": "Yes. Each app has its own file, and none of them knows about the others."
+    },
+    {
+      "q": "Why are there two files for some apps?",
+      "a": "Clackpad and Liftoff keep one look at a time, so light and dark are separate files. Fotoz and Runout hold both in one."
+    },
+    {
+      "q": "How do I go back?",
+      "a": "Choose the app’s own look again in the same place. Your photos, music and settings for other things stay as they are."
+    },
+    {
+      "q": "Can I change the colors?",
+      "a": "Yes. The files are plain text, and the license lets you edit and share them."
+    }
+  ]
+}

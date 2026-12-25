@@ -1,0 +1,24 @@
+{
+  "format": "clackpad-theme/1",
+  "id": "kiln-light",
+  "name": "Kiln light",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "description": "Fired clay, white chalk.",
+  "palette": {
+    "background": "#FBF7F2",
+    "surface": "#FFFEFC",
+    "ink": "#2A1911",
+    "accent": "#A0361A",
+    "accent-ink": "#FFFFFF"
+  },
+  "keys": {
+    "style": "chalk",
+    "roles": {
+      "alt": "#2A5B67"
+    }
+  },
+  "board": {
+    "color": "#A0361A"
+  }
+}

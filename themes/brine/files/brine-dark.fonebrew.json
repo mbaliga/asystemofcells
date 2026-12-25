@@ -1,0 +1,28 @@
+{
+  "format": "fonebrew-extension",
+  "formatVersion": 1,
+  "id": "theme.a-system-of-cells.brine-dark",
+  "name": "Brine dark",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "description": "",
+  "capabilities": [
+    "appearance.write"
+  ],
+  "theme": {
+    "mode": "DARK",
+    "accent": "#FFA500",
+    "texture": 0.15,
+    "colors": {
+      "background": "#061118",
+      "surface": "#0C1D27",
+      "field": "#132C38",
+      "outline": "#344C56",
+      "line": "#212C33",
+      "text": "#E4F1F5",
+      "quiet": "#96A3A8"
+    }
+  }
+}

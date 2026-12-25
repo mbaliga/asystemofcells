@@ -1,0 +1,28 @@
+{
+  "format": "fonebrew-extension",
+  "formatVersion": 1,
+  "id": "theme.a-system-of-cells.kiln-light",
+  "name": "Kiln light",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "description": "",
+  "capabilities": [
+    "appearance.write"
+  ],
+  "theme": {
+    "mode": "LIGHT",
+    "accent": "#A0361A",
+    "texture": 0.15,
+    "colors": {
+      "background": "#FBF7F2",
+      "surface": "#FFFEFC",
+      "field": "#F4EAE1",
+      "outline": "#D4C9C0",
+      "line": "#E2DCD7",
+      "text": "#2A1911",
+      "quiet": "#736760"
+    }
+  }
+}

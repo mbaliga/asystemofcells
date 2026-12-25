@@ -1,0 +1,69 @@
+{
+  "name": "Plainsight",
+  "version": "1.0.0",
+  "summary": "Nothing hides.",
+  "floor": 7,
+  "colors": {
+    "light": {
+      "primary": "#003A94",
+      "secondary": "#6A0A5E",
+      "tertiary": "#522C00",
+      "background": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "surfaceVariant": "#E8EDF4",
+      "onBackground": "#000000",
+      "onSurface": "#000000"
+    },
+    "dark": {
+      "primary": "#FFD400",
+      "secondary": "#7FE3FF",
+      "tertiary": "#FFA7D5",
+      "background": "#000000",
+      "surface": "#0B0B0C",
+      "surfaceVariant": "#1D1D20",
+      "onBackground": "#FFFFFF",
+      "onSurface": "#FFFFFF"
+    }
+  },
+  "clackpad": {
+    "light": {
+      "keys": {
+        "style": "jelly",
+        "colorway": "silver"
+      }
+    },
+    "dark": {
+      "keys": {
+        "style": "sharp",
+        "colorway": "black",
+        "fret": "silver"
+      }
+    }
+  },
+  "liftoff": {
+    "light": {
+      "iconShape": "original",
+      "iconTint": "none",
+      "iconPlate": true,
+      "dockStyle": "standard",
+      "uiFont": "atkinson",
+      "calmStyle": "none",
+      "wallpaper": {
+        "kind": "solid",
+        "color": "#FFFFFF"
+      }
+    },
+    "dark": {
+      "iconShape": "original",
+      "iconTint": "none",
+      "iconPlate": true,
+      "dockStyle": "standard",
+      "uiFont": "atkinson",
+      "calmStyle": "none",
+      "wallpaper": {
+        "kind": "solid",
+        "color": "#000000"
+      }
+    }
+  }
+}

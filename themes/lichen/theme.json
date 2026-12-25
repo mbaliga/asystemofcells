@@ -1,0 +1,82 @@
+{
+  "name": "Lichen",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "summary": "Quiet in daylight.",
+  "files": [
+    {
+      "app": "clackpad",
+      "file": "lichen-light.clackpad.json",
+      "mode": "light",
+      "state": "released"
+    },
+    {
+      "app": "clackpad",
+      "file": "lichen-dark.clackpad.json",
+      "mode": "dark",
+      "state": "released"
+    },
+    {
+      "app": "liftoff",
+      "file": "lichen-light.liftofftheme",
+      "mode": "light",
+      "state": "released"
+    },
+    {
+      "app": "liftoff",
+      "file": "lichen-dark.liftofftheme",
+      "mode": "dark",
+      "state": "released"
+    },
+    {
+      "app": "fotoz",
+      "file": "lichen.json",
+      "state": "released"
+    },
+    {
+      "app": "runout",
+      "file": "lichen.json",
+      "state": "released"
+    },
+    {
+      "app": "fylz",
+      "file": "lichen.json",
+      "state": "waiting"
+    },
+    {
+      "app": "brwzr",
+      "file": "lichen.json",
+      "state": "waiting"
+    },
+    {
+      "app": "mail",
+      "file": "lichen.json",
+      "state": "waiting"
+    },
+    {
+      "app": "fonebrew",
+      "file": "lichen-light.fonebrew.json",
+      "mode": "light",
+      "state": "waiting"
+    },
+    {
+      "app": "fonebrew",
+      "file": "lichen-dark.fonebrew.json",
+      "mode": "dark",
+      "state": "waiting"
+    },
+    {
+      "app": "typewright",
+      "file": "lichen-light.typewright.json",
+      "mode": "light",
+      "state": "waiting"
+    },
+    {
+      "app": "typewright",
+      "file": "lichen-dark.typewright.json",
+      "mode": "dark",
+      "state": "waiting"
+    }
+  ]
+}

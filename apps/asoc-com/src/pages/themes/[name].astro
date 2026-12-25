@@ -13,7 +13,7 @@ const APP = { clackpad: 'Clackpad', liftoff: 'Liftoff', fotoz: 'Fotoz', runout: 
 const LOGO = { mail: 'youve-got-mail' }
 const HOW = {
   clackpad: 'Settings, Appearance, Theme, Import theme', liftoff: 'Ground Control, Look, Themes, Import theme',
-  fotoz: 'Settings, then the row of theme colors', runout: 'Settings, Appearance, Custom theme, Import JSON',
+  fotoz: 'Settings, Appearance, Accent, Custom', runout: 'Settings, Appearance, Custom theme, Import JSON',
 }
 const ground = (m) => { const c = t.colors[m]; return { ground: c.background, ink: c.onBackground, accent: c.primary, onAccent: on(c.primary) } }
 const drawn = Object.keys(DRAWINGS).filter((a) => t.files.some((f) => f.app === a))

@@ -1,0 +1,23 @@
+{
+  "format": "liftoff-theme",
+  "formatVersion": 1,
+  "name": "Lichen dark",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "settings": {
+    "themeMode": "dark",
+    "accent": "#A6D0AF",
+    "iconShape": "rounded",
+    "iconTint": "mono",
+    "iconPlate": false,
+    "dockStyle": "transparent",
+    "uiFont": "dm_sans",
+    "calmStyle": "none",
+    "wallpaper": {
+      "kind": "gradient",
+      "from": "#28352C",
+      "to": "#0E1310",
+      "angle": 90
+    }
+  }
+}

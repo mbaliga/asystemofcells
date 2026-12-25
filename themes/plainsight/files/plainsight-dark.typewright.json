@@ -1,0 +1,29 @@
+{
+  "format": "typewright-theme",
+  "version": 1,
+  "id": "plainsight-dark",
+  "name": "Plainsight",
+  "dark": true,
+  "grain": 0.1,
+  "gridOpacity": 0.09,
+  "colors": {
+    "canvas": "#000000",
+    "ink": "#FFFFFF",
+    "muted": "#999999",
+    "accent": "#FFD400",
+    "cornerNode": "#FFFFFF",
+    "smoothNode": "#FFFFFF",
+    "offCurve": "#999999",
+    "handleLine": "#999999",
+    "selectedNode": "#FFD400",
+    "snapTarget": "#FFA7D5",
+    "metricLines": "#999999",
+    "guides": "#999999",
+    "constructionLines": "#999999",
+    "gridLines": "#999999",
+    "comparison1": "#FFB300",
+    "comparison2": "#FF5FD2",
+    "comparison3": "#FFFFFF",
+    "comparison4": "#999999"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Orchid",
+  "colors": {
+    "light": {
+      "primary": "#AD1069",
+      "secondary": "#6432B0",
+      "tertiary": "#0C644F",
+      "background": "#FBF2FB",
+      "surface": "#FFFFFF",
+      "surfaceVariant": "#F1DFF2",
+      "onBackground": "#27102E",
+      "onSurface": "#27102E"
+    },
+    "dark": {
+      "primary": "#FF5DB5",
+      "secondary": "#BD96FF",
+      "tertiary": "#63DCCB",
+      "background": "#0F0718",
+      "surface": "#1A0E29",
+      "surfaceVariant": "#2B1941",
+      "onBackground": "#F6ECFB",
+      "onSurface": "#F6ECFB"
+    }
+  }
+}

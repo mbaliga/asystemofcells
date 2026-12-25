@@ -1,0 +1,28 @@
+{
+  "format": "fonebrew-extension",
+  "formatVersion": 1,
+  "id": "theme.a-system-of-cells.lichen-light",
+  "name": "Lichen light",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "description": "",
+  "capabilities": [
+    "appearance.write"
+  ],
+  "theme": {
+    "mode": "LIGHT",
+    "accent": "#2C5A41",
+    "texture": 0.15,
+    "colors": {
+      "background": "#E8EDE5",
+      "surface": "#EBF0E7",
+      "field": "#E8EDE6",
+      "outline": "#C8CEC6",
+      "line": "#D0D5CD",
+      "text": "#1E2921",
+      "quiet": "#626B63"
+    }
+  }
+}

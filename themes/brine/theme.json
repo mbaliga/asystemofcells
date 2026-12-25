@@ -1,0 +1,82 @@
+{
+  "name": "Brine",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "summary": "Deep water, amber light.",
+  "files": [
+    {
+      "app": "clackpad",
+      "file": "brine-light.clackpad.json",
+      "mode": "light",
+      "state": "released"
+    },
+    {
+      "app": "clackpad",
+      "file": "brine-dark.clackpad.json",
+      "mode": "dark",
+      "state": "released"
+    },
+    {
+      "app": "liftoff",
+      "file": "brine-light.liftofftheme",
+      "mode": "light",
+      "state": "released"
+    },
+    {
+      "app": "liftoff",
+      "file": "brine-dark.liftofftheme",
+      "mode": "dark",
+      "state": "released"
+    },
+    {
+      "app": "fotoz",
+      "file": "brine.json",
+      "state": "released"
+    },
+    {
+      "app": "runout",
+      "file": "brine.json",
+      "state": "released"
+    },
+    {
+      "app": "fylz",
+      "file": "brine.json",
+      "state": "waiting"
+    },
+    {
+      "app": "brwzr",
+      "file": "brine.json",
+      "state": "waiting"
+    },
+    {
+      "app": "mail",
+      "file": "brine.json",
+      "state": "waiting"
+    },
+    {
+      "app": "fonebrew",
+      "file": "brine-light.fonebrew.json",
+      "mode": "light",
+      "state": "waiting"
+    },
+    {
+      "app": "fonebrew",
+      "file": "brine-dark.fonebrew.json",
+      "mode": "dark",
+      "state": "waiting"
+    },
+    {
+      "app": "typewright",
+      "file": "brine-light.typewright.json",
+      "mode": "light",
+      "state": "waiting"
+    },
+    {
+      "app": "typewright",
+      "file": "brine-dark.typewright.json",
+      "mode": "dark",
+      "state": "waiting"
+    }
+  ]
+}

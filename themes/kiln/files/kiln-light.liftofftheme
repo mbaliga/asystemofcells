@@ -1,0 +1,23 @@
+{
+  "format": "liftoff-theme",
+  "formatVersion": 1,
+  "name": "Kiln light",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "settings": {
+    "themeMode": "light",
+    "accent": "#A0361A",
+    "iconShape": "square",
+    "iconTint": "none",
+    "iconPlate": true,
+    "dockStyle": "standard",
+    "uiFont": "inter",
+    "calmStyle": "none",
+    "wallpaper": {
+      "kind": "gradient",
+      "from": "#FBF7F2",
+      "to": "#F0C9B2",
+      "angle": 90
+    }
+  }
+}

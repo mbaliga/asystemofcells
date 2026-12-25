@@ -1,0 +1,29 @@
+{
+  "format": "typewright-theme",
+  "version": 1,
+  "id": "lichen-dark",
+  "name": "Lichen",
+  "dark": true,
+  "grain": 0.1,
+  "gridOpacity": 0.09,
+  "colors": {
+    "canvas": "#111613",
+    "ink": "#DEE7DD",
+    "muted": "#8C938C",
+    "accent": "#BCC081",
+    "cornerNode": "#DEE7DD",
+    "smoothNode": "#DEE7DD",
+    "offCurve": "#8C938C",
+    "handleLine": "#8C938C",
+    "selectedNode": "#BCC081",
+    "snapTarget": "#FFBC72",
+    "metricLines": "#8C938C",
+    "guides": "#8C938C",
+    "constructionLines": "#8C938C",
+    "gridLines": "#8C938C",
+    "comparison1": "#FFB300",
+    "comparison2": "#FF5FD2",
+    "comparison3": "#DEE7DD",
+    "comparison4": "#8C938C"
+  }
+}

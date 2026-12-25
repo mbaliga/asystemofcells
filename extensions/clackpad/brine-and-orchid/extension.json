@@ -1,0 +1,29 @@
+{
+  "schema": "clackpad-extension/1",
+  "id": "dev.asystemofcells.themes.brine-orchid",
+  "name": "Brine and Orchid",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "description": "Two keyboard themes in light and dark: Brine, silver and gold over deep water, and Orchid, violet with pink.",
+  "minClackpad": 172,
+  "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/brine-and-orchid",
+  "license": "MIT",
+  "icon": "icon.png",
+  "permissions": [],
+  "contributes": {
+    "theme": [
+      {
+        "file": "themes/brine-light.json"
+      },
+      {
+        "file": "themes/brine-dark.json"
+      },
+      {
+        "file": "themes/orchid-light.json"
+      },
+      {
+        "file": "themes/orchid-dark.json"
+      }
+    ]
+  }
+}
