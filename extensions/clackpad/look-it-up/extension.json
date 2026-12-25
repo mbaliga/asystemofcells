@@ -1,0 +1,297 @@
+{
+  "schema": "clackpad-extension/1",
+  "id": "dev.asystemofcells.lookup",
+  "name": "Look it up",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "description": "Opens the words you selected in Wikipedia, Wiktionary or your map app. Unofficial, not affiliated with Wikimedia.",
+  "minClackpad": 50,
+  "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/look-it-up",
+  "license": "MIT",
+  "icon": "icon.png",
+  "permissions": [
+    "typed:read",
+    "uri:https",
+    "uri:geo"
+  ],
+  "contributes": {
+    "settingsPage": {
+      "title": "Look it up",
+      "fields": [
+        {
+          "key": "wiki",
+          "type": "choice",
+          "label": "Wikipedia language",
+          "default": "en",
+          "options": [
+            {
+              "value": "en",
+              "label": "English"
+            },
+            {
+              "value": "ar",
+              "label": "Arabic"
+            },
+            {
+              "value": "bn",
+              "label": "Bengali"
+            },
+            {
+              "value": "zh",
+              "label": "Chinese"
+            },
+            {
+              "value": "nl",
+              "label": "Dutch"
+            },
+            {
+              "value": "fr",
+              "label": "French"
+            },
+            {
+              "value": "de",
+              "label": "German"
+            },
+            {
+              "value": "gu",
+              "label": "Gujarati"
+            },
+            {
+              "value": "hi",
+              "label": "Hindi"
+            },
+            {
+              "value": "id",
+              "label": "Indonesian"
+            },
+            {
+              "value": "it",
+              "label": "Italian"
+            },
+            {
+              "value": "ja",
+              "label": "Japanese"
+            },
+            {
+              "value": "kn",
+              "label": "Kannada"
+            },
+            {
+              "value": "ko",
+              "label": "Korean"
+            },
+            {
+              "value": "ml",
+              "label": "Malayalam"
+            },
+            {
+              "value": "mr",
+              "label": "Marathi"
+            },
+            {
+              "value": "pl",
+              "label": "Polish"
+            },
+            {
+              "value": "pt",
+              "label": "Portuguese"
+            },
+            {
+              "value": "pa",
+              "label": "Punjabi"
+            },
+            {
+              "value": "ru",
+              "label": "Russian"
+            },
+            {
+              "value": "es",
+              "label": "Spanish"
+            },
+            {
+              "value": "ta",
+              "label": "Tamil"
+            },
+            {
+              "value": "te",
+              "label": "Telugu"
+            },
+            {
+              "value": "ur",
+              "label": "Urdu"
+            }
+          ]
+        },
+        {
+          "key": "dict",
+          "type": "choice",
+          "label": "Wiktionary language",
+          "default": "en",
+          "options": [
+            {
+              "value": "en",
+              "label": "English"
+            },
+            {
+              "value": "ar",
+              "label": "Arabic"
+            },
+            {
+              "value": "bn",
+              "label": "Bengali"
+            },
+            {
+              "value": "zh",
+              "label": "Chinese"
+            },
+            {
+              "value": "nl",
+              "label": "Dutch"
+            },
+            {
+              "value": "fr",
+              "label": "French"
+            },
+            {
+              "value": "de",
+              "label": "German"
+            },
+            {
+              "value": "gu",
+              "label": "Gujarati"
+            },
+            {
+              "value": "hi",
+              "label": "Hindi"
+            },
+            {
+              "value": "id",
+              "label": "Indonesian"
+            },
+            {
+              "value": "it",
+              "label": "Italian"
+            },
+            {
+              "value": "ja",
+              "label": "Japanese"
+            },
+            {
+              "value": "kn",
+              "label": "Kannada"
+            },
+            {
+              "value": "ko",
+              "label": "Korean"
+            },
+            {
+              "value": "ml",
+              "label": "Malayalam"
+            },
+            {
+              "value": "mr",
+              "label": "Marathi"
+            },
+            {
+              "value": "pl",
+              "label": "Polish"
+            },
+            {
+              "value": "pt",
+              "label": "Portuguese"
+            },
+            {
+              "value": "pa",
+              "label": "Punjabi"
+            },
+            {
+              "value": "ru",
+              "label": "Russian"
+            },
+            {
+              "value": "es",
+              "label": "Spanish"
+            },
+            {
+              "value": "ta",
+              "label": "Tamil"
+            },
+            {
+              "value": "te",
+              "label": "Telugu"
+            },
+            {
+              "value": "ur",
+              "label": "Urdu"
+            }
+          ]
+        }
+      ]
+    },
+    "action": [
+      {
+        "id": "wikipedia",
+        "type": "openUri",
+        "label": "Wikipedia",
+        "uriTemplate": "https://{{config.wiki}}.wikipedia.org/w/index.php?search={{selection}}"
+      },
+      {
+        "id": "wiktionary",
+        "type": "openUri",
+        "label": "Wiktionary",
+        "uriTemplate": "https://{{config.dict}}.wiktionary.org/w/index.php?search={{selection}}"
+      },
+      {
+        "id": "map",
+        "type": "openUri",
+        "label": "Map",
+        "uriTemplate": "geo:0,0?q={{selection}}"
+      },
+      {
+        "id": "options",
+        "type": "openSettings",
+        "label": "Change languages"
+      }
+    ],
+    "toolsTab": [
+      {
+        "id": "main",
+        "title": "Look it up",
+        "icon": "?",
+        "ui": [
+          {
+            "type": "text",
+            "text": "Select a word, a name or an address, then tap.",
+            "style": "caption"
+          },
+          {
+            "type": "button",
+            "label": "Wikipedia",
+            "action": "wikipedia",
+            "primary": true
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "button",
+                "label": "Wiktionary",
+                "action": "wiktionary"
+              },
+              {
+                "type": "button",
+                "label": "Map",
+                "action": "map"
+              }
+            ]
+          },
+          {
+            "type": "button",
+            "label": "Change languages",
+            "action": "options"
+          }
+        ]
+      }
+    ]
+  }
+}

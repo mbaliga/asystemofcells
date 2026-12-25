@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 550">
+  <defs><clipPath id="cell"><path transform="translate(-24.15 -6) scale(9.87)" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49Z"/></clipPath></defs>
+  <g clip-path="url(#cell)">
+    <rect width="550" height="550" fill="#20262B"/>
+    <path d="M136 122H242V196H136ZM308 122H414V196H308ZM136 354H242V428H136ZM308 354H414V428H308Z" fill="#59666F" stroke="#59666F" stroke-width="24" stroke-linejoin="round"/>
+    <rect x="0" y="254" width="550" height="42" fill="#AEBAC2"/>
+    <rect x="150" y="202" width="250" height="146" rx="40" fill="#FFFFFF" stroke="#20262B" stroke-width="20" paint-order="stroke"/>
+    <path d="M196 275H258M292 275H354" fill="none" stroke="#20262B" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -3,7 +3,7 @@
 // note is shown instead of saved, a link is shown instead of opened.
 //
 // In page.json: "demo": { "kit": "clackpad-panel", "text": "what is in the field", "clipboard": "…", "folder": "Vault name",
-//                         "config": { "key": "value" }, "options": ["keys to show as choices"], "run": "an action to show the result of at the start", "said": "the line under it" }
+//                         "select": [from, to] if it works on selected words, "config": { "key": "value" }, "options": ["keys to show as choices"], "run": "an action to show the result of at the start", "said": "the line under it" }
 import { fill } from '../fill.js'
 import './clackpad-panel.css'
 
@@ -20,6 +20,10 @@ export default function mount(root, { manifest: m, demo }) {
   area.id = 'cpp-text'; label.htmlFor = area.id; area.value = demo.text || ''; area.spellcheck = false; area.rows = 3
   out.setAttribute('aria-live', 'polite')
   box.append(label, area)
+  // a selection is not drawn while the field is out of focus, so say what it is, and offer the words back once they have been marked
+  const picked = make('p', 'cpp-pick'), reset = () => { area.value = demo.text || ''; area.setSelectionRange(...demo.select); out.textContent = ''; pick() }
+  const pick = () => { const w = area.value.slice(area.selectionStart, area.selectionEnd), b = make('button', '', 'Start again'); b.type = 'button'; b.onclick = reset; picked.textContent = ''; picked.append(make('span', '', w ? `Selected: ${w}` : 'Nothing selected'), ...(area.value === demo.text && w ? [] : [b])) }
+  if (demo.select) { area.setSelectionRange(...demo.select); pick(); box.append(picked); for (const e of ['select', 'keyup', 'pointerup', 'input']) area.addEventListener(e, () => setTimeout(pick)) }
 
   // the choices worth trying, as named in page.json
   for (const key of demo.options || []) {
@@ -47,7 +51,7 @@ export default function mount(root, { manifest: m, demo }) {
     last = [id, params]
     // like the app: with nothing to use, an action refuses instead of leaving a blank note
     if ((uses('typed') && !ctx.vars.typed.trim()) || (uses('clipboard') && !clip.trim()) || (uses('selection') && !ctx.vars.selection)) return show(uses('selection') ? 'Select some text first' : uses('clipboard') ? 'The clipboard is empty' : 'Type something first', '')
-    if (a.type === 'insertText') { area.focus({ preventScroll: true }); area.setRangeText(t(a.template), area.selectionStart, area.selectionEnd, 'end'); last = null; out.textContent = '' }
+    if (a.type === 'insertText') { area.focus({ preventScroll: true }); area.setRangeText(t(a.template), area.selectionStart, area.selectionEnd, 'end'); last = null; out.textContent = ''; if (demo.select) pick() }
     else if (a.type === 'copyToClipboard') { clip = t(a.template); show('Copied', clip) }
     else if (a.type === 'saveToFolder') {
       const add = a.mode === 'append' || (a.appendWhen && a.appendWhen.in.includes(config[a.appendWhen.config])), name = t(a.fileName || '{{datetime}}.md').replace(/[\\/:*?"<>|[\]#^]/g, '-')

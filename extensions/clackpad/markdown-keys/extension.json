@@ -1,0 +1,211 @@
+{
+  "schema": "clackpad-extension/1",
+  "id": "dev.asystemofcells.markdown.keys",
+  "name": "Markdown keys",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "description": "Turns the words you selected into bold, italic, code, a quote, a list item or a link to the address you copied.",
+  "minClackpad": 50,
+  "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/markdown-keys",
+  "license": "MIT",
+  "icon": "icon.png",
+  "permissions": [
+    "typed:read",
+    "clipboard"
+  ],
+  "contributes": {
+    "settingsPage": {
+      "title": "Markdown keys",
+      "fields": [
+        {
+          "key": "style",
+          "type": "choice",
+          "label": "Write marks for",
+          "default": "Markdown",
+          "options": [
+            {
+              "value": "Markdown",
+              "label": "Markdown (**bold**)"
+            },
+            {
+              "value": "Chat",
+              "label": "Chat apps (*bold*)"
+            }
+          ]
+        },
+        {
+          "key": "level",
+          "type": "choice",
+          "label": "Heading size",
+          "default": "h2",
+          "options": [
+            {
+              "value": "h1",
+              "label": "Large (#)"
+            },
+            {
+              "value": "h2",
+              "label": "Medium (##)"
+            },
+            {
+              "value": "h3",
+              "label": "Small (###)"
+            }
+          ]
+        }
+      ]
+    },
+    "action": [
+      {
+        "id": "bold",
+        "type": "insertText",
+        "label": "Bold",
+        "template": "{{#config.style=Markdown}}**{{selection}}**{{/config.style=Markdown}}{{#config.style=Chat}}*{{selection}}*{{/config.style=Chat}}"
+      },
+      {
+        "id": "italic",
+        "type": "insertText",
+        "label": "Italic",
+        "template": "{{#config.style=Markdown}}*{{selection}}*{{/config.style=Markdown}}{{#config.style=Chat}}_{{selection}}_{{/config.style=Chat}}"
+      },
+      {
+        "id": "strike",
+        "type": "insertText",
+        "label": "Strike",
+        "template": "{{#config.style=Markdown}}~~{{selection}}~~{{/config.style=Markdown}}{{#config.style=Chat}}~{{selection}}~{{/config.style=Chat}}"
+      },
+      {
+        "id": "code",
+        "type": "insertText",
+        "label": "Code",
+        "template": "`{{selection}}`"
+      },
+      {
+        "id": "block",
+        "type": "insertText",
+        "label": "Code block",
+        "template": "```\n{{selection}}\n```"
+      },
+      {
+        "id": "quote",
+        "type": "insertText",
+        "label": "Quote",
+        "template": "> {{selection}}"
+      },
+      {
+        "id": "heading",
+        "type": "insertText",
+        "label": "Heading",
+        "template": "{{#config.style=Markdown}}{{#config.level=h1}}#{{/config.level=h1}}{{#config.level=h2}}##{{/config.level=h2}}{{#config.level=h3}}###{{/config.level=h3}} {{selection}}{{/config.style=Markdown}}{{#config.style=Chat}}*{{selection}}*{{/config.style=Chat}}"
+      },
+      {
+        "id": "item",
+        "type": "insertText",
+        "label": "List item",
+        "template": "- {{selection}}"
+      },
+      {
+        "id": "task",
+        "type": "insertText",
+        "label": "To-do",
+        "template": "- [ ] {{selection}}"
+      },
+      {
+        "id": "link",
+        "type": "insertText",
+        "label": "Link to copied address",
+        "template": "{{#config.style=Markdown}}[{{selection}}]({{clipboard}}){{/config.style=Markdown}}{{#config.style=Chat}}{{selection}}: {{clipboard}}{{/config.style=Chat}}"
+      },
+      {
+        "id": "options",
+        "type": "openSettings",
+        "label": "Options"
+      }
+    ],
+    "toolsTab": [
+      {
+        "id": "main",
+        "title": "Markdown",
+        "icon": "**",
+        "ui": [
+          {
+            "type": "text",
+            "text": "Select the words first, then tap a mark.",
+            "style": "caption"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "button",
+                "label": "Bold",
+                "action": "bold",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "label": "Italic",
+                "action": "italic"
+              },
+              {
+                "type": "button",
+                "label": "Strike",
+                "action": "strike"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "button",
+                "label": "Code",
+                "action": "code"
+              },
+              {
+                "type": "button",
+                "label": "Code block",
+                "action": "block"
+              },
+              {
+                "type": "button",
+                "label": "Quote",
+                "action": "quote"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "button",
+                "label": "Heading",
+                "action": "heading"
+              },
+              {
+                "type": "button",
+                "label": "List item",
+                "action": "item"
+              },
+              {
+                "type": "button",
+                "label": "To-do",
+                "action": "task"
+              }
+            ]
+          },
+          {
+            "type": "button",
+            "label": "Link to copied address",
+            "action": "link"
+          },
+          {
+            "type": "field",
+            "config": "style",
+            "label": "Marks for"
+          }
+        ]
+      }
+    ]
+  }
+}

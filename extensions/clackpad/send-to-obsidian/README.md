@@ -51,6 +51,6 @@ Text is read **only when you tap a button**, never from password, incognito or n
 
 Clackpad > Extensions > Browse (or From file) > review the permissions > Install > open the extension, switch it on, choose the vault folder.
 
-## Licence
+## License
 
-Code and manifest: MIT ([LICENSE](LICENSE)). The icon is original artwork drawn for this project (a page with a downward arrow) under the same licence. It does not use the Obsidian logo or any other third-party artwork.
+Code and manifest: MIT ([LICENSE](LICENSE)). The logo was drawn for this project, under the same licence. It does not use the Obsidian logo or any other third-party artwork.

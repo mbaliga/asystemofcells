@@ -2,11 +2,11 @@
   "schema": "clackpad-extension/1",
   "id": "dev.asystemofcells.sendto.obsidian",
   "name": "Send to Obsidian",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "A System of Cells",
   "description": "Sends text to your own Obsidian vault as notes. Unofficial community extension, not affiliated with Obsidian.",
   "minClackpad": 50,
-  "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad",
+  "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/send-to-obsidian",
   "license": "MIT",
   "icon": "icon.png",
   "permissions": ["typed:read", "clipboard", "folder:write", "uri:obsidian"],
@@ -29,13 +29,13 @@
     "action": [
       {
         "id": "sendTyped", "type": "saveToFolder", "label": "Send typed text", "folder": "dir",
-        "fileName": "{{#config.mode=new}}{{config.nameNew}}{{/config.mode=new}}{{#config.mode=daily}}{{config.nameDaily}}{{/config.mode=daily}}{{#config.mode=one}}{{config.nameOne}}{{/config.mode=one}}.md",
+        "fileName": "{{#config.mode=new}}{{#config.nameNew}}{{config.nameNew}}{{/config.nameNew}}{{^config.nameNew}}{{title}}{{/config.nameNew}}{{/config.mode=new}}{{#config.mode=daily}}{{#config.nameDaily}}{{config.nameDaily}}{{/config.nameDaily}}{{^config.nameDaily}}{{date}}{{/config.nameDaily}}{{/config.mode=daily}}{{#config.mode=one}}{{#config.nameOne}}{{config.nameOne}}{{/config.nameOne}}{{^config.nameOne}}Clackpad inbox{{/config.nameOne}}{{/config.mode=one}}.md",
         "appendWhen": { "config": "mode", "in": ["daily", "one"] },
         "template": "{{#config.mode=new}}{{#config.frontmatter}}---\ncreated: {{datetime}}\nsource: Clackpad\n{{#config.tags}}tags: [{{config.tags}}]\n{{/config.tags}}---\n\n{{/config.frontmatter}}{{typed}}\n{{/config.mode=new}}{{^config.mode=new}}## {{time}}\n\n{{typed}}\n{{/config.mode=new}}"
       },
       {
         "id": "sendClipboard", "type": "saveToFolder", "label": "Send clipboard", "folder": "dir",
-        "fileName": "{{#config.mode=new}}{{config.nameNew}}{{/config.mode=new}}{{#config.mode=daily}}{{config.nameDaily}}{{/config.mode=daily}}{{#config.mode=one}}{{config.nameOne}}{{/config.mode=one}}.md",
+        "fileName": "{{#config.mode=new}}{{#config.nameNew}}{{config.nameNew}}{{/config.nameNew}}{{^config.nameNew}}{{title}}{{/config.nameNew}}{{/config.mode=new}}{{#config.mode=daily}}{{#config.nameDaily}}{{config.nameDaily}}{{/config.nameDaily}}{{^config.nameDaily}}{{date}}{{/config.nameDaily}}{{/config.mode=daily}}{{#config.mode=one}}{{#config.nameOne}}{{config.nameOne}}{{/config.nameOne}}{{^config.nameOne}}Clackpad inbox{{/config.nameOne}}{{/config.mode=one}}.md",
         "appendWhen": { "config": "mode", "in": ["daily", "one"] },
         "template": "{{#config.mode=new}}{{#config.frontmatter}}---\ncreated: {{datetime}}\nsource: Clackpad\n{{#config.tags}}tags: [{{config.tags}}]\n{{/config.tags}}---\n\n{{/config.frontmatter}}{{clipboard}}\n{{/config.mode=new}}{{^config.mode=new}}## {{time}}\n\n{{clipboard}}\n{{/config.mode=new}}"
       },

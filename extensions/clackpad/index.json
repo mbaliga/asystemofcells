@@ -1,20 +1,44 @@
 {
   "schema": "clackpad-catalog/1",
   "name": "Clackpad extensions",
-  "updated": "2026-11-03",
+  "updated": "2026-12-25",
   "extensions": [
+    {
+      "id": "dev.asystemofcells.convert",
+      "name": "Convert",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "description": "Converts units, shoe sizes and time zones on a small offline page. Tap the answer to copy it.",
+      "permissions": [
+        "clipboard"
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.convert-1.0.0.cpx",
+      "sha256": "847a17651c624b02a1a88611aefe9d46851332897a5c8a8ba75866b1054c8766",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/convert",
+      "status": "official",
+      "noncommercial": false,
+      "minClackpad": 50,
+      "category": "productivity",
+      "tags": [
+        "units",
+        "time-zones",
+        "offline"
+      ],
+      "size": 15501,
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/convert/icon.png"
+    },
     {
       "id": "dev.asystemofcells.frets.raised",
       "name": "Raised frets",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "A System of Cells",
       "description": "Predicted words on the fret bars, inspired by classic physical-keyboard phones. Unofficial, non-commercial fan project.",
       "permissions": [
         "suggestions:surface"
       ],
-      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.frets.raised-1.1.0.cpx",
-      "sha256": "721263cb9a11ac547c61750a30d855aa8dfe618cfb1fd376c71b09821948dbdc",
-      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad",
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.frets.raised-1.1.1.cpx",
+      "sha256": "55c156a4389f686988f66b1878dbd2ae42beb234fefb43cc8f8c4a2cecfc7449",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/raised-frets",
       "status": "fan-made",
       "noncommercial": true,
       "minClackpad": 51,
@@ -24,13 +48,139 @@
         "frets",
         "hardware-feel"
       ],
-      "size": 6893,
+      "size": 8305,
       "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/raised-frets/icon.png"
+    },
+    {
+      "id": "dev.asystemofcells.lookup",
+      "name": "Look it up",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "description": "Opens the words you selected in Wikipedia, Wiktionary or your map app. Unofficial, not affiliated with Wikimedia.",
+      "permissions": [
+        "typed:read",
+        "uri:https",
+        "uri:geo"
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.lookup-1.0.0.cpx",
+      "sha256": "cdf2493584a514fe9d7a5d4a3c31a0de62ed2cfb93cb25797079c39112d1d904",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/look-it-up",
+      "status": "official",
+      "noncommercial": false,
+      "minClackpad": 50,
+      "category": "writing",
+      "tags": [
+        "dictionary",
+        "wikipedia",
+        "map"
+      ],
+      "size": 8523,
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/look-it-up/icon.png"
+    },
+    {
+      "id": "dev.asystemofcells.markdown.keys",
+      "name": "Markdown keys",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "description": "Turns the words you selected into bold, italic, code, a quote, a list item or a link to the address you copied.",
+      "permissions": [
+        "typed:read",
+        "clipboard"
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.markdown.keys-1.0.0.cpx",
+      "sha256": "23ea4ed9e3c35112cc5f9cf9b74db20ceb32dcd8a6483355fb68e2115495d73a",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/markdown-keys",
+      "status": "official",
+      "noncommercial": false,
+      "minClackpad": 50,
+      "category": "writing",
+      "tags": [
+        "markdown",
+        "formatting",
+        "selection"
+      ],
+      "size": 7956,
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/markdown-keys/icon.png"
+    },
+    {
+      "id": "dev.asystemofcells.plainlog",
+      "name": "Plain log",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "description": "Adds what you typed, copied or just did to one text file in a folder you choose, with the time in front.",
+      "permissions": [
+        "typed:read",
+        "clipboard",
+        "folder:write"
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.plainlog-1.0.0.cpx",
+      "sha256": "273e0b3d69a7f2e776463c9ef11eaa79a8065afff4aada33189983b24bd0ae00",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/plain-log",
+      "status": "official",
+      "noncommercial": false,
+      "minClackpad": 50,
+      "category": "productivity",
+      "tags": [
+        "log",
+        "journal",
+        "text-file"
+      ],
+      "size": 7114,
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/plain-log/icon.png"
+    },
+    {
+      "id": "dev.asystemofcells.replies",
+      "name": "Stock replies",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "description": "Types lines you have saved, with today's date or your name filled in. Asks for no permissions.",
+      "permissions": [],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.replies-1.0.0.cpx",
+      "sha256": "391f91c2e727f970593d92be96bd7f881010dfb3dc9ae855d3b9fc52573a890a",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/stock-replies",
+      "status": "official",
+      "noncommercial": false,
+      "minClackpad": 50,
+      "category": "productivity",
+      "tags": [
+        "replies",
+        "snippets",
+        "date"
+      ],
+      "size": 7396,
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/stock-replies/icon.png"
+    },
+    {
+      "id": "dev.asystemofcells.sendto.logseq",
+      "name": "Send to Logseq",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "description": "Adds text to your Logseq graph as blocks, linked to the day. Markdown graphs only. Unofficial, not affiliated with Logseq.",
+      "permissions": [
+        "typed:read",
+        "clipboard",
+        "folder:write",
+        "uri:logseq"
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.sendto.logseq-1.0.0.cpx",
+      "sha256": "f5f9d18c9577b58e152d7664f55f0d8c3d943e8cff1e987e2a0b86b892b0c45c",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/send-to-logseq",
+      "status": "community",
+      "noncommercial": true,
+      "minClackpad": 50,
+      "category": "productivity",
+      "tags": [
+        "notes",
+        "logseq",
+        "clipboard"
+      ],
+      "size": 7906,
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/send-to-logseq/icon.png"
     },
     {
       "id": "dev.asystemofcells.sendto.obsidian",
       "name": "Send to Obsidian",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "A System of Cells",
       "description": "Sends text to your own Obsidian vault as notes. Unofficial community extension, not affiliated with Obsidian.",
       "permissions": [
@@ -39,9 +189,9 @@
         "folder:write",
         "uri:obsidian"
       ],
-      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.sendto.obsidian-1.0.0.cpx",
-      "sha256": "e8e933d0f387f00accebd7a34440829e1dcafca76c13a6c7c28f14dc09899115",
-      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad",
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.sendto.obsidian-1.1.0.cpx",
+      "sha256": "8f338ca8243802634b4ab8419bec83a704a9d43edadd31c0b8732175e0a42a6c",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/send-to-obsidian",
       "status": "community",
       "noncommercial": true,
       "minClackpad": 50,
@@ -51,7 +201,7 @@
         "obsidian",
         "clipboard"
       ],
-      "size": 6147,
+      "size": 8475,
       "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/send-to-obsidian/icon.png"
     }
   ]

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Convert</title>
+  <link rel="stylesheet" href="convert.css">
+</head>
+<body>
+  <main>
+    <h1>Convert</h1>
+    <label class="kind">What to convert <select id="kind"></select></label>
+
+    <form id="units" autocomplete="off">
+      <div class="side">
+        <label for="amount">Amount</label>
+        <input id="amount" type="text" inputmode="decimal" enterkeyhint="done" maxlength="24" value="1">
+        <label class="hide" for="from">From</label><select id="from"></select>
+      </div>
+      <button type="button" class="swap" aria-label="Swap the two units">⇅</button>
+      <div class="side">
+        <label for="to">Into</label><select id="to"></select>
+      </div>
+    </form>
+
+    <form id="clock" autocomplete="off" hidden>
+      <div class="side">
+        <label for="time">Time there</label>
+        <div class="pair"><input id="time" type="time" required><input id="date" type="date" required aria-label="Date"></div>
+        <label class="hide" for="zfrom">In</label><select id="zfrom"></select>
+      </div>
+      <button type="button" class="swap" aria-label="Swap the two places">⇅</button>
+      <div class="side">
+        <label for="zto">What time is it in</label><select id="zto"></select>
+      </div>
+    </form>
+
+    <button type="button" id="answer"><span id="value"></span><span id="hint">Tap to copy</span></button>
+    <p id="note" role="status"></p>
+    <h2 id="moreTitle">In other units</h2>
+    <ul id="more"></ul>
+  </main>
+  <!-- Clackpad adds the bridge (window.clackpad) itself. Its rules block inline scripts, so the code is in files. -->
+  <script src="core.js"></script>
+  <script src="convert.js"></script>
+</body>
+</html>

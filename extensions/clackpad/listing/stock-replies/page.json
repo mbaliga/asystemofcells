@@ -1,0 +1,66 @@
+{
+  "headline": "The lines you type every day, one tap each",
+  "lead": "Stock replies adds a tab to Clackpad with six replies and three lines of your own. Change any of them, and have the date or your name filled in.",
+  "social": "A free Clackpad extension that types your saved replies in one tap, with the date, time or your name filled in. It needs no permissions.",
+  "colors": {
+    "ground": "#FFD6E1",
+    "ink": "#2B0612",
+    "accent": "#A3174A",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "clackpad-panel",
+    "text": "Hi! ",
+    "config": {
+      "name": "Asha",
+      "own1": "Back on {{date}}, happy to talk then."
+    },
+    "options": [],
+    "said": "This is the extension’s own tab, run by its own rules. Tap a reply and it is typed above. On your phone, Edit is where you change the words."
+  },
+  "does": [
+    {
+      "title": "Ready from the start",
+      "text": "On my way, Running late, Can’t talk, Thanks, Not this time and Following up. Keep the words or write your own."
+    },
+    {
+      "title": "Dates that are right",
+      "text": "Put {{date}} or {{time}} in a line and it is filled in as you tap."
+    },
+    {
+      "title": "Signed, if you like",
+      "text": "Add your name under every reply with one switch."
+    },
+    {
+      "title": "It asks for nothing",
+      "text": "No permissions at all. It cannot read what you type, so it even works in private fields."
+    }
+  ],
+  "why": {},
+  "shots": [
+    {
+      "file": "keyboard.png",
+      "alt": "On my way typed in a text box above a tab with six reply buttons",
+      "caption": "One tap, typed"
+    },
+    {
+      "file": "options.png",
+      "alt": "The Stock replies page in Clackpad’s settings, with the name, the signature switch and the first replies",
+      "caption": "Change the words"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How do I change a reply?",
+      "a": "Tap Edit in the tab. Each reply is a box you can type in, up to 500 characters."
+    },
+    {
+      "q": "Can I add more than three of my own?",
+      "a": "The three are extra. You can also rewrite the six that come with it, though their buttons keep their names."
+    },
+    {
+      "q": "Does it send the message?",
+      "a": "No. It types the words where your cursor is. You press send."
+    }
+  ]
+}

@@ -13,3 +13,4 @@
 .cpp-t.caption{font-size:14.5px;color:var(--keep-d)}.cpp-t.title{font-weight:600}.cpp hr{width:100%;border:0;border-top:1px solid var(--keep-2)}
 .cpp-out{min-height:176px;padding:4px}.cpp-head{font-weight:600;font-size:15.5px;overflow-wrap:anywhere}.cpp-note{font-size:14.5px;color:var(--keep-d);margin-top:8px}
 .cpp-out pre{margin:8px 0 0;font:400 14.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--keep-d)}
+.cpp-pick{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;min-height:44px;padding:0 4px;font-size:15.5px;color:var(--keep-d)}.cpp-pick button{min-height:44px;color:var(--keep-t);text-decoration:underline;text-underline-offset:6px}

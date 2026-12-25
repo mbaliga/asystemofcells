@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "look": {
+    "E1": {
+      "ok": false,
+      "how": "needs a phone. The package was read, installed, switched on and run by the app's own code in tests"
+    },
+    "E2": {
+      "ok": false,
+      "how": "needs a phone"
+    },
+    "E3": {
+      "ok": false,
+      "how": "needs a phone"
+    },
+    "E4": {
+      "ok": false,
+      "how": "needs a phone. Refusals were checked in tests"
+    },
+    "E5": {
+      "ok": true,
+      "how": "demonstration run by touch and by keyboard, against results from the app's code, 2026-12-25"
+    },
+    "E6": {
+      "ok": false,
+      "how": "needs someone who has not seen it"
+    },
+    "E7": {
+      "ok": true,
+      "how": "all eight side by side at 32 pixels, 2026-12-25"
+    },
+    "E8": {
+      "ok": true,
+      "how": "360, 768 and 1440, Tab key, reduced motion and the Clay theme, 2026-12-25"
+    },
+    "E9": {
+      "ok": true,
+      "how": "read against the manifest and the app's source at build 172, 2026-12-25"
+    },
+    "E10": {
+      "ok": true,
+      "how": "drawn by the app's own code from this package in tests, 2026-12-25. Not taken on a phone"
+    }
+  },
+  "rounds": [
+    {
+      "date": "2026-12-25",
+      "found": [
+        "The settings button read Open Open Convert",
+        "The headline is about pounds and the demonstration opened on inches",
+        "Small numbers ignored the number of decimals",
+        "India was listed twice on some phones"
+      ],
+      "fixed": [
+        "All of them"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "found": [],
+      "fixed": []
+    },
+    {
+      "date": "2026-12-25",
+      "found": [],
+      "fixed": []
+    }
+  ]
+}

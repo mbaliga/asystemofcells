@@ -1,0 +1,136 @@
+{
+  "schema": "clackpad-extension/1",
+  "id": "dev.asystemofcells.convert",
+  "name": "Convert",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "description": "Converts units, shoe sizes and time zones on a small offline page. Tap the answer to copy it.",
+  "minClackpad": 50,
+  "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/convert",
+  "license": "MIT",
+  "icon": "icon.png",
+  "permissions": [
+    "clipboard"
+  ],
+  "contributes": {
+    "settingsPage": {
+      "title": "Convert",
+      "fields": [
+        {
+          "key": "start",
+          "type": "choice",
+          "label": "Open on",
+          "default": "last",
+          "options": [
+            {
+              "value": "last",
+              "label": "What I used last"
+            },
+            {
+              "value": "length",
+              "label": "Length"
+            },
+            {
+              "value": "weight",
+              "label": "Weight"
+            },
+            {
+              "value": "temperature",
+              "label": "Temperature"
+            },
+            {
+              "value": "volume",
+              "label": "Volume"
+            },
+            {
+              "value": "area",
+              "label": "Area"
+            },
+            {
+              "value": "speed",
+              "label": "Speed"
+            },
+            {
+              "value": "data",
+              "label": "Data"
+            },
+            {
+              "value": "shoes",
+              "label": "Shoe sizes"
+            },
+            {
+              "value": "time",
+              "label": "Time zones"
+            }
+          ]
+        },
+        {
+          "key": "places",
+          "type": "choice",
+          "label": "Round answers to",
+          "default": "4",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 decimal places"
+            },
+            {
+              "value": "4",
+              "label": "4 decimal places"
+            },
+            {
+              "value": "6",
+              "label": "6 decimal places"
+            }
+          ]
+        },
+        {
+          "key": "memory",
+          "type": "text",
+          "label": "Last used (kept by the page)",
+          "default": "",
+          "maxLength": 500
+        }
+      ]
+    },
+    "action": [
+      {
+        "id": "open",
+        "type": "launchExtensionPage",
+        "label": "Convert",
+        "page": "pages/convert.html"
+      },
+      {
+        "id": "paste",
+        "type": "insertText",
+        "label": "Type the copied answer",
+        "template": "{{clipboard}}"
+      }
+    ],
+    "toolsTab": [
+      {
+        "id": "main",
+        "title": "Convert",
+        "icon": "⇄",
+        "ui": [
+          {
+            "type": "text",
+            "text": "Units, shoe sizes and time zones. Works offline.",
+            "style": "caption"
+          },
+          {
+            "type": "button",
+            "label": "Open Convert",
+            "action": "open",
+            "primary": true
+          },
+          {
+            "type": "button",
+            "label": "Type the copied answer",
+            "action": "paste"
+          }
+        ]
+      }
+    ]
+  }
+}

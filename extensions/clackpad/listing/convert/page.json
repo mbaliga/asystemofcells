@@ -1,0 +1,71 @@
+{
+  "headline": "Pounds to kilos without leaving your message",
+  "lead": "Convert adds a small page to Clackpad for units, shoe sizes and time zones. Tap the answer to copy it, go back, and type it in with one more tap.",
+  "social": "A free Clackpad extension for units, shoe sizes and time zones. It works offline, and one tap copies the answer.",
+  "colors": {
+    "ground": "#FFE59A",
+    "ink": "#241B02",
+    "accent": "#7A5600",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "said": "This is the page itself. Here a tap shows what would be copied. On your phone it is copied."
+  },
+  "does": [
+    {
+      "title": "The everyday ones",
+      "text": "Length, weight, temperature, volume, area, speed and data. Every other unit is listed under the answer."
+    },
+    {
+      "title": "What time is it there",
+      "text": "48 places, for any date you pick, with the clock changes counted."
+    },
+    {
+      "title": "Shoe sizes",
+      "text": "EU, UK and India, US men’s, US women’s and foot length. A guide, since makers differ."
+    },
+    {
+      "title": "It remembers the units",
+      "text": "It opens on the ones you used last. It never keeps the numbers."
+    }
+  ],
+  "why": {
+    "clipboard": "To copy the answer when you tap it, and to type it when you tap Type the copied answer."
+  },
+  "shots": [
+    {
+      "file": "units.png",
+      "alt": "The Convert page changing a weight, with every other unit listed below",
+      "caption": "Weights"
+    },
+    {
+      "file": "time.png",
+      "alt": "The Convert page showing the time in India and what it is in London",
+      "caption": "Time zones"
+    },
+    {
+      "file": "shoes.png",
+      "alt": "The Convert page showing one shoe size in several systems",
+      "caption": "Shoe sizes"
+    },
+    {
+      "file": "keyboard.png",
+      "alt": "Clackpad’s Convert tab with the Open Convert and Type the copied answer buttons",
+      "caption": "In the keyboard"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Does it need a connection?",
+      "a": "No. Everything is worked out on the phone, and the page has no way to reach the internet."
+    },
+    {
+      "q": "Does it do currencies?",
+      "a": "No. Rates change all day, so that would need a connection."
+    },
+    {
+      "q": "Is a comma a decimal point?",
+      "a": "Yes, 1,5 is one and a half. 1,500 is read as one thousand five hundred."
+    }
+  ]
+}

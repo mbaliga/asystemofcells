@@ -1,0 +1,291 @@
+{
+  "schema": "clackpad-extension/1",
+  "id": "dev.asystemofcells.replies",
+  "name": "Stock replies",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "description": "Types lines you have saved, with today's date or your name filled in. Asks for no permissions.",
+  "minClackpad": 50,
+  "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/stock-replies",
+  "license": "MIT",
+  "icon": "icon.png",
+  "permissions": [],
+  "contributes": {
+    "settingsPage": {
+      "title": "Stock replies",
+      "fields": [
+        {
+          "key": "name",
+          "type": "text",
+          "label": "Your name",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "key": "sign",
+          "type": "toggle",
+          "label": "Add your name under each reply",
+          "default": false
+        },
+        {
+          "key": "coming",
+          "type": "text",
+          "label": "On my way",
+          "default": "On my way.",
+          "maxLength": 500,
+          "template": true
+        },
+        {
+          "key": "late",
+          "type": "text",
+          "label": "Running late",
+          "default": "Running late, sorry. Be there soon.",
+          "maxLength": 500,
+          "template": true
+        },
+        {
+          "key": "busy",
+          "type": "text",
+          "label": "Can't talk",
+          "default": "Can't talk right now. I'll call you back.",
+          "maxLength": 500,
+          "template": true
+        },
+        {
+          "key": "thanks",
+          "type": "text",
+          "label": "Thanks",
+          "default": "Thank you, that helps a lot.",
+          "maxLength": 500,
+          "template": true
+        },
+        {
+          "key": "decline",
+          "type": "text",
+          "label": "Not this time",
+          "default": "Thanks for asking, but I can't this time.",
+          "maxLength": 500,
+          "template": true
+        },
+        {
+          "key": "chase",
+          "type": "text",
+          "label": "Following up",
+          "default": "Hello, following up on this. Any news?",
+          "maxLength": 500,
+          "template": true
+        },
+        {
+          "key": "own1",
+          "type": "text",
+          "label": "My line 1",
+          "default": "Today is {{date}}.",
+          "maxLength": 500,
+          "template": true
+        },
+        {
+          "key": "own2",
+          "type": "text",
+          "label": "My line 2",
+          "default": "Sent at {{time}}.",
+          "maxLength": 500,
+          "template": true
+        },
+        {
+          "key": "own3",
+          "type": "text",
+          "label": "My line 3",
+          "default": "The best way to reach me is email.",
+          "maxLength": 500,
+          "template": true
+        }
+      ]
+    },
+    "action": [
+      {
+        "id": "late",
+        "type": "insertText",
+        "label": "Running late",
+        "template": "{{#config.late}}{{config.late}}{{#config.sign}}{{#config.name}}\n{{config.name}}{{/config.name}}{{/config.sign}}{{/config.late}}"
+      },
+      {
+        "id": "coming",
+        "type": "insertText",
+        "label": "On my way",
+        "template": "{{#config.coming}}{{config.coming}}{{#config.sign}}{{#config.name}}\n{{config.name}}{{/config.name}}{{/config.sign}}{{/config.coming}}"
+      },
+      {
+        "id": "busy",
+        "type": "insertText",
+        "label": "Can't talk",
+        "template": "{{#config.busy}}{{config.busy}}{{#config.sign}}{{#config.name}}\n{{config.name}}{{/config.name}}{{/config.sign}}{{/config.busy}}"
+      },
+      {
+        "id": "thanks",
+        "type": "insertText",
+        "label": "Thanks",
+        "template": "{{#config.thanks}}{{config.thanks}}{{#config.sign}}{{#config.name}}\n{{config.name}}{{/config.name}}{{/config.sign}}{{/config.thanks}}"
+      },
+      {
+        "id": "decline",
+        "type": "insertText",
+        "label": "Not this time",
+        "template": "{{#config.decline}}{{config.decline}}{{#config.sign}}{{#config.name}}\n{{config.name}}{{/config.name}}{{/config.sign}}{{/config.decline}}"
+      },
+      {
+        "id": "chase",
+        "type": "insertText",
+        "label": "Following up",
+        "template": "{{#config.chase}}{{config.chase}}{{#config.sign}}{{#config.name}}\n{{config.name}}{{/config.name}}{{/config.sign}}{{/config.chase}}"
+      },
+      {
+        "id": "own1",
+        "type": "insertText",
+        "label": "My line 1",
+        "template": "{{#config.own1}}{{config.own1}}{{#config.sign}}{{#config.name}}\n{{config.name}}{{/config.name}}{{/config.sign}}{{/config.own1}}"
+      },
+      {
+        "id": "own2",
+        "type": "insertText",
+        "label": "My line 2",
+        "template": "{{#config.own2}}{{config.own2}}{{#config.sign}}{{#config.name}}\n{{config.name}}{{/config.name}}{{/config.sign}}{{/config.own2}}"
+      },
+      {
+        "id": "own3",
+        "type": "insertText",
+        "label": "My line 3",
+        "template": "{{#config.own3}}{{config.own3}}{{#config.sign}}{{#config.name}}\n{{config.name}}{{/config.name}}{{/config.sign}}{{/config.own3}}"
+      },
+      {
+        "id": "today",
+        "type": "insertText",
+        "label": "Date",
+        "template": "{{date}}"
+      },
+      {
+        "id": "now",
+        "type": "insertText",
+        "label": "Time",
+        "template": "{{time}}"
+      },
+      {
+        "id": "edit",
+        "type": "openSettings",
+        "label": "Edit replies"
+      }
+    ],
+    "toolsTab": [
+      {
+        "id": "main",
+        "title": "Replies",
+        "icon": "Re",
+        "ui": [
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "button",
+                "label": "On my way",
+                "action": "coming",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "label": "Running late",
+                "action": "late"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "button",
+                "label": "Can't talk",
+                "action": "busy"
+              },
+              {
+                "type": "button",
+                "label": "Thanks",
+                "action": "thanks"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "button",
+                "label": "Not this time",
+                "action": "decline"
+              },
+              {
+                "type": "button",
+                "label": "Following up",
+                "action": "chase"
+              }
+            ]
+          },
+          {
+            "type": "field",
+            "config": "own1",
+            "label": "1",
+            "empty": "Line 1 is empty"
+          },
+          {
+            "type": "field",
+            "config": "own2",
+            "label": "2",
+            "empty": "Line 2 is empty"
+          },
+          {
+            "type": "field",
+            "config": "own3",
+            "label": "3",
+            "empty": "Line 3 is empty"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "button",
+                "label": "Type 1",
+                "action": "own1"
+              },
+              {
+                "type": "button",
+                "label": "Type 2",
+                "action": "own2"
+              },
+              {
+                "type": "button",
+                "label": "Type 3",
+                "action": "own3"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "button",
+                "label": "Date",
+                "action": "today"
+              },
+              {
+                "type": "button",
+                "label": "Time",
+                "action": "now"
+              },
+              {
+                "type": "button",
+                "label": "Edit",
+                "action": "edit"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

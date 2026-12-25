@@ -27,17 +27,16 @@ Clackpad's keyboard already knows which words are likely next. This extension on
 
 ## Install
 
-1. Get `dev.asystemofcells.frets.raised-1.1.0.cpx` (from the catalog, or copy it to the phone).
-2. Clackpad > Extensions > Browse (or From file), check the permission list, Install.
-3. Open the extension and switch it on. Installing never enables it.
-4. Adjust the options on the same screen. Switch it off (or "Safe mode: disable all") to get the stock frets back.
+1. Clackpad > Extensions > Browse (or From file), check the permission list, Install.
+2. Open the extension and switch it on. Installing never enables it.
+3. Adjust the options on the same screen. Switch it off (or "Safe mode: disable all") to get the stock frets back.
 
-Requires the Clackpad build that implements the `frets` suggestion surface.
+Needs Clackpad build 51 or newer.
 
 ## How it is built
 
-`extension.json` declares one `suggestionSurface` for the `frets` surface and eight option fields; `fromConfig` ties each surface field to the option that drives it, so the user's choice replaces the declared default at run time. There is no code in the package. Validate and pack with `clackpad/extensions-sdk` (`node validate.mjs`, `node pack.mjs`), or run `../build.sh`.
+`extension.json` declares one `suggestionSurface` for the `frets` surface and eight option fields; `fromConfig` ties each surface field to the option that drives it, so the user's choice replaces the declared default at run time. There is no code in the package. Validate and pack with the tools in `extensions/sdk`, or run `node extensions/tools/build.mjs clackpad`.
 
-## Licence
+## License
 
-Code and manifest: MIT ([LICENSE](LICENSE)). The icon is original artwork drawn for this project (a small keyboard with a word on a metal bar), under the same licence. No third-party logos, fonts, trademarks or artwork are included.
+Code and manifest: MIT ([LICENSE](LICENSE)). The logo was drawn for this project, under the same licence. No third-party logos, fonts, trademarks or artwork are included.

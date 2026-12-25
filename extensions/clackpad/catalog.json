@@ -1,6 +1,6 @@
 {
   "name": "Clackpad extensions",
-  "updated": "2026-11-03",
+  "updated": "2026-12-25",
   "base": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad",
   "extensions": [
     {
@@ -24,6 +24,78 @@
         "notes",
         "obsidian",
         "clipboard"
+      ],
+      "screenshots": []
+    },
+    {
+      "dir": "markdown-keys",
+      "status": "official",
+      "noncommercial": false,
+      "category": "writing",
+      "tags": [
+        "markdown",
+        "formatting",
+        "selection"
+      ],
+      "screenshots": []
+    },
+    {
+      "dir": "look-it-up",
+      "status": "official",
+      "noncommercial": false,
+      "category": "writing",
+      "tags": [
+        "dictionary",
+        "wikipedia",
+        "map"
+      ],
+      "screenshots": []
+    },
+    {
+      "dir": "stock-replies",
+      "status": "official",
+      "noncommercial": false,
+      "category": "productivity",
+      "tags": [
+        "replies",
+        "snippets",
+        "date"
+      ],
+      "screenshots": []
+    },
+    {
+      "dir": "plain-log",
+      "status": "official",
+      "noncommercial": false,
+      "category": "productivity",
+      "tags": [
+        "log",
+        "journal",
+        "text-file"
+      ],
+      "screenshots": []
+    },
+    {
+      "dir": "send-to-logseq",
+      "status": "community",
+      "noncommercial": true,
+      "category": "productivity",
+      "tags": [
+        "notes",
+        "logseq",
+        "clipboard"
+      ],
+      "screenshots": []
+    },
+    {
+      "dir": "convert",
+      "status": "official",
+      "noncommercial": false,
+      "category": "productivity",
+      "tags": [
+        "units",
+        "time-zones",
+        "offline"
       ],
       "screenshots": []
     }

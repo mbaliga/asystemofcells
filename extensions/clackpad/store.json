@@ -15,13 +15,59 @@
     ]
   },
   "name": "Clackpad extensions",
-  "updated": "2026-11-03",
+  "updated": "2026-12-25",
   "extensions": [
+    {
+      "id": "dev.asystemofcells.convert",
+      "slug": "convert",
+      "name": "Convert",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "summary": "Converts units, shoe sizes and time zones on a small offline page. Tap the answer to copy it.",
+      "category": "productivity",
+      "tags": [
+        "units",
+        "time-zones",
+        "offline"
+      ],
+      "status": "official",
+      "noncommercial": false,
+      "free": true,
+      "license": "MIT",
+      "minAppVersionCode": 50,
+      "requires": "Clackpad build 50 or newer",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/convert",
+      "permissions": [
+        {
+          "id": "clipboard",
+          "label": "Use the clipboard",
+          "risk": "medium",
+          "summary": "Can read or write the clipboard when you tap one of its buttons."
+        }
+      ],
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/convert/icon.png",
+      "page": {
+        "dir": "convert",
+        "ready": false
+      },
+      "readme": "# Convert\n\nA small page for the sums that come up while you type. Open the **Convert** tab in the Tools Panel, tap **Open Convert**, and tap the answer to copy it. Back in your message, **Type the copied answer** puts it in.\n\n- Length, weight, temperature, volume, area, speed and data\n- Shoe sizes: EU, UK and India, US men's, US women's, and foot length\n- Time zones: 48 places, for any date, with the clock changes counted\n\nIt works offline. It opens on the units you used last.\n\n## Good to know\n\n- Type `1.5` or `1,5`. `1,500` is read as one thousand five hundred.\n- Shoe sizes are a guide worked out from foot length. Makers differ by a size or more.\n- Volumes marked US and UK are different: a UK pint is about a fifth larger.\n- A megabyte here is 1,000,000 bytes. A mebibyte is 1,048,576.\n\n## Options\n\n| Option | What it does |\n|---|---|\n| Open on | What you used last, or always the same thing |\n| Round answers to | 2, 4 or 6 decimal places |\n| Last used | Kept by the page itself: which units, never which numbers |\n\n## Install\n\n1. In Clackpad open **Extensions**, then **Browse**, and choose Convert. Check the permission list and tap **Install**.\n2. Open Convert in the list and switch it on. Installing never switches it on.\n3. In any text field, open the Tools Panel and find the **Convert** tab.\n\nNeeds Clackpad build 50 or newer.\n\n## Permissions\n\n| Permission | Why |\n|---|---|\n| `clipboard` | To copy the answer when you tap it, and to type it when you tap **Type the copied answer** |\n\nThe page cannot see what you typed in any app, and has no way onto the internet.\n\n## License\n\nMIT ([LICENSE](LICENSE)). The logo was drawn for this project.\n",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "notes": [
+            "First release: units, shoe sizes and time zones on an offline page."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.convert-1.0.0.cpx",
+      "size": 15501,
+      "sha256": "847a17651c624b02a1a88611aefe9d46851332897a5c8a8ba75866b1054c8766"
+    },
     {
       "id": "dev.asystemofcells.frets.raised",
       "slug": "raised-frets",
       "name": "Raised frets",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "A System of Cells",
       "summary": "Predicted words on the fret bars, inspired by classic physical-keyboard phones. Unofficial, non-commercial fan project.",
       "category": "typing",
@@ -36,7 +82,7 @@
       "license": "MIT",
       "minAppVersionCode": 51,
       "requires": "Clackpad build 51 or newer",
-      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/raised-frets",
       "permissions": [
         {
           "id": "suggestions:surface",
@@ -46,9 +92,18 @@
         }
       ],
       "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/raised-frets/icon.png",
-      "page": null,
-      "readme": "# Raised frets\n\nA Clackpad extension that puts predicted words on the **fret bars** (the silver bars between key rows), inspired by the predictive-word-on-the-keyboard idea of classic physical-keyboard phones.\n\n> Independent, unofficial, non-commercial fan project. See [NOTICE.md](NOTICE.md).\n\n## What it does\n\nClackpad's keyboard already knows which words are likely next. This extension only decides **how they are shown** on the frets; the keyboard supplies the candidates (an extension can never supply or read words). You choose, in the extension's options:\n\n| Option | Values | Default |\n|---|---|---|\n| Suggestions shown | 1 to 5 | 3 |\n| Accept with | Tap / Flick up / Tap or flick up | Tap or flick up |\n| Placement | Above the likely next letter / Spread evenly | Above the likely next letter |\n| Look | Classic text / Raised plate | Raised plate |\n| Keep the suggestion strip | on / off (off lets the frets replace the strip) | on |\n| Font size | 8 to 18 | 12 |\n| Colour | Text / Accent / Dim | Text |\n| Show in landscape | on / off | on |\n\n**Look.** \"Raised plate\" draws each word on a small raised plate on the bar. \"Classic text\" draws no plate at all: the words are small, plain, white-ish text (the board's own legend colour) sitting on the fret line, directly above the key of the letter that continues the word, with a faint halo so they read on every skin. In Classic text the size follows the key legends (about 60%, 11 to 16 sp) and the Font size option is not used. Placement, accepting by tap or flick up, and the screen-reader labels are the same in both looks.\n\n## Permissions\n\n`suggestions:surface` only: \"Shows suggestions on the fret bars\". It reads nothing you type, uses no network and writes no files.\n\n## Install\n\n1. Get `dev.asystemofcells.frets.raised-1.1.0.cpx` (from the catalog, or copy it to the phone).\n2. Clackpad > Extensions > Browse (or From file), check the permission list, Install.\n3. Open the extension and switch it on. Installing never enables it.\n4. Adjust the options on the same screen. Switch it off (or \"Safe mode: disable all\") to get the stock frets back.\n\nRequires the Clackpad build that implements the `frets` suggestion surface.\n\n## How it is built\n\n`extension.json` declares one `suggestionSurface` for the `frets` surface and eight option fields; `fromConfig` ties each surface field to the option that drives it, so the user's choice replaces the declared default at run time. There is no code in the package. Validate and pack with `clackpad/extensions-sdk` (`node validate.mjs`, `node pack.mjs`), or run `../build.sh`.\n\n## Licence\n\nCode and manifest: MIT ([LICENSE](LICENSE)). The icon is original artwork drawn for this project (a small keyboard with a word on a metal bar), under the same licence. No third-party logos, fonts, trademarks or artwork are included.\n",
+      "page": {
+        "dir": "raised-frets",
+        "ready": false
+      },
+      "readme": "# Raised frets\n\nA Clackpad extension that puts predicted words on the **fret bars** (the silver bars between key rows), inspired by the predictive-word-on-the-keyboard idea of classic physical-keyboard phones.\n\n> Independent, unofficial, non-commercial fan project. See [NOTICE.md](NOTICE.md).\n\n## What it does\n\nClackpad's keyboard already knows which words are likely next. This extension only decides **how they are shown** on the frets; the keyboard supplies the candidates (an extension can never supply or read words). You choose, in the extension's options:\n\n| Option | Values | Default |\n|---|---|---|\n| Suggestions shown | 1 to 5 | 3 |\n| Accept with | Tap / Flick up / Tap or flick up | Tap or flick up |\n| Placement | Above the likely next letter / Spread evenly | Above the likely next letter |\n| Look | Classic text / Raised plate | Raised plate |\n| Keep the suggestion strip | on / off (off lets the frets replace the strip) | on |\n| Font size | 8 to 18 | 12 |\n| Colour | Text / Accent / Dim | Text |\n| Show in landscape | on / off | on |\n\n**Look.** \"Raised plate\" draws each word on a small raised plate on the bar. \"Classic text\" draws no plate at all: the words are small, plain, white-ish text (the board's own legend colour) sitting on the fret line, directly above the key of the letter that continues the word, with a faint halo so they read on every skin. In Classic text the size follows the key legends (about 60%, 11 to 16 sp) and the Font size option is not used. Placement, accepting by tap or flick up, and the screen-reader labels are the same in both looks.\n\n## Permissions\n\n`suggestions:surface` only: \"Shows suggestions on the fret bars\". It reads nothing you type, uses no network and writes no files.\n\n## Install\n\n1. Clackpad > Extensions > Browse (or From file), check the permission list, Install.\n2. Open the extension and switch it on. Installing never enables it.\n3. Adjust the options on the same screen. Switch it off (or \"Safe mode: disable all\") to get the stock frets back.\n\nNeeds Clackpad build 51 or newer.\n\n## How it is built\n\n`extension.json` declares one `suggestionSurface` for the `frets` surface and eight option fields; `fromConfig` ties each surface field to the option that drives it, so the user's choice replaces the declared default at run time. There is no code in the package. Validate and pack with the tools in `extensions/sdk`, or run `node extensions/tools/build.mjs clackpad`.\n\n## License\n\nCode and manifest: MIT ([LICENSE](LICENSE)). The logo was drawn for this project, under the same licence. No third-party logos, fonts, trademarks or artwork are included.\n",
       "changelog": [
+        {
+          "version": "1.1.1",
+          "notes": [
+            "New logo, and a page of its own. Nothing about how it works has changed."
+          ]
+        },
         {
           "version": "1.1.0",
           "notes": [
@@ -64,15 +119,287 @@
           ]
         }
       ],
-      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.frets.raised-1.1.0.cpx",
-      "size": 6893,
-      "sha256": "721263cb9a11ac547c61750a30d855aa8dfe618cfb1fd376c71b09821948dbdc"
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.frets.raised-1.1.1.cpx",
+      "size": 8305,
+      "sha256": "55c156a4389f686988f66b1878dbd2ae42beb234fefb43cc8f8c4a2cecfc7449"
+    },
+    {
+      "id": "dev.asystemofcells.lookup",
+      "slug": "look-it-up",
+      "name": "Look it up",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "summary": "Opens the words you selected in Wikipedia, Wiktionary or your map app. Unofficial, not affiliated with Wikimedia.",
+      "category": "writing",
+      "tags": [
+        "dictionary",
+        "wikipedia",
+        "map"
+      ],
+      "status": "official",
+      "noncommercial": false,
+      "free": true,
+      "license": "MIT",
+      "minAppVersionCode": 50,
+      "requires": "Clackpad build 50 or newer",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/look-it-up",
+      "permissions": [
+        {
+          "id": "typed:read",
+          "label": "Read what you type",
+          "risk": "high",
+          "summary": "Can read the text you are typing in the current field, only when you tap one of its buttons."
+        },
+        {
+          "id": "uri:https",
+          "label": "Open web links",
+          "risk": "low",
+          "summary": "Can open web links in your browser."
+        },
+        {
+          "id": "uri:geo",
+          "label": "Open a map",
+          "risk": "low",
+          "summary": "Can open your map app."
+        }
+      ],
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/look-it-up/icon.png",
+      "page": {
+        "dir": "look-it-up",
+        "ready": false
+      },
+      "readme": "# Look it up\n\nSelect a word, a name or an address, open the **Look it up** tab in the Tools Panel and tap where to look.\n\n- **Wikipedia** opens the article with that name, or a search if there isn't one.\n- **Wiktionary** opens the entry for the word.\n- **Map** opens your map app at the place.\n\n## Options\n\nChoose the language for Wikipedia and for Wiktionary, each from 24. They can differ: read about a place in Tamil and look words up in English.\n\n## Good to know\n\n- Only the selected words are sent, never the rest of the message.\n- With nothing selected on Clackpad builds up to 172, the site opens without a search.\n\n## Install\n\n1. In Clackpad open **Extensions**, then **Browse**, and choose Look it up. Check the permission list and tap **Install**.\n2. Open Look it up in the list and switch it on. Installing never switches it on.\n3. Open its options if you want a language other than English.\n\nNeeds Clackpad build 50 or newer.\n\n## Permissions\n\n| Permission | Why |\n|---|---|\n| `typed:read` | To read the words you selected |\n| `uri:https` | To open Wikipedia and Wiktionary in your browser |\n| `uri:geo` | To open your map app |\n\nText is read only when you tap a button, and never in password, incognito or never-learn fields. The words you look up go to the site or map app you tap, as they would if you typed them there.\n\n> Unofficial. Not affiliated with the Wikimedia Foundation. See [NOTICE.md](NOTICE.md).\n\n## License\n\nMIT ([LICENSE](LICENSE)). The logo was drawn for this project.\n",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "notes": [
+            "First release: Wikipedia, Wiktionary and your map app, in 24 languages."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.lookup-1.0.0.cpx",
+      "size": 8523,
+      "sha256": "cdf2493584a514fe9d7a5d4a3c31a0de62ed2cfb93cb25797079c39112d1d904"
+    },
+    {
+      "id": "dev.asystemofcells.markdown.keys",
+      "slug": "markdown-keys",
+      "name": "Markdown keys",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "summary": "Turns the words you selected into bold, italic, code, a quote, a list item or a link to the address you copied.",
+      "category": "writing",
+      "tags": [
+        "markdown",
+        "formatting",
+        "selection"
+      ],
+      "status": "official",
+      "noncommercial": false,
+      "free": true,
+      "license": "MIT",
+      "minAppVersionCode": 50,
+      "requires": "Clackpad build 50 or newer",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/markdown-keys",
+      "permissions": [
+        {
+          "id": "typed:read",
+          "label": "Read what you type",
+          "risk": "high",
+          "summary": "Can read the text you are typing in the current field, only when you tap one of its buttons."
+        },
+        {
+          "id": "clipboard",
+          "label": "Use the clipboard",
+          "risk": "medium",
+          "summary": "Can read or write the clipboard when you tap one of its buttons."
+        }
+      ],
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/markdown-keys/icon.png",
+      "page": {
+        "dir": "markdown-keys",
+        "ready": false
+      },
+      "readme": "# Markdown keys\n\nSelect some words, open the **Markdown** tab in the Tools Panel and tap a mark. The marked words replace the selection.\n\n| Button | Markdown | Chat apps |\n|---|---|---|\n| Bold | `**words**` | `*words*` |\n| Italic | `*words*` | `_words_` |\n| Strike | `~~words~~` | `~words~` |\n| Code | `` `words` `` | the same |\n| Code block | words between two lines of three backticks | the same |\n| Quote | `> words` | the same |\n| Heading | `## words` | `*words*` |\n| List item | `- words` | the same |\n| To-do | `- [ ] words` | the same |\n| Link to copied address | `[words](copied address)` | `words: copied address` |\n\n## Options\n\n| Option | What it does |\n|---|---|\n| Write marks for | **Markdown**, for notes, GitHub and most editors. **Chat apps**, for the single marks that WhatsApp uses. |\n| Heading size | `#`, `##` or `###` |\n\n## Good to know\n\n- Select first. On Clackpad builds up to 172, a mark tapped with nothing selected types empty marks, such as `****`. Undo removes them.\n- Spaces at the ends of the selection are dropped, because `** words **` is not bold in Markdown.\n- Quote, List item and To-do mark the first line of the selection only.\n\n## Install\n\n1. In Clackpad open **Extensions**, then **Browse**, and choose Markdown keys. Check the permission list and tap **Install**.\n2. Open Markdown keys in the list and switch it on. Installing never switches it on.\n3. In any text field, open the Tools Panel. The **Markdown** tab comes after the built-in ones.\n\nNeeds Clackpad build 50 or newer.\n\n## Permissions\n\n| Permission | Why |\n|---|---|\n| `typed:read` | To read the words you selected |\n| `clipboard` | To read the address you copied, for **Link to copied address** only |\n\nText is read only when you tap a button, and never in password, incognito or never-learn fields. Nothing leaves the phone.\n\n## License\n\nMIT ([LICENSE](LICENSE)). The logo was drawn for this project.\n",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "notes": [
+            "First release: bold, italic, strike, code, code block, quote, heading, list item, to-do and link.",
+            "Marks for Markdown or for chat apps."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.markdown.keys-1.0.0.cpx",
+      "size": 7956,
+      "sha256": "23ea4ed9e3c35112cc5f9cf9b74db20ceb32dcd8a6483355fb68e2115495d73a"
+    },
+    {
+      "id": "dev.asystemofcells.plainlog",
+      "slug": "plain-log",
+      "name": "Plain log",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "summary": "Adds what you typed, copied or just did to one text file in a folder you choose, with the time in front.",
+      "category": "productivity",
+      "tags": [
+        "log",
+        "journal",
+        "text-file"
+      ],
+      "status": "official",
+      "noncommercial": false,
+      "free": true,
+      "license": "MIT",
+      "minAppVersionCode": 50,
+      "requires": "Clackpad build 50 or newer",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/plain-log",
+      "permissions": [
+        {
+          "id": "typed:read",
+          "label": "Read what you type",
+          "risk": "high",
+          "summary": "Can read the text you are typing in the current field, only when you tap one of its buttons."
+        },
+        {
+          "id": "clipboard",
+          "label": "Use the clipboard",
+          "risk": "medium",
+          "summary": "Can read or write the clipboard when you tap one of its buttons."
+        },
+        {
+          "id": "folder:write",
+          "label": "Write to a folder you choose",
+          "risk": "medium",
+          "summary": "Can create files in one folder that you pick. It cannot see anything else on the device."
+        }
+      ],
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/plain-log/icon.png",
+      "page": {
+        "dir": "plain-log",
+        "ready": false
+      },
+      "readme": "# Plain log\n\nA log kept in one ordinary text file, in a folder you choose. Every tap adds an entry at the end:\n\n```\n2026-01-31 09:12  Start\n\n2026-01-31 09:40  Called the plumber, coming Tuesday\n\n2026-01-31 11:05  Stop\n```\n\n- **Log typed text** adds the selection, or everything in the field if nothing is selected.\n- **Log clipboard** adds what you copied.\n- **Start**, **Stop** and **Mark** add the time and that word. They read no text.\n\nAny app that opens text files can read the log. If the folder is one you sync, the log syncs too.\n\n## Options\n\n| Option | What it does |\n|---|---|\n| Log folder | Chosen once. Clackpad can write there and nowhere else. |\n| File name | `log` to start with. Use `{{date}}` for a new file each day. |\n| File type | `.txt` or `.md` |\n| In front of each entry | Date and time, time only, or nothing |\n\n## Good to know\n\n- Entries are only ever added. Nothing in the file is changed or removed.\n- There is a blank line between entries.\n- A log can grow to 5 MB. After that, choose a new file name.\n\n## Install\n\n1. In Clackpad open **Extensions**, then **Browse**, and choose Plain log. Check the permission list and tap **Install**.\n2. Open Plain log in the list and switch it on. Installing never switches it on.\n3. Tap **Folder and file name** in the Log tab and choose a folder.\n\nNeeds Clackpad build 50 or newer.\n\n## Permissions\n\n| Permission | Why |\n|---|---|\n| `typed:read` | Log typed text |\n| `clipboard` | Log clipboard |\n| `folder:write` | To write the file in your folder |\n\nText is read only when you tap a button, and never in password, incognito or never-learn fields. It goes into your file and nowhere else.\n\n## License\n\nMIT ([LICENSE](LICENSE)). The logo was drawn for this project.\n",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "notes": [
+            "First release: log typed text, the clipboard, or just the time, to one text file."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.plainlog-1.0.0.cpx",
+      "size": 7114,
+      "sha256": "273e0b3d69a7f2e776463c9ef11eaa79a8065afff4aada33189983b24bd0ae00"
+    },
+    {
+      "id": "dev.asystemofcells.replies",
+      "slug": "stock-replies",
+      "name": "Stock replies",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "summary": "Types lines you have saved, with today's date or your name filled in. Asks for no permissions.",
+      "category": "productivity",
+      "tags": [
+        "replies",
+        "snippets",
+        "date"
+      ],
+      "status": "official",
+      "noncommercial": false,
+      "free": true,
+      "license": "MIT",
+      "minAppVersionCode": 50,
+      "requires": "Clackpad build 50 or newer",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/stock-replies",
+      "permissions": [],
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/stock-replies/icon.png",
+      "page": {
+        "dir": "stock-replies",
+        "ready": false
+      },
+      "readme": "# Stock replies\n\nLines you type every day, one tap each. Open the **Replies** tab in the Tools Panel and tap one. It is typed where your cursor is.\n\nIt starts with six replies and three lines of your own. Change the words of any of them in the options.\n\n| Button | Starts as |\n|---|---|\n| On my way | On my way. |\n| Running late | Running late, sorry. Be there soon. |\n| Can't talk | Can't talk right now. I'll call you back. |\n| Thanks | Thank you, that helps a lot. |\n| Not this time | Thanks for asking, but I can't this time. |\n| Following up | Hello, following up on this. Any news? |\n| Type 1, 2, 3 | Your own lines, shown above the buttons |\n| Date, Time | Today's date, such as 2026-01-31, or the time |\n\n## Dates inside a reply\n\nWrite `{{date}}` or `{{time}}` in any line and it is filled in when you tap. \"Back on `{{date}}`\" is typed as \"Back on 2026-01-31\".\n\n## Your name\n\nFill in **Your name** and turn on **Add your name under each reply** to sign them all.\n\n## Install\n\n1. In Clackpad open **Extensions**, then **Browse**, and choose Stock replies. Check the permission list and tap **Install**.\n2. Open Stock replies in the list and switch it on. Installing never switches it on.\n3. Tap **Edit** in the Replies tab to write your own lines.\n\nNeeds Clackpad build 50 or newer.\n\n## Permissions\n\nNone. It cannot read what you type, the clipboard or anything else, so it also works in private fields.\n\n## License\n\nMIT ([LICENSE](LICENSE)). The logo was drawn for this project.\n",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "notes": [
+            "First release: six replies and three lines of your own, with the date, the time and your name."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.replies-1.0.0.cpx",
+      "size": 7396,
+      "sha256": "391f91c2e727f970593d92be96bd7f881010dfb3dc9ae855d3b9fc52573a890a"
+    },
+    {
+      "id": "dev.asystemofcells.sendto.logseq",
+      "slug": "send-to-logseq",
+      "name": "Send to Logseq",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "summary": "Adds text to your Logseq graph as blocks, linked to the day. Markdown graphs only. Unofficial, not affiliated with Logseq.",
+      "category": "productivity",
+      "tags": [
+        "notes",
+        "logseq",
+        "clipboard"
+      ],
+      "status": "community",
+      "noncommercial": true,
+      "free": true,
+      "license": "MIT",
+      "minAppVersionCode": 50,
+      "requires": "Clackpad build 50 or newer",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/send-to-logseq",
+      "permissions": [
+        {
+          "id": "typed:read",
+          "label": "Read what you type",
+          "risk": "high",
+          "summary": "Can read the text you are typing in the current field, only when you tap one of its buttons."
+        },
+        {
+          "id": "clipboard",
+          "label": "Use the clipboard",
+          "risk": "medium",
+          "summary": "Can read or write the clipboard when you tap one of its buttons."
+        },
+        {
+          "id": "folder:write",
+          "label": "Write to a folder you choose",
+          "risk": "medium",
+          "summary": "Can create files in one folder that you pick. It cannot see anything else on the device."
+        },
+        {
+          "id": "uri:logseq",
+          "label": "Open Logseq",
+          "risk": "low",
+          "summary": "Can open the Logseq app."
+        }
+      ],
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/send-to-logseq/icon.png",
+      "page": {
+        "dir": "send-to-logseq",
+        "ready": false
+      },
+      "readme": "# Send to Logseq\n\nSends what you typed or copied to your own Logseq graph. Each send is a block, and the block links to the day, so it also shows under that day's journal page:\n\n```\n- [[2026-01-31]] 14:05 Ask Asha about the lease\n```\n\n> Works with graphs kept as Markdown files. Logseq's newer database graphs are not files, so nothing can be added to them this way.\n\n> Unofficial. Not affiliated with Logseq. See [NOTICE.md](NOTICE.md).\n\n## Set up\n\nA Markdown graph is a folder with a `pages` folder inside it. Tap **Connect graph** and choose that **`pages`** folder. Logseq picks up the new blocks when it next reads the folder. If the graph is open and they don't appear, use **Re-index** in Logseq.\n\n## Options\n\n| Option | What it does |\n|---|---|\n| Your graph's pages folder | Chosen once. Clackpad can write there and nowhere else. |\n| Graph name | Used only by **Open graph** |\n| Each send | Adds a block to one page, or creates a new page named after the first line |\n| Page to add to | `Clackpad inbox` to start with |\n| Link to the day's journal | Puts `[[2026-01-31]]` in front |\n| Add the time | Puts `14:05` in front |\n| Tag | Adds `#[[your tag]]` |\n\n## Good to know\n\n- It adds to a page and never changes what is there. A new page never replaces one: a second gets `(2)` in its name.\n- It does not write to the `journals` folder. Logseq names those files its own way, and a second file for the same day would split the page.\n- Text with several lines is one block.\n\n## Install\n\n1. In Clackpad open **Extensions**, then **Browse**, and choose Send to Logseq. Check the permission list and tap **Install**.\n2. Open Send to Logseq in the list and switch it on. Installing never switches it on.\n3. Tap **Connect graph** in the Logseq tab and choose your graph's `pages` folder.\n\nNeeds Clackpad build 50 or newer.\n\n## Permissions\n\n| Permission | Why |\n|---|---|\n| `typed:read` | Send typed text |\n| `clipboard` | Send clipboard |\n| `folder:write` | To write in the folder you chose |\n| `uri:logseq` | Open graph |\n\nText is read only when you tap a button, and never in password, incognito or never-learn fields.\n\n## License\n\nMIT ([LICENSE](LICENSE)). The logo was drawn for this project.\n",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "notes": [
+            "First release: send typed text or the clipboard as blocks linked to the day, to one page or a new page each time."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.sendto.logseq-1.0.0.cpx",
+      "size": 7906,
+      "sha256": "f5f9d18c9577b58e152d7664f55f0d8c3d943e8cff1e987e2a0b86b892b0c45c"
     },
     {
       "id": "dev.asystemofcells.sendto.obsidian",
       "slug": "send-to-obsidian",
       "name": "Send to Obsidian",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "A System of Cells",
       "summary": "Sends text to your own Obsidian vault as notes. Unofficial community extension, not affiliated with Obsidian.",
       "category": "productivity",
@@ -87,7 +414,7 @@
       "license": "MIT",
       "minAppVersionCode": 50,
       "requires": "Clackpad build 50 or newer",
-      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/send-to-obsidian",
       "permissions": [
         {
           "id": "typed:read",
@@ -119,8 +446,15 @@
         "dir": "send-to-obsidian",
         "ready": false
       },
-      "readme": "# Send to Obsidian\n\nA Clackpad extension that **sends text to your own Obsidian vault**: what you typed, or what is on the clipboard, becomes a Markdown note (or a line in a daily or single note) in a folder you choose.\n\n> Unofficial community extension. Not affiliated with, endorsed by or sponsored by Obsidian. See [NOTICE.md](NOTICE.md).\n\n## How it works with a vault\n\nA vault is an ordinary folder of `.md` files. You pick that folder **once** with the system folder picker, and the extension writes files into it. Obsidian notices new and changed files on its own, and syncs them the way it already syncs your vault (Obsidian Sync or any other sync you use). There is no Obsidian plugin, account, network call or API key.\n\nIf you would rather go through Obsidian itself, `obsidian://new` links also work; this extension uses `obsidian://open` only to open your vault (and optionally one note).\n\n## The Obsidian tab\n\nAfter you enable the extension, the Tools Panel gets an **Obsidian** tab:\n\n- a status row: `Vault: <folder name>` or `Not connected`\n- **Send typed text** (the selection if there is one, else the whole field)\n- **Send clipboard**\n- **Open vault**\n- **Connect vault** (opens this extension's options)\n\n## Options\n\n| Option | What it does |\n|---|---|\n| Vault folder | The folder you grant, picked once. Choose a subfolder of the vault to keep sends in one place. |\n| Vault name | Used only by **Open vault** (the name Obsidian shows for the vault). |\n| Each send | Creates a new note / Appends to the daily note / Appends to one note |\n| New note name | Template, default `{{title}}`. `{{title}}` is the first line of the text (up to 60 characters). `{{date}}`, `{{time}}`, `{{datetime}}` work too. Do not type `.md`. |\n| Daily note name | Default `{{date}}`, for example `2026-11-03` |\n| Single note name | Default `Clackpad inbox` |\n| Add frontmatter to new notes | `created`, `source` and `tags` properties at the top of a new note |\n| Tags | Comma separated, without `#`, for example `inbox, idea` |\n| Note to open | Optional note for **Open vault**; the same variables work, for example `{{date}}` |\n\nA new note never overwrites: if the name exists, the note is saved as `name (2).md`. Appended entries are added under a `## HH:mm` heading.\n\n## Privacy\n\nText is read **only when you tap a button**, never from password, incognito or never-learn fields, and goes only into the folder you picked. Permissions:\n\n| Permission | Why |\n|---|---|\n| `typed:read` | Send typed text |\n| `clipboard` | Send clipboard |\n| `folder:write` | Write into the vault folder you chose (and nowhere else) |\n| `uri:obsidian` | Open vault (an `obsidian://` link) |\n\n## Install\n\nClackpad > Extensions > Browse (or From file) > review the permissions > Install > open the extension, switch it on, choose the vault folder.\n\n## Licence\n\nCode and manifest: MIT ([LICENSE](LICENSE)). The icon is original artwork drawn for this project (a page with a downward arrow) under the same licence. It does not use the Obsidian logo or any other third-party artwork.\n",
+      "readme": "# Send to Obsidian\n\nA Clackpad extension that **sends text to your own Obsidian vault**: what you typed, or what is on the clipboard, becomes a Markdown note (or a line in a daily or single note) in a folder you choose.\n\n> Unofficial community extension. Not affiliated with, endorsed by or sponsored by Obsidian. See [NOTICE.md](NOTICE.md).\n\n## How it works with a vault\n\nA vault is an ordinary folder of `.md` files. You pick that folder **once** with the system folder picker, and the extension writes files into it. Obsidian notices new and changed files on its own, and syncs them the way it already syncs your vault (Obsidian Sync or any other sync you use). There is no Obsidian plugin, account, network call or API key.\n\nIf you would rather go through Obsidian itself, `obsidian://new` links also work; this extension uses `obsidian://open` only to open your vault (and optionally one note).\n\n## The Obsidian tab\n\nAfter you enable the extension, the Tools Panel gets an **Obsidian** tab:\n\n- a status row: `Vault: <folder name>` or `Not connected`\n- **Send typed text** (the selection if there is one, else the whole field)\n- **Send clipboard**\n- **Open vault**\n- **Connect vault** (opens this extension's options)\n\n## Options\n\n| Option | What it does |\n|---|---|\n| Vault folder | The folder you grant, picked once. Choose a subfolder of the vault to keep sends in one place. |\n| Vault name | Used only by **Open vault** (the name Obsidian shows for the vault). |\n| Each send | Creates a new note / Appends to the daily note / Appends to one note |\n| New note name | Template, default `{{title}}`. `{{title}}` is the first line of the text (up to 60 characters). `{{date}}`, `{{time}}`, `{{datetime}}` work too. Do not type `.md`. |\n| Daily note name | Default `{{date}}`, for example `2026-11-03` |\n| Single note name | Default `Clackpad inbox` |\n| Add frontmatter to new notes | `created`, `source` and `tags` properties at the top of a new note |\n| Tags | Comma separated, without `#`, for example `inbox, idea` |\n| Note to open | Optional note for **Open vault**; the same variables work, for example `{{date}}` |\n\nA new note never overwrites: if the name exists, the note is saved as `name (2).md`. Appended entries are added under a `## HH:mm` heading.\n\n## Privacy\n\nText is read **only when you tap a button**, never from password, incognito or never-learn fields, and goes only into the folder you picked. Permissions:\n\n| Permission | Why |\n|---|---|\n| `typed:read` | Send typed text |\n| `clipboard` | Send clipboard |\n| `folder:write` | Write into the vault folder you chose (and nowhere else) |\n| `uri:obsidian` | Open vault (an `obsidian://` link) |\n\n## Install\n\nClackpad > Extensions > Browse (or From file) > review the permissions > Install > open the extension, switch it on, choose the vault folder.\n\n## License\n\nCode and manifest: MIT ([LICENSE](LICENSE)). The logo was drawn for this project, under the same licence. It does not use the Obsidian logo or any other third-party artwork.\n",
       "changelog": [
+        {
+          "version": "1.1.0",
+          "notes": [
+            "A note name option left empty now falls back to the first line, the date or \"Clackpad inbox\". It used to save a file called `md`.",
+            "New logo, and a page of its own."
+          ]
+        },
         {
           "version": "1.0.0",
           "notes": [
@@ -131,9 +465,9 @@
           ]
         }
       ],
-      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.sendto.obsidian-1.0.0.cpx",
-      "size": 6147,
-      "sha256": "e8e933d0f387f00accebd7a34440829e1dcafca76c13a6c7c28f14dc09899115"
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.sendto.obsidian-1.1.0.cpx",
+      "size": 8475,
+      "sha256": "8f338ca8243802634b4ab8419bec83a704a9d43edadd31c0b8732175e0a42a6c"
     }
   ]
 }
