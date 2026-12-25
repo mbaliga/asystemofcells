@@ -1,0 +1,23 @@
+{
+  "format": "clackpad-theme/1",
+  "id": "orchid-dark",
+  "name": "Orchid dark",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "description": "The loud one.",
+  "palette": {
+    "background": "#0F0718",
+    "surface": "#1A0E29",
+    "ink": "#F6ECFB",
+    "accent": "#FF5DB5",
+    "accent-ink": "#0B0B10"
+  },
+  "keys": {
+    "style": "angled",
+    "colorway": "violet",
+    "fret": "violet",
+    "roles": {
+      "alt": "#FF8CCB"
+    }
+  }
+}

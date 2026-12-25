@@ -1,0 +1,82 @@
+{
+  "name": "Orchid",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "summary": "The loud one.",
+  "files": [
+    {
+      "app": "clackpad",
+      "file": "orchid-light.clackpad.json",
+      "mode": "light",
+      "state": "released"
+    },
+    {
+      "app": "clackpad",
+      "file": "orchid-dark.clackpad.json",
+      "mode": "dark",
+      "state": "released"
+    },
+    {
+      "app": "liftoff",
+      "file": "orchid-light.liftofftheme",
+      "mode": "light",
+      "state": "released"
+    },
+    {
+      "app": "liftoff",
+      "file": "orchid-dark.liftofftheme",
+      "mode": "dark",
+      "state": "released"
+    },
+    {
+      "app": "fotoz",
+      "file": "orchid.json",
+      "state": "released"
+    },
+    {
+      "app": "runout",
+      "file": "orchid.json",
+      "state": "released"
+    },
+    {
+      "app": "fylz",
+      "file": "orchid.json",
+      "state": "waiting"
+    },
+    {
+      "app": "brwzr",
+      "file": "orchid.json",
+      "state": "waiting"
+    },
+    {
+      "app": "mail",
+      "file": "orchid.json",
+      "state": "waiting"
+    },
+    {
+      "app": "fonebrew",
+      "file": "orchid-light.fonebrew.json",
+      "mode": "light",
+      "state": "waiting"
+    },
+    {
+      "app": "fonebrew",
+      "file": "orchid-dark.fonebrew.json",
+      "mode": "dark",
+      "state": "waiting"
+    },
+    {
+      "app": "typewright",
+      "file": "orchid-light.typewright.json",
+      "mode": "light",
+      "state": "waiting"
+    },
+    {
+      "app": "typewright",
+      "file": "orchid-dark.typewright.json",
+      "mode": "dark",
+      "state": "waiting"
+    }
+  ]
+}

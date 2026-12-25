@@ -1,0 +1,77 @@
+{
+  "name": "Loam",
+  "version": "1.0.0",
+  "summary": "Warm paper, plum ink.",
+  "colors": {
+    "light": {
+      "primary": "#742253",
+      "secondary": "#73500F",
+      "tertiary": "#475942",
+      "background": "#F6EFE3",
+      "surface": "#FCF8F0",
+      "surfaceVariant": "#E9DECB",
+      "onBackground": "#2A1C18",
+      "onSurface": "#2A1C18"
+    },
+    "dark": {
+      "primary": "#E79CC6",
+      "secondary": "#DDBF6E",
+      "tertiary": "#B3C4A0",
+      "background": "#17100E",
+      "surface": "#211815",
+      "surfaceVariant": "#33261F",
+      "onBackground": "#F3E8DC",
+      "onSurface": "#F3E8DC"
+    }
+  },
+  "clackpad": {
+    "light": {
+      "keys": {
+        "style": "chalk"
+      },
+      "board": {
+        "texture": "wood"
+      }
+    },
+    "dark": {
+      "keys": {
+        "style": "stone",
+        "colorway": "black"
+      },
+      "board": {
+        "texture": "leather"
+      }
+    }
+  },
+  "liftoff": {
+    "light": {
+      "iconShape": "rounded",
+      "iconTint": "none",
+      "iconPlate": true,
+      "dockStyle": "standard",
+      "uiFont": "atkinson",
+      "calmStyle": "none",
+      "wallpaper": {
+        "kind": "gradient",
+        "from": "#F6EFE3",
+        "to": "#E3D3B8",
+        "angle": 90
+      }
+    },
+    "dark": {
+      "accent": "#ECA9D0",
+      "iconShape": "rounded",
+      "iconTint": "none",
+      "iconPlate": true,
+      "dockStyle": "standard",
+      "uiFont": "atkinson",
+      "calmStyle": "none",
+      "wallpaper": {
+        "kind": "gradient",
+        "from": "#2E211B",
+        "to": "#120C0A",
+        "angle": 90
+      }
+    }
+  }
+}

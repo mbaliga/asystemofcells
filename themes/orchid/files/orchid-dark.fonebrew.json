@@ -1,0 +1,28 @@
+{
+  "format": "fonebrew-extension",
+  "formatVersion": 1,
+  "id": "theme.a-system-of-cells.orchid-dark",
+  "name": "Orchid dark",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "description": "",
+  "capabilities": [
+    "appearance.write"
+  ],
+  "theme": {
+    "mode": "DARK",
+    "accent": "#FF5DB5",
+    "texture": 0.15,
+    "colors": {
+      "background": "#0F0718",
+      "surface": "#1A0E29",
+      "field": "#2B1941",
+      "outline": "#4B3B5F",
+      "line": "#2B2233",
+      "text": "#F6ECFB",
+      "quiet": "#A59CAC"
+    }
+  }
+}

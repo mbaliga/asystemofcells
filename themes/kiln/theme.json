@@ -1,0 +1,82 @@
+{
+  "name": "Kiln",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "summary": "Fired clay, white chalk.",
+  "files": [
+    {
+      "app": "clackpad",
+      "file": "kiln-light.clackpad.json",
+      "mode": "light",
+      "state": "released"
+    },
+    {
+      "app": "clackpad",
+      "file": "kiln-dark.clackpad.json",
+      "mode": "dark",
+      "state": "released"
+    },
+    {
+      "app": "liftoff",
+      "file": "kiln-light.liftofftheme",
+      "mode": "light",
+      "state": "released"
+    },
+    {
+      "app": "liftoff",
+      "file": "kiln-dark.liftofftheme",
+      "mode": "dark",
+      "state": "released"
+    },
+    {
+      "app": "fotoz",
+      "file": "kiln.json",
+      "state": "released"
+    },
+    {
+      "app": "runout",
+      "file": "kiln.json",
+      "state": "released"
+    },
+    {
+      "app": "fylz",
+      "file": "kiln.json",
+      "state": "waiting"
+    },
+    {
+      "app": "brwzr",
+      "file": "kiln.json",
+      "state": "waiting"
+    },
+    {
+      "app": "mail",
+      "file": "kiln.json",
+      "state": "waiting"
+    },
+    {
+      "app": "fonebrew",
+      "file": "kiln-light.fonebrew.json",
+      "mode": "light",
+      "state": "waiting"
+    },
+    {
+      "app": "fonebrew",
+      "file": "kiln-dark.fonebrew.json",
+      "mode": "dark",
+      "state": "waiting"
+    },
+    {
+      "app": "typewright",
+      "file": "kiln-light.typewright.json",
+      "mode": "light",
+      "state": "waiting"
+    },
+    {
+      "app": "typewright",
+      "file": "kiln-dark.typewright.json",
+      "mode": "dark",
+      "state": "waiting"
+    }
+  ]
+}

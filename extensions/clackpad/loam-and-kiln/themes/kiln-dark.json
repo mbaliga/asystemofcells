@@ -1,0 +1,23 @@
+{
+  "format": "clackpad-theme/1",
+  "id": "kiln-dark",
+  "name": "Kiln dark",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "description": "Fired clay, white chalk.",
+  "palette": {
+    "background": "#150B07",
+    "surface": "#21130D",
+    "ink": "#F9EAE0",
+    "accent": "#FF8F66",
+    "accent-ink": "#0B0B10"
+  },
+  "keys": {
+    "style": "sharp",
+    "colorway": "red",
+    "fret": "gold",
+    "roles": {
+      "alt": "#FFE3A6"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format": "fonebrew-extension",
+  "formatVersion": 1,
+  "id": "theme.a-system-of-cells.brine-light",
+  "name": "Brine light",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "description": "",
+  "capabilities": [
+    "appearance.write"
+  ],
+  "theme": {
+    "mode": "LIGHT",
+    "accent": "#8A5000",
+    "texture": 0.15,
+    "colors": {
+      "background": "#EDF5F7",
+      "surface": "#FAFDFE",
+      "field": "#E3EEF1",
+      "outline": "#C0CDD1",
+      "line": "#D2DBDE",
+      "text": "#0A1E27",
+      "quiet": "#596970"
+    }
+  }
+}

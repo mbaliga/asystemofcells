@@ -15,7 +15,7 @@
     ]
   },
   "name": "Clackpad extensions",
-  "updated": "2026-11-03",
+  "updated": "2026-12-25",
   "extensions": [
     {
       "id": "dev.asystemofcells.frets.raised",
@@ -134,6 +134,123 @@
       "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.sendto.obsidian-1.0.0.cpx",
       "size": 6147,
       "sha256": "e8e933d0f387f00accebd7a34440829e1dcafca76c13a6c7c28f14dc09899115"
+    },
+    {
+      "id": "dev.asystemofcells.themes.brine-orchid",
+      "slug": "brine-and-orchid",
+      "name": "Brine and Orchid",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "summary": "Two keyboard themes in light and dark: Brine, silver and gold over deep water, and Orchid, violet with pink.",
+      "category": "appearance",
+      "tags": [
+        "themes",
+        "dark",
+        "colorful"
+      ],
+      "status": "official",
+      "noncommercial": false,
+      "free": true,
+      "license": "MIT",
+      "minAppVersionCode": 172,
+      "requires": "Clackpad build 172 or newer",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/brine-and-orchid",
+      "permissions": [],
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/brine-and-orchid/icon.png",
+      "page": {
+        "dir": "brine-and-orchid",
+        "ready": false
+      },
+      "readme": "# Brine and Orchid\n\nTwo keyboard themes in light and dark: Brine, silver and gold over deep water, and Orchid, violet with pink.\n\n- **Brine, by day.** Silver keys as round as pebbles, on a brushed metal board.\n- **Brine, by night.** Black keys between gold frets. The symbols in the corners are sea blue.\n- **Orchid, by day.** Lilac keys that fan outward from the middle of the board.\n- **Orchid, by night.** Violet keys cut by a line of light, with pink symbols.\n\n## Use it\n\n1. In Clackpad, open Extensions, then Browse, and install Brine and Orchid.\n2. Open it and switch it on.\n3. In Settings, Appearance, Theme, choose one of its four themes.\n\nIt asks for no permissions and holds nothing that runs. Switch it off and Clackpad goes back to its own look.\n\n## Change it\n\nThe files in `themes/` are written by `node themes/build.mjs` in the asystemofcells repository, from `themes/brine/recipe.json` and `themes/orchid/recipe.json`. Change those, not the files here, and give the package a new version number.\n\nMIT. See [LICENSE](LICENSE).\n",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "notes": [
+            "First release: Brine and Orchid, each in light and dark."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.themes.brine-orchid-1.0.0.cpx",
+      "size": 8588,
+      "sha256": "efc67e041cb05b24ae2d35f065298199290661f00df9348de31fc6edb036db97"
+    },
+    {
+      "id": "dev.asystemofcells.themes.lichen-plainsight",
+      "slug": "lichen-and-plainsight",
+      "name": "Lichen and Plainsight",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "summary": "Two easy-to-read keyboard themes in light and dark: Lichen, soft greens, and Plainsight, black on white or white on black.",
+      "category": "appearance",
+      "tags": [
+        "themes",
+        "calm",
+        "contrast"
+      ],
+      "status": "official",
+      "noncommercial": false,
+      "free": true,
+      "license": "MIT",
+      "minAppVersionCode": 172,
+      "requires": "Clackpad build 172 or newer",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/lichen-and-plainsight",
+      "permissions": [],
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/lichen-and-plainsight/icon.png",
+      "page": {
+        "dir": "lichen-and-plainsight",
+        "ready": false
+      },
+      "readme": "# Lichen and Plainsight\n\nTwo easy-to-read keyboard themes in light and dark: Lichen, soft greens, and Plainsight, black on white or white on black.\n\n- **Lichen, by day.** Pale green keys on a green board, in one family of color.\n- **Lichen, by night.** No key edges at all. The letters sit straight on deep green.\n- **Plainsight, by day.** White keys with dark outlines and near black letters.\n- **Plainsight, by night.** White letters on black keys, with a silver line between the rows.\n\n## Use it\n\n1. In Clackpad, open Extensions, then Browse, and install Lichen and Plainsight.\n2. Open it and switch it on.\n3. In Settings, Appearance, Theme, choose one of its four themes.\n\nIt asks for no permissions and holds nothing that runs. Switch it off and Clackpad goes back to its own look.\n\n## Change it\n\nThe files in `themes/` are written by `node themes/build.mjs` in the asystemofcells repository, from `themes/lichen/recipe.json` and `themes/plainsight/recipe.json`. Change those, not the files here, and give the package a new version number.\n\nMIT. See [LICENSE](LICENSE).\n",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "notes": [
+            "First release: Lichen and Plainsight, each in light and dark."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.themes.lichen-plainsight-1.0.0.cpx",
+      "size": 8081,
+      "sha256": "3deabc802f6aa73e216472dc1c6ccde58a395782a7ead32b9c3ce2eb18915fe0"
+    },
+    {
+      "id": "dev.asystemofcells.themes.loam-kiln",
+      "slug": "loam-and-kiln",
+      "name": "Loam and Kiln",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "summary": "Two warm keyboard themes in light and dark: Loam, cream and leather, and Kiln, terracotta and red.",
+      "category": "appearance",
+      "tags": [
+        "themes",
+        "warm",
+        "natural"
+      ],
+      "status": "official",
+      "noncommercial": false,
+      "free": true,
+      "license": "MIT",
+      "minAppVersionCode": 172,
+      "requires": "Clackpad build 172 or newer",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/loam-and-kiln",
+      "permissions": [],
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/loam-and-kiln/icon.png",
+      "page": {
+        "dir": "loam-and-kiln",
+        "ready": false
+      },
+      "readme": "# Loam and Kiln\n\nTwo warm keyboard themes in light and dark: Loam, cream and leather, and Kiln, terracotta and red.\n\n- **Loam, by day.** Flat paper keys with the letters set low, above a strip of wood.\n- **Loam, by night.** Soft black keys above a strip of black leather.\n- **Kiln, by day.** Chalk keys above a strip of plain terracotta.\n- **Kiln, by night.** Brick red keys, cream letters and gold frets.\n\n## Use it\n\n1. In Clackpad, open Extensions, then Browse, and install Loam and Kiln.\n2. Open it and switch it on.\n3. In Settings, Appearance, Theme, choose one of its four themes.\n\nIt asks for no permissions and holds nothing that runs. Switch it off and Clackpad goes back to its own look.\n\n## Change it\n\nThe files in `themes/` are written by `node themes/build.mjs` in the asystemofcells repository, from `themes/loam/recipe.json` and `themes/kiln/recipe.json`. Change those, not the files here, and give the package a new version number.\n\nMIT. See [LICENSE](LICENSE).\n",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "notes": [
+            "First release: Loam and Kiln, each in light and dark."
+          ]
+        }
+      ],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.themes.loam-kiln-1.0.0.cpx",
+      "size": 7565,
+      "sha256": "0d6614bfea6e2bfa277f977ff4cd043e2211ef1639cb66339ee14fc476bc2337"
     }
   ]
 }

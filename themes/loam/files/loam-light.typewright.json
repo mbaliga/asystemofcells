@@ -1,0 +1,29 @@
+{
+  "format": "typewright-theme",
+  "version": 1,
+  "id": "loam-light",
+  "name": "Loam",
+  "dark": false,
+  "grain": 0.1,
+  "gridOpacity": 0.09,
+  "colors": {
+    "canvas": "#F6EFE3",
+    "ink": "#2A1C18",
+    "muted": "#766A63",
+    "accent": "#742253",
+    "cornerNode": "#2A1C18",
+    "smoothNode": "#2A1C18",
+    "offCurve": "#766A63",
+    "handleLine": "#766A63",
+    "selectedNode": "#742253",
+    "snapTarget": "#2D4460",
+    "metricLines": "#766A63",
+    "guides": "#766A63",
+    "constructionLines": "#766A63",
+    "gridLines": "#766A63",
+    "comparison1": "#B57A00",
+    "comparison2": "#B8248F",
+    "comparison3": "#2A1C18",
+    "comparison4": "#766A63"
+  }
+}

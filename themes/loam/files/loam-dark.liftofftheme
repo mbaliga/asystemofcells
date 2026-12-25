@@ -1,0 +1,23 @@
+{
+  "format": "liftoff-theme",
+  "formatVersion": 1,
+  "name": "Loam dark",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "settings": {
+    "themeMode": "dark",
+    "accent": "#ECA9D0",
+    "iconShape": "rounded",
+    "iconTint": "none",
+    "iconPlate": true,
+    "dockStyle": "standard",
+    "uiFont": "atkinson",
+    "calmStyle": "none",
+    "wallpaper": {
+      "kind": "gradient",
+      "from": "#2E211B",
+      "to": "#120C0A",
+      "angle": 90
+    }
+  }
+}

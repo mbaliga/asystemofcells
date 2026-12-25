@@ -1,0 +1,23 @@
+{
+  "format": "clackpad-theme/1",
+  "id": "plainsight-dark",
+  "name": "Plainsight dark",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "description": "Nothing hides.",
+  "palette": {
+    "background": "#000000",
+    "surface": "#0B0B0C",
+    "ink": "#FFFFFF",
+    "accent": "#FFD400",
+    "accent-ink": "#0B0B10"
+  },
+  "keys": {
+    "style": "sharp",
+    "colorway": "black",
+    "fret": "silver",
+    "roles": {
+      "alt": "#7FE3FF"
+    }
+  }
+}

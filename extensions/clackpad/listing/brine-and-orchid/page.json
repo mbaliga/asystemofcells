@@ -1,0 +1,81 @@
+{
+  "headline": "Gold bars or a violet flash",
+  "lead": "Two themes for Clackpad, each in light and dark. Brine is silver by day and black with gold frets by night. Orchid is violet all the way down.",
+  "social": "Two free keyboard themes for Clackpad, each in light and dark: Brine in silver, black and gold, and Orchid in violet and pink.",
+  "colors": {
+    "ground": "#F1DFF2",
+    "ink": "#27102E",
+    "accent": "#6432B0",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "clackpad-themes",
+    "looks": [
+      {
+        "id": "brine",
+        "name": "Brine"
+      },
+      {
+        "id": "orchid",
+        "name": "Orchid"
+      }
+    ],
+    "start": {
+      "look": "orchid",
+      "mode": "dark"
+    },
+    "said": "A picture of the real keyboard, made by Clackpad’s own code. Tap its keys to type. On your phone it also has suggestions, gliding and symbols."
+  },
+  "does": [
+    {
+      "title": "Brine, by day",
+      "text": "Silver keys as round as pebbles, on a brushed metal board."
+    },
+    {
+      "title": "Brine, by night",
+      "text": "Black keys between gold frets. The symbols in the corners are sea blue."
+    },
+    {
+      "title": "Orchid, by day",
+      "text": "Lilac keys that fan outward from the middle of the board."
+    },
+    {
+      "title": "Orchid, by night",
+      "text": "Violet keys cut by a line of light, with pink symbols."
+    }
+  ],
+  "why": {},
+  "then": [
+    "In Settings, Appearance, Theme, choose Brine or Orchid, light or dark."
+  ],
+  "shots": [
+    {
+      "file": "brine.webp",
+      "alt": "Two Clackpad keyboards in Brine. The light one has round silver keys on brushed metal. The dark one has black keys between gold bars.",
+      "caption": "Brine, light and dark"
+    },
+    {
+      "file": "orchid.webp",
+      "alt": "Two Clackpad keyboards in Orchid. The light one has lilac keys that fan outward. The dark one has violet keys with pink symbols.",
+      "caption": "Orchid, light and dark"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Do I get the light and dark versions?",
+      "a": "Yes. Each theme comes as two entries in the list, one light and one dark. Clackpad does not switch between them by itself, so pick the one you want."
+    },
+    {
+      "q": "Can it see what I type?",
+      "a": "No. The package holds colors and nothing that runs. It asks Clackpad for no permissions."
+    },
+    {
+      "q": "How do I go back?",
+      "a": "Choose another theme in the same list. If you switch the extension off while one of its themes is in use, Clackpad goes back to its own."
+    },
+    {
+      "q": "Do the same colors work in other apps?",
+      "a": "Yes. Brine and Orchid each come with files for Liftoff, Fotoz and Runout too, on their own theme pages."
+    }
+  ]
+}

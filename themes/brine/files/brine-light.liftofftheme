@@ -1,0 +1,23 @@
+{
+  "format": "liftoff-theme",
+  "formatVersion": 1,
+  "name": "Brine light",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "settings": {
+    "themeMode": "light",
+    "accent": "#8A5000",
+    "iconShape": "squircle",
+    "iconTint": "none",
+    "iconPlate": true,
+    "dockStyle": "standard",
+    "uiFont": "dm_sans",
+    "calmStyle": "none",
+    "wallpaper": {
+      "kind": "gradient",
+      "from": "#EDF5F7",
+      "to": "#BCD7E0",
+      "angle": 90
+    }
+  }
+}

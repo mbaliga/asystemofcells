@@ -1,0 +1,56 @@
+{
+  "headline": "Nothing hides",
+  "lead": "Plainsight is black on white, or white on black, with one strong color for what you can press. Its text colors have a contrast of at least 7 to 1.",
+  "social": "Plainsight, a free high contrast theme for Clackpad, Liftoff, Fotoz and Runout, in light and dark. Try it on this whole site first.",
+  "opens": "light",
+  "note": "Two things stay as the apps made them: Fotoz keeps its black background in light mode too, and so do Runout’s players. There the theme colors the rest.",
+  "shots": [
+    {
+      "file": "clackpad.webp",
+      "alt": "Two Clackpad keyboards in Plainsight. The light one has white keys with dark outlines. The dark one has white letters on black keys.",
+      "caption": "Clackpad, light and dark"
+    },
+    {
+      "file": "liftoff-light.webp",
+      "alt": "Liftoff’s home screen in light Plainsight: a large clock on a white background, with three app icons at the left edge.",
+      "caption": "Liftoff, light"
+    },
+    {
+      "file": "liftoff-dark.webp",
+      "alt": "Liftoff’s home screen in dark Plainsight: a large pale clock on a black background, with three app icons at the left edge.",
+      "caption": "Liftoff, dark"
+    },
+    {
+      "file": "fotoz.webp",
+      "alt": "Fotoz settings on black, with the chosen tabs and icons in yellow.",
+      "caption": "Fotoz"
+    },
+    {
+      "file": "runout.webp",
+      "alt": "Runout’s radio page in dark Plainsight, with Play buttons in yellow.",
+      "caption": "Runout, dark"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Is it made for low vision?",
+      "a": "It was made with it in mind: its text colors are at least 7 to 1 against their grounds, and the three colors stay apart for the common kinds of color blindness. No app’s own layout or text size changes."
+    },
+    {
+      "q": "Can I use it in just one app?",
+      "a": "Yes. Each app has its own file, and none of them knows about the others."
+    },
+    {
+      "q": "Why are there two files for some apps?",
+      "a": "Clackpad and Liftoff keep one look at a time, so light and dark are separate files. Fotoz and Runout hold both in one."
+    },
+    {
+      "q": "How do I go back?",
+      "a": "Choose the app’s own look again in the same place. Your photos, music and settings for other things stay as they are."
+    },
+    {
+      "q": "Can I change the colors?",
+      "a": "Yes. The files are plain text, and the license lets you edit and share them."
+    }
+  ]
+}

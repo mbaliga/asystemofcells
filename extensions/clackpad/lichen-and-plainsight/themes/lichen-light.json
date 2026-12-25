@@ -1,0 +1,18 @@
+{
+  "format": "clackpad-theme/1",
+  "id": "lichen-light",
+  "name": "Lichen light",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "description": "Quiet in daylight.",
+  "palette": {
+    "background": "#E2E8DE",
+    "surface": "#EBF0E7",
+    "accent": "#2C5A41",
+    "accent-ink": "#FFFFFF"
+  },
+  "keys": {
+    "style": "candy",
+    "colorway": "forest"
+  }
+}

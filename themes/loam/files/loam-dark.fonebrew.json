@@ -1,0 +1,28 @@
+{
+  "format": "fonebrew-extension",
+  "formatVersion": 1,
+  "id": "theme.a-system-of-cells.loam-dark",
+  "name": "Loam dark",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "description": "",
+  "capabilities": [
+    "appearance.write"
+  ],
+  "theme": {
+    "mode": "DARK",
+    "accent": "#E79CC6",
+    "texture": 0.15,
+    "colors": {
+      "background": "#17100E",
+      "surface": "#211815",
+      "field": "#33261F",
+      "outline": "#52453D",
+      "line": "#312A27",
+      "text": "#F3E8DC",
+      "quiet": "#A69C94"
+    }
+  }
+}

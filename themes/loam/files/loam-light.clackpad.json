@@ -1,0 +1,24 @@
+{
+  "format": "clackpad-theme/1",
+  "id": "loam-light",
+  "name": "Loam light",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "description": "Warm paper, plum ink.",
+  "palette": {
+    "background": "#F6EFE3",
+    "surface": "#FCF8F0",
+    "ink": "#2A1C18",
+    "accent": "#742253",
+    "accent-ink": "#FFFFFF"
+  },
+  "keys": {
+    "style": "chalk",
+    "roles": {
+      "alt": "#73500F"
+    }
+  },
+  "board": {
+    "texture": "wood"
+  }
+}

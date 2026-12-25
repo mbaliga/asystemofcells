@@ -1,0 +1,82 @@
+{
+  "name": "Plainsight",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "summary": "Nothing hides.",
+  "files": [
+    {
+      "app": "clackpad",
+      "file": "plainsight-light.clackpad.json",
+      "mode": "light",
+      "state": "released"
+    },
+    {
+      "app": "clackpad",
+      "file": "plainsight-dark.clackpad.json",
+      "mode": "dark",
+      "state": "released"
+    },
+    {
+      "app": "liftoff",
+      "file": "plainsight-light.liftofftheme",
+      "mode": "light",
+      "state": "released"
+    },
+    {
+      "app": "liftoff",
+      "file": "plainsight-dark.liftofftheme",
+      "mode": "dark",
+      "state": "released"
+    },
+    {
+      "app": "fotoz",
+      "file": "plainsight.json",
+      "state": "released"
+    },
+    {
+      "app": "runout",
+      "file": "plainsight.json",
+      "state": "released"
+    },
+    {
+      "app": "fylz",
+      "file": "plainsight.json",
+      "state": "waiting"
+    },
+    {
+      "app": "brwzr",
+      "file": "plainsight.json",
+      "state": "waiting"
+    },
+    {
+      "app": "mail",
+      "file": "plainsight.json",
+      "state": "waiting"
+    },
+    {
+      "app": "fonebrew",
+      "file": "plainsight-light.fonebrew.json",
+      "mode": "light",
+      "state": "waiting"
+    },
+    {
+      "app": "fonebrew",
+      "file": "plainsight-dark.fonebrew.json",
+      "mode": "dark",
+      "state": "waiting"
+    },
+    {
+      "app": "typewright",
+      "file": "plainsight-light.typewright.json",
+      "mode": "light",
+      "state": "waiting"
+    },
+    {
+      "app": "typewright",
+      "file": "plainsight-dark.typewright.json",
+      "mode": "dark",
+      "state": "waiting"
+    }
+  ]
+}

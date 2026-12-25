@@ -1,0 +1,25 @@
+{
+  "format": "clackpad-theme/1",
+  "id": "loam-dark",
+  "name": "Loam dark",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "description": "Warm paper, plum ink.",
+  "palette": {
+    "background": "#17100E",
+    "surface": "#211815",
+    "ink": "#F3E8DC",
+    "accent": "#E79CC6",
+    "accent-ink": "#0B0B10"
+  },
+  "keys": {
+    "style": "stone",
+    "colorway": "black",
+    "roles": {
+      "alt": "#DDBF6E"
+    }
+  },
+  "board": {
+    "texture": "leather"
+  }
+}

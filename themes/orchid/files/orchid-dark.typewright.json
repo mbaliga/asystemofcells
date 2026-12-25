@@ -1,0 +1,29 @@
+{
+  "format": "typewright-theme",
+  "version": 1,
+  "id": "orchid-dark",
+  "name": "Orchid",
+  "dark": true,
+  "grain": 0.1,
+  "gridOpacity": 0.09,
+  "colors": {
+    "canvas": "#0F0718",
+    "ink": "#F6ECFB",
+    "muted": "#9A90A0",
+    "accent": "#FF5DB5",
+    "cornerNode": "#F6ECFB",
+    "smoothNode": "#F6ECFB",
+    "offCurve": "#9A90A0",
+    "handleLine": "#9A90A0",
+    "selectedNode": "#FF5DB5",
+    "snapTarget": "#63DCCB",
+    "metricLines": "#9A90A0",
+    "guides": "#9A90A0",
+    "constructionLines": "#9A90A0",
+    "gridLines": "#9A90A0",
+    "comparison1": "#FFB300",
+    "comparison2": "#FF5FD2",
+    "comparison3": "#F6ECFB",
+    "comparison4": "#9A90A0"
+  }
+}

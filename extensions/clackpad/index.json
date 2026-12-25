@@ -1,7 +1,7 @@
 {
   "schema": "clackpad-catalog/1",
   "name": "Clackpad extensions",
-  "updated": "2026-11-03",
+  "updated": "2026-12-25",
   "extensions": [
     {
       "id": "dev.asystemofcells.frets.raised",
@@ -53,6 +53,72 @@
       ],
       "size": 6147,
       "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/send-to-obsidian/icon.png"
+    },
+    {
+      "id": "dev.asystemofcells.themes.brine-orchid",
+      "name": "Brine and Orchid",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "description": "Two keyboard themes in light and dark: Brine, silver and gold over deep water, and Orchid, violet with pink.",
+      "permissions": [],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.themes.brine-orchid-1.0.0.cpx",
+      "sha256": "efc67e041cb05b24ae2d35f065298199290661f00df9348de31fc6edb036db97",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/brine-and-orchid",
+      "status": "official",
+      "noncommercial": false,
+      "minClackpad": 172,
+      "category": "appearance",
+      "tags": [
+        "themes",
+        "dark",
+        "colorful"
+      ],
+      "size": 8588,
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/brine-and-orchid/icon.png"
+    },
+    {
+      "id": "dev.asystemofcells.themes.lichen-plainsight",
+      "name": "Lichen and Plainsight",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "description": "Two easy-to-read keyboard themes in light and dark: Lichen, soft greens, and Plainsight, black on white or white on black.",
+      "permissions": [],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.themes.lichen-plainsight-1.0.0.cpx",
+      "sha256": "3deabc802f6aa73e216472dc1c6ccde58a395782a7ead32b9c3ce2eb18915fe0",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/lichen-and-plainsight",
+      "status": "official",
+      "noncommercial": false,
+      "minClackpad": 172,
+      "category": "appearance",
+      "tags": [
+        "themes",
+        "calm",
+        "contrast"
+      ],
+      "size": 8081,
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/lichen-and-plainsight/icon.png"
+    },
+    {
+      "id": "dev.asystemofcells.themes.loam-kiln",
+      "name": "Loam and Kiln",
+      "version": "1.0.0",
+      "author": "A System of Cells",
+      "description": "Two warm keyboard themes in light and dark: Loam, cream and leather, and Kiln, terracotta and red.",
+      "permissions": [],
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/dist/dev.asystemofcells.themes.loam-kiln-1.0.0.cpx",
+      "sha256": "0d6614bfea6e2bfa277f977ff4cd043e2211ef1639cb66339ee14fc476bc2337",
+      "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/loam-and-kiln",
+      "status": "official",
+      "noncommercial": false,
+      "minClackpad": 172,
+      "category": "appearance",
+      "tags": [
+        "themes",
+        "warm",
+        "natural"
+      ],
+      "size": 7565,
+      "icon": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad/loam-and-kiln/icon.png"
     }
   ]
 }

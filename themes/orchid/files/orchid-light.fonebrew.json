@@ -1,0 +1,28 @@
+{
+  "format": "fonebrew-extension",
+  "formatVersion": 1,
+  "id": "theme.a-system-of-cells.orchid-light",
+  "name": "Orchid light",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "description": "",
+  "capabilities": [
+    "appearance.write"
+  ],
+  "theme": {
+    "mode": "LIGHT",
+    "accent": "#AD1069",
+    "texture": 0.15,
+    "colors": {
+      "background": "#FBF2FB",
+      "surface": "#FFFFFF",
+      "field": "#F5E8F6",
+      "outline": "#D4C5D6",
+      "line": "#E2D7E2",
+      "text": "#27102E",
+      "quiet": "#715F76"
+    }
+  }
+}

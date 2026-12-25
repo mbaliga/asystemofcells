@@ -1,0 +1,23 @@
+{
+  "format": "liftoff-theme",
+  "formatVersion": 1,
+  "name": "Orchid dark",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "settings": {
+    "themeMode": "dark",
+    "accent": "#FF96D2",
+    "iconShape": "circle",
+    "iconTint": "none",
+    "iconPlate": false,
+    "dockStyle": "3d",
+    "uiFont": "lexend",
+    "calmStyle": "cornerbloom",
+    "wallpaper": {
+      "kind": "gradient",
+      "from": "#3A1258",
+      "to": "#0F0718",
+      "angle": 45
+    }
+  }
+}

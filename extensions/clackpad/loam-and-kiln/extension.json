@@ -1,0 +1,29 @@
+{
+  "schema": "clackpad-extension/1",
+  "id": "dev.asystemofcells.themes.loam-kiln",
+  "name": "Loam and Kiln",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "description": "Two warm keyboard themes in light and dark: Loam, cream and leather, and Kiln, terracotta and red.",
+  "minClackpad": 172,
+  "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/loam-and-kiln",
+  "license": "MIT",
+  "icon": "icon.png",
+  "permissions": [],
+  "contributes": {
+    "theme": [
+      {
+        "file": "themes/loam-light.json"
+      },
+      {
+        "file": "themes/loam-dark.json"
+      },
+      {
+        "file": "themes/kiln-light.json"
+      },
+      {
+        "file": "themes/kiln-dark.json"
+      }
+    ]
+  }
+}

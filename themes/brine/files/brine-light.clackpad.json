@@ -1,0 +1,18 @@
+{
+  "format": "clackpad-theme/1",
+  "id": "brine-light",
+  "name": "Brine light",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "description": "Deep water, amber light.",
+  "palette": {
+    "background": "#EDF5F7",
+    "surface": "#FAFDFE",
+    "accent": "#8A5000",
+    "accent-ink": "#FFFFFF"
+  },
+  "keys": {
+    "style": "candy",
+    "colorway": "silver"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "Clackpad extensions",
-  "updated": "2026-11-03",
+  "updated": "2026-12-25",
   "base": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/clackpad",
   "extensions": [
     {
@@ -24,6 +24,42 @@
         "notes",
         "obsidian",
         "clipboard"
+      ],
+      "screenshots": []
+    },
+    {
+      "dir": "brine-and-orchid",
+      "status": "official",
+      "noncommercial": false,
+      "category": "appearance",
+      "tags": [
+        "themes",
+        "dark",
+        "colorful"
+      ],
+      "screenshots": []
+    },
+    {
+      "dir": "loam-and-kiln",
+      "status": "official",
+      "noncommercial": false,
+      "category": "appearance",
+      "tags": [
+        "themes",
+        "warm",
+        "natural"
+      ],
+      "screenshots": []
+    },
+    {
+      "dir": "lichen-and-plainsight",
+      "status": "official",
+      "noncommercial": false,
+      "category": "appearance",
+      "tags": [
+        "themes",
+        "calm",
+        "contrast"
       ],
       "screenshots": []
     }

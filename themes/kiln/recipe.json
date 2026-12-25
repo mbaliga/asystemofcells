@@ -1,0 +1,78 @@
+{
+  "name": "Kiln",
+  "version": "1.0.0",
+  "summary": "Fired clay, white chalk.",
+  "colors": {
+    "light": {
+      "primary": "#A0361A",
+      "secondary": "#2A5B67",
+      "tertiary": "#565D3C",
+      "background": "#FBF7F2",
+      "surface": "#FFFEFC",
+      "surfaceVariant": "#F0E3D7",
+      "onBackground": "#2A1911",
+      "onSurface": "#2A1911"
+    },
+    "dark": {
+      "primary": "#FF8F66",
+      "secondary": "#8DC7D1",
+      "tertiary": "#ECC16E",
+      "background": "#150B07",
+      "surface": "#21130D",
+      "surfaceVariant": "#361F16",
+      "onBackground": "#F9EAE0",
+      "onSurface": "#F9EAE0"
+    }
+  },
+  "clackpad": {
+    "light": {
+      "keys": {
+        "style": "chalk"
+      },
+      "board": {
+        "color": "#A0361A"
+      }
+    },
+    "dark": {
+      "keys": {
+        "style": "sharp",
+        "colorway": "red",
+        "fret": "gold",
+        "roles": {
+          "alt": "#FFE3A6"
+        }
+      }
+    }
+  },
+  "liftoff": {
+    "light": {
+      "iconShape": "square",
+      "iconTint": "none",
+      "iconPlate": true,
+      "dockStyle": "standard",
+      "uiFont": "inter",
+      "calmStyle": "none",
+      "wallpaper": {
+        "kind": "gradient",
+        "from": "#FBF7F2",
+        "to": "#F0C9B2",
+        "angle": 90
+      }
+    },
+    "dark": {
+      "accent": "#FFA680",
+      "iconShape": "square",
+      "iconTint": "none",
+      "iconPlate": false,
+      "dockStyle": "standard",
+      "uiFont": "inter",
+      "calmStyle": "bottomglow",
+      "wallpaper": {
+        "kind": "gradient",
+        "from": "#150B07",
+        "to": "#5A1F0D",
+        "angle": 90
+      }
+    }
+  }
+}

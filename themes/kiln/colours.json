@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Kiln",
+  "colors": {
+    "light": {
+      "primary": "#A0361A",
+      "secondary": "#2A5B67",
+      "tertiary": "#565D3C",
+      "background": "#FBF7F2",
+      "surface": "#FFFEFC",
+      "surfaceVariant": "#F0E3D7",
+      "onBackground": "#2A1911",
+      "onSurface": "#2A1911"
+    },
+    "dark": {
+      "primary": "#FF8F66",
+      "secondary": "#8DC7D1",
+      "tertiary": "#ECC16E",
+      "background": "#150B07",
+      "surface": "#21130D",
+      "surfaceVariant": "#361F16",
+      "onBackground": "#F9EAE0",
+      "onSurface": "#F9EAE0"
+    }
+  }
+}

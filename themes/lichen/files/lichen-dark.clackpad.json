@@ -1,0 +1,22 @@
+{
+  "format": "clackpad-theme/1",
+  "id": "lichen-dark",
+  "name": "Lichen dark",
+  "author": "A System of Cells",
+  "version": "1.0.0",
+  "description": "Quiet in daylight.",
+  "palette": {
+    "background": "#111613",
+    "surface": "#1A211C",
+    "ink": "#DEE7DD",
+    "accent": "#A6D0AF",
+    "accent-ink": "#0B0B10"
+  },
+  "keys": {
+    "style": "holo",
+    "colorway": "forest",
+    "roles": {
+      "alt": "#BBB7CD"
+    }
+  }
+}

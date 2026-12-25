@@ -1,0 +1,81 @@
+{
+  "headline": "One keeps quiet, one is easy to see",
+  "lead": "Two themes for Clackpad, each in light and dark. Lichen is soft green with little to look at. Plainsight is black on white, or white on black.",
+  "social": "Two free keyboard themes for Clackpad, each in light and dark: Lichen in quiet greens, and Plainsight in plain black and white.",
+  "colors": {
+    "ground": "#D3DCCE",
+    "ink": "#1E2921",
+    "accent": "#003A94",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "clackpad-themes",
+    "looks": [
+      {
+        "id": "lichen",
+        "name": "Lichen"
+      },
+      {
+        "id": "plainsight",
+        "name": "Plainsight"
+      }
+    ],
+    "start": {
+      "look": "lichen",
+      "mode": "light"
+    },
+    "said": "A picture of the real keyboard, made by Clackpad’s own code. Tap its keys to type. On your phone it also has suggestions, gliding and symbols."
+  },
+  "does": [
+    {
+      "title": "Lichen, by day",
+      "text": "Pale green keys on a green board, in one family of color."
+    },
+    {
+      "title": "Lichen, by night",
+      "text": "No key edges at all. The letters sit straight on deep green."
+    },
+    {
+      "title": "Plainsight, by day",
+      "text": "White keys with dark outlines and near black letters."
+    },
+    {
+      "title": "Plainsight, by night",
+      "text": "White letters on black keys, with a silver line between the rows."
+    }
+  ],
+  "why": {},
+  "then": [
+    "In Settings, Appearance, Theme, choose Lichen or Plainsight, light or dark."
+  ],
+  "shots": [
+    {
+      "file": "lichen.webp",
+      "alt": "Two Clackpad keyboards in Lichen. The light one has pale green keys. The dark one has letters straight on deep green, with no key edges.",
+      "caption": "Lichen, light and dark"
+    },
+    {
+      "file": "plainsight.webp",
+      "alt": "Two Clackpad keyboards in Plainsight. The light one has white keys with dark outlines. The dark one has white letters on black keys.",
+      "caption": "Plainsight, light and dark"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Do I get the light and dark versions?",
+      "a": "Yes. Each theme comes as two entries in the list, one light and one dark. Clackpad does not switch between them by itself, so pick the one you want."
+    },
+    {
+      "q": "Can it see what I type?",
+      "a": "No. The package holds colors and nothing that runs. It asks Clackpad for no permissions."
+    },
+    {
+      "q": "How do I go back?",
+      "a": "Choose another theme in the same list. If you switch the extension off while one of its themes is in use, Clackpad goes back to its own."
+    },
+    {
+      "q": "Do the same colors work in other apps?",
+      "a": "Yes. Lichen and Plainsight each come with files for Liftoff, Fotoz and Runout too, on their own theme pages."
+    }
+  ]
+}

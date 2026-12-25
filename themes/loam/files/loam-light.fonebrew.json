@@ -1,0 +1,28 @@
+{
+  "format": "fonebrew-extension",
+  "formatVersion": 1,
+  "id": "theme.a-system-of-cells.loam-light",
+  "name": "Loam light",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "description": "",
+  "capabilities": [
+    "appearance.write"
+  ],
+  "theme": {
+    "mode": "LIGHT",
+    "accent": "#742253",
+    "texture": 0.15,
+    "colors": {
+      "background": "#F6EFE3",
+      "surface": "#FCF8F0",
+      "field": "#F2EBE0",
+      "outline": "#D2CAC0",
+      "line": "#DED6CB",
+      "text": "#2A1C18",
+      "quiet": "#71665F"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format": "fonebrew-extension",
+  "formatVersion": 1,
+  "id": "theme.a-system-of-cells.lichen-dark",
+  "name": "Lichen dark",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "description": "",
+  "capabilities": [
+    "appearance.write"
+  ],
+  "theme": {
+    "mode": "DARK",
+    "accent": "#A6D0AF",
+    "texture": 0.15,
+    "colors": {
+      "background": "#111613",
+      "surface": "#1A211C",
+      "field": "#232C26",
+      "outline": "#414A43",
+      "line": "#2A2F2B",
+      "text": "#DEE7DD",
+      "quiet": "#969E96"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "headline": "Paper, leather and fired clay",
+  "lead": "Two warm themes for Clackpad, each in light and dark. Loam pairs paper keys with wood, and black keys with leather. Kiln goes from chalk to brick red.",
+  "social": "Two free, warm keyboard themes for Clackpad, each in light and dark: Loam in paper, wood and leather, and Kiln in chalk and brick red.",
+  "colors": {
+    "ground": "#F0E3D7",
+    "ink": "#2A1911",
+    "accent": "#A0361A",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "clackpad-themes",
+    "looks": [
+      {
+        "id": "loam",
+        "name": "Loam"
+      },
+      {
+        "id": "kiln",
+        "name": "Kiln"
+      }
+    ],
+    "start": {
+      "look": "kiln",
+      "mode": "dark"
+    },
+    "said": "A picture of the real keyboard, made by Clackpad’s own code. Tap its keys to type. On your phone it also has suggestions, gliding and symbols."
+  },
+  "does": [
+    {
+      "title": "Loam, by day",
+      "text": "Flat paper keys with the letters set low, above a strip of wood."
+    },
+    {
+      "title": "Loam, by night",
+      "text": "Soft black keys above a strip of black leather."
+    },
+    {
+      "title": "Kiln, by day",
+      "text": "Chalk keys above a strip of plain terracotta."
+    },
+    {
+      "title": "Kiln, by night",
+      "text": "Brick red keys, cream letters and gold frets."
+    }
+  ],
+  "why": {},
+  "then": [
+    "In Settings, Appearance, Theme, choose Loam or Kiln, light or dark."
+  ],
+  "shots": [
+    {
+      "file": "loam.webp",
+      "alt": "Two Clackpad keyboards in Loam. The light one has flat cream keys above a strip of wood. The dark one has soft black keys above leather.",
+      "caption": "Loam, light and dark"
+    },
+    {
+      "file": "kiln.webp",
+      "alt": "Two Clackpad keyboards in Kiln. The light one has chalk keys above a terracotta strip. The dark one has brick red keys and gold bars.",
+      "caption": "Kiln, light and dark"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Do I get the light and dark versions?",
+      "a": "Yes. Each theme comes as two entries in the list, one light and one dark. Clackpad does not switch between them by itself, so pick the one you want."
+    },
+    {
+      "q": "Can it see what I type?",
+      "a": "No. The package holds colors and nothing that runs. It asks Clackpad for no permissions."
+    },
+    {
+      "q": "How do I go back?",
+      "a": "Choose another theme in the same list. If you switch the extension off while one of its themes is in use, Clackpad goes back to its own."
+    },
+    {
+      "q": "Do the same colors work in other apps?",
+      "a": "Yes. Loam and Kiln each come with files for Liftoff, Fotoz and Runout too, on their own theme pages."
+    }
+  ]
+}

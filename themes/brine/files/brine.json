@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Brine",
+  "colors": {
+    "light": {
+      "primary": "#8A5000",
+      "secondary": "#036084",
+      "tertiary": "#345A44",
+      "background": "#EDF5F7",
+      "surface": "#FAFDFE",
+      "surfaceVariant": "#D8E7EC",
+      "onBackground": "#0A1E27",
+      "onSurface": "#0A1E27"
+    },
+    "dark": {
+      "primary": "#FFA500",
+      "secondary": "#72C4DD",
+      "tertiary": "#9ADAB8",
+      "background": "#061118",
+      "surface": "#0C1D27",
+      "surfaceVariant": "#15303D",
+      "onBackground": "#E4F1F5",
+      "onSurface": "#E4F1F5"
+    }
+  }
+}
