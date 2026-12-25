@@ -1,0 +1,76 @@
+{
+  "headline": "What it costs to print, before you slice",
+  "lead": "Print cost tells you the filament, the hours and the money for the case on your screen, at your own prices, and colors the faces that need supports.",
+  "social": "An Alloy Forge extension that estimates filament, print time and cost for an enclosure before you open a slicer.",
+  "colors": {
+    "ground": "#43234E",
+    "ink": "#FFF2D6",
+    "accent": "#F6C445",
+    "onAccent": "#2C1534"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      40,
+      24
+    ],
+    "said": "Recorded from Alloy Forge on an invented board. In the app the same picture is worked out for your own design. Prices here: 20 EUR a kilo and 0.30 EUR a kilowatt hour."
+  },
+  "does": [
+    {
+      "title": "One sentence, then the numbers",
+      "text": "The cost and the time come first. Below them are the filament for each part, the supports, the electricity and what you add for failed prints."
+    },
+    {
+      "title": "Your prices",
+      "text": "Set the price of a kilo, the hourly rate of the printer, its power, layer height, walls and infill. They are saved with the design."
+    },
+    {
+      "title": "See where the supports go",
+      "text": "Every face is colored by how far it leans over open air. Turn a part or change the kind of case, and watch the supports shrink."
+    },
+    {
+      "title": "Checks you can set a limit on",
+      "text": "Say what a part may cost or how long it may take, and Forge marks the design when it goes over."
+    }
+  ],
+  "why": {
+    "doc.read": "It works from the board, the parts and the openings in your design.",
+    "geometry.read": "It needs the finished walls, not just the list of features that made them.",
+    "agent.tools": "So you can ask for it in words, if you have connected an AI model. Without one this does nothing."
+  },
+  "shots": [
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: the case colored by how far each face leans over air, and a panel that says about 0.61 euros and 2.5 hours, 12 grams of it supports.",
+      "caption": "The price, the time and the faces that need supports"
+    },
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: a case in two halves, colored by overhang, with a legend that says faces past 45 degrees print on supports.",
+      "caption": "Two halves need far less support"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How close is it to my slicer?",
+      "a": "We compared it with PrusaSlicer 2.7 on nine invented boards. On the cases it had not been tuned on, filament was within 6 %, supports within 14 % and time within 24 %. Your slicer has the last word."
+    },
+    {
+      "q": "Which printers does it know?",
+      "a": "Two kinds: a standard printer and a fast one. Your own machine will land somewhere near one of them."
+    },
+    {
+      "q": "What if I have not set anything up?",
+      "a": "It runs anyway. Forge fills in ordinary values, marks each one as assumed, and lists them with the result so you can change them."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

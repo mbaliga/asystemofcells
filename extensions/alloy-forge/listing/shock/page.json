@@ -1,0 +1,74 @@
+{
+  "headline": "What a drop does to the chip inside",
+  "lead": "Shock follows a short, sharp blow through the case: the stress it leaves, how much the case magnifies it and the g that reaches each part.",
+  "social": "An Alloy Forge extension that shows what a drop or a recoil does to a printed case and to the parts inside it.",
+  "colors": {
+    "ground": "#FBE36A",
+    "ink": "#221C02",
+    "accent": "#7A2E00",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      40,
+      24
+    ],
+    "said": "Recorded from Alloy Forge on an invented board. In the app the same picture is worked out for your own design."
+  },
+  "does": [
+    {
+      "title": "A drop, or a kick",
+      "text": "Give a height and a floor, or the peak and length of a recoil. Both can be worked out in one run."
+    },
+    {
+      "title": "Does the case make it worse?",
+      "text": "Some cases ring when they are hit and pass on more than they take. The result says how much."
+    },
+    {
+      "title": "The g at each part",
+      "text": "Type what a part can stand, and you are warned when the blow that reaches it is too hard."
+    }
+  ],
+  "why": {
+    "doc.read": "It works from the board, the parts and the openings in your design.",
+    "geometry.read": "It needs the finished walls, not just the list of features that made them.",
+    "storage": "Its settings are saved with the design, so a colleague who opens it gets the same result.",
+    "agent.tools": "So you can ask for it in words, if you have connected an AI model. Without one this does nothing.",
+    "compute.gpu": "The sum is a large one and a graphics card makes it quicker. Without one it uses a coarser grid."
+  },
+  "shots": [
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: the case colored by stress after a 2 meter drop onto concrete, with the numbers on the left.",
+      "caption": "A 2 m drop onto concrete"
+    },
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: the case colored by stress after the drop.",
+      "caption": "The same drop on a phone"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How is this different from Strength?",
+      "a": "Strength treats a drop as one steady push. Shock follows the blow in time, so it catches a case that rings."
+    },
+    {
+      "q": "How do you know how hard my floor is?",
+      "a": "We don’t. The figures for concrete, wood and carpet are placeholders, and the result says so. If you have measured a drop, type its length."
+    },
+    {
+      "q": "What do I need first?",
+      "a": "A material, one face that is held still, and how high it falls. Weights for the parts make the answer better."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

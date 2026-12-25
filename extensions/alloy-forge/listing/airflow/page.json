@@ -1,0 +1,82 @@
+{
+  "headline": "See where the air goes, and where it does not",
+  "lead": "Airflow blows a breeze or a fan at your case and draws the paths the air takes, the flow through each vent and the corners it never reaches.",
+  "social": "An Alloy Forge extension that simulates air through and around an enclosure and finds the corners it misses.",
+  "colors": {
+    "ground": "#CDEBEA",
+    "ink": "#08282B",
+    "accent": "#0B6B70",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      30,
+      26
+    ],
+    "start": [
+      "+x"
+    ],
+    "said": "Recorded from Alloy Forge on an invented board. In the app the same picture is worked out for your own design."
+  },
+  "does": [
+    {
+      "title": "Paths you can follow",
+      "text": "Lines show the way the air travels, colored by speed. Slice through the model to see the still places."
+    },
+    {
+      "title": "Every vent, in and out",
+      "text": "You get the flow through each opening, so you can tell a vent that works from one that is decoration."
+    },
+    {
+      "title": "Breeze, fan or neither",
+      "text": "Set a wind from any side, or place a fan with its own pressure and flow. Air that rises by its own heat is there too, as an experiment."
+    },
+    {
+      "title": "Honest about unfinished runs",
+      "text": "If the air had not settled when the time ran out, the result says so in capitals and offers to run longer."
+    }
+  ],
+  "why": {
+    "doc.read": "It works from the board, the parts and the openings in your design.",
+    "geometry.read": "It needs the finished walls, not just the list of features that made them.",
+    "storage": "Its settings are saved with the design, so a colleague who opens it gets the same result.",
+    "agent.tools": "So you can ask for it in words, if you have connected an AI model. Without one this does nothing.",
+    "compute.gpu": "The sum is a large one and a graphics card makes it quicker. Without one it uses a coarser grid.",
+    "scene.overlay": "The paths of the air are drawn over your model."
+  },
+  "shots": [
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: lines of moving air through and around the case, colored by speed, and the verdict on the left.",
+      "caption": "Air through the vents"
+    },
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: the lines of air through and around the case.",
+      "caption": "The same air, on a phone"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How exact is it?",
+      "a": "It is an estimate. The method passes the usual test cases, and compared with another solver on a simple box it was within about a tenth when the grid was fine enough."
+    },
+    {
+      "q": "Why does it take longer than the others?",
+      "a": "Air has to be followed step by step until it settles. A graphics card makes it much quicker, and you can set how long it may take."
+    },
+    {
+      "q": "What if I have not set anything up?",
+      "a": "It runs anyway. Forge fills in ordinary values, marks each one as assumed, and lists them with the result so you can change them."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

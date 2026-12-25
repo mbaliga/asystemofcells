@@ -1,0 +1,78 @@
+{
+  "headline": "Pull the cable, not the solder joint",
+  "lead": "Strain relief adds a small tongue to the case. An ordinary cable tie holds the cable to it, so a tug stops at the case and never reaches the board.",
+  "social": "An Alloy Forge extension that adds a printed tongue to an enclosure, so an ordinary cable tie takes the pull on the cable.",
+  "colors": {
+    "ground": "#CFE0FF",
+    "ink": "#0C1A3A",
+    "accent": "#1D46B4",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      -48,
+      30
+    ],
+    "start": [
+      "5"
+    ],
+    "said": "These shapes and numbers were recorded from Alloy Forge. In the app they follow your own design. At 8 mm it refuses, because this case is too low, and says so."
+  },
+  "does": [
+    {
+      "title": "Its own hole, or behind the plug",
+      "text": "The cable leaves through a hole of its own, or stays in its connector and is held behind the plug. Forge picks the one that fits, and you can choose."
+    },
+    {
+      "title": "Sized for the cable you have",
+      "text": "From 1.5 to 14 mm, with the common ties of 2.5, 3.6 and 4.8 mm. Three ribs across the saddle keep the cable from sliding."
+    },
+    {
+      "title": "Checked for a hard pull",
+      "text": "The tongue is checked against a 60 N pull, the figure appliance makers use for a cord on something of 1 to 4 kg."
+    },
+    {
+      "title": "It says no when it has to",
+      "text": "If the wall is too low or something is in the way, there is no tongue, and a sentence tells you what is wrong and what would fit."
+    }
+  ],
+  "why": {
+    "doc.ops": "It adds its shapes to the design as one step. Undo takes that step back.",
+    "checks": "Its results join the other checks, so a design that would not work is marked."
+  },
+  "shots": [
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: a tongue with a slot for a cable tie stands on the case, and the checks list the pull it takes.",
+      "caption": "A tongue for a 5 mm cable"
+    },
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: a smaller tongue for a 3 mm cable on the same case.",
+      "caption": "And for a 3 mm cable"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Will the tie hold my cable?",
+      "a": "That depends on the cable and how tight you pull the tie, so it is not worked out. The tongue is. Tug the cable before you rely on it."
+    },
+    {
+      "q": "Does it work with every kind of case?",
+      "a": "Yes, with all four: sleeve, two halves, snap lid and slide-on lid. A very low case may have no wall tall enough for a thick cable."
+    },
+    {
+      "q": "What happens to my design if I take it off?",
+      "a": "Nothing is lost. The part it added stays in the file, marked as needing the extension, and comes back when you install it again."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

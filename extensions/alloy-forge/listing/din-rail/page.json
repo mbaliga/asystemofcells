@@ -1,0 +1,71 @@
+{
+  "headline": "Clip your board into the cabinet",
+  "lead": "DIN rail mount adds a clip for a 35 mm rail under the case: a fixed hook on one side and a snap latch on the other.",
+  "social": "An Alloy Forge extension that adds a snap-on clip for a 35 mm DIN rail to a printed enclosure.",
+  "colors": {
+    "ground": "#D3DCE6",
+    "ink": "#101C28",
+    "accent": "#1F5F99",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      40,
+      -30
+    ],
+    "said": "These shapes and numbers were recorded from Alloy Forge. In the app they follow your own design."
+  },
+  "does": [
+    {
+      "title": "Snap it on, or slide it on",
+      "text": "The latch bends as it goes over the rail. Where a case screw is in its way, the clip becomes two hooks that slide on from the end."
+    },
+    {
+      "title": "A latch that lasts",
+      "text": "The bend of the latch is checked against the plastic you print in. Make the arm longer and the strain falls."
+    },
+    {
+      "title": "Vents stay open",
+      "text": "Windows are left in the clip over any opening underneath, and the rail runs across the longer side unless you say otherwise."
+    }
+  ],
+  "why": {
+    "doc.ops": "It adds its shapes to the design as one step. Undo takes that step back.",
+    "checks": "Its results join the other checks, so a design that would not work is marked."
+  },
+  "shots": [
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: a rail clip with a snap latch on the back of a case, and its checks on the left.",
+      "caption": "The snap latch, with its strain worked out"
+    },
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: the slide-on clip on the back of the case, with the vents left open.",
+      "caption": "The slide-on clip"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Which rail does it fit?",
+      "a": "The common 35 mm top-hat rail, 7.5 mm deep, at the typical sizes of EN 60715. Print one clip and try it on your own rail first."
+    },
+    {
+      "q": "Is it approved for electrical cabinets?",
+      "a": "No. It is a printed clip. Whether a printed case may go in your cabinet depends on the plastic, the voltage and your local rules."
+    },
+    {
+      "q": "What happens to my design if I take it off?",
+      "a": "Nothing is lost. The part it added stays in the file, marked as needing the extension, and comes back when you install it again."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

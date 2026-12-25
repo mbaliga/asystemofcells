@@ -1,0 +1,74 @@
+{
+  "headline": "It survived once. Will it survive five years?",
+  "lead": "Fatigue adds up every knock, hot day and cold night over the life you set, and shows which part of the print gives up first.",
+  "social": "An Alloy Forge extension that estimates how long a printed part lasts under repeated knocks, heat, cold and damp.",
+  "colors": {
+    "ground": "#EFE3CF",
+    "ink": "#2B2112",
+    "accent": "#8A3B12",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      40,
+      24
+    ],
+    "start": [
+      "pla",
+      "5000"
+    ],
+    "said": "Recorded from Alloy Forge on an invented board. In the app the same picture is worked out for your own design."
+  },
+  "does": [
+    {
+      "title": "A life in years",
+      "text": "Say how often it is knocked, how hot and cold it gets and how long it should last. The weak spots are colored by the years they have."
+    },
+    {
+      "title": "It builds on Strength",
+      "text": "The stress comes from the Strength result. If you have not run it, Fatigue runs it first with the same settings."
+    },
+    {
+      "title": "Risks, worst first",
+      "text": "Each one says what could fail, where, by how much and what to change. Some can be fixed with one tap, and undone with another."
+    }
+  ],
+  "why": {
+    "doc.read": "It works from the board, the parts and the openings in your design."
+  },
+  "shots": [
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: the case colored by how many years each place lasts, and a verdict that the cap is at risk.",
+      "caption": "Where it would crack first"
+    },
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: the same case with gentler knocks, colored by how many years each place lasts.",
+      "caption": "Gentler knocks"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Can I rely on the number of years?",
+      "a": "No. Use it to compare two designs. The data for printed plastic is typical for its kind, not measured on your print, and the result says how sure it is."
+    },
+    {
+      "q": "Can I use my own material data?",
+      "a": "Yes. Put your supplier’s figures in a material of your own, and the result counts them as better evidence."
+    },
+    {
+      "q": "What if I have not set anything up?",
+      "a": "It runs anyway. Forge fills in ordinary values, marks each one as assumed, and lists them with the result so you can change them."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

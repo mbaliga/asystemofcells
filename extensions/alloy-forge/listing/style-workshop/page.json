@@ -1,0 +1,72 @@
+{
+  "headline": "Make it look like a tool",
+  "lead": "Workshop gives your case a deep cell texture, tighter corners and safety orange. It changes the look and leaves the fit alone.",
+  "social": "A style pack for Alloy Forge: deep cells, tighter corners and safety orange, for things that live on a bench.",
+  "colors": {
+    "ground": "#26282B",
+    "ink": "#FFF3E8",
+    "accent": "#FF7A1A",
+    "onAccent": "#26150A"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      38,
+      26
+    ],
+    "said": "These shapes and numbers were recorded from Alloy Forge. In the app they follow your own design."
+  },
+  "does": [
+    {
+      "title": "A texture you can grip",
+      "text": "Even cells, 0.6 mm deep, with wide lands between them. A low case gets fewer and larger ones."
+    },
+    {
+      "title": "Tighter corners",
+      "text": "Corners shrink to little more than half their size, so the outline reads as square and solid."
+    },
+    {
+      "title": "Hard to lose",
+      "text": "Safety orange on both parts, so it stands out on a full bench."
+    },
+    {
+      "title": "Put on and taken off",
+      "text": "One tap each way. Openings, screws and clearances stay where they were."
+    }
+  ],
+  "why": {},
+  "shots": [
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: an orange case in two halves with deep cells along its edge.",
+      "caption": "Workshop on two halves"
+    },
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: an orange sleeve case with deep cells.",
+      "caption": "Workshop on a sleeve"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Does it make the case weaker?",
+      "a": "The cells are cut into the wall, so it is 0.6 mm thinner there. Forge runs its checks again after the change."
+    },
+    {
+      "q": "Do I have to print it in orange?",
+      "a": "No. The color is only how it looks on the screen and in exported files that carry color. Print it in what you like."
+    },
+    {
+      "q": "What if I send the file to someone without it?",
+      "a": "They see the same look. It is saved in the design."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

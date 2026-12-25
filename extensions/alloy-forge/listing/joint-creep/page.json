@@ -1,0 +1,70 @@
+{
+  "headline": "Will that screw still be tight next year?",
+  "lead": "Joints and creep checks the screws in a plastic part: whether they slip, crush the plastic, or work loose as it slowly gives way.",
+  "social": "An Alloy Forge extension that checks screws in printed plastic for slipping, crushing and loosening over the years.",
+  "colors": {
+    "ground": "#33323A",
+    "ink": "#F4F1FA",
+    "accent": "#E9B949",
+    "onAccent": "#24232A"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      62,
+      22
+    ],
+    "said": "Recorded from Alloy Forge on an invented board. In the app the same picture is worked out for your own design."
+  },
+  "does": [
+    {
+      "title": "Plastic gives way slowly",
+      "text": "A tight screw in plastic loses its grip over months. The result shows what is left at the end of the life you set."
+    },
+    {
+      "title": "Tell it about the screw",
+      "text": "Size, grade, torque, thread lock, a brass insert or a metal sleeve. Each one changes the answer."
+    },
+    {
+      "title": "A pin at every problem",
+      "text": "Risks are listed worst first and pinned on the model, each with its margin and a change that helps."
+    }
+  ],
+  "why": {
+    "doc.read": "It works from the board, the parts and the openings in your design."
+  },
+  "shots": [
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: the list of screws and the risks for each one, next to the case.",
+      "caption": "Each screw, and what could loosen it"
+    },
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: the case whose screws are being checked.",
+      "caption": "The same case on a phone"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What is it based on?",
+      "a": "A simplified form of VDI 2230, the usual way to work out a bolted joint, with the slow give of plastic added. It is an estimate, never a sign-off."
+    },
+    {
+      "q": "Does heat matter?",
+      "a": "Very much. If you have run Heat 3D, it takes the temperature at each screw from there. Otherwise it uses the range you typed."
+    },
+    {
+      "q": "Can I use my own material data?",
+      "a": "Yes. The plastics that come with Forge have typical values. Put your supplier’s figures in a material of your own for a firmer answer."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

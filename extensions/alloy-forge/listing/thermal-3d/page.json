@@ -1,0 +1,82 @@
+{
+  "headline": "Find the hot spot before you print",
+  "lead": "Heat 3D follows the heat from the board through the parts and walls, and colors the case by temperature.",
+  "social": "An Alloy Forge extension that solves heat flow through an enclosure in 3D and shows the hot spots on the model.",
+  "colors": {
+    "ground": "#2B1030",
+    "ink": "#FBEAF6",
+    "accent": "#FF9A4D",
+    "onAccent": "#2B1030"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      40,
+      24
+    ],
+    "start": [
+      "2",
+      "open"
+    ],
+    "said": "Recorded from Alloy Forge on an invented board. In the app the same picture is worked out for your own design."
+  },
+  "does": [
+    {
+      "title": "Heat you can see",
+      "text": "The outside is colored by temperature. Cut through the model to see inside, and tap anywhere to read the value."
+    },
+    {
+      "title": "At rest, or as it warms up",
+      "text": "See where the temperature settles, or how it climbs in the first minutes after you switch it on."
+    },
+    {
+      "title": "Where the heat goes",
+      "text": "The result says how much leaves through the walls, the vents and any metal it touches."
+    },
+    {
+      "title": "It keeps an eye on Heat",
+      "text": "If you have run both, each result shows the other and says how far apart they are."
+    }
+  ],
+  "why": {
+    "doc.read": "It works from the board, the parts and the openings in your design.",
+    "geometry.read": "It needs the finished walls, not just the list of features that made them.",
+    "storage": "Its settings are saved with the design, so a colleague who opens it gets the same result.",
+    "agent.tools": "So you can ask for it in words, if you have connected an AI model. Without one this does nothing.",
+    "compute.gpu": "The sum is a large one and a graphics card makes it quicker. Without one it uses a coarser grid."
+  },
+  "shots": [
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: the case colored by temperature in 3D, with the hottest places in yellow and the verdict on the left.",
+      "caption": "Heat 3D shows where it gets hot"
+    },
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: the case with its vents closed and 4 watts on the board, colored by temperature.",
+      "caption": "Vents closed, 4 W"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How exact is it?",
+      "a": "It agrees with worked examples from textbooks. It has not been compared with a measured case or another 3D solver, so read it as an estimate."
+    },
+    {
+      "q": "How long does it take?",
+      "a": "About five seconds for a small case on an ordinary laptop. A finer grid takes longer, and Forge tells you how long before you start."
+    },
+    {
+      "q": "What if I have not set anything up?",
+      "a": "It runs anyway. Forge fills in ordinary values, marks each one as assumed, and lists them with the result so you can change them."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

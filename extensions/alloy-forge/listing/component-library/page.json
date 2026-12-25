@@ -1,0 +1,77 @@
+{
+  "headline": "Tell Forge what that part really is",
+  "lead": "Component library knows 13 common parts, from USB-C to coin cells. Say what a part is, and the case leaves room for the plug, the button or the light.",
+  "social": "An Alloy Forge extension with 13 common board parts, so the case leaves room for each plug, button, light and battery.",
+  "colors": {
+    "ground": "#F7D6DE",
+    "ink": "#33101A",
+    "accent": "#A11F45",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      66,
+      22
+    ],
+    "start": [
+      "usb-c"
+    ],
+    "said": "These shapes and numbers were recorded from Alloy Forge. In the app they follow your own design."
+  },
+  "does": [
+    {
+      "title": "Room for the plug, not just the socket",
+      "text": "Mark a connector as USB-C and the opening grows until the plug’s molding fits through it."
+    },
+    {
+      "title": "Buttons and lights",
+      "text": "A switch can have a printed button over it, and a light can have a pipe to the outside, at the right size and travel."
+    },
+    {
+      "title": "Batteries that need space",
+      "text": "Coin cells and pouches are checked for room. A pouch gets some extra, because it swells as it ages."
+    },
+    {
+      "title": "Just ask",
+      "text": "Type “J1 is a USB-C” or pick it from the list. No AI model is needed for that."
+    }
+  ],
+  "why": {
+    "doc.ops": "It marks the part in your design, and the openings follow. Undo takes that step back."
+  },
+  "shots": [
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: a wide opening for a USB-C plug in the end of the case, and the checks that the plug fits.",
+      "caption": "Checked against the plug, not the socket"
+    },
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: the narrow opening the same connector gets when Forge is not told what it is.",
+      "caption": "Before Forge knows it is USB-C"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Which parts are in it?",
+      "a": "USB-C, micro-USB, JST-PH, a 5.5 by 2.1 mm barrel jack, two sizes of tactile switch, four LEDs, CR2032 and CR2025 coin cells and a LiPo pouch."
+    },
+    {
+      "q": "Are the sizes exact?",
+      "a": "They are typical, from public specifications and catalog drawings, not one maker’s part. Measure yours if the fit is tight."
+    },
+    {
+      "q": "What if my part is not in it?",
+      "a": "Forge still makes an opening from the shape in your board file. You can set the clearance by hand."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}

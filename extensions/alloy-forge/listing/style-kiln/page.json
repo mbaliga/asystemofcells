@@ -1,0 +1,68 @@
+{
+  "headline": "Looks as if it came out of an oven",
+  "lead": "Kiln gives your case plain walls, full round corners and a deep terracotta. It changes the look and leaves the fit alone.",
+  "social": "A style pack for Alloy Forge: plain walls, full round corners and a deep terracotta, like fired clay.",
+  "colors": {
+    "ground": "#F9DCCB",
+    "ink": "#2A1911",
+    "accent": "#A0361A",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      38,
+      26
+    ],
+    "said": "These shapes and numbers were recorded from Alloy Forge. In the app they follow your own design."
+  },
+  "does": [
+    {
+      "title": "Nothing on the walls",
+      "text": "No pattern and no grip. The outline and the openings do the work."
+    },
+    {
+      "title": "As round as it can be",
+      "text": "Corners grow to almost twice their size, as far as the case has room. A corner that has none stays as it is, and Forge says so."
+    },
+    {
+      "title": "Put on and taken off",
+      "text": "One tap each way. Openings, screws and clearances stay where they were."
+    }
+  ],
+  "why": {},
+  "shots": [
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: a terracotta case in two halves with plain walls and round corners.",
+      "caption": "Kiln on two halves"
+    },
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: a terracotta sleeve case with plain walls.",
+      "caption": "Kiln on a sleeve"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Which filament suits it?",
+      "a": "A matte terracotta or a clay-filled one. Shiny filament shows every layer on the round corners."
+    },
+    {
+      "q": "Is it really clay?",
+      "a": "No. It is a look for a plastic print, and it does nothing for heat or water."
+    },
+    {
+      "q": "What if I send the file to someone without it?",
+      "a": "They see the same look. It is saved in the design."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}
