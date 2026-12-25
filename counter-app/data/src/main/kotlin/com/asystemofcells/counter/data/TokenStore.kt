@@ -38,6 +38,6 @@ class TokenStore(context: Context) {
         }.getOrNull()
     }
 
-    fun clear(name: String) { prefs.edit().remove(name).apply() }
-    private companion object { const val ALIAS = "asoc-counter-tokens" }
+    fun clear() = prefs.edit().clear().apply()
+    companion object { private const val ALIAS = "asoc-counter-tokens"; const val OWNER = "owner"; const val NTFY = "ntfy" }
 }

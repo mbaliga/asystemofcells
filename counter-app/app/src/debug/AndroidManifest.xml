@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Debug builds only: plain http to a counter running on the same computer (tools/dev-counter.mjs). -->
+    <application android:networkSecurityConfig="@xml/local_http" />
+</manifest>

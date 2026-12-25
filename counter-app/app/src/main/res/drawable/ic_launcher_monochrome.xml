@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The house cell with its nucleus, and one more just budded off: an order leaving the counter. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M51.00,38.98 C56.69,37.64 64.03,42.05 67.10,45.88 C70.17,49.72 71.32,57.13 69.40,61.98 C67.48,66.84 60.77,73.55 55.60,75.02 C50.42,76.49 42.12,74.31 38.35,70.80 C34.58,67.29 30.88,59.24 32.98,53.93 C35.09,48.63 45.31,40.33 51.00,38.98Z" android:strokeColor="#FFFFFF" android:strokeWidth="3.6" />
+    <path android:pathData="M52.00,50.06 C54.35,49.50 57.38,51.33 58.65,52.91 C59.92,54.49 60.39,57.55 59.60,59.56 C58.81,61.56 56.04,64.33 53.90,64.94 C51.76,65.55 48.33,64.65 46.77,63.20 C45.22,61.75 43.69,58.42 44.56,56.23 C45.43,54.04 49.65,50.61 52.00,50.06Z" android:fillColor="#FFFFFF" />
+    <path android:pathData="M74.50,28.62 C76.35,28.19 78.75,29.62 79.75,30.88 C80.75,32.12 81.12,34.54 80.50,36.12 C79.88,37.71 77.69,39.90 76.00,40.38 C74.31,40.85 71.60,40.15 70.38,39.00 C69.15,37.85 67.94,35.23 68.62,33.50 C69.31,31.77 72.65,29.06 74.50,28.62Z" android:fillColor="#FFFFFF" />
+</vector>

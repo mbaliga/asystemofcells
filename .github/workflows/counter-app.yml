@@ -1,0 +1,133 @@
+name: Counter app
+
+# Tests and debug build for counter-app/ (the shop's orders app). It runs only when the app changes.
+# The client is also run against the shop's real server code (api/counter/) with an in-memory ledger: no payment,
+# mail, push or live address is involved.
+
+on:
+  pull_request:
+    paths: ['counter-app/**', '.github/workflows/counter-app.yml']
+  push:
+    branches: [main]
+    paths: ['counter-app/**', '.github/workflows/counter-app.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: counter-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - name: Start a counter to test against
+        run: |
+          node counter-app/tools/dev-counter.mjs > dev-counter.log 2>&1 &
+          for i in $(seq 20); do grep -q 'counter dev:' dev-counter.log && exit 0; sleep 1; done
+          cat dev-counter.log; exit 1
+      - name: Unit tests, screens, lint, debug build
+        working-directory: counter-app
+        env:
+          COUNTER_DEV: http://localhost:8789
+        run: ./gradlew --no-daemon --continue :core:test :data:testDebugUnitTest :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Say what failed
+        if: failure()
+        working-directory: counter-app
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as E
+          for f in glob.glob('*/build/test-results/**/*.xml', recursive=True):
+              for c in E.parse(f).getroot().iter('testcase'):
+                  for x in list(c.findall('failure')) + list(c.findall('error')): print('FAILED', c.get('classname'), c.get('name'), '\n   ', (x.text or '')[:900])
+          PY
+          grep -h -A6 ': Error' app/build/reports/lint-results-debug.txt || true
+      - name: Counts
+        if: always()
+        working-directory: counter-app
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as E
+          for m in ('core', 'data', 'app'):
+              r = [E.parse(f).getroot() for f in glob.glob(m + '/build/test-results/**/*.xml', recursive=True)]
+              print(m, 'tests', sum(int(x.get('tests')) for x in r), 'failed', sum(int(x.get('failures')) + int(x.get('errors')) for x in r), 'skipped', sum(int(x.get('skipped')) for x in r))
+          PY
+          grep -h -E 'errors|warnings' app/build/reports/lint-results-debug.txt | tail -n 1 || true
+      - name: Print the screens, when the commit asks with [shots]
+        if: always() && github.event_name == 'pull_request'
+        run: |
+          git log -1 --format=%B HEAD^2 | grep -q '\[shots\]' || exit 0
+          for f in counter-app/build/shots/*.jpg; do echo "SHOT-BEGIN $(basename "$f")"; base64 -w 4000 "$f"; echo "SHOT-END"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: counter-screens, path: counter-app/build/shots, retention-days: 14, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        with: { name: counter-debug-apk, path: 'counter-app/app/build/outputs/apk/**/*.apk', retention-days: 14 }
+
+  # The debug app installed on an Android 16 emulator, used from first run to delivery against the same local counter.
+  # Slow, so it runs by hand (workflow_dispatch) or when a pull request's last commit says [emulator].
+  emulator:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: ask
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || { [ "$GITHUB_EVENT_NAME" = pull_request ] && git log -1 --format=%B HEAD^2 | grep -q '\[emulator\]'; }; then echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.ask.outputs.go
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        if: steps.ask.outputs.go
+        with: { name: counter-debug-apk, path: apks }
+      - name: Use the app on an emulator
+        if: steps.ask.outputs.go
+        run: |
+          set -eu
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"; img='system-images;android-36;google_apis;x86_64'
+          yes | "$sdk/sdkmanager" --licenses >/dev/null || true
+          "$sdk/sdkmanager" --install emulator platform-tools "$img" >/dev/null
+          # The tools disagree on where devices live on this runner, so say it.
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          echo no | "$sdk/avdmanager" create avd -n counter -k "$img" -d pixel_6 >/dev/null
+          printf 'disk.dataPartition.size=4G\n' >> "$ANDROID_AVD_HOME/counter.avd/config.ini"
+          node counter-app/tools/dev-counter.mjs > dev-counter.log 2>&1 &
+          "$ANDROID_HOME/emulator/emulator" -avd counter -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulator.log 2>&1 &
+          adb="$ANDROID_HOME/platform-tools/adb"
+          timeout 180 "$adb" wait-for-device || { tail -n 40 emulator.log; exit 1; }
+          timeout 300 bash -c "until [ \"\$($adb shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 3; done" || { tail -n 40 emulator.log; exit 1; }
+          for s in window_animation_scale transition_animation_scale animator_duration_scale; do "$adb" shell settings put global $s 0; done
+          "$adb" shell pm disable-user --user 0 com.google.android.inputmethod.latin # a keyboard sliding in moves what the test taps
+          "$adb" install -r apks/debug/app-debug.apk
+          "$adb" install -r apks/androidTest/debug/app-debug-androidTest.apk
+          "$adb" logcat -c
+          "$adb" shell am instrument -w com.asystemofcells.counter.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt
+          mkdir -p counter-app/build/device; "$adb" pull /sdcard/Download counter-app/build/device >/dev/null || true
+          if ! grep -q '^OK (' result.txt; then "$adb" logcat -d -s System.out:I AndroidRuntime:E TestRunner:E | grep -v '	at ' | tail -n 60; exit 1; fi
+      - name: Print the screens, when the commit asks with [shots]
+        if: always() && steps.ask.outputs.go && github.event_name == 'pull_request'
+        run: |
+          git log -1 --format=%B HEAD^2 | grep -q '\[shots\]' || exit 0
+          python3 -c 'import PIL' 2>/dev/null || pip install --quiet pillow
+          python3 - <<'PY'
+          import glob, io, base64, os
+          from PIL import Image
+          for f in sorted(glob.glob('counter-app/build/device/**/counter-*.png', recursive=True)):
+              im = Image.open(f).convert('RGB'); im = im.resize((400, im.height * 400 // im.width)); b = io.BytesIO(); im.save(b, 'JPEG', quality=80)
+              print('SHOT-BEGIN', os.path.basename(f)[:-4] + '.jpg'); print(base64.b64encode(b.getvalue()).decode()); print('SHOT-END')
+          PY
