@@ -1,0 +1,71 @@
+{
+  "headline": "One line at a time, in a file that is yours",
+  "lead": "Plain log adds a tab to Clackpad. One tap puts what you typed, or just the time, at the end of a text file in a folder you chose.",
+  "social": "A free Clackpad extension that keeps a timestamped log in one plain text file, in a folder you choose. No account and no network.",
+  "colors": {
+    "ground": "#F1E7C4",
+    "ink": "#241B04",
+    "accent": "#6B5210",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "clackpad-panel",
+    "text": "Called the plumber, coming Tuesday",
+    "clipboard": "Ticket 4471, platform 2",
+    "folder": "Notes",
+    "options": [
+      "stamp"
+    ],
+    "run": "typed",
+    "said": "This is the extension’s own tab, run by its own rules. Here you see the line. On your phone it goes into the file."
+  },
+  "does": [
+    {
+      "title": "Any app can open it",
+      "text": "It is an ordinary .txt or .md file. Entries have an empty line between them, so it reads well as it is."
+    },
+    {
+      "title": "Time a thing",
+      "text": "Start, Stop and Mark write the time and that word, and read nothing."
+    },
+    {
+      "title": "One file, or one a day",
+      "text": "Put {{date}} in the file name and each day gets its own."
+    }
+  ],
+  "why": {
+    "typed:read": "For Log typed text. In a password or private field it gets nothing.",
+    "clipboard": "Only for Log clipboard.",
+    "folder:write": "You pick the folder once, with Android’s own picker."
+  },
+  "shots": [
+    {
+      "file": "keyboard.png",
+      "alt": "A line about a plumber above the Log typed text and Log clipboard buttons",
+      "caption": "Ready to log"
+    },
+    {
+      "file": "options.png",
+      "alt": "The Plain log page in Clackpad’s settings, with the folder, file name, file type and time",
+      "caption": "Folder, file and time"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Can it change what is already in the file?",
+      "a": "No entry is ever changed or removed. New ones go at the end."
+    },
+    {
+      "q": "Does it sync?",
+      "a": "It writes to a folder. If you already sync that folder, the log goes with it."
+    },
+    {
+      "q": "Which text does it log?",
+      "a": "The words you selected. If nothing is selected, everything in the box you are typing in."
+    },
+    {
+      "q": "How long can a log get?",
+      "a": "5 MB, which is years of notes. After that, give it a new file name."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+:root { color-scheme: dark; --bg: #000; --card: #15141f; --line: #35324a; --ink: #f1eff9; --dim: #aaa5c4; --accent: #b3a6ff; }
+* { box-sizing: border-box; }
+[hidden], .hide { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.4 system-ui, sans-serif; }
+main { max-width: 520px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom)); }
+h1 { font-size: 24px; margin: 0 0 14px; }
+h2 { font-size: 15px; font-weight: 600; color: var(--dim); margin: 26px 0 4px; }
+label { display: block; color: var(--dim); font-size: 14px; margin-bottom: 6px; }
+.kind { margin-bottom: 14px; }
+.kind select { margin-top: 6px; }
+select, input { width: 100%; min-height: 50px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; }
+.side { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
+.side select, .side input { background: #0b0a12; }
+#amount { font-size: 28px; font-weight: 600; min-height: 60px; margin-bottom: 8px; }
+.pair { display: flex; gap: 8px; margin-bottom: 8px; }
+.pair input { min-width: 0; }
+.swap { display: block; margin: -8px auto; position: relative; width: 52px; height: 52px; border-radius: 26px; border: 4px solid var(--bg); background: #2a2740; color: var(--ink); font-size: 22px; line-height: 1; }
+#answer { display: block; width: 100%; margin-top: 14px; padding: 18px 14px 14px; text-align: center; border: 0; border-radius: 18px; background: var(--accent); color: #14101f; font: inherit; }
+#answer:disabled { background: var(--card); color: var(--dim); }
+#value { display: block; font-size: 32px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+#hint { font-size: 14px; }
+#note { min-height: 1.4em; margin: 10px 2px 0; color: var(--dim); font-size: 14px; }
+#more { list-style: none; margin: 0; padding: 0; }
+#more button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px 2px; border: 0; border-bottom: 1px solid #211f30; background: none; color: var(--ink); font: inherit; text-align: left; }
+#more b { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+#more span { color: var(--dim); }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

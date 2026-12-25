@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- New logo, and a page of its own. Nothing about how it works has changed.
+
 ## 1.1.0
 
 - New "Look" option: "Raised plate" (the default, as before) or "Classic text". Classic text drops the plate: the predicted words are small, plain, medium-weight text sitting right on the fret line over the key of the letter that continues the word, with a faint halo so they read on any skin. Placement, tap and flick-up work the same in both looks.

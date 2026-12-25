@@ -1,0 +1,70 @@
+{
+  "headline": "The next word, on the bar above your thumb",
+  "lead": "Raised frets puts Clackpad’s predicted words on the metal bars between the rows of keys, over the letter that comes next. Tap a word, or flick up into it.",
+  "social": "A free Clackpad extension that shows the next word on the bars between the keys. Tap or flick up to type it. It never sees what you type.",
+  "colors": {
+    "ground": "#D3DCE2",
+    "ink": "#14191D",
+    "accent": "#2C5468",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "said": "A small copy with a short list of words. On your phone the words are the ones Clackpad predicts for you, and it learns from you."
+  },
+  "does": [
+    {
+      "title": "Over the letter you need",
+      "text": "With “th” typed, “that” sits above A and “this” sits above I. Your eyes stay on the keys. You can also spread the words evenly."
+    },
+    {
+      "title": "Tap or flick",
+      "text": "Tap the word, or flick up from the key under it. Choose one or keep both."
+    },
+    {
+      "title": "Raised or plain",
+      "text": "Each word sits on a small metal plate, or is plain text on the bar with nothing around it."
+    },
+    {
+      "title": "As many as you want",
+      "text": "Show one to five words. Keep the usual row of suggestions as well, or turn it off and let the bars replace it."
+    }
+  ],
+  "why": {
+    "suggestions:surface": "It chooses where the words go and how they look. Clackpad supplies the words and draws them."
+  },
+  "shots": [
+    {
+      "file": "keyboard.png",
+      "alt": "Clackpad with the words the, through, this and that on metal plates above the keys",
+      "caption": "Raised plates"
+    },
+    {
+      "file": "plain.png",
+      "alt": "The same four words as plain white text on the bars, with no plates",
+      "caption": "Plain text"
+    },
+    {
+      "file": "options.png",
+      "alt": "The Raised frets page in Clackpad’s settings, with number of words, gesture, placement and look",
+      "caption": "Every option"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Does it read what I type?",
+      "a": "No. It holds settings and nothing else. Clackpad works out the words, as it does without the extension."
+    },
+    {
+      "q": "Will I hit a word by accident?",
+      "a": "A word takes taps on the bar and a thin strip of the keys beside it. If that gets in your way, set it to accept a flick up only."
+    },
+    {
+      "q": "Does it work on its side?",
+      "a": "Yes, in landscape too. There is a switch to turn that off."
+    },
+    {
+      "q": "Is this from a phone maker?",
+      "a": "No. It is an unofficial fan project, inspired by phones that had real keys. It uses nobody’s name, artwork or code."
+    }
+  ]
+}

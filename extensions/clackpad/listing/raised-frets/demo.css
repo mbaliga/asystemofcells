@@ -1,0 +1,15 @@
+.frd{--keep-b:#0A0B0D;--keep-k:#23272C;--keep-kd:#15181B;--keep-t:#F1F3F5;--keep-d:#A3ADB5;--keep-m1:#E3E7EA;--keep-m2:#8E989F;--keep-p:#FFFFFF;--keep-i:#14191D;--keep-v:#8FC3DA;background:var(--keep-b);color:var(--keep-t);border-radius:30px;padding:clamp(12px,1.6vw,22px);display:grid;gap:10px;font-size:16px;line-height:1.4}
+.frd :focus-visible{outline-color:var(--keep-v)}
+.frd-text{min-height:3.1em;margin:0;padding:6px 6px 0;font:500 clamp(20px,1.75vw,26px)/1.4 var(--text);overflow-wrap:anywhere}
+.frd-text i{display:inline-block;width:2px;height:1.1em;margin-left:1px;vertical-align:-.18em;background:var(--keep-v)}
+.frd-opts{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:0;padding:0 6px;color:var(--keep-d);font-size:15.5px}
+.frd-opts button{min-height:44px;color:var(--keep-d);text-decoration:underline transparent;text-underline-offset:6px;text-decoration-thickness:2px}
+.frd-opts button[aria-pressed=true]{color:var(--keep-t);text-decoration-color:var(--keep-v)}
+.frd-board{touch-action:none;user-select:none;-webkit-user-select:none;display:grid}
+.frd-row{display:grid;grid-template-columns:repeat(20,1fr);gap:0}
+.frd-key{grid-column:span 2;height:clamp(46px,4.4vw,58px);margin:2px;border-radius:9px;background:linear-gradient(var(--keep-k),var(--keep-kd));color:var(--keep-t);font:500 clamp(17px,1.4vw,21px)/1 var(--text);padding:0;min-width:0}
+.frd-key.space{grid-column:span 6}.frd-key:active{background:var(--keep-k)}
+.frd-bar{position:relative;height:9px;margin:4px 0;border-radius:4px;background:linear-gradient(var(--keep-m1),var(--keep-m2))}
+.frd-word{position:absolute;top:50%;transform:translate(-50%,-50%);z-index:1;min-width:44px;height:30px;padding:0 9px;border-radius:8px;background:linear-gradient(var(--keep-p),var(--keep-m1));color:var(--keep-i);font:600 15px/30px var(--text);white-space:nowrap;box-shadow:0 2px 5px #000a}
+.frd-word::after{content:'';position:absolute;inset:-7px 0}
+.frd[data-look=text] .frd-word{background:none;box-shadow:none;color:var(--keep-t);font-weight:500;text-shadow:0 0 3px #000,0 0 3px #000,0 0 6px #000;transform:translate(-50%,-78%)}

@@ -52,7 +52,7 @@ test('a page is never ready without someone having looked, at this version', () 
 });
 
 test('picture sizes are read from the file', () => {
-  assert.deepEqual(size(path.join(root, 'extensions/clackpad/send-to-obsidian/icon.png')), [64, 64]);
+  assert.deepEqual(size(path.join(root, 'extensions/clackpad/send-to-obsidian/icon.png')), [256, 256]);
   assert.equal(size(path.join(here, 'tools.test.mjs')), null);
 });
 

@@ -1,0 +1,77 @@
+{
+  "headline": "Bold, code and links without hunting for symbols",
+  "lead": "Select some words and tap a mark. Markdown keys adds a tab to Clackpad that puts the asterisks, backticks and brackets in for you.",
+  "social": "A free Clackpad extension that turns selected words into bold, italic, code, quotes, lists and links, for Markdown or for chat apps.",
+  "colors": {
+    "ground": "#FFD9CC",
+    "ink": "#2A0D06",
+    "accent": "#A82C16",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "clackpad-panel",
+    "text": "Read the notes before Friday, not after",
+    "select": [
+      22,
+      28
+    ],
+    "clipboard": "https://example.com/notes",
+    "options": [
+      "style"
+    ],
+    "said": "This is the extension’s own tab, run by its own rules. Select any words in the text and tap a mark. The copied address here is example.com/notes."
+  },
+  "does": [
+    {
+      "title": "Ten marks",
+      "text": "Bold, italic, strike, code, code block, quote, heading, list item, to-do and link."
+    },
+    {
+      "title": "For notes or for chat",
+      "text": "Markdown wants two asterisks for bold. Chat apps such as WhatsApp want one. Choose which you are writing for."
+    },
+    {
+      "title": "Links in one tap",
+      "text": "Copy an address, select the words, tap the link button. You get the words with the address behind them."
+    }
+  ],
+  "why": {
+    "typed:read": "To read the words you selected, so it can type them back with the marks around them.",
+    "clipboard": "Only for Link to copied address."
+  },
+  "shots": [
+    {
+      "file": "keyboard.png",
+      "alt": "The word Friday selected in a sentence above the Markdown keys tab",
+      "caption": "Select"
+    },
+    {
+      "file": "bold.png",
+      "alt": "The same sentence with two asterisks on each side of Friday",
+      "caption": "Tap Bold"
+    },
+    {
+      "file": "options.png",
+      "alt": "The Markdown keys page in Clackpad’s settings, with a choice of Markdown or chat marks",
+      "caption": "Markdown or chat marks"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Does it show the text as bold?",
+      "a": "That is up to the app you are typing in. This types the marks. Notes apps, GitHub and many chat apps turn them into formatting."
+    },
+    {
+      "q": "What if I tap a mark with nothing selected?",
+      "a": "Clackpad up to build 172 types the marks with nothing between them, for you to delete. A fix that asks you to select first has been proposed for a later build."
+    },
+    {
+      "q": "Why did the space before my word go?",
+      "a": "Clackpad up to build 172 drops a space caught in the selection. Select the word alone. The same fix covers this."
+    },
+    {
+      "q": "Can I quote several lines?",
+      "a": "The quote, list and to-do marks go in front of the first line only. Do longer lists one line at a time."
+    }
+  ]
+}

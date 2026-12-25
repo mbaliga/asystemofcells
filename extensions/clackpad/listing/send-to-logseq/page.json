@@ -1,0 +1,83 @@
+{
+  "headline": "A thought in any app, a block in your graph",
+  "lead": "Send to Logseq adds a tab to Clackpad. One tap puts what you typed or copied into your Markdown graph, linked to the day you wrote it.",
+  "social": "A free Clackpad extension that adds what you type or copy to your own Logseq graph as blocks linked to the day. Markdown graphs only.",
+  "colors": {
+    "ground": "#CBE8EF",
+    "ink": "#04212A",
+    "accent": "#0B5C71",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "clackpad-panel",
+    "text": "Ask Asha about the lease",
+    "clipboard": "Opening hours: 10 to 6, closed on Mondays",
+    "folder": "pages",
+    "config": {
+      "graph": "Notes"
+    },
+    "options": [
+      "mode"
+    ],
+    "run": "sendTyped",
+    "said": "This is the extension’s own tab, run by its own rules. Here the block is shown to you. On your phone it is saved."
+  },
+  "does": [
+    {
+      "title": "It turns up under the day",
+      "text": "Each block links to today, so you find it on that day’s journal page without touching the journal file."
+    },
+    {
+      "title": "One page or many",
+      "text": "Collect everything on one inbox page, or give each send a page named after its first line."
+    },
+    {
+      "title": "Tag as you go",
+      "text": "Add the same tag to everything that comes from your keyboard, and find it all in one place later."
+    },
+    {
+      "title": "Logseq can be closed",
+      "text": "A Markdown graph is a folder of text files. The block is there the next time Logseq reads it."
+    }
+  ],
+  "why": {
+    "typed:read": "This is how your words get into the block. In a password or private field it gets nothing.",
+    "clipboard": "Only for the Send clipboard button.",
+    "folder:write": "You pick your graph’s pages folder once, with Android’s own picker.",
+    "uri:logseq": "Only for the Open graph button."
+  },
+  "shots": [
+    {
+      "file": "keyboard.png",
+      "alt": "A short note above the Send typed text, Send clipboard and Open graph buttons",
+      "caption": "Ready to send"
+    },
+    {
+      "file": "options.png",
+      "alt": "The Send to Logseq page in Clackpad’s settings, listing its permissions and the pages folder",
+      "caption": "What it asks for"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Does it work with the new database graphs?",
+      "a": "No. Those are kept in a database, not in files, so there is no folder to write to. It works with graphs kept as Markdown files."
+    },
+    {
+      "q": "Which folder do I choose?",
+      "a": "The one called pages, inside your graph’s folder."
+    },
+    {
+      "q": "Why does it not write in today’s journal?",
+      "a": "Logseq names those files its own way. A second file for the same day would split the page, so each block links to the day instead."
+    },
+    {
+      "q": "I sent something and can’t see it",
+      "a": "Logseq may not have read the folder again yet. Use Re-index in Logseq."
+    },
+    {
+      "q": "Is this made by Logseq?",
+      "a": "No. It is an unofficial extension by A System of Cells. Logseq has not endorsed it and is not connected to it."
+    }
+  ]
+}

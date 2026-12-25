@@ -1,0 +1,75 @@
+{
+  "headline": "Select a word and find out what it is",
+  "lead": "Look it up adds a tab to Clackpad with three buttons: Wikipedia, Wiktionary and your map app. Select a word, a name or an address and tap one.",
+  "social": "A free Clackpad extension that opens the words you selected in Wikipedia, Wiktionary or your map app. In 24 languages.",
+  "colors": {
+    "ground": "#CDEBD7",
+    "ink": "#07210F",
+    "accent": "#14663C",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "clackpad-panel",
+    "text": "Meet me by the banyan at Lalbagh, near the glasshouse",
+    "select": [
+      25,
+      32
+    ],
+    "options": [],
+    "run": "wikipedia",
+    "said": "This is the extension’s own tab, run by its own rules. Here the link is shown to you. On your phone it opens."
+  },
+  "does": [
+    {
+      "title": "Straight to the article",
+      "text": "If Wikipedia has a page by that name you land on it. If not, you get the search results."
+    },
+    {
+      "title": "Words too",
+      "text": "Wiktionary gives the meaning, the origin and often how to say it."
+    },
+    {
+      "title": "Two languages at once",
+      "text": "Read about a place in Tamil and look words up in English. Pick from 24 for each."
+    },
+    {
+      "title": "Places on your own map",
+      "text": "An address opens in whichever map app you use."
+    }
+  ],
+  "why": {
+    "typed:read": "To read the words you selected. The rest of your message is never used.",
+    "uri:https": "To open Wikipedia and Wiktionary in your browser. It opens nothing else.",
+    "uri:geo": "To hand the place to your map app."
+  },
+  "shots": [
+    {
+      "file": "keyboard.png",
+      "alt": "The name Lalbagh selected in a sentence above the Wikipedia, Wiktionary and Map buttons",
+      "caption": "Select a name, then choose where"
+    },
+    {
+      "file": "options.png",
+      "alt": "The Look it up page in Clackpad’s settings, with a language for Wikipedia and one for Wiktionary",
+      "caption": "A language for each"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Who sees what I look up?",
+      "a": "The site or map app you tap, as if you had typed it there. The extension keeps nothing."
+    },
+    {
+      "q": "Does it work without a connection?",
+      "a": "Wikipedia and Wiktionary need one. Your map may have places saved."
+    },
+    {
+      "q": "What if I select nothing?",
+      "a": "Clackpad up to build 172 opens the site with an empty search. Your message is not sent."
+    },
+    {
+      "q": "Is this made by Wikipedia?",
+      "a": "No. It is an unofficial extension by A System of Cells. The Wikimedia Foundation has not endorsed it and is not connected to it."
+    }
+  ]
+}

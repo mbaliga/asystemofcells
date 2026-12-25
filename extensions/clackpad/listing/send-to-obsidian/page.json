@@ -2,22 +2,44 @@
   "headline": "Type it here, find it in your vault",
   "lead": "Send to Obsidian adds a tab to Clackpad. One tap turns what you just typed, or what you copied, into a Markdown note in a folder you chose.",
   "social": "A free Clackpad extension that saves what you type or copy as Markdown notes in your own Obsidian vault. No account and no network.",
-  "colors": { "ground": "#D9D2FA", "ink": "#14111F", "accent": "#4B37CF", "onAccent": "#FFFFFF" },
+  "colors": {
+    "ground": "#D9D2FA",
+    "ink": "#14111F",
+    "accent": "#4B37CF",
+    "onAccent": "#FFFFFF"
+  },
   "demo": {
     "kit": "clackpad-panel",
     "text": "Ask Meera about the blue tiles\nShe knew a shop in Fort Kochi",
     "clipboard": "Opening hours: 10 to 6, closed on Mondays",
     "folder": "Notes",
-    "config": { "vault": "Notes", "tags": "clackpad" },
-    "options": ["mode"],
+    "config": {
+      "vault": "Notes",
+      "tags": "clackpad"
+    },
+    "options": [
+      "mode"
+    ],
     "run": "sendTyped",
     "said": "This is the extension’s own tab, run by its own rules. Here the note is shown to you. On your phone it is saved."
   },
   "does": [
-    { "title": "A new note each time", "text": "The first line becomes the name. If a note with that name is there already, the new one gets a number and nothing is overwritten." },
-    { "title": "Or one note for the day", "text": "Every send goes to the end of today’s note, under the time you sent it. You can also keep a single inbox note." },
-    { "title": "Named and tagged your way", "text": "Build the name from the date, the time and the first line. The date, the source and your tags can go at the top of each new note." },
-    { "title": "Straight to the folder", "text": "A vault is a folder of text files, so Obsidian does not have to be open. It picks up the note and syncs it the way it already syncs the rest." }
+    {
+      "title": "A new note each time",
+      "text": "The first line becomes the name. If a note with that name is there already, the new one gets a number and nothing is overwritten."
+    },
+    {
+      "title": "Or one note for the day",
+      "text": "Every send goes to the end of today’s note, under the time you sent it. You can also keep a single inbox note."
+    },
+    {
+      "title": "Named and tagged your way",
+      "text": "Build the name from the date, the time and the first line. The date, the source and your tags can go at the top of each new note."
+    },
+    {
+      "title": "Straight to the folder",
+      "text": "A vault is a folder of text files, so Obsidian does not have to be open. It picks up the note and syncs it the way it already syncs the rest."
+    }
   ],
   "why": {
     "typed:read": "This is how your words get into the note. In a password or private field it gets nothing.",
@@ -25,11 +47,34 @@
     "folder:write": "You pick the folder once, with Android’s own picker.",
     "uri:obsidian": "Only for the Open vault button."
   },
-  "shots": [],
+  "shots": [
+    {
+      "file": "keyboard.png",
+      "alt": "A short note above the Send typed text, Send clipboard and Open vault buttons",
+      "caption": "Ready to send"
+    },
+    {
+      "file": "options.png",
+      "alt": "The Send to Obsidian page in Clackpad’s settings, listing its permissions and the vault folder",
+      "caption": "What it asks for"
+    }
+  ],
   "questions": [
-    { "q": "Do I need a plugin in Obsidian?", "a": "No. The extension writes plain Markdown files into the vault’s folder, and Obsidian notices them by itself." },
-    { "q": "Does anything go online?", "a": "Not from this extension. It has no permission to use the network. If you use a sync service with your vault, that service will sync the new notes too." },
-    { "q": "Can it read my other notes?", "a": "No. It can add files to the folder you chose, and add to the end of a note it is set to use. It can’t open the rest." },
-    { "q": "Is this made by Obsidian?", "a": "No. It is an unofficial extension by A System of Cells. Obsidian has not endorsed it and is not connected to it." }
+    {
+      "q": "Do I need a plugin in Obsidian?",
+      "a": "No. The extension writes plain Markdown files into the vault’s folder, and Obsidian notices them by itself."
+    },
+    {
+      "q": "Does anything go online?",
+      "a": "Not from this extension. It has no permission to use the network. If you use a sync service with your vault, that service will sync the new notes too."
+    },
+    {
+      "q": "Can it read my other notes?",
+      "a": "No. It can add files to the folder you chose, and add to the end of a note it is set to use. It can’t open the rest."
+    },
+    {
+      "q": "Is this made by Obsidian?",
+      "a": "No. It is an unofficial extension by A System of Cells. Obsidian has not endorsed it and is not connected to it."
+    }
   ]
 }

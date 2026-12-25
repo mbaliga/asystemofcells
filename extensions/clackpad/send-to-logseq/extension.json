@@ -1,0 +1,161 @@
+{
+  "schema": "clackpad-extension/1",
+  "id": "dev.asystemofcells.sendto.logseq",
+  "name": "Send to Logseq",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "description": "Adds text to your Logseq graph as blocks, linked to the day. Markdown graphs only. Unofficial, not affiliated with Logseq.",
+  "minClackpad": 50,
+  "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/send-to-logseq",
+  "license": "MIT",
+  "icon": "icon.png",
+  "permissions": [
+    "typed:read",
+    "clipboard",
+    "folder:write",
+    "uri:logseq"
+  ],
+  "contributes": {
+    "settingsPage": {
+      "title": "Send to Logseq",
+      "fields": [
+        {
+          "key": "dir",
+          "type": "folder",
+          "label": "Your graph's pages folder"
+        },
+        {
+          "key": "graph",
+          "type": "text",
+          "label": "Graph name (for Open)",
+          "default": "",
+          "maxLength": 100
+        },
+        {
+          "key": "mode",
+          "type": "choice",
+          "label": "Each send",
+          "default": "one",
+          "options": [
+            {
+              "value": "one",
+              "label": "Adds a block to one page"
+            },
+            {
+              "value": "new",
+              "label": "Creates a new page"
+            }
+          ]
+        },
+        {
+          "key": "page",
+          "type": "text",
+          "label": "Page to add to",
+          "default": "Clackpad inbox",
+          "maxLength": 80
+        },
+        {
+          "key": "link",
+          "type": "toggle",
+          "label": "Link to the day's journal",
+          "default": true
+        },
+        {
+          "key": "time",
+          "type": "toggle",
+          "label": "Add the time",
+          "default": true
+        },
+        {
+          "key": "tag",
+          "type": "text",
+          "label": "Tag (optional, no #)",
+          "default": "",
+          "maxLength": 60
+        }
+      ]
+    },
+    "action": [
+      {
+        "id": "sendTyped",
+        "type": "saveToFolder",
+        "label": "Send typed text",
+        "folder": "dir",
+        "fileName": "{{#config.mode=one}}{{#config.page}}{{config.page}}{{/config.page}}{{^config.page}}Clackpad inbox{{/config.page}}{{/config.mode=one}}{{#config.mode=new}}{{title}}{{/config.mode=new}}.md",
+        "appendWhen": {
+          "config": "mode",
+          "in": [
+            "one"
+          ]
+        },
+        "template": "- {{#config.link}}[[{{date}}]] {{/config.link}}{{#config.time}}{{time}} {{/config.time}}{{#config.tag}}#[[{{config.tag}}]] {{/config.tag}}{{typed}}\n"
+      },
+      {
+        "id": "sendClipboard",
+        "type": "saveToFolder",
+        "label": "Send clipboard",
+        "folder": "dir",
+        "fileName": "{{#config.mode=one}}{{#config.page}}{{config.page}}{{/config.page}}{{^config.page}}Clackpad inbox{{/config.page}}{{/config.mode=one}}{{#config.mode=new}}{{title}}{{/config.mode=new}}.md",
+        "appendWhen": {
+          "config": "mode",
+          "in": [
+            "one"
+          ]
+        },
+        "template": "- {{#config.link}}[[{{date}}]] {{/config.link}}{{#config.time}}{{time}} {{/config.time}}{{#config.tag}}#[[{{config.tag}}]] {{/config.tag}}{{clipboard}}\n"
+      },
+      {
+        "id": "open",
+        "type": "openUri",
+        "label": "Open graph",
+        "uriTemplate": "logseq://graph/{{config.graph}}{{#config.mode=one}}{{#config.page}}?page={{config.page}}{{/config.page}}{{/config.mode=one}}"
+      },
+      {
+        "id": "connect",
+        "type": "openSettings",
+        "label": "Connect graph"
+      }
+    ],
+    "toolsTab": [
+      {
+        "id": "main",
+        "title": "Logseq",
+        "icon": "Lq",
+        "ui": [
+          {
+            "type": "field",
+            "config": "dir",
+            "label": "Folder",
+            "empty": "Not connected"
+          },
+          {
+            "type": "button",
+            "label": "Send typed text",
+            "action": "sendTyped",
+            "primary": true
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "button",
+                "label": "Send clipboard",
+                "action": "sendClipboard"
+              },
+              {
+                "type": "button",
+                "label": "Open graph",
+                "action": "open"
+              }
+            ]
+          },
+          {
+            "type": "button",
+            "label": "Connect graph",
+            "action": "connect"
+          }
+        ]
+      }
+    ]
+  }
+}

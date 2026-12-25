@@ -1,0 +1,172 @@
+{
+  "schema": "clackpad-extension/1",
+  "id": "dev.asystemofcells.plainlog",
+  "name": "Plain log",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "description": "Adds what you typed, copied or just did to one text file in a folder you choose, with the time in front.",
+  "minClackpad": 50,
+  "homepage": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad/plain-log",
+  "license": "MIT",
+  "icon": "icon.png",
+  "permissions": [
+    "typed:read",
+    "clipboard",
+    "folder:write"
+  ],
+  "contributes": {
+    "settingsPage": {
+      "title": "Plain log",
+      "fields": [
+        {
+          "key": "dir",
+          "type": "folder",
+          "label": "Log folder"
+        },
+        {
+          "key": "file",
+          "type": "text",
+          "label": "File name, without the ending",
+          "default": "log",
+          "maxLength": 60,
+          "template": true
+        },
+        {
+          "key": "ext",
+          "type": "choice",
+          "label": "File type",
+          "default": "txt",
+          "options": [
+            {
+              "value": "txt",
+              "label": "Plain text (.txt)"
+            },
+            {
+              "value": "md",
+              "label": "Markdown (.md)"
+            }
+          ]
+        },
+        {
+          "key": "stamp",
+          "type": "choice",
+          "label": "In front of each entry",
+          "default": "full",
+          "options": [
+            {
+              "value": "full",
+              "label": "Date and time"
+            },
+            {
+              "value": "time",
+              "label": "Time only"
+            },
+            {
+              "value": "none",
+              "label": "Nothing"
+            }
+          ]
+        }
+      ]
+    },
+    "action": [
+      {
+        "id": "typed",
+        "type": "saveToFolder",
+        "label": "Log typed text",
+        "folder": "dir",
+        "fileName": "{{#config.file}}{{config.file}}{{/config.file}}{{^config.file}}log{{/config.file}}.{{#config.ext=txt}}txt{{/config.ext=txt}}{{#config.ext=md}}md{{/config.ext=md}}",
+        "mode": "append",
+        "template": "{{#config.stamp=full}}{{datetime}}  {{/config.stamp=full}}{{#config.stamp=time}}{{time}}  {{/config.stamp=time}}{{typed}}\n"
+      },
+      {
+        "id": "clip",
+        "type": "saveToFolder",
+        "label": "Log clipboard",
+        "folder": "dir",
+        "fileName": "{{#config.file}}{{config.file}}{{/config.file}}{{^config.file}}log{{/config.file}}.{{#config.ext=txt}}txt{{/config.ext=txt}}{{#config.ext=md}}md{{/config.ext=md}}",
+        "mode": "append",
+        "template": "{{#config.stamp=full}}{{datetime}}  {{/config.stamp=full}}{{#config.stamp=time}}{{time}}  {{/config.stamp=time}}{{clipboard}}\n"
+      },
+      {
+        "id": "mark",
+        "type": "saveToFolder",
+        "label": "Mark the time",
+        "folder": "dir",
+        "fileName": "{{#config.file}}{{config.file}}{{/config.file}}{{^config.file}}log{{/config.file}}.{{#config.ext=txt}}txt{{/config.ext=txt}}{{#config.ext=md}}md{{/config.ext=md}}",
+        "mode": "append",
+        "template": "{{datetime}}  {{param.mark}}\n"
+      },
+      {
+        "id": "setup",
+        "type": "openSettings",
+        "label": "Choose folder"
+      }
+    ],
+    "toolsTab": [
+      {
+        "id": "main",
+        "title": "Log",
+        "icon": "Log",
+        "ui": [
+          {
+            "type": "field",
+            "config": "dir",
+            "label": "Folder",
+            "empty": "No folder chosen yet"
+          },
+          {
+            "type": "button",
+            "label": "Log typed text",
+            "action": "typed",
+            "primary": true
+          },
+          {
+            "type": "button",
+            "label": "Log clipboard",
+            "action": "clip"
+          },
+          {
+            "type": "text",
+            "text": "Or mark the time, without reading any text.",
+            "style": "caption"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "button",
+                "label": "Start",
+                "action": "mark",
+                "params": {
+                  "mark": "Start"
+                }
+              },
+              {
+                "type": "button",
+                "label": "Stop",
+                "action": "mark",
+                "params": {
+                  "mark": "Stop"
+                }
+              },
+              {
+                "type": "button",
+                "label": "Mark",
+                "action": "mark",
+                "params": {
+                  "mark": "Mark"
+                }
+              }
+            ]
+          },
+          {
+            "type": "button",
+            "label": "Folder and file name",
+            "action": "setup"
+          }
+        ]
+      }
+    ]
+  }
+}
