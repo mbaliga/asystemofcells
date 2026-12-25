@@ -6,3 +6,7 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Candlepunch: files named by their content never change; the rest are asked for again each visit.
+/candlepunch/studio/*.wasm
+  Content-Type: application/wasm

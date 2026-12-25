@@ -69,7 +69,7 @@ use `trailingSlash: 'always'`.
 |---|---|---|---|
 | `tools.home` | tools | `/` | `/tools/` |
 | `tools.viewer` | tools | `/viewer/` | `/tools/viewer/` |
-| `tools.typewright` | tools | `/typewright/` | `/tools/typewright/` |
+| `tools.candlepunch` | tools | `/candlepunch/` | `/tools/typewright/` |
 | `tools.cells-logo` | tools | `/cells-logo.html` | `/tools/cells-logo.html` |
 | `tools.texture-background` | tools | `/texture-background.html` | `/tools/texture-background.html` |
 | `tools.architects` | tools | `/architects/` | `/architecture/tools/` |

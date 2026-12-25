@@ -7,3 +7,5 @@ public/favicon.svg
 dist/
 .astro/
 public/_redirects
+# The Candlepunch app, fetched at the commit in candlepunch.ref by scripts/fetch-candlepunch.mjs.
+public/candlepunch/studio/
