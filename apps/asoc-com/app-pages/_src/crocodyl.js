@@ -10,8 +10,8 @@ import { GOOD, THREE, live, copy, put, shape, lines, bowLine } from './crocodyl-
 chrome();
 const NAR = () => innerWidth <= innerHeight, film = $('.film'), glc = $('.gl'), ink = $('.ink'), bar = $('.bar');
 const shot = $('.shot'), plate = $('.plate'), moves = $('.moves'), rig = $('.rig'), tc = document.querySelector('meta[name=theme-color]');
-const sum = (l) => l.reduce((a, s) => a + s.w, 0); shot.style.height = `${100 + sum(SC) * 82}vh`; moves.style.height = `${100 + sum(MV) * 96}vh`; rig.style.height = `${100 + sum(PARTS) * 62}vh`;
-const PL = [['baseline', 1.7], ['three', 1.9], ['yours', 1.3]].map(([id, w]) => ({ id, w })); { const n = sum(PL); let a = 0; PL.forEach((s) => { s.a = a / n; a += s.w; s.b = a / n; }); } plate.style.height = `${100 + sum(PL) * 74}vh`;
+const sum = (l) => l.reduce((a, s) => a + s.w, 0); shot.style.height = `${100 + sum(SC) * 62}vh`; moves.style.height = `${100 + sum(MV) * 72}vh`; rig.style.height = `${100 + sum(PARTS) * 52}vh`;
+const PL = [['baseline', 1.5], ['three', 1.7], ['yours', 1.2]].map(([id, w]) => ({ id, w })); { const n = sum(PL); let a = 0; PL.forEach((s) => { s.a = a / n; a += s.w; s.b = a / n; }); } plate.style.height = `${100 + sum(PL) * 62}vh`;
 
 /* ---------- the shot, read by the app's own code ---------- */
 const FR = reel(), SHOT = segment(FR, FPS)[0], SP = drawn(FR, FPS).map((v) => (v - .5) / 1.5), NUM = extract(FR, SHOT, FPS), sec = (f) => f / FPS;
@@ -81,19 +81,21 @@ clr.addEventListener('click', () => { hits = []; tally(); });
 const caps = (root) => Object.fromEntries($$('.c', root).map((e) => [e.dataset.s, e])), CS = caps(shot), CP = caps(plate), CM = caps(moves), CR = caps(rig), on = (m, id) => { for (const k in m) m[k].classList.toggle('on', k === id); }; let was = '';
 const shut = () => $$('.i>button[aria-expanded=true]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
 
+/* with reduced motion the picture steps from one still moment to the next and the camera never travels */
+const calm = (list, u) => RM.matches ? list.reduce((a, v) => Math.abs(v - u) < Math.abs(a - u) ? v : a) : u;
 let kindNow = '';
 function draw() {
   const vh = innerHeight, seen = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < vh; }, kind = seen(rig) ? 'b' : seen(moves) ? 'm' : seen(shot) ? 's' : ''; film.classList.toggle('off', !kind); if (!kind) return;
-  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H); if (kind !== kindNow) { kindNow = kind; film.style.background = kind === 'b' ? '#5F6B36' : '#DDDFC9'; } const nar = NAR();
+  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H); if (kind !== kindNow) { kindNow = kind; film.style.background = kind === 'b' ? '#4C5531' : '#DDDFC9'; } const nar = NAR();
   if (kind === 's') {
-    const u = through(shot), mw = moment(u, nar); let m = mw, st = null; if (S) drawMoment(S, m, glc.width, glc.height, hits, nar); else if (still) { st = showStill('s', u); m = moment(st.u, nar); } else { m = moment(0, nar); }
+    const u = calm(STOPS, through(shot)), mw = moment(u, nar); let m = mw, st = null; if (S) drawMoment(S, m, glc.width, glc.height, hits, nar); else if (still) { st = showStill('s', u); m = moment(st.u, nar); } else { m = moment(0, nar); }
     if (S || (still && film.classList.contains('live'))) { const P = eyeOf(m.cam, st); marks(m, P); if (m.s.id === 'hit' && FACE) { const d = FACE; face.style.width = d.rx * 2 + 'px'; face.style.height = d.ry * 2 + 'px'; face.style.transform = `translate(${d.x - d.rx}px,${d.y - d.ry}px)`; } }
     const h = mw.s.id === 'hit' && mw.k > .22; face.classList.toggle('on', h); sumEl.classList.toggle('on', h); if (was !== mw.s.id) { was = mw.s.id; on(CS, was); shut(); }
   } else if (kind === 'm') {
-    const mw = moveMoment(through(moves), nar); let m = mw, st = null; if (S) drawMoves(S, m, glc.width, glc.height, blade, zone); else if (still) { st = showStill('m', through(moves)); m = moveMoment(st.u, nar); } if (S || st) seenBy(m, eyeOf(m.cam, st)); read(mw);
+    const mu = calm(MSTOPS, through(moves)), mw = moveMoment(mu, nar); let m = mw, st = null; if (S) drawMoves(S, m, glc.width, glc.height, blade, zone); else if (still) { st = showStill('m', mu); m = moveMoment(st.u, nar); } if (S || st) seenBy(m, eyeOf(m.cam, st)); read(mw);
     if (was !== 'm' + mw.s.id) { was = 'm' + mw.s.id; on(CM, mw.s.id); shut(); }
   } else {
-    const v = through(rig), mw = bowMoment(v, nar); let m = mw, st = null; if (S) drawBow(S, m, glc.width, glc.height); else if (still) { st = showStill('b', v); m = bowMoment(st.u, nar); }
+    const v = calm(BSTOPS, through(rig)), mw = bowMoment(v, nar); let m = mw, st = null; if (S) drawBow(S, m, glc.width, glc.height); else if (still) { st = showStill('b', v); m = bowMoment(st.u, nar); }
     if (HOT[m.s.id] && (S || st)) { const P = eyeOf(m.cam, st), h = HOT[m.s.id], o = m.out[m.s.id], p = P([h[0] + o[0], h[1] + o[1], h[2] + o[2]]), k = sm(.55, .75, m.k); if (k > 0 || st) { x.globalAlpha = st ? 1 : k; x.strokeStyle = '#F6F4DC'; x.lineWidth = 2.4; x.beginPath(); x.arc(p[0], p[1], 15, 0, 7); x.stroke(); x.globalAlpha = 1; } }
     if (was !== 'b' + mw.s.id) { was = 'b' + mw.s.id; on(CR, mw.s.id); shut(); }
   }
@@ -101,10 +103,10 @@ function draw() {
 
 /* ---------- the other three sports: what the phone follows, and what the app makes of it so far ---------- */
 let blade = 'epee', zone = 0, readKey = ''; const REVIEW = { fence: footwork, fight: shadowboxing, climb }, SHOW = { fence: ['lunges', 'lunge_width', 'recovery_s', 'lunge_front_knee_deg'], fight: ['left_hand_up_pct', 'right_hand_up_pct', 'right_leg_lifts', 'highest_lift'], climb: ['still_pct', 'longest_still_s', 'path_ratio'] }, TAPE = {}, tape = (id) => TAPE[id] || (TAPE[id] = shoot(MOVER[id], phoneEye[id], LONG[id]));
-const reads = $('.reads'), done = {};
+const reads = $('.reads'), done = {}, LAST = { lunge_width: '1.3', recovery_s: '1.2', lunge_front_knee_deg: '121°', left_hand_up_pct: '96%', right_hand_up_pct: '71%', still_pct: '51%', longest_still_s: '4.0', path_ratio: '1.4' }, UNIT = { recovery_s: 's', longest_still_s: 's', path_ratio: '×' }, CALL = { ...NAMES, left_hand_up_pct: 'Left hand up', right_hand_up_pct: 'Right hand up', path_ratio: 'Hip path, against a straight line' };
 function read(m) {
   const id = m.s.id, n = Math.round(m.t / LONG[id] * 48), key = id + n; if (key === readKey) return; readKey = key; const v = done[key] || (done[key] = n > 6 ? REVIEW[id](tape(id).slice(0, Math.round(n / 48 * LONG[id] * 30) + 1)) : {});
-  reads.innerHTML = SHOW[id].map((k) => { const q = v[k], t = !q ? '…' : put_(k, q), [, a, b] = /^([\d.]+%?°?)(.*)$/.exec(t) || [0, t, '']; return `<div class="${!q ? 'wait' : /^\d/.test(t) ? '' : 'say'}"><dt>${NAMES[k]}</dt><dd>${a}${b ? `<small>${b}</small>` : ''}</dd></div>`; }).join('');
+  reads.innerHTML = SHOW[id].map((k) => { const q = v[k], t = !q ? '…' : put_(k, q), [, a, b] = /^([\d.]+%?°?)(.*)$/.exec(t) || [0, t, '']; return `<div class="${!q ? 'wait' : /^\d/.test(t) ? '' : 'say'}"><dt>${CALL[k]}</dt><dd>${a}${LAST[k] ? `<small>${UNIT[k] || ''} <i>last time ${LAST[k]}</i></small>` : b ? `<small>${b}</small>` : ''}</dd></div>`; }).join('');
 }
 function seenBy(m, P) {
   const id = m.s.id, a = sm(.02, .07, m.k) * (1 - sm(.86, .92, m.k)); if (a <= 0) return; const J = MOVER[id](m.t, SPOT[id]).J, q = {}, nar = NAR(); for (const k in J) if (!/^dir/.test(k)) q[k] = P(J[k]); const both = (r) => { r.forEach((l) => poly(l.map((k) => q[k]), 4.5, 'rgb(20 26 10/.5)')); r.forEach((l) => poly(l.map((k) => q[k]), 1.8, RAD)); [...new Set(r.flat())].forEach((k) => dot(q[k], nar ? 3.2 : 4, RAD)); }; x.globalAlpha = a;
@@ -161,14 +163,14 @@ $('.keep dl').innerHTML = FEATS.map((k) => { const v = NUM[k]; return `<div><dt>
 function drawKeep() { if (!inView(keep)) return; const r = kf.getBoundingClientRect(), k = RM.matches ? 1 : sm(.78, .18, (r.top + r.height * .3) / innerHeight), [g, w, h] = kg(); ki.style.opacity = 1 - k * .94; g.clearRect(0, 0, w, h); const P = lens(KC, w, h).project, s = at(5), j = joints(s), q = (i) => P(j[i]), B = [[L.RWR, L.REL, L.RSH, L.LSH, L.LEL, L.LWR], [L.RSH, L.RHIP, L.RAN], [L.LSH, L.LHIP, L.LAN], [L.RHIP, L.LHIP]]; g.globalAlpha = k; g.strokeStyle = '#C7EF9E'; g.lineWidth = 1.6; g.lineJoin = 'round'; B.forEach((l) => { g.beginPath(); l.forEach((i, n) => { const p = q(i); n ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.stroke(); }); g.fillStyle = '#C7EF9E'; Object.keys(j).forEach((i) => { const p = q(i); g.beginPath(); g.arc(p[0], p[1], Math.max(4, w * .0075), 0, 7); g.fill(); }); g.globalAlpha = 1; }
 
 /* ---------- the bar takes its color from what is under it ---------- */
-const GROUND = [[shot, 0, '#DDDFC9'], [plate, 1, '#11150B'], [moves, 0, '#DDDFC9'], [$('.sports'), 1, '#1D2511', 1], [$('.ahead'), 0, '#E9E7D4', 1], [rig, 1, '#5F6B36'], [$('.arrow'), 0, '#E9E7D4', 1], [keep, 1, '#0C0F07', 1], [$('.have'), 0, '#DDDFC9', 1]]; let under = null;
+const GROUND = [[shot, 0, '#DDDFC9'], [plate, 1, '#11150B'], [moves, 0, '#DDDFC9'], [$('.sports'), 1, '#1D2511', 1], [$('.ahead'), 0, '#E9E7D4', 1], [rig, 1, '#4C5531'], [$('.arrow'), 0, '#E9E7D4', 1], [keep, 1, '#0C0F07', 1], [$('.have'), 0, '#DDDFC9', 1]]; let under = null;
 function barColor() { let g = GROUND[0]; GROUND.forEach((q) => { if (q[0].getBoundingClientRect().top <= 34) g = q; }); if (g === under) return; under = g; bar.classList.toggle('lit', !!g[1]); bar.classList.toggle('solid', !!g[3]); bar.style.setProperty('--bg', g[2]); if (tc) tc.content = g[2]; }
 
 let last = 0; const tick = (t) => { requestAnimationFrame(tick); if (document.hidden) return; const dt = Math.min(.033, (t - last) / 1000); last = t; if (dirty) { dirty = false; draw(); drawKeep(); barColor(); } if (dirtyP) { dirtyP = false; drawPlate(); } drawBeam(dt); }; requestAnimationFrame(tick);
-start3d().catch(() => { S = null; stills(); });
+const begin = () => { if (navigator.connection && navigator.connection.saveData) stills(); else start3d().catch(() => { S = null; stills(); }); }; if (document.readyState === 'complete') begin(); else addEventListener('load', begin);
 document.fonts && document.fonts.ready.then(() => { dirty = dirtyP = true; });
 
 /* crocodyl/#hold opens the page at that scene. A link to a scene, and the Tab key landing inside one, go the same way. */
 const jump = (h) => { const go = (el, l, p = .5) => { const s = l.find((q) => q.id === h); if (s) scrollTo(0, el.offsetTop + (s.a + (s.b - s.a) * p) * (el.offsetHeight - innerHeight)); return !!s; }; return !!h && (go(shot, SC, h === 'hit' ? .9 : .6) || go(plate, PL, h === 'three' ? .9 : .7) || go(moves, MV, .34) || go(rig, PARTS, .8)); }, there = () => jump(location.hash.slice(1)); addEventListener('hashchange', there); addEventListener('load', there); there();
 document.addEventListener('click', (e) => { const l = e.target.closest('a[href^="#"]'); if (l && jump(l.hash.slice(1))) { e.preventDefault(); try { history.replaceState(null, '', l.hash); } catch {} } });
-document.addEventListener('focusin', (e) => { const c = e.target.closest('.hold .c'); if (c && !c.classList.contains('on')) jump(c.dataset.s); });
+document.addEventListener('focusin', (e) => { const c = e.target.closest('.hold .c'), id = e.target.closest('.face') ? 'hit' : e.target.closest('.grips') ? 'yours' : c && c.dataset.s; if (id && was !== id && was !== 'b' + id && was !== 'm' + id && now !== id) jump(id); });

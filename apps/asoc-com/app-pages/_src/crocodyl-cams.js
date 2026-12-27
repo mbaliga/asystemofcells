@@ -2,7 +2,7 @@
 import { T } from './crocodyl-shot.js'; import { archer, fencer, fighter, climber } from './crocodyl-moves.js'; import { D, TY, flight, LIGHT, sm, cl } from './crocodyl-stage.js'; import { V, mm, RX, RY, RZ, T4 } from './live/gl3.js';
 const mix = (a, b, t) => ({ eye: V.mix(a.eye, b.eye, t), to: V.mix(a.to, b.to, t), fov: a.fov + (b.fov - a.fov) * t, sx: a.sx + (b.sx - a.sx) * t, sy: a.sy + (b.sy - a.sy) * t });
 const c = (eye, to, fov, sx = 0, sy = 0) => ({ eye, to, fov, sx, sy });
-export const SC = [['all', 1.5], ['phone', 1.2], ['draw', 1.2], ['hold', 1.4], ['loose', .85], ['fly', 1.1], ['hit', 1.4]].map(([id, w]) => ({ id, w }));
+export const SC = [['all', 1.2], ['phone', 1.1], ['draw', 1], ['hold', 1.3], ['loose', .8], ['fly', .55], ['hit', 1.2]].map(([id, w]) => ({ id, w }));
 { const n = SC.reduce((a, s) => a + s.w, 0); let a = 0; SC.forEach((s) => { s.a = a / n; a += s.w; s.b = a / n; }); }
 export const HIT = [TY + .035, -.052];
 const W = {
@@ -58,7 +58,7 @@ export function drawMoves(S, m, w, h, weapon = 'epee', zone = 0) {
 export const PARTS = [['whole', 1], ['limbs', 1], ['hardware', 1], ['sight', 1], ['open', 1.2]].map(([id, w]) => ({ id, w }));
 { const n = PARTS.reduce((a, s) => a + s.w, 0); let a = 0; PARTS.forEach((s) => { s.a = a / n; a += s.w; s.b = a / n; }); }
 const OUT = { limbs: [0, .17, 0], string: [-.20, 0, 0], hardware: [0, 0, .16], rest: [.02, .05, .26], stabilisers: [.22, -.12, 0], sight: [.20, .06, -.20], grip: [-.16, -.02, .14], riser: [0, 0, 0] };
-export const HOT = { limbs: [-.16, .63, 0], string: [-.225, .08, 0], hardware: [.006, .3, 0], rest: [-.008, .05, .025], stabilisers: [.57, -.1, 0], sight: [.17, .17, -.072] };
+export const HOT = { limbs: [-.13, .63, 0], string: [-.225, .08, 0], hardware: [.006, .3, 0], rest: [-.008, .05, .025], stabilisers: [.57, -.1, 0], sight: [.17, .17, -.072] };
 const BC = { // yaw, pitch, distance, look
   W: { whole: [.55, .05, 2.95, [.26, 0, 0]], limbs: [.40, -.04, 1.75, [-.05, .62, 0]], string: [1.02, .02, 1.75, [-.20, .12, 0]], hardware: [.62, .12, 1.12, [.03, .30, .07]], rest: [.60, .14, .74, [.03, .09, .16]], stabilisers: [.60, .24, 1.95, [.62, -.20, 0]], sight: [-.42, .08, 1.15, [.28, .20, -.20]], open: [.62, .10, 3.4, [.32, 0, 0]] }
 };
@@ -68,8 +68,9 @@ export function bowMoment(v, nar) {
   const out = {}; Object.keys(OUT).forEach((id) => { const j = PARTS.findIndex((p) => p.id === id); let o = j < 0 ? (s.id === 'open' ? sm(0, .5, k) : 0) : j < i ? 1 : j === i ? sm(.1, .65, k) : 0; out[id] = V.mul(OUT[id], o); });
   return { s, k, i, cam: c(eye, to, nar ? .62 : .60, nar ? 0 : .30, nar ? -.24 : 0), out };
 }
-export const OLIVE = { ...LIGHT.room, hor: [.150, .185, .066], zen: [.088, .112, .038], gnd: [.22, .22, .13], sunc: [2.3, 2.0, 1.55], sun: V.norm([-.55, .75, .72]) };
-export function drawBow(S, m, w, h) { S.view(m.cam, w, h, OLIVE); S.back(); S.bowAt(T4([0, 0, 0]), { apart: (x) => ({ off: m.out[x.id] || [0, 0, 0], al: 1 }) }); }
+export const OLIVE = { ...LIGHT.room, hor: [.086, .106, .038], zen: [.052, .066, .022], gnd: [.22, .22, .13], sunc: [2.3, 2.0, 1.55], sun: V.norm([-.55, .75, .72]) };
+const GONE = { string: 1, limbs: 1, stabilisers: .85 };
+export function drawBow(S, m, w, h) { const id = m.s.id, near = id === 'sight' ? sm(0, .4, m.k) : id === 'open' ? 1 - sm(0, .35, m.k) : 0; S.view(m.cam, w, h, OLIVE); S.back(); S.bowAt(T4([0, 0, 0]), { apart: (x) => ({ off: m.out[x.id] || [0, 0, 0], al: 1 - near * (GONE[x.id] || 0) }) }); }
 
 /* the stills shown where a browser has no 3D: scene and how far through it */
 const stops = (list, all) => list.flatMap(([id, ks]) => { const q = all.find((x) => x.id === id); return ks.map((k) => q.a + (q.b - q.a) * k); });
