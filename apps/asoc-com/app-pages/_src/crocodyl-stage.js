@@ -73,10 +73,10 @@ export async function stage(gl, GLB, FIG, bitmap) {
   const line = (a, b, r) => { const d = V.sub(b, a), l = Math.hypot(...d), x = V.mul(d, 1 / l), y = V.norm(V.cross(Math.abs(x[2]) > .9 ? [0, 1, 0] : [0, 0, 1], x)), z = V.cross(x, y); return new Float32Array([d[0], d[1], d[2], 0, y[0] * r, y[1] * r, y[2] * r, 0, z[0] * r, z[1] * r, z[2] * r, 0, a[0], a[1], a[2], 1]); };
   const FLIP = I4(); FLIP[10] = -1; // the model is a left-hander's bow; mirrored here for a right-hander
   const [bow, arrow] = await Promise.all([model(GLB.recurve), model(GLB.arrow)]);
-  const S = { bow, arrow, vp: null };
+  const S = { bow, arrow, vp: null, al: 1 };
   const lit = (P, L, fog) => { const f = (k, v) => gl.uniform3fv(P.u(k), v); f('sun', L.sun || SUN); f('hor', L.hor); f('zen', L.zen); f('sunc', L.sunc); gl.uniform1f(P.u('mode'), L.mode); gl.uniform1f(P.u('fog'), fog); };
   let shad = 0;
-  const draw = (q, M, o = {}) => { if (shad && o.ns) return; gl.bindVertexArray(q.vao); gl.uniformMatrix4fv(O.u('M'), false, M ? mm(M, q.M) : q.M); gl.uniform3fv(O.u('nk'), o.nk || [1, 1, 1]); gl.uniform1f(O.u('bend'), o.bend || 0); if (!shad) { gl.uniform3fv(O.u('base'), o.base || q.base); gl.uniform3fv(O.u('glow'), o.glow || [0, 0, 0]); gl.uniform1f(O.u('metal'), o.metal ?? q.metal); gl.uniform1f(O.u('rough'), o.rough ?? q.rough); gl.uniform1f(O.u('al'), o.al ?? 1); const t = q.tex && !o.base; gl.uniform1f(O.u('tex'), o.face || (t ? 1 : 0)); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t ? q.tex : white); } gl.drawElements(gl.TRIANGLES, q.n, q.it, q.io); };
+  const draw = (q, M, o = {}) => { if (shad && o.ns) return; gl.bindVertexArray(q.vao); gl.uniformMatrix4fv(O.u('M'), false, M ? mm(M, q.M) : q.M); gl.uniform3fv(O.u('nk'), o.nk || [1, 1, 1]); gl.uniform1f(O.u('bend'), o.bend || 0); if (!shad) { gl.uniform3fv(O.u('base'), o.base || q.base); gl.uniform3fv(O.u('glow'), o.glow || [0, 0, 0]); gl.uniform1f(O.u('metal'), o.metal ?? q.metal); gl.uniform1f(O.u('rough'), o.rough ?? q.rough); gl.uniform1f(O.u('al'), (o.al ?? 1) * S.al); const t = q.tex && !o.base; gl.uniform1f(O.u('tex'), o.face || (t ? 1 : 0)); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t ? q.tex : white); } gl.drawElements(gl.TRIANGLES, q.n, q.it, q.io); };
   S.view = (cam, w, h, L = LIGHT.field, fog) => { Object.assign(S, lens(cam, w, h)); S.L = L; S.fog = fog ?? L.fog; return S.vp; };
   const FEET = new Float32Array(32).fill(1).map((_, i) => i % 4 < 2 ? 90 : 1);
   S.back = (feet, bare, spot = [0, 0], reach = 5.5) => { gl.viewport(0, 0, S.w, S.h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.DEPTH_TEST); gl.useProgram(B.p); gl.uniform3fv(B.u('eye'), S.eye); ['ax', 'ay', 'az'].forEach((k, i) => gl.uniform3fv(B.u(k), S.ax[i])); gl.uniform4fv(B.u('lens'), S.lens); gl.uniform3fv(B.u('g1'), S.L.g1); gl.uniform3fv(B.u('g2'), S.L.g2); const ft = FEET.slice(); if (feet) ft.set(feet.slice(0, 32)); gl.uniform4fv(B.u('ft'), ft); lit(B, S.L, S.fog); gl.bindVertexArray(quad); if (!bare) gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); [K, O].forEach((q) => { gl.useProgram(q.p); gl.uniformMatrix4fv(q.u('vp'), false, S.vp); gl.uniform3fv(q.u('eye'), S.eye); gl.uniform3fv(q.u('gnd'), S.L.gnd); gl.uniform2fv(q.u('spot'), spot); gl.uniform1f(q.u('reach'), reach); lit(q, S.L, S.fog); gl.uniform1f(q.u('shad'), 0); }); gl.uniform1i(O.u('map'), 0); shad = 0; };
@@ -90,7 +90,7 @@ export async function stage(gl, GLB, FIG, bitmap) {
   const RX = (a) => Q4([Math.sin(a / 2), 0, 0, Math.cos(a / 2)]);
   const QUIV = (() => { const k = 1 / Math.hypot(.157, .52, .025), m = RZ(Math.PI); m[0] *= -1; m[1] *= -1; const s = I4(); s[0] = k; return mm(s, mm(T4([.24, 0, 0]), RY(0))); })();
   /** the athlete in one set of clothes. zone 1 to 3 lights up what counts as target in epee, foil and sabre; arms says which side wears the glove */
-  S.athlete = (g, fit, o = {}) => { gl.useProgram(K.p); gl.uniform1i(K.u('fit'), fit); gl.uniform1f(K.u('shad'), shad); gl.uniform1f(K.u('al'), 1); gl.uniform1f(K.u('zone'), o.zone || 0); gl.uniform3fv(K.u('mark'), lin(0xB9E07A)); gl.uniform3fv(K.u('glow'), [0, 0, 0]); gl.bindVertexArray(half.vao); [['L', 1], ['R', -1]].forEach(([k, d]) => { const B = new Float32Array(176); g.side[k].forEach((m, i) => B.set(m, i * 16)); gl.uniformMatrix4fv(K.u('B'), false, B); gl.uniform1f(K.u('side'), d); gl.uniform1f(K.u('arms'), d > 0 ? 1 : 0); gl.drawElements(gl.TRIANGLES, half.n, gl.UNSIGNED_SHORT, 0); }); gl.useProgram(O.p); };
+  S.athlete = (g, fit, o = {}) => { gl.useProgram(K.p); gl.uniform1i(K.u('fit'), fit); gl.uniform1f(K.u('shad'), shad); gl.uniform1f(K.u('al'), S.al); gl.uniform1f(K.u('zone'), o.zone || 0); gl.uniform3fv(K.u('mark'), lin(0xB9E07A)); gl.uniform3fv(K.u('glow'), [0, 0, 0]); gl.bindVertexArray(half.vao); [['L', 1], ['R', -1]].forEach(([k, d]) => { const B = new Float32Array(176); g.side[k].forEach((m, i) => B.set(m, i * 16)); gl.uniformMatrix4fv(K.u('B'), false, B); gl.uniform1f(K.u('side'), d); gl.uniform1f(K.u('arms'), d > 0 ? 1 : 0); gl.drawElements(gl.TRIANGLES, half.n, gl.UNSIGNED_SHORT, 0); }); gl.useProgram(O.p); };
   S.archer = (g) => { S.athlete(g, ARCHER); const h = g.pel, q = (p) => mul(h, p).slice(0, 3); blob(ball, mm(g.head, mm(T4([0, 1.712, .105]), RX(.12))), [.066, .006, .062], { base: lin(0xE4E0CC), rough: .9 }); draw(tube, line(q([-.125, 1.02, .105]), q([-.270, .47, .135]), .044), { base: lin(0x2B2620), rough: .6 }); [[0, 0], [.018, .012], [-.016, .016]].forEach(([a, b], i) => S.arrowAt(mm(line(q([-.125 + a, 1.02, .105 + b]), q([-.252 + a, .53, .133 + b]), 1), mm(T4([-.02 - i * .06, 0, 0]), QUIV)))); };
   const TOOL = { epee: [.0675, .036, .0030], foil: [.056, .024, .0024], sabre: [.062, .034, .0026] };
   S.fencer = (g, w = 'epee', zone = 0) => {
@@ -112,12 +112,12 @@ export async function stage(gl, GLB, FIG, bitmap) {
   const feet = (J, o = []) => [J.anL, J.anR].forEach((p) => o.push(p[0], p[2] + .04, .20 + p[1] * .5, .14 + p[1] * .5)) || o;
   /** the archery field at one moment. a: athlete with its shot; fly 0..1 along the flight, once the arrow has gone; hits: height and side of arrows in the face; others: more athletes to draw */
   S.field = (a, o = {}) => {
-    const ft = feet(a.J); (o.others || []).forEach((q) => q.g && feet(q.g.J, ft)); S.back(ft, false, o.spot || [0, 0], o.reach || 5.5);
-    const scene = () => {
+    const ft = a ? feet(a.J) : []; (o.others || []).forEach((q) => q.g && feet(q.g.J, ft)); S.back(ft, false, o.spot || [0, 0], o.reach || 5.5);
+    const fade = o.fade ?? 1, scene = () => {
       if (o.archer !== false) { const s = a.s, M = S.bowM(s, o.at), nk = S.nockIn(s); S.archer(a); S.bowAt(M, { pull: s.pull, nock: nk }); if (s.fly < 0) S.arrowAt(mm(M, T4([nk[0] + .391, .055, .012]))); }
       if (o.fly !== undefined && o.fly !== null && o.fly < 1) { const f = S.flight(o.fly, o.hit); S.arrowAt(mm(T4(f.p), mm(RZ(f.pit), RX(o.spin || 0)))); }
       if (o.target !== false) S.targetAt(); (o.hits || []).forEach(([y, z]) => S.arrowAt(mm(T4([D - .30, y, z]), mm(RY(-z * .06), RZ(-.035 + (y - TY) * .05)))));
-      (o.others || []).forEach((q) => S[q.who](q.g, q.x, q.y));
+      if (!shad || fade > .4) { S.al = shad ? 1 : fade; (o.others || []).forEach((q) => S[q.who](q.g, q.x, q.y)); S.al = 1; }
     };
     shadow(scene); scene();
   };

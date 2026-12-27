@@ -1,14 +1,17 @@
 import { $, $$, clamp, lerp, sm, RM, through, inView, fitCanvas, chrome } from './lib.js';
 import { stage, lens, D, TY } from './crocodyl-stage.js';
-import { SC, PARTS, HIT, HOT, STOPS, BSTOPS, FRAME, moment, drawMoment, bowMoment, drawBow } from './crocodyl-cams.js';
+import { SC, MV, PARTS, HIT, HOT, STOPS, MSTOPS, BSTOPS, FRAME, SPOT, LONG, MOVER, moment, drawMoment, moveMoment, drawMoves, bowMoment, drawBow } from './crocodyl-cams.js';
+import { film as shoot, phoneEye } from './crocodyl-moves.js';
+import { footwork, shadowboxing, climb, NAMES, say as put_ } from './crocodyl-movement.js';
+import { tools, plan } from './crocodyl-tools.js';
 import { at, joints, film as reel, frame, norm, FPS, T } from './crocodyl-shot.js';
-import { L, segment, extract, drawn, pose, scorePlot, points, foc, focWarning, CUE, CFG, FEATS, MIN_REPS, WEAPONS, Referee } from './crocodyl-engine.js';
+import { L, segment, extract, drawn, pose, scorePlot, points, foc, focWarning, CUE, CFG, FEATS, MIN_REPS } from './crocodyl-engine.js';
 import { GOOD, THREE, live, copy, put, shape, lines, bowLine } from './crocodyl-plate.js';
 chrome();
 const NAR = () => innerWidth <= innerHeight, film = $('.film'), glc = $('.gl'), ink = $('.ink'), bar = $('.bar');
-const shot = $('.shot'), plate = $('.plate'), rig = $('.rig'), tc = document.querySelector('meta[name=theme-color]');
-const sum = (l) => l.reduce((a, s) => a + s.w, 0); shot.style.height = `${100 + sum(SC) * 92}vh`; rig.style.height = `${100 + sum(PARTS) * 62}vh`;
-const PL = [['baseline', 1.7], ['three', 1.9], ['yours', 1.3]].map(([id, w]) => ({ id, w })); { const n = sum(PL); let a = 0; PL.forEach((s) => { s.a = a / n; a += s.w; s.b = a / n; }); } plate.style.height = `${100 + sum(PL) * 90}vh`;
+const shot = $('.shot'), plate = $('.plate'), moves = $('.moves'), rig = $('.rig'), tc = document.querySelector('meta[name=theme-color]');
+const sum = (l) => l.reduce((a, s) => a + s.w, 0); shot.style.height = `${100 + sum(SC) * 82}vh`; moves.style.height = `${100 + sum(MV) * 96}vh`; rig.style.height = `${100 + sum(PARTS) * 62}vh`;
+const PL = [['baseline', 1.7], ['three', 1.9], ['yours', 1.3]].map(([id, w]) => ({ id, w })); { const n = sum(PL); let a = 0; PL.forEach((s) => { s.a = a / n; a += s.w; s.b = a / n; }); } plate.style.height = `${100 + sum(PL) * 74}vh`;
 
 /* ---------- the shot, read by the app's own code ---------- */
 const FR = reel(), SHOT = segment(FR, FPS)[0], SP = drawn(FR, FPS).map((v) => (v - .5) / 1.5), NUM = extract(FR, SHOT, FPS), sec = (f) => f / FPS;
@@ -20,16 +23,16 @@ new ResizeObserver(size).observe(film); size(); addEventListener('resize', size)
 const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 async function start3d() {
   const gl = glc.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' }); if (!gl) throw Error('no 3D here');
-  const [{ BODY }] = await Promise.all([import('./crocodyl-body.js'), load('../live/crocodyl/models.js')]), st = await stage(gl, window.GLB, BODY, (b, type) => createImageBitmap(new Blob([b], { type }))); window.GLB = null;
+  await Promise.all([load('figure.js'), load('gear.js')]); const st = await stage(gl, window.GLB, window.FIG, (b, type) => createImageBitmap(new Blob([b], { type }))); window.GLB = window.FIG = null;
   glc.addEventListener('webglcontextlost', (e) => { e.preventDefault(); S = null; stills(); }); S = st; size(); draw(); film.classList.add('live');
 }
 function stills() {
   const sx = glc.isConnected && S === null && !glc._2d ? glc.cloneNode() : glc; if (sx !== glc) { glc.replaceWith(sx); } still = { cv: sx, set: '', im: {} }; film.classList.add('live'); dirty = true; still.ctx = sx.getContext('2d');
 }
-const pic = (kind, set, i) => { const k = kind + set + i; if (!still.im[k]) { const im = new Image(); im.decoding = 'async'; im.onload = () => { im.ok = true; dirty = true; }; { const u = `img/${kind === 'b' ? 'b' : ''}${set}${String(i).padStart(2, '0')}.webp`; im.src = (window.FRAMES_IMG && window.FRAMES_IMG[u]) || u; }; still.im[k] = im; } return still.im[k]; };
+const pic = (kind, set, i) => { const k = kind + set + i, pre = { s: '', b: 'b', m: 'm' }[kind]; if (!still.im[k]) { const im = new Image(); im.decoding = 'async'; im.onload = () => { im.ok = true; dirty = true; }; { const u = `img/${pre}${set}${String(i).padStart(2, '0')}.webp`; im.src = (window.FRAMES_IMG && window.FRAMES_IMG[u]) || u; }; still.im[k] = im; } return still.im[k]; };
 /** draws the nearest still that has arrived and says which moment it shows */
 function showStill(kind, u) {
-  const list = kind === 'b' ? BSTOPS : STOPS, set = NAR() ? 't' : 'w', fw = FRAME[set][0], fh = FRAME[set][1]; let n = 0; list.forEach((v, i) => { if (Math.abs(v - u) < Math.abs(list[n] - u)) n = i; }); [n, n + 1, n - 1, n + 2].forEach((i) => { if (i >= 0 && i < list.length) pic(kind, set, i); });
+  const list = { s: STOPS, b: BSTOPS, m: MSTOPS }[kind], set = NAR() ? 't' : 'w', fw = FRAME[set][0], fh = FRAME[set][1]; let n = 0; list.forEach((v, i) => { if (Math.abs(v - u) < Math.abs(list[n] - u)) n = i; }); [n, n + 1, n - 1, n + 2].forEach((i) => { if (i >= 0 && i < list.length) pic(kind, set, i); });
   let b = -1; list.forEach((v, i) => { const im = still.im[kind + set + i]; if (im && im.ok && (b < 0 || Math.abs(i - n) < Math.abs(b - n))) b = i; }); const c = still.cv; if (c.width !== W * dpr || c.height !== H * dpr) { c.width = W * dpr; c.height = H * dpr; } if (b < 0) { film.classList.remove('live'); return { u: list[n], box: cover(fw, fh), fw, fh }; } film.classList.add('live');
   const q = cover(fw, fh), g = still.ctx; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.drawImage(still.im[kind + set + b], q.x, q.y, fw * q.k, fh * q.k); return { u: list[b], box: q, fw, fh };
 }
@@ -75,22 +78,42 @@ face.addEventListener('click', (e) => { if (!FACE) return; if (e.detail === 0) {
 clr.addEventListener('click', () => { hits = []; tally(); });
 
 /* ---------- words ---------- */
-const caps = (root) => Object.fromEntries($$('.c', root).map((e) => [e.dataset.s, e])), CS = caps(shot), CP = caps(plate), CR = caps(rig), on = (m, id) => { for (const k in m) m[k].classList.toggle('on', k === id); }; let was = '';
+const caps = (root) => Object.fromEntries($$('.c', root).map((e) => [e.dataset.s, e])), CS = caps(shot), CP = caps(plate), CM = caps(moves), CR = caps(rig), on = (m, id) => { for (const k in m) m[k].classList.toggle('on', k === id); }; let was = '';
 const shut = () => $$('.i>button[aria-expanded=true]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
 
+let kindNow = '';
 function draw() {
-  const rs = shot.getBoundingClientRect(), rr = rig.getBoundingClientRect(), vh = innerHeight, a = rs.bottom > 0 && rs.top < vh, b = rr.bottom > 0 && rr.top < vh; film.classList.toggle('off', !a && !b); if (!a && !b) return;
-  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H); const kind = b ? 'b' : 's'; film.style.background = b ? '#5F6B36' : '#DDDFC9';
+  const vh = innerHeight, seen = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < vh; }, kind = seen(rig) ? 'b' : seen(moves) ? 'm' : seen(shot) ? 's' : ''; film.classList.toggle('off', !kind); if (!kind) return;
+  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H); if (kind !== kindNow) { kindNow = kind; film.style.background = kind === 'b' ? '#5F6B36' : '#DDDFC9'; } const nar = NAR();
   if (kind === 's') {
-    const u = through(shot), nar = NAR(), mw = moment(u, nar); let m = mw, st = null; if (S) drawMoment(S, m, glc.width, glc.height, hits); else if (still) { st = showStill('s', u); m = moment(st.u, nar); } else { m = moment(0, nar); }
-    if (S || (still && film.classList.contains('live'))) { const P = eyeOf(m.cam, st); marks(m, P); const p2 = eyeOf(moment(1, nar).cam, st); if (m.s.id === 'hit' && FACE) { const d = FACE; face.style.width = d.rx * 2 + 'px'; face.style.height = d.ry * 2 + 'px'; face.style.transform = `translate(${d.x - d.rx}px,${d.y - d.ry}px)`; } }
+    const u = through(shot), mw = moment(u, nar); let m = mw, st = null; if (S) drawMoment(S, m, glc.width, glc.height, hits, nar); else if (still) { st = showStill('s', u); m = moment(st.u, nar); } else { m = moment(0, nar); }
+    if (S || (still && film.classList.contains('live'))) { const P = eyeOf(m.cam, st); marks(m, P); if (m.s.id === 'hit' && FACE) { const d = FACE; face.style.width = d.rx * 2 + 'px'; face.style.height = d.ry * 2 + 'px'; face.style.transform = `translate(${d.x - d.rx}px,${d.y - d.ry}px)`; } }
     const h = mw.s.id === 'hit' && mw.k > .22; face.classList.toggle('on', h); sumEl.classList.toggle('on', h); if (was !== mw.s.id) { was = mw.s.id; on(CS, was); shut(); }
+  } else if (kind === 'm') {
+    const mw = moveMoment(through(moves), nar); let m = mw, st = null; if (S) drawMoves(S, m, glc.width, glc.height, blade, zone); else if (still) { st = showStill('m', through(moves)); m = moveMoment(st.u, nar); } if (S || st) seenBy(m, eyeOf(m.cam, st)); read(mw);
+    if (was !== 'm' + mw.s.id) { was = 'm' + mw.s.id; on(CM, mw.s.id); shut(); }
   } else {
-    const v = through(rig), nar = NAR(), mw = bowMoment(v, nar); let m = mw, st = null; if (S) drawBow(S, m, glc.width, glc.height); else if (still) { st = showStill('b', v); m = bowMoment(st.u, nar); }
+    const v = through(rig), mw = bowMoment(v, nar); let m = mw, st = null; if (S) drawBow(S, m, glc.width, glc.height); else if (still) { st = showStill('b', v); m = bowMoment(st.u, nar); }
     if (HOT[m.s.id] && (S || st)) { const P = eyeOf(m.cam, st), h = HOT[m.s.id], o = m.out[m.s.id], p = P([h[0] + o[0], h[1] + o[1], h[2] + o[2]]), k = sm(.55, .75, m.k); if (k > 0 || st) { x.globalAlpha = st ? 1 : k; x.strokeStyle = '#F6F4DC'; x.lineWidth = 2.4; x.beginPath(); x.arc(p[0], p[1], 15, 0, 7); x.stroke(); x.globalAlpha = 1; } }
     if (was !== 'b' + mw.s.id) { was = 'b' + mw.s.id; on(CR, mw.s.id); shut(); }
   }
 }
+
+/* ---------- the other three sports: what the phone follows, and what the app makes of it so far ---------- */
+let blade = 'epee', zone = 0, readKey = ''; const REVIEW = { fence: footwork, fight: shadowboxing, climb }, SHOW = { fence: ['lunges', 'lunge_width', 'recovery_s', 'lunge_front_knee_deg'], fight: ['left_hand_up_pct', 'right_hand_up_pct', 'right_leg_lifts', 'highest_lift'], climb: ['still_pct', 'longest_still_s', 'path_ratio'] }, TAPE = {}, tape = (id) => TAPE[id] || (TAPE[id] = shoot(MOVER[id], phoneEye[id], LONG[id]));
+const reads = $('.reads'), done = {};
+function read(m) {
+  const id = m.s.id, n = Math.round(m.t / LONG[id] * 48), key = id + n; if (key === readKey) return; readKey = key; const v = done[key] || (done[key] = n > 6 ? REVIEW[id](tape(id).slice(0, Math.round(n / 48 * LONG[id] * 30) + 1)) : {});
+  reads.innerHTML = SHOW[id].map((k) => { const q = v[k], t = q === undefined ? (k === 'lunges' || /lifts/.test(k) ? '0' : '…') : put_(k, q), [, a, b] = /^([\d.]+%?°?)(.*)$/.exec(t) || [0, t, '']; return `<div class="${q === undefined ? 'wait' : ''}"><dt>${NAMES[k]}</dt><dd>${a}${b ? `<small>${b}</small>` : ''}</dd></div>`; }).join('');
+}
+function seenBy(m, P) {
+  const id = m.s.id, a = sm(.02, .07, m.k) * (1 - sm(.86, .92, m.k)); if (a <= 0) return; const J = MOVER[id](m.t, SPOT[id]).J, q = {}, nar = NAR(); for (const k in J) if (!/^dir/.test(k)) q[k] = P(J[k]); const both = (r) => { r.forEach((l) => poly(l.map((k) => q[k]), 4.5, 'rgb(20 26 10/.5)')); r.forEach((l) => poly(l.map((k) => q[k]), 1.8, RAD)); [...new Set(r.flat())].forEach((k) => dot(q[k], nar ? 3.2 : 4, RAD)); }; x.globalAlpha = a;
+  if (id === 'fence') { both([['hipL', 'knL', 'anL'], ['hipR', 'knR', 'anR'], ['hipL', 'hipR']]); const z = SPOT.fence, g = (p) => P([p[0], 0, z[2] + .34]), l = g(J.anR), r = g(J.anL), w = tape('fence')[Math.min(tape('fence').length - 1, Math.round(m.t * 30))], leg = Math.max(...['L', 'R'].map((s) => Math.hypot(w['hip' + s][0] - w['kn' + s][0], w['hip' + s][1] - w['kn' + s][1]) + Math.hypot(w['kn' + s][0] - w['an' + s][0], w['kn' + s][1] - w['an' + s][1]))); [[l, 1], [r, -1]].forEach(([p]) => poly([[p[0], p[1] - 7], [p[0], p[1] + 7]], 2.4, INK)); poly([l, r], 2.4, INK); word(`${(Math.abs(w.anL[0] - w.anR[0]) / leg).toFixed(1)} leg lengths`, [(l[0] + r[0]) / 2, l[1] + (nar ? 20 : 26)], nar ? 15 : 18, 'center'); }
+  if (id === 'fight') { both([['shL', 'shR'], ['hipL', 'hipR'], ['shL', 'hipL'], ['shR', 'hipR']]); ['L', 'R'].forEach((s) => { const up = J['wr' + s][1] >= J['sh' + s][1] - .024; poly([q['sh' + s], q['el' + s], q['wr' + s]], 4.5, 'rgb(20 26 10/.5)'); poly([q['sh' + s], q['el' + s], q['wr' + s]], 1.8, RAD); dot(q['wr' + s], up ? 7 : 5, up ? RAD : '#F2A53C'); }); ['anL', 'anR', 'nose'].forEach((k) => dot(q[k], nar ? 3.2 : 4, RAD)); }
+  if (id === 'climb') { const f = tape('climb'), n = Math.round(m.t * 30), pts = [], R = done.climbAll || (done.climbAll = climb(f)), mid = (t) => { const j = MOVER.climb(t, SPOT.climb).J; return P([(j.hipL[0] + j.hipR[0]) / 2, (j.hipL[1] + j.hipR[1]) / 2, (j.hipL[2] + j.hipR[2]) / 2]); }; for (let i = Math.round(R.from * 30); i <= n; i += 6) pts.push(mid(i / 30)); if (pts.length > 1) { poly(pts, 6, 'rgb(20 26 10/.5)'); poly(pts, 3, RAD); } R.rests.filter(([p]) => p <= m.t && p >= R.from).forEach(([p]) => dot(mid(p), nar ? 5 : 6.5, '#F2A53C')); both([['shL', 'shR'], ['hipL', 'hipR'], ['shL', 'hipL'], ['shR', 'hipR']]); }
+  x.globalAlpha = 1;
+}
+$('.blades').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const same = b.dataset.z === String(zone); zone = same ? 0 : +b.dataset.z; blade = b.dataset.b; $$('.blades button').forEach((q) => q.setAttribute('aria-pressed', q === b && !same)); $('.blades + .zone').textContent = same ? '' : b.dataset.say; dirty = true; });
 
 /* ---------- the plate ---------- */
 const pc = $('.pc'), pg = fitCanvas(pc, 2), ol = $('.score ol'), cue = $('.cue'), back = $('.back'), score = $('.score'), grips = $('.grips'); let mine = copy(GOOD[0]), touched = false, now = '', shown = '';
@@ -128,18 +151,8 @@ fin.addEventListener('pointerdown', (e) => { dF = e.clientX; try { fin.setPointe
 fin.addEventListener('keydown', (e) => { const d = { ArrowLeft: -4, ArrowDown: -4, ArrowRight: 4, ArrowUp: 4 }[e.key]; if (d) { e.preventDefault(); fx = clamp(fx + d, 300, 600); if (Math.abs(fx - heart()) < 2.1) fx = heart(); readF(); } });
 function drawBeam(dt) { if (!inView(beam, 200)) return; const w = beam.clientWidth, off = heart() - fx, want = lvl() ? 0 : clamp(off / 70, -1, 1) * (NAR() ? .16 : .13); if (RM.matches) tipA = want; else { tipV += (want - tipA) * 70 * dt - tipV * 7 * dt; tipA += tipV * dt; } const X = (.014 + fx / LEN * .972) * w, y = w * .025; arr.style.transformOrigin = `${X}px ${y}px`; arr.style.transform = `rotate(${tipA}rad)`; fin.style.transform = `translate(${X}px,${y * .24 - beam.clientHeight / 2 + y}px)`; }
 
-/* ---------- fencing, bouldering, Muay Thai: the app's own rules and lists ---------- */
-const bout = $('.bout'), diary = $('.diary'); let ref = new Referee('sabre');
-function fence() { const last = ref.log[ref.log.length - 1], w = WEAPONS[ref.w]; bout.classList.toggle('live', ref.on); bout.innerHTML = `<button type="button" class="pt l" data-p="l" ${ref.on ? '' : 'disabled'} aria-label="Point to the left fencer. ${ref.l}"><b>${ref.l}</b><span>Left</span></button><button type="button" class="pt r" data-p="r" ${ref.on ? '' : 'disabled'} aria-label="Point to the right fencer. ${ref.r}"><b>${ref.r}</b><span>Right</span></button><div class="calls"><p class="rule" aria-live="polite">${last && (ref.on || last.call !== 'Allez') ? last.call : 'Call Allez, then tap the side that scores'}</p><p class="row"><button type="button" data-c="ready">Prêt</button><button type="button" class="go" data-c="start">Allez</button><button type="button" data-c="halt">Halte</button><button type="button" data-c="undo">Undo</button></p><p class="row weap" role="group" aria-label="Weapon">${Object.keys(WEAPONS).map((k) => `<button type="button" data-w="${k}" aria-pressed="${k === ref.w}">${WEAPONS[k][0]}</button>`).join('')}</p><p class="rule">${w[1]}. ${w[2]}.</p></div>`; }
-bout.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.w) ref = new Referee(d.w); else if (d.p) ref.award(d.p); else ref[d.c](); fence(); const k = d.w ? `[data-w=${d.w}]` : d.c ? `[data-c=${d.c}]` : '[data-c=start]'; $(k, bout).focus({ preventScroll: true }); }); fence();
-const J = {
-  climb: { t: 'One move at a time.', f: [['V4', '6B', 'V2', '7A', 'HVS'], ['on a slab', 'on a vertical wall', 'on an overhang', 'on a roof'], ['topped', 'zone reached', 'fell before the zone', 'stopped'], ['first try', '2 attempts', '3 attempts', '5 attempts', '8 attempts']], j: ' ', n: 'V, Font and UK grades are kept the way you write them, never converted.', b: 'Save the problem', log: [] },
-  muay: { t: 'Find your rhythm.', f: [['Pads', 'Heavy bag', 'Shadowboxing', 'Technique', 'Sparring'], ['5 rounds', '3 rounds', '8 rounds', '10 rounds'], ['of 3:00', 'of 2:00', 'of 5:00'], ['60 s rest', '30 s rest', '90 s rest'], ['effort 7', 'effort 8', 'effort 9', 'effort 5', 'effort 6']], j: ' ', n: 'Rounds, focus and how the work felt, in your own words.', b: 'Save the session', log: [] }
-}; Object.values(J).forEach((j) => { j.i = j.f.map(() => 0); });
-let sport = 'fence'; const text = (j) => j.f.map((o, i) => o[j.i[i]]).join(', ');
-function page(hold) { const j = J[sport]; if (!j) return; diary.innerHTML = `<h3>${j.t}</h3><p class="say">${j.f.map((o, i) => `<button type="button" data-i="${i}" aria-label="${o[j.i[i]]}. Change">${o[j.i[i]]}</button>`).join(', ')}</p><button type="button" class="go" data-save>${j.b}</button><ul aria-live="polite">${j.log.slice(-3).reverse().map((q) => `<li>${q}</li>`).join('')}</ul><p class="note">${j.n}</p>`; if (hold) { const b = $(hold, diary); if (b) b.focus({ preventScroll: true }); } }
-diary.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const j = J[sport]; if (b.dataset.i) { const i = +b.dataset.i; j.i[i] = (j.i[i] + 1) % j.f[i].length; page(`[data-i="${i}"]`); } else { j.log.push(text(j)); page('[data-save]'); } });
-$('.tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; sport = b.dataset.k; $$('.tabs button').forEach((q) => q.setAttribute('aria-pressed', q === b)); bout.hidden = sport !== 'fence'; diary.hidden = sport === 'fence'; page(); });
+/* ---------- the logs and the calendar ---------- */
+const log = tools($('.sports')); plan($('.ahead'));
 
 /* ---------- the picture goes, the numbers stay ---------- */
 const keep = $('.keep'), kf = $('.keep figure'), ki = $('.keep img'), kg = fitCanvas($('.keep canvas'), 2), KC = { eye: [.22, 1.03, 4.9], to: [.22, 1.03, 0], fov: .44, sx: -.02, sy: 0 };
@@ -148,7 +161,7 @@ $('.keep dl').innerHTML = FEATS.map((k) => { const v = NUM[k]; return `<div><dt>
 function drawKeep() { if (!inView(keep)) return; const r = kf.getBoundingClientRect(), k = RM.matches ? 1 : sm(.78, .18, (r.top + r.height * .3) / innerHeight), [g, w, h] = kg(); ki.style.opacity = 1 - k * .94; g.clearRect(0, 0, w, h); const P = lens(KC, w, h).project, s = at(5), j = joints(s), q = (i) => P(j[i]), B = [[L.RWR, L.REL, L.RSH, L.LSH, L.LEL, L.LWR], [L.RSH, L.RHIP, L.RAN], [L.LSH, L.LHIP, L.LAN], [L.RHIP, L.LHIP]]; g.globalAlpha = k; g.strokeStyle = '#C7EF9E'; g.lineWidth = 1.6; g.lineJoin = 'round'; B.forEach((l) => { g.beginPath(); l.forEach((i, n) => { const p = q(i); n ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.stroke(); }); g.fillStyle = '#C7EF9E'; Object.keys(j).forEach((i) => { const p = q(i); g.beginPath(); g.arc(p[0], p[1], Math.max(4, w * .0075), 0, 7); g.fill(); }); g.globalAlpha = 1; }
 
 /* ---------- the bar takes its color from what is under it ---------- */
-const GROUND = [[shot, 0, '#DDDFC9'], [plate, 1, '#11150B'], [rig, 1, '#5F6B36'], [$('.arrow'), 0, '#E9E7D4', 1], [$('.sports'), 1, '#1D2511', 1], [keep, 1, '#0C0F07', 1], [$('.have'), 0, '#DDDFC9', 1]]; let under = null;
+const GROUND = [[shot, 0, '#DDDFC9'], [plate, 1, '#11150B'], [moves, 0, '#DDDFC9'], [$('.sports'), 1, '#1D2511', 1], [$('.ahead'), 0, '#E9E7D4', 1], [rig, 1, '#5F6B36'], [$('.arrow'), 0, '#E9E7D4', 1], [keep, 1, '#0C0F07', 1], [$('.have'), 0, '#DDDFC9', 1]]; let under = null;
 function barColor() { let g = GROUND[0]; GROUND.forEach((q) => { if (q[0].getBoundingClientRect().top <= 34) g = q; }); if (g === under) return; under = g; bar.classList.toggle('lit', !!g[1]); bar.classList.toggle('solid', !!g[3]); bar.style.setProperty('--bg', g[2]); if (tc) tc.content = g[2]; }
 
 let last = 0; const tick = (t) => { requestAnimationFrame(tick); if (document.hidden) return; const dt = Math.min(.033, (t - last) / 1000); last = t; if (dirty) { dirty = false; draw(); drawKeep(); barColor(); } if (dirtyP) { dirtyP = false; drawPlate(); } drawBeam(dt); }; requestAnimationFrame(tick);
@@ -156,4 +169,4 @@ start3d().catch(() => { S = null; stills(); });
 document.fonts && document.fonts.ready.then(() => { dirty = dirtyP = true; });
 
 /* crocodyl/#hold opens the shot at that scene */
-const jump = () => { const h = location.hash.slice(1), go = (el, l, p = .5) => { const s = l.find((q) => q.id === h); if (s) scrollTo(0, el.offsetTop + (s.a + (s.b - s.a) * p) * (el.offsetHeight - innerHeight)); return !!s; }; if (h) go(shot, SC, h === 'hit' ? .9 : .6) || go(plate, PL, h === 'three' ? .9 : .7) || go(rig, PARTS, .8); }; addEventListener('hashchange', jump); addEventListener('load', jump); jump();
+const jump = () => { const h = location.hash.slice(1), go = (el, l, p = .5) => { const s = l.find((q) => q.id === h); if (s) scrollTo(0, el.offsetTop + (s.a + (s.b - s.a) * p) * (el.offsetHeight - innerHeight)); return !!s; }; if (h) go(shot, SC, h === 'hit' ? .9 : .6) || go(plate, PL, h === 'three' ? .9 : .7) || go(moves, MV, .34) || go(rig, PARTS, .8); }; addEventListener('hashchange', jump); addEventListener('load', jump); jump();
