@@ -1,23 +1,29 @@
-// The Crocodyl page's field: ground, sky and mist by ray, the archer, and the app's own recurve, arrow and target models. No page code in here, so stills can be made from it too.
+// The Crocodyl page's field: ground, sky and mist by ray, one athlete in four sets of clothes, and the app's own recurve and arrow models. No page code in here, so stills can be made from it too.
 import { V, mm, T4, Q4, I4, S4, RY, RZ, look, at as mul } from './live/gl3.js';
-import { at, joints, BSH, T } from './crocodyl-shot.js';
+import { at, joints, T } from './crocodyl-shot.js';
+import { VK, CLOTH, ARCHER, FENCER, FIGHTER, CLIMBER } from './crocodyl-athlete.js';
+import { BOARD, HOLDS, LEAN, wall } from './crocodyl-moves.js';
 const cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, sm = (a, b, v) => { v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v); };
 const lin = (h) => [16, 8, 0].map((s) => Math.pow(((h >> s) & 255) / 255, 2.2));
-export const D = 18, SUN = V.norm([-.74, .46, -.30]);
+export const D = 18, SUN = V.norm([-.70, .54, .34]);
 const HEAD = `#version 300 es
-precision highp float;`;
+precision highp float;precision highp int;
+#define BW 2.5
+#define BH 3.7
+`;
 const FOG = `uniform vec3 sun,hor,zen,sunc;uniform float mode;
 vec3 sky(vec3 d){float e=max(d.y,0.);vec3 c=mix(hor,zen,smoothstep(0.,.55,e));float s=max(dot(d,sun),0.);return c+sunc*(.10*pow(s,3.)+.22*pow(s,24.));}`;
-const VO = `${HEAD}layout(location=0) in vec3 position;layout(location=1) in vec3 normal;layout(location=2) in vec2 uv;uniform mat4 vp,M;uniform float bend,shad;uniform vec3 sun;out vec3 P,N;out vec2 UV;
-void main(){vec3 p=position;if(bend>0.){float k=max(0.,abs(p.y)-.3)/.54;p.x-=bend*k*k;p.y-=sign(p.y)*bend*.42*k*k;}vec4 w=M*vec4(p,1.);N=mat3(M)*normal;UV=uv;if(shad>.5){w.xyz-=sun*(w.y/sun.y);w.y=0.;}P=w.xyz;gl_Position=vp*w;}`;
-const FO = `${HEAD}in vec3 P,N;in vec2 UV;out vec4 o;uniform vec3 eye,base,glow,gnd;uniform float metal,rough,tex,fog,shad,al;uniform sampler2D map;${FOG}
+const VO = `${HEAD}layout(location=0) in vec3 position;layout(location=1) in vec3 normal;layout(location=2) in vec2 uv;uniform mat4 vp,M;uniform float bend,shad;uniform vec3 sun,nk;out vec3 P,N;out vec2 UV;
+void main(){vec3 p=position;if(bend>0.){float k=max(0.,abs(p.y)-.3)/.54;p.x-=bend*k*k;p.y-=sign(p.y)*bend*.42*k*k;}vec4 w=M*vec4(p,1.);N=mat3(M)*(normal*nk);UV=uv;if(shad>.5){w.xyz-=sun*(w.y/sun.y);w.y=0.;}P=w.xyz;gl_Position=vp*w;}`;
+const FO = (skin) => `${HEAD}in vec3 P,N;${skin ? 'in vec3 Q;' : 'in vec2 UV;'}out vec4 o;uniform vec3 eye,base,glow,gnd;uniform float metal,rough,tex,fog,shad,al,reach;uniform vec2 spot;uniform sampler2D map;${FOG}${skin ? CLOTH : ''}
+vec3 face(vec2 p){float d=length(p),z=floor(d*5.);vec3 c=z<1.?vec3(.90,.52,.05):z<2.?vec3(.68,.075,.045):z<3.?vec3(.075,.31,.47):z<4.?vec3(.035,.035,.035):vec3(.80,.76,.60);float w=fwidth(d)*.8+.0012,l=abs(fract(d*10.+.5)-.5)/10.;c=mix(z>2.5&&z<3.5?vec3(.5):vec3(.06),c,smoothstep(0.,w,l+.0004));c=mix(vec3(.06),c,smoothstep(0.,w,abs(d-.05)));return c;}
 void main(){vec3 rd=P-eye;float d=length(rd);rd/=d;
-if(shad>.5){float k=exp(-fog*d)*smoothstep(5.5,.6,min(length(P.xz),length(P.xz-vec2(18.,0.))));o=vec4(vec3(.19,.185,.13)*k,1.);return;}
-vec3 n=normalize(N);if(dot(n,-rd)<0.)n=-n;vec3 a=base;if(tex>.5)a*=pow(texture(map,UV).rgb,vec3(2.2));float r=max(.16,rough),nl=max(dot(n,sun),0.),nv=max(dot(n,-rd),0.);vec3 h=normalize(sun-rd);
+if(shad>.5){float k=exp(-fog*d)*smoothstep(reach,reach*.1,min(length(P.xz-spot),length(P.xz-vec2(18.,0.))));o=vec4(vec3(.19,.185,.13)*k,1.);return;}
+vec3 n=normalize(N);if(dot(n,-rd)<0.)n=-n;${skin ? 'vec4 k_=cloth(Q);vec3 a=k_.rgb;float r=k_.a' : 'vec3 a=base;if(tex>2.5){vec2 g=UV*vec2(BW,BH)*.5,q=abs(fract(g/.2)-.5)*.2;a*=.86+.14*smoothstep(.0045,.008,length(q));vec2 s=abs(fract(g/1.22+.5)-.5)*1.22;a*=.72+.28*smoothstep(.002,.006,min(s.x,s.y));}else if(tex>1.5)a=face(UV);else if(tex>.5)a*=pow(texture(map,UV).rgb,vec3(2.2));float r=max(.16,rough)'},nl=max(dot(n,sun),0.),nv=max(dot(n,-rd),0.);vec3 h=normalize(sun-rd);
 vec3 amb=mix(gnd,zen*.9+hor*.25,n.y*.5+.5);vec3 c=a*(1.-metal*.75)*(amb*.62+sunc*nl*.85);float g=pow(max(dot(n,h),0.),mix(220.,10.,r))*mix(1.6,.10,r);vec3 f0=mix(vec3(.04),a,metal);vec3 F=f0+(1.-f0)*pow(1.-nv,5.);vec3 R=reflect(rd,n);vec3 ev=mix(gnd*.7,sky(R),smoothstep(-.25,.35,R.y));c+=sunc*g*F*step(0.,nl)*3.+ev*F*mix(.95,.12,r);
 float rim=pow(1.-nv,3.)*max(dot(rd,sun)*.5+.5,0.);c+=sunc*rim*.16;c+=glow;c=mix(c,sky(vec3(rd.x,max(rd.y,.0),rd.z)),1.-exp(-fog*d));o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2))*al,al);}`;
 const VB = `${HEAD}layout(location=0) in vec2 p;out vec2 q;void main(){q=p;gl_Position=vec4(p,1.,1.);}`;
-const FB = `${HEAD}in vec2 q;out vec4 o;uniform vec3 eye,ax,ay,az,g1,g2;uniform vec4 lens;uniform float fog;uniform vec4 ft[2];${FOG}
+const FB = `${HEAD}in vec2 q;out vec4 o;uniform vec3 eye,ax,ay,az,g1,g2;uniform vec4 lens;uniform float fog;uniform vec4 ft[8];${FOG}
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){return n(p)*.55+n(p*2.1+7.)*.28+n(p*4.3+3.)*.17;}
 float ridge(float a,float k,float s,float b){return b+s*(fb(vec2(a*k,k))-.5)+s*.22*n(vec2(a*k*9.,3.));}
 void main(){vec3 d=normalize(az+ax*(q.x-lens.z)*lens.x+ay*(q.y-lens.w)*lens.y);vec3 c;
@@ -25,7 +31,7 @@ if(mode>.5){float v=smoothstep(1.6,.1,length(vec2(q.x*.8,q.y)));c=mix(zen,hor,v)
 float a=atan(d.x,-d.z);c=sky(d);
 if(d.y<.0){float t=eye.y/max(-d.y,1e-4);vec2 P=eye.xz+d.xz*t;float w=t*.0016;float big=fb(P*.22+2.),mid=fb(P*vec2(1.3,2.2)),fine=n(P*vec2(26.,60.)),fade=smoothstep(26.,3.,t);float mow=.5+.5*sin(P.y*1.9+sin(P.x*.35)*.12);vec3 g=mix(g1,g2,big*.75+mid*.30);g*=1.+.10*(smoothstep(.30,.70,mow)-.5)*smoothstep(60.,6.,t);g*=1.+(fine-.5)*.34*fade+(mid-.5)*.30;g+=sunc*.045*pow(max(dot(normalize(vec3(d.x,.0,d.z)),normalize(vec3(sun.x,0.,sun.z))),0.),4.);
 float ln=smoothstep(.030+w*4.,.022,abs(P.x))*smoothstep(7.,5.5,abs(P.y))*(.55+.45*fine);g=mix(g,vec3(.80,.80,.72),ln*.72);
-for(int i=0;i<2;i++){vec2 e=(P-ft[i].xy)/ft[i].zw;g*=1.-.50*exp(-dot(e,e)*1.4);}
+for(int i=0;i<8;i++){vec2 e=(P-ft[i].xy)/ft[i].zw;g*=1.-.50*exp(-dot(e,e)*1.4);}
 c=mix(g,sky(vec3(d.x,0.,d.z)),1.-exp(-fog*t));}
 else{float e=d.y;vec3 m=hor*vec3(.62,.70,.56);float r1=ridge(a,2.2,.050,.050),r2=ridge(a+4.,3.6,.042,.026);c=mix(c,mix(m,c,.62),smoothstep(r1+.004,r1-.004,e)*smoothstep(-.02,.045,e));c=mix(c,mix(m*.86,hor,.42+.5*smoothstep(.03,.0,e)),smoothstep(r2+.003,r2-.003,e));}
 c+=(h(gl_FragCoord.xy)-.5)*.006;o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}`;
@@ -37,10 +43,9 @@ export function lens(cam, w, h) {
 }
 export const TY = 1.33;
 export const flight = (k, hit) => { const a = [.46, 1.552, -.012], b = [D - .30, hit[0], hit[1]], x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k + .5 * k * (1 - k), dy = (b[1] - a[1] + .5 * (1 - 2 * k)) / (b[0] - a[0]); return { p: [x, y, a[2] + (b[2] - a[2]) * k], pit: Math.atan(dy) }; };
-const CLAY = { base: lin(0x49572F), rough: .9, metal: 0 };
-export async function stage(gl, GLB, BODY, bitmap) {
+export async function stage(gl, GLB, FIG, bitmap) {
   const comp = (vs, fs) => { const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o; }, p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error('link'); const u = {}; return { p, u: (k) => k in u ? u[k] : (u[k] = gl.getUniformLocation(p, k)) }; };
-  const O = comp(VO, FO), B = comp(VB, FB), b64 = (s) => { const t = atob(s), b = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); return b; };
+  const O = comp(VO, FO(0)), K = comp(`${HEAD}${VK}`, FO(1)), B = comp(VB, FB), b64 = (s) => { const t = atob(s), b = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); return b; };
   const white = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, white); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const quad = gl.createVertexArray(); gl.bindVertexArray(quad); const qb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
@@ -56,42 +61,66 @@ export async function stage(gl, GLB, BODY, bitmap) {
       (n.children || []).forEach((c) => walk(c, M)); };
     const kids = new Set(g.nodes.flatMap((n) => n.children || [])); g.nodes.forEach((_, i) => { if (!kids.has(i)) walk(i, I4()); }); gl.bindVertexArray(null); return { parts, lo, hi };
   };
-  const skin = ([n, m, s]) => { const b = b64(s), vao = gl.createVertexArray(); gl.bindVertexArray(vao); const a = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, a); gl.bufferData(gl.ARRAY_BUFFER, b.subarray(0, n * 12), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.SHORT, true, 12, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.BYTE, true, 12, 8); const e = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, b.slice(n * 12, n * 12 + m * 2), gl.STATIC_DRAW); gl.bindVertexArray(null); return { vao, n: m, it: gl.UNSIGNED_SHORT, io: 0, M: S4(2), ...CLAY, tex: null, x: {} }; };
+  /* the athlete: 14 bytes a point. Position over two, two bones, normal, weight */
+  const half = (() => { const [n, m, s] = FIG, b = b64(s), vao = gl.createVertexArray(), a = gl.createBuffer(), e = gl.createBuffer(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, a); gl.bufferData(gl.ARRAY_BUFFER, b.subarray(0, n * 12), gl.STATIC_DRAW); [[0, 3, gl.SHORT, true, 0], [1, 3, gl.BYTE, true, 8], [2, 2, gl.UNSIGNED_BYTE, false, 6], [3, 1, gl.UNSIGNED_BYTE, true, 11]].forEach(([l, c, t, nm, o]) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, c, t, nm, 12, o); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, b.slice(n * 12, n * 12 + m * 2), gl.STATIC_DRAW); gl.bindVertexArray(null); return { vao, n: m }; })();
+  const made = (v, ix) => { const vao = gl.createVertexArray(); gl.bindVertexArray(vao); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); [[0, 3, 0], [1, 3, 12], [2, 2, 24]].forEach(([l, c, o]) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, c, gl.FLOAT, false, 32, o); }); const e = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW); gl.bindVertexArray(null); return { vao, n: ix.length, it: gl.UNSIGNED_SHORT, io: 0, M: I4(), base: [1, 1, 1], metal: 0, rough: .7, tex: null, x: {} }; };
+  const ball = (() => { const v = [], ix = [], n = 20, w = n + 1; for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const t = j / n * Math.PI, a = i / n * Math.PI * 2, p = [Math.sin(t) * Math.cos(a), Math.cos(t), Math.sin(t) * Math.sin(a)]; v.push(...p, ...p, i / n, j / n); if (i < n && j < n) { const k = j * w + i; ix.push(k, k + 1, k + w, k + 1, k + w + 1, k + w); } } return made(v, ix); })();
+  const box = (() => { const v = [], ix = []; [[0, 1, 2], [1, 2, 0], [2, 0, 1]].forEach(([a, b, c]) => [1, -1].forEach((s) => { const k = v.length / 8; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([p, q]) => { const o = [0, 0, 0], n = [0, 0, 0]; o[a] = s; o[b] = p; o[c] = q; n[a] = s; v.push(...o, ...n, a === 2 ? o[0] : p, a === 2 ? o[1] : q); }); ix.push(k, k + 1, k + 2, k, k + 2, k + 3); })); return made(v, ix); })();
+  const disc = (() => { const v = [0, 0, 0, 1, 0, 0, 0, 0], ix = [], n = 72; for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); v.push(0, c, s, 1, 0, 0, c, s); if (i < n) ix.push(0, i + 1, i + 2); } return made(v, ix); })();
   const tube = (() => { const v = [], ix = [], n = 14; for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); v.push(0, c, s, 0, c, s, 1, c, s, 0, c, s); if (i < n) { const k = i * 2; ix.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } } const vao = gl.createVertexArray(); gl.bindVertexArray(vao); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); [0, 1].forEach((l) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 24, l * 12); }); const e = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW); gl.bindVertexArray(null); return { vao, n: ix.length, it: gl.UNSIGNED_SHORT, io: 0, M: I4(), base: [1, 1, 1], metal: 0, rough: .7, tex: null, x: {} }; })();
+  /** scale without upsetting the light: M already scaled by s */
+  const blob = (q, M, s, o) => draw(q, mm(M, new Float32Array([s[0], 0, 0, 0, 0, s[1], 0, 0, 0, 0, s[2], 0, 0, 0, 0, 1])), { ...o, nk: s.map((v) => 1 / (v * v)) });
   const line = (a, b, r) => { const d = V.sub(b, a), l = Math.hypot(...d), x = V.mul(d, 1 / l), y = V.norm(V.cross(Math.abs(x[2]) > .9 ? [0, 1, 0] : [0, 0, 1], x)), z = V.cross(x, y); return new Float32Array([d[0], d[1], d[2], 0, y[0] * r, y[1] * r, y[2] * r, 0, z[0] * r, z[1] * r, z[2] * r, 0, a[0], a[1], a[2], 1]); };
   const FLIP = I4(); FLIP[10] = -1; // the model is a left-hander's bow; mirrored here for a right-hander
-  const [bow, arrow, target] = await Promise.all([model(GLB.recurve), model(GLB.arrow), model(GLB.target)]), limb = {}; for (const k in BODY) limb[k] = skin(BODY[k]);
-  const S = { bow, arrow, target, vp: null };
+  const [bow, arrow] = await Promise.all([model(GLB.recurve), model(GLB.arrow)]);
+  const S = { bow, arrow, vp: null };
   const lit = (P, L, fog) => { const f = (k, v) => gl.uniform3fv(P.u(k), v); f('sun', L.sun || SUN); f('hor', L.hor); f('zen', L.zen); f('sunc', L.sunc); gl.uniform1f(P.u('mode'), L.mode); gl.uniform1f(P.u('fog'), fog); };
   let shad = 0;
-  const draw = (q, M, o = {}) => { if (shad && o.ns) return; gl.bindVertexArray(q.vao); gl.uniformMatrix4fv(O.u('M'), false, M ? mm(M, q.M) : q.M); gl.uniform1f(O.u('bend'), o.bend || 0); if (!shad) { gl.uniform3fv(O.u('base'), o.base || q.base); gl.uniform3fv(O.u('glow'), o.glow || [0, 0, 0]); gl.uniform1f(O.u('metal'), o.metal ?? q.metal); gl.uniform1f(O.u('rough'), o.rough ?? q.rough); gl.uniform1f(O.u('al'), o.al ?? 1); const t = q.tex && !o.base; gl.uniform1f(O.u('tex'), t ? 1 : 0); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t ? q.tex : white); } gl.drawElements(gl.TRIANGLES, q.n, q.it, q.io); };
+  const draw = (q, M, o = {}) => { if (shad && o.ns) return; gl.bindVertexArray(q.vao); gl.uniformMatrix4fv(O.u('M'), false, M ? mm(M, q.M) : q.M); gl.uniform3fv(O.u('nk'), o.nk || [1, 1, 1]); gl.uniform1f(O.u('bend'), o.bend || 0); if (!shad) { gl.uniform3fv(O.u('base'), o.base || q.base); gl.uniform3fv(O.u('glow'), o.glow || [0, 0, 0]); gl.uniform1f(O.u('metal'), o.metal ?? q.metal); gl.uniform1f(O.u('rough'), o.rough ?? q.rough); gl.uniform1f(O.u('al'), o.al ?? 1); const t = q.tex && !o.base; gl.uniform1f(O.u('tex'), o.face || (t ? 1 : 0)); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t ? q.tex : white); } gl.drawElements(gl.TRIANGLES, q.n, q.it, q.io); };
   S.view = (cam, w, h, L = LIGHT.field, fog) => { Object.assign(S, lens(cam, w, h)); S.L = L; S.fog = fog ?? L.fog; return S.vp; };
-  S.back = (feet, bare) => { gl.viewport(0, 0, S.w, S.h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.DEPTH_TEST); gl.useProgram(B.p); gl.uniform3fv(B.u('eye'), S.eye); ['ax', 'ay', 'az'].forEach((k, i) => gl.uniform3fv(B.u(k), S.ax[i])); gl.uniform4fv(B.u('lens'), S.lens); gl.uniform3fv(B.u('g1'), S.L.g1); gl.uniform3fv(B.u('g2'), S.L.g2); gl.uniform4fv(B.u('ft'), feet || [90, 90, 1, 1, 90, 90, 1, 1]); lit(B, S.L, S.fog); gl.bindVertexArray(quad); if (!bare) gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); gl.useProgram(O.p); gl.uniformMatrix4fv(O.u('vp'), false, S.vp); gl.uniform3fv(O.u('eye'), S.eye); gl.uniform3fv(O.u('gnd'), S.L.gnd); gl.uniform1i(O.u('map'), 0); lit(O, S.L, S.fog); gl.uniform1f(O.u('shad'), 0); shad = 0; };
+  const FEET = new Float32Array(32).fill(1).map((_, i) => i % 4 < 2 ? 90 : 1);
+  S.back = (feet, bare, spot = [0, 0], reach = 5.5) => { gl.viewport(0, 0, S.w, S.h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.DEPTH_TEST); gl.useProgram(B.p); gl.uniform3fv(B.u('eye'), S.eye); ['ax', 'ay', 'az'].forEach((k, i) => gl.uniform3fv(B.u(k), S.ax[i])); gl.uniform4fv(B.u('lens'), S.lens); gl.uniform3fv(B.u('g1'), S.L.g1); gl.uniform3fv(B.u('g2'), S.L.g2); const ft = FEET.slice(); if (feet) ft.set(feet.slice(0, 32)); gl.uniform4fv(B.u('ft'), ft); lit(B, S.L, S.fog); gl.bindVertexArray(quad); if (!bare) gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); [K, O].forEach((q) => { gl.useProgram(q.p); gl.uniformMatrix4fv(q.u('vp'), false, S.vp); gl.uniform3fv(q.u('eye'), S.eye); gl.uniform3fv(q.u('gnd'), S.L.gnd); gl.uniform2fv(q.u('spot'), spot); gl.uniform1f(q.u('reach'), reach); lit(q, S.L, S.fog); gl.uniform1f(q.u('shad'), 0); }); gl.uniform1i(O.u('map'), 0); shad = 0; };
   const RIG = [bow.parts.map((q) => q)][0];
   S.bowAt = (M, o = {}) => { const bend = (o.pull || 0) * .1; for (const q of RIG) { if (q.x.id === 'string' && (o.pull || 0) > .02) continue; const e = o.apart ? o.apart(q.x) : null; if (e === false) continue; draw(q, e ? mm(M, T4(e.off)) : M, { bend: q.x.id === 'limbs' ? bend : 0, al: e ? e.al : 1 }); } if (o.apart) { const e = o.apart({ id: 'string' }).off; draw(tube, mm(M, line(V.add([-.2325, -.835, 0], e), V.add([-.2325, .835, 0], e), .0023)), { base: lin(0xD9D4B4), rough: .8 }); } if ((o.pull || 0) > .02) [1, -1].forEach((s) => draw(tube, mm(M, line([-.232 - bend, s * (.838 - bend * .42), 0], o.nock, .0017)), { base: lin(0x2A3120), rough: .7 })); };
   S.arrowAt = (M, o) => arrow.parts.forEach((q) => { const e = o && o.apart ? o.apart(q.x) : null; draw(q, e ? mm(M, T4(e)) : M, o); });
-  S.targetAt = (M) => target.parts.forEach((q) => draw(q, M));
-  /** the ground under the target model is its lowest point */
-  S.TM = mm(T4([D, -target.lo[1], 0]), RY(-Math.PI / 2)); S.TY = .70 - target.lo[1];
-  const rodTo = (a, b) => { const d = V.norm(V.sub(b, a)), yaw = Math.atan2(-d[2], d[0]), pit = Math.asin(d[1]); return mm(T4(a), mm(RY(yaw), RZ(pit))); };
-  S.archer = (s) => { draw(limb.body); draw(limb.bow, mm(T4(BSH), RZ(s.arm))); draw(limb.upper, rodTo(s.sh, s.el)); draw(limb.fore, rodTo(s.el, s.wr)); draw(tube, line([-.105, 1.02, .125], [-.280, .44, .152], .046), { base: lin(0x232A18), rough: .6 }); [[0, 0], [.018, .012], [-.016, .016]].forEach(([a, b], i) => S.arrowAt(mm(line([-.105 + a, 1.02, .125 + b], [-.262 + a, .50, .150 + b], 1), mm(T4([-.02 - i * .06, 0, 0]), QUIV)))); };
+  const WOOD = { base: lin(0x8A6A44), rough: .85 }, STRAW = { base: lin(0xC7AC74), rough: .95 };
+  /** a 122 cm face on a straw boss, on three legs */
+  S.targetAt = () => { const x = D - .11; draw(tube, line([x + .004, TY, 0], [x + .15, TY, 0], .665), STRAW); draw(disc, mm(T4([x + .15, TY, 0]), new Float32Array([1, 0, 0, 0, 0, .665, 0, 0, 0, 0, .665, 0, 0, 0, 0, 1])), STRAW); draw(disc, mm(T4([x + .003, TY, 0]), new Float32Array([-1, 0, 0, 0, 0, .665, 0, 0, 0, 0, .665, 0, 0, 0, 0, 1])), STRAW); if (!shad) draw(disc, mm(T4([x, TY, 0]), new Float32Array([-1, 0, 0, 0, 0, .61, 0, 0, 0, 0, .61, 0, 0, 0, 0, 1])), { face: 2, rough: .9 }); [[[x + .10, 1.95, 0], [x - .22, 0, .52]], [[x + .10, 1.95, 0], [x - .22, 0, -.52]], [[x + .14, 1.95, 0], [x + .95, 0, 0]]].forEach(([a, b]) => draw(tube, line(a, b, .026), WOOD)); draw(tube, line([x - .10, .66, -.40], [x - .10, .66, .40], .026), WOOD); };
+  const SILVER = { base: lin(0xDADDD6), metal: .85, rough: .28 };
+  const RX = (a) => Q4([Math.sin(a / 2), 0, 0, Math.cos(a / 2)]);
   const QUIV = (() => { const k = 1 / Math.hypot(.157, .52, .025), m = RZ(Math.PI); m[0] *= -1; m[1] *= -1; const s = I4(); s[0] = k; return mm(s, mm(T4([.24, 0, 0]), RY(0))); })();
-  S.bowM = (s) => mm(T4(s.bow), mm(RZ(s.bowA), FLIP));
+  /** the athlete in one set of clothes. zone 1 to 3 lights up what counts as target in epee, foil and sabre; arms says which side wears the glove */
+  S.athlete = (g, fit, o = {}) => { gl.useProgram(K.p); gl.uniform1i(K.u('fit'), fit); gl.uniform1f(K.u('shad'), shad); gl.uniform1f(K.u('al'), 1); gl.uniform1f(K.u('zone'), o.zone || 0); gl.uniform3fv(K.u('mark'), lin(0xB9E07A)); gl.uniform3fv(K.u('glow'), [0, 0, 0]); gl.bindVertexArray(half.vao); [['L', 1], ['R', -1]].forEach(([k, d]) => { const B = new Float32Array(176); g.side[k].forEach((m, i) => B.set(m, i * 16)); gl.uniformMatrix4fv(K.u('B'), false, B); gl.uniform1f(K.u('side'), d); gl.uniform1f(K.u('arms'), d > 0 ? 1 : 0); gl.drawElements(gl.TRIANGLES, half.n, gl.UNSIGNED_SHORT, 0); }); gl.useProgram(O.p); };
+  S.archer = (g) => { S.athlete(g, ARCHER); const h = g.pel, q = (p) => mul(h, p).slice(0, 3); blob(ball, mm(g.head, mm(T4([0, 1.712, .105]), RX(.12))), [.066, .006, .062], { base: lin(0xE4E0CC), rough: .9 }); draw(tube, line(q([-.125, 1.02, .105]), q([-.270, .47, .135]), .044), { base: lin(0x2B2620), rough: .6 }); [[0, 0], [.018, .012], [-.016, .016]].forEach(([a, b], i) => S.arrowAt(mm(line(q([-.125 + a, 1.02, .105 + b]), q([-.252 + a, .53, .133 + b]), 1), mm(T4([-.02 - i * .06, 0, 0]), QUIV)))); };
+  const TOOL = { epee: [.0675, .036, .0030], foil: [.056, .024, .0024], sabre: [.062, .034, .0026] };
+  S.fencer = (g, w = 'epee', zone = 0) => {
+    S.athlete(g, FENCER, { zone }); const J = g.J, d = V.norm(J.dirL), up = V.norm(V.sub([0, 1, 0], V.mul(d, d[1]))), c = V.add(J.handL, V.mul(d, .070)), [r, th, bl] = TOOL[w], z = zone === 1 || zone === 3, tip = V.add(c, V.mul(d, .90));
+    blob(ball, mm(g.head, T4([0, 1.648, .026])), [.098, .132, .112], { base: lin(0x33373A), rough: .34, metal: .35 }); blob(ball, mm(g.head, mm(T4([0, 1.655, .012]), RX(-.12))), [.108, .143, .017], { base: lin(0xEDEADF), rough: .8 }); blob(ball, mm(g.head, mm(T4([0, 1.520, .058]), RX(-.45))), [.074, .085, .046], { base: z ? lin(0xC3E08D) : lin(0xECEADF), rough: .9 });
+    const e = (a, b) => V.add(c, V.add(V.mul(d, a), V.mul(up, b))); const M = line(c, V.add(c, V.mul(d, 1)), 1); blob(ball, M, [th, r, r], { base: lin(0xC9CDC6), metal: .8, rough: .25 }); draw(tube, line(e(-.17, -.004), c, .011), { base: lin(0x2A2A28), rough: .7 }); draw(tube, line(c, V.add(c, V.mul(d, .5)), bl * 1.25), SILVER); draw(tube, line(V.add(c, V.mul(d, .5)), tip, bl), SILVER); blob(ball, T4(tip), [.006, .006, .006], SILVER);
+    if (w === 'sabre') { let a = e(.012, -.058); [[-.03, -.078], [-.08, -.080], [-.13, -.060], [-.165, -.012]].forEach(([p, q]) => { const b = e(p, q); draw(tube, line(a, b, .0055), SILVER); a = b; }); }
+  };
+  S.fighter = (g) => S.athlete(g, FIGHTER);
+  const HUES = [0xD9573B, 0x5D7F96, 0xE3B34A, 0x7A6A9C], EXTRA = [[-.95, 2.6, .07, 1], [.92, 2.75, .08, 2], [-1.0, 1.2, .06, 2], [.98, 1.25, .07, 1], [-.72, 3.3, .08, 3], [.78, 3.35, .06, 3], [-.82, .5, .05, 3], [.86, .45, .06, 2], [-.75, 1.95, .055, 1], [.95, 2.0, .05, 3], [-.30, 3.35, .05, 1], [.50, 2.75, .05, 1], [-.62, 1.0, .045, 2], [.62, 1.55, .045, 3]];
+  /** a leaning board; the climber's own holds share one color */
+  S.board = (at) => { const M = mm(T4(at), RX(LEAN)), n = BOARD.h / 2; blob(box, mm(M, T4([0, n, -.03])), [BOARD.w / 2, n, .022], { base: lin(0xE2CFA4), rough: .9, face: 3 }); [-1, 0, 1].forEach((k) => draw(tube, mm(M, line([k * 1.1, .1, -.09], [k * 1.1, BOARD.h - .05, -.09], .045)), WOOD)); [-1.1, 1.1].forEach((x) => draw(tube, line(V.add(at, [x, wall(0, 3.3)[1], wall(0, 3.3)[2] - .1]), V.add(at, [x, 0, -1.25]), .045), WOOD)); const h = (x, u, r, c) => blob(ball, mm(M, T4([x, u, .006])), [r * 1.25, r * .80, r * .95], { base: lin(c), rough: .7 }); HOLDS.forEach(([x, u, r]) => h(x, u, r, HUES[0])); EXTRA.forEach(([x, u, r, c]) => h(x, u, r, HUES[c])); };
+  S.climber = (g, at) => { S.board(at); S.athlete(g, CLIMBER); blob(ball, mm(g.pel, T4([.03, .985, -.135])), [.050, .066, .045], { base: lin(0x5B3B6E), rough: .95 }); };
+  S.bowM = (s, at = [0, 0, 0]) => mm(T4(V.add(s.bow, at)), mm(RZ(s.bowA), FLIP));
   S.nockIn = (s) => [-.24 - s.pull * .48, .048, 0];
   S.flight = flight;
   /* each patch of ground is darkened once: the first shadow to land there clears the picture's alpha, the next finds none */
   const shadow = (scene) => { shad = 1; gl.uniform1f(O.u('shad'), 1); gl.disable(gl.DEPTH_TEST); gl.blendEquation(gl.FUNC_REVERSE_SUBTRACT); gl.blendFuncSeparate(gl.DST_ALPHA, gl.ONE, gl.ZERO, gl.ZERO); scene(); gl.blendEquation(gl.FUNC_ADD); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.colorMask(false, false, false, true); gl.useProgram(B.p); gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.useProgram(O.p); gl.colorMask(true, true, true, true); gl.enable(gl.DEPTH_TEST); gl.uniform1f(O.u('shad'), 0); shad = 0; };
-  /** the whole field at one moment. fly 0..1 along the flight, once the arrow has gone; hits: height and side of arrows in the face */
-  S.field = (s, o = {}) => {
-    S.back([.20, .04, .20, .13, -.20, .04, .20, .13]);
+  const feet = (J, o = []) => [J.anL, J.anR].forEach((p) => o.push(p[0], p[2] + .04, .20 + p[1] * .5, .14 + p[1] * .5)) || o;
+  /** the archery field at one moment. a: athlete with its shot; fly 0..1 along the flight, once the arrow has gone; hits: height and side of arrows in the face; others: more athletes to draw */
+  S.field = (a, o = {}) => {
+    const ft = feet(a.J); (o.others || []).forEach((q) => q.g && feet(q.g.J, ft)); S.back(ft, false, o.spot || [0, 0], o.reach || 5.5);
     const scene = () => {
-      if (o.archer !== false) { S.archer(s); const M = S.bowM(s), nk = S.nockIn(s); S.bowAt(M, { pull: s.pull, nock: nk }); if (s.fly < 0) S.arrowAt(mm(M, T4([nk[0] + .391, .055, .012]))); }
+      if (o.archer !== false) { const s = a.s, M = S.bowM(s, o.at), nk = S.nockIn(s); S.archer(a); S.bowAt(M, { pull: s.pull, nock: nk }); if (s.fly < 0) S.arrowAt(mm(M, T4([nk[0] + .391, .055, .012]))); }
       if (o.fly !== undefined && o.fly !== null && o.fly < 1) { const f = S.flight(o.fly, o.hit); S.arrowAt(mm(T4(f.p), mm(RZ(f.pit), RX(o.spin || 0)))); }
-      if (o.target !== false) S.targetAt(S.TM); (o.hits || []).forEach(([y, z]) => S.arrowAt(mm(T4([D - .30, y, z]), mm(RY(-z * .06), RZ(-.035 + (y - S.TY) * .05)))));
+      if (o.target !== false) S.targetAt(); (o.hits || []).forEach(([y, z]) => S.arrowAt(mm(T4([D - .30, y, z]), mm(RY(-z * .06), RZ(-.035 + (y - TY) * .05)))));
+      (o.others || []).forEach((q) => S[q.who](q.g, q.x, q.y));
     };
     shadow(scene); scene();
   };
-  const RX = (a) => Q4([Math.sin(a / 2), 0, 0, Math.cos(a / 2)]);
-  S.draw = draw; S.tube = tube; S.line = line; return S;
+  S.shadow = shadow; S.draw = draw; S.tube = tube; S.line = line; return S;
 }
 export { joints, at, T, sm, cl, lin };
