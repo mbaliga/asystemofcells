@@ -10,7 +10,7 @@ import { GOOD, THREE, live, copy, put, shape, lines, bowLine } from './crocodyl-
 chrome();
 const NAR = () => innerWidth <= innerHeight, film = $('.film'), glc = $('.gl'), ink = $('.ink'), bar = $('.bar');
 const shot = $('.shot'), plate = $('.plate'), moves = $('.moves'), rig = $('.rig'), tc = document.querySelector('meta[name=theme-color]');
-const sum = (l) => l.reduce((a, s) => a + s.w, 0); shot.style.height = `${100 + sum(SC) * 62}vh`; moves.style.height = `${100 + sum(MV) * 72}vh`; rig.style.height = `${100 + sum(PARTS) * 52}vh`;
+const sum = (l) => l.reduce((a, s) => a + s.w, 0); shot.style.height = `${100 + sum(SC) * 62}vh`; moves.style.height = `${100 + sum(MV) * 60}vh`; rig.style.height = `${100 + sum(PARTS) * 40}vh`;
 const PL = [['baseline', 1.5], ['three', 1.7], ['yours', 1.2]].map(([id, w]) => ({ id, w })); { const n = sum(PL); let a = 0; PL.forEach((s) => { s.a = a / n; a += s.w; s.b = a / n; }); } plate.style.height = `${100 + sum(PL) * 62}vh`;
 
 /* ---------- the shot, read by the app's own code ---------- */
@@ -53,7 +53,7 @@ function marks(m, P) {
   if (a > 0) {
     x.globalAlpha = a; const q = {}; for (const k in j) q[k] = P(j[k]); const mid = P([(j[L.LSH][0] + j[L.RSH][0]) / 2, (j[L.LSH][1] + j[L.RSH][1]) / 2, 0]), run = [[q[L.RWR], q[L.REL], q[L.RSH], q[L.LSH], q[L.LEL], q[L.LWR]], [q[L.RSH], q[L.RHIP], q[L.RAN]], [q[L.LSH], q[L.LHIP], q[L.LAN]], [q[L.RHIP], q[L.LHIP]], [mid, q[L.NOSE]]];
     run.forEach((r) => poly(r, 4.5, 'rgb(20 26 10/.5)')); run.forEach((r) => poly(r, 1.8, RAD)); if (id === 'phone') { x.globalAlpha = a * (1 - sm(.62, .85, m.k)); EXTRA(s, j).forEach((p) => dot(P(p), 1.8, '#F1F4E0')); x.globalAlpha = a; } Object.values(q).forEach((p) => dot(p, nar ? 3.2 : 4, RAD));
-    if (id === 'hold') { const n = pose(frame(m.t)), v = sm(.18, .4, m.k), px = nar ? 16 : 19, w2 = n.bowArmAngleDeg; x.globalAlpha = v;
+    if (id === 'hold') { const n = NUM, v = sm(.18, .4, m.k), px = nar ? 16 : 19, w2 = n.bowArmAngleDeg; x.globalAlpha = v;
       const de = `${Math.trunc(n.drawElbowAngleDeg)}°`; word(`bow arm ${Math.trunc(w2)}°`, [q[L.LEL][0] + (nar ? 4 : 10), P([.42, 1.553, 0])[1] - (nar ? 9 : 14)], px, 'center'); if (nar) { word('draw elbow', [14, q[L.REL][1] + 58], px); word(de, [14, q[L.REL][1] + 78], px); } else word(`draw elbow ${de}`, [q[L.REL][0] - 34, q[L.REL][1] + 6], px, 'right'); const h = q[L.RHIP]; if (!nar) word(`spine ${n.spineLeanDeg.toFixed(1)}°`, [(q[L.RHIP][0] + q[L.LHIP][0]) / 2, Math.min(vh - 150, mid[1] + (h[1] - mid[1]) * .36)], px, 'center', '#F1F4E0'); }
     x.globalAlpha = 1;
   }
@@ -173,4 +173,5 @@ document.fonts && document.fonts.ready.then(() => { dirty = dirtyP = true; });
 /* crocodyl/#hold opens the page at that scene. A link to a scene, and the Tab key landing inside one, go the same way. */
 const jump = (h) => { const go = (el, l, p = .5) => { const s = l.find((q) => q.id === h); if (s) scrollTo(0, el.offsetTop + (s.a + (s.b - s.a) * p) * (el.offsetHeight - innerHeight)); return !!s; }; return !!h && (go(shot, SC, h === 'hit' ? .9 : .6) || go(plate, PL, h === 'three' ? .9 : .7) || go(moves, MV, .34) || go(rig, PARTS, .8)); }, there = () => jump(location.hash.slice(1)); addEventListener('hashchange', there); addEventListener('load', there); there();
 document.addEventListener('click', (e) => { const l = e.target.closest('a[href^="#"]'); if (l && jump(l.hash.slice(1))) { e.preventDefault(); try { history.replaceState(null, '', l.hash); } catch {} } });
-document.addEventListener('focusin', (e) => { const c = e.target.closest('.hold .c'), id = e.target.closest('.face') ? 'hit' : e.target.closest('.grips') ? 'yours' : c && c.dataset.s; if (id && was !== id && was !== 'b' + id && was !== 'm' + id && now !== id) jump(id); });
+let tabbed = false; document.addEventListener('keydown', (e) => { tabbed = e.key === 'Tab'; }); ['pointerdown', 'blur'].forEach((n) => addEventListener(n, () => { tabbed = false; }));
+document.addEventListener('focusin', (e) => { if (!tabbed) return; const c = e.target.closest('.hold .c'), id = e.target.closest('.face') ? 'hit' : e.target.closest('.grips') ? 'yours' : c && c.dataset.s; if (id && was !== id && was !== 'b' + id && was !== 'm' + id && now !== id) jump(id); });
