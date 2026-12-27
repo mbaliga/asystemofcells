@@ -6,13 +6,13 @@ export const SC = [['all', 1.5], ['phone', 1.2], ['draw', 1.2], ['hold', 1.4], [
 { const n = SC.reduce((a, s) => a + s.w, 0); let a = 0; SC.forEach((s) => { s.a = a / n; a += s.w; s.b = a / n; }); }
 export const HIT = [TY + .035, -.052];
 const W = {
-  all: [c([-1.0, 1.75, 8.2], [-.85, 1.42, 0], .58, .33, -.03), c([-.55, 1.45, 6.9], [-.30, 1.20, 0], .54, .30, -.01)],
+  all: [c([-1.0, 1.75, 8.2], [-.85, 1.42, 0], .58, .39, -.03), c([-.55, 1.45, 6.9], [-.30, 1.20, 0], .54, .33, -.01)],
   phone: [c([-.7, 1.2, 5.0], [.32, 1.0, 0], .52, .26), c([.22, .96, 5.7], [.22, .96, 0], .46, .28)],
   draw: [c([.24, 1.1, 4.8], [.24, 1.08, 0], .50, .30), c([.25, 1.38, 2.9], [.25, 1.36, 0], .50, .34)],
   hold: [c([.25, 1.46, 2.65], [.21, 1.44, 0], .50, .35), c([.22, 1.50, 2.2], [.18, 1.48, 0], .50, .37)],
   loose: [c([.26, 1.48, 2.35], [.24, 1.45, 0], .52, .35), c([.45, 1.42, 3.1], [.42, 1.34, 0], .56, .28)]
 }, N = {
-  all: [c([-.25, 2.6, 7.9], [-.10, 1.18, 0], .82, 0, -.34), c([.05, 1.9, 7.0], [.12, 1.08, 0], .82, 0, -.32)],
+  all: [c([-.25, 2.5, 8.1], [-.10, 1.18, 0], .90, 0, -.45), c([.05, 1.9, 7.0], [.12, 1.08, 0], .82, 0, -.32)],
   phone: [c([-1.0, 1.3, 5.1], [.36, 1.0, 0], .82, 0, -.32), c([.38, 1.0, 5.7], [.38, 1.0, 0], .82, 0, -.30)],
   draw: [c([.36, 1.1, 5.2], [.36, 1.1, 0], .82, 0, -.28), c([.26, 1.48, 3.9], [.26, 1.46, 0], .84, 0, -.27)],
   hold: [c([.26, 1.50, 3.85], [.25, 1.48, 0], .84, 0, -.27), c([.25, 1.52, 3.6], [.24, 1.50, 0], .84, 0, -.29)],
@@ -33,7 +33,7 @@ export function moment(u, nar) {
   return { s, k, t, cam, fly, i };
 }
 /* who stands where in the first picture. Nobody is ever down range of the archer. */
-const STAND = { W: { F: [-2.75, 0, 1.35], K: [-1.30, 0, -.55], C: [-2.55, 0, -3.3] }, N: { F: [-.95, 0, 2.25], K: [-1.12, 0, -.35], C: [-.75, 0, -3.4] } };
+const STAND = { W: { F: [-2.62, 0, 1.45], K: [-1.10, 0, -.75], C: [-2.55, 0, -3.5] }, N: { F: [-.95, 0, 2.25], K: [-1.12, 0, -.35], C: [-.75, 0, -3.4] } };
 export function drawMoment(S, m, w, h, hits, nar) {
   const all = m.s.id === 'all', out = all ? 1 - sm(.50, .88, m.k) : 0, p = nar ? STAND.N : STAND.W; S.view(m.cam, w, h, undefined, all ? .020 + .014 * sm(.4, 1, m.k) : undefined);
   S.field(archer(m.t), { fly: m.fly, hit: HIT, spin: m.fly ? m.fly * 46 : 0, archer: m.s.id !== 'hit' && (m.fly === null || m.fly < .5), target: m.s.id !== 'draw' && !(all && m.k < .5 && nar), hits: m.fly >= 1 ? (hits || [HIT]) : [], reach: all ? 9 : 5.5, spot: all ? [-1, -.5] : [0, 0], fade: out, others: out > .01 ? [{ who: 'climber', g: climber(11.6, p.C), x: p.C }, { who: 'fighter', g: fighter(3.76, p.K) }, { who: 'fencer', g: fencer(2.7, p.F), x: 'sabre' }] : [] });
@@ -42,7 +42,7 @@ export function drawMoment(S, m, w, h, hits, nar) {
 /* the same field further along: a fencer, a fighter and a climber, each with the phone where the app asks for it */
 export const MV = [['fence', 2.5], ['fight', 2.1], ['climb', 2.4]].map(([id, w]) => ({ id, w })); { const n = MV.reduce((a, s) => a + s.w, 0); let a = 0; MV.forEach((s) => { s.a = a / n; a += s.w; s.b = a / n; }); }
 export const LONG = { fence: 9.8, fight: 8.5, climb: 16.5 }, SPOT = { fence: [30, 0, 0], fight: [40, 0, 0], climb: [50, 0, -.4] };
-const MC = { W: { fence: c([30.3, 1.10, 5.0], [30.3, .98, 0], .52, .32, -.02), fight: c([40, 1.22, 4.7], [40, 1.08, 0], .52, .33), climb: c([50, 1.7, 7.4], [50, 1.86, 0], .60, .34) }, N: { fence: c([30.28, 1.15, 6.9], [30.28, .95, 0], .80, 0, -.06), fight: c([39.95, 1.25, 5.7], [39.95, 1.05, 0], .80, 0, -.05), climb: c([50, 1.8, 10.4], [50, 1.80, 0], .80, 0, -.05) } };
+const MC = { W: { fence: c([30.3, 1.10, 5.0], [30.3, .98, 0], .52, .32, -.02), fight: c([40, 1.22, 4.7], [40, 1.08, 0], .52, .33), climb: c([50, 1.7, 7.4], [50, 1.86, 0], .60, .34) }, N: { fence: c([30.28, 1.15, 6.9], [30.28, .95, 0], .80, 0, -.16), fight: c([39.95, 1.25, 5.7], [39.95, 1.05, 0], .80, 0, -.05), climb: c([50, 1.8, 10.8], [50, 1.80, 0], .80, 0, -.13) } };
 export function moveMoment(u, nar) {
   const i = u >= 1 ? MV.length - 1 : Math.max(0, MV.findIndex((s) => u < s.b)), s = MV[i], k = cl((u - s.a) / (s.b - s.a)), K = nar ? MC.N : MC.W, t = LONG[s.id] * cl((k - .06) / .74); let cam = K[s.id]; const nx = MV[i + 1], pv = MV[i - 1];
   if (nx && k > .88) cam = mix(cam, mix(cam, K[nx.id], .5), Math.pow(sm(.88, 1.12, k) * 2, 1)); if (pv && k < .06) cam = mix(mix(K[pv.id], cam, .5), cam, sm(-.06, .06, k) * 2 - 1);
@@ -74,6 +74,6 @@ export function drawBow(S, m, w, h) { S.view(m.cam, w, h, OLIVE); S.back(); S.bo
 /* the stills shown where a browser has no 3D: scene and how far through it */
 const stops = (list, all) => list.flatMap(([id, ks]) => { const q = all.find((x) => x.id === id); return ks.map((k) => q.a + (q.b - q.a) * k); });
 export const STOPS = stops([['all', [0, .8]], ['phone', [.3, .6, .95]], ['draw', [.2, .5, .9]], ['hold', [.5]], ['loose', [.2, .72]], ['fly', [.2, .5]], ['hit', [.1, .9]]], SC);
-export const MSTOPS = stops([['fence', [.08, .26, .40, .63, .8]], ['fight', [.08, .22, .386, .62]], ['climb', [.08, .25, .45, .6, .82]]], MV);
+export const MSTOPS = stops([['fence', [.08, .256, .37, .49, .60, .694, .82]], ['fight', [.08, .22, .386, .62]], ['climb', [.08, .25, .45, .6, .82]]], MV);
 export const BSTOPS = stops([['whole', [.5]], ['limbs', [.85]], ['hardware', [.85]], ['sight', [.85]], ['open', [.3, .9]]], PARTS);
 export const FRAME = { w: [1600, 900], t: [760, 1370] };

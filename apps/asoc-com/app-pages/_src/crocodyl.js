@@ -104,7 +104,7 @@ let blade = 'epee', zone = 0, readKey = ''; const REVIEW = { fence: footwork, fi
 const reads = $('.reads'), done = {};
 function read(m) {
   const id = m.s.id, n = Math.round(m.t / LONG[id] * 48), key = id + n; if (key === readKey) return; readKey = key; const v = done[key] || (done[key] = n > 6 ? REVIEW[id](tape(id).slice(0, Math.round(n / 48 * LONG[id] * 30) + 1)) : {});
-  reads.innerHTML = SHOW[id].map((k) => { const q = v[k], t = q === undefined ? (k === 'lunges' || /lifts/.test(k) ? '0' : '…') : put_(k, q), [, a, b] = /^([\d.]+%?°?)(.*)$/.exec(t) || [0, t, '']; return `<div class="${q === undefined ? 'wait' : ''}"><dt>${NAMES[k]}</dt><dd>${a}${b ? `<small>${b}</small>` : ''}</dd></div>`; }).join('');
+  reads.innerHTML = SHOW[id].map((k) => { const q = v[k], t = q === undefined ? (k === 'lunges' || /lifts/.test(k) ? '0' : '…') : put_(k, q), [, a, b] = /^([\d.]+%?°?)(.*)$/.exec(t) || [0, t, '']; return `<div class="${q === undefined ? 'wait' : /^\d/.test(t) ? '' : 'say'}"><dt>${NAMES[k]}</dt><dd>${a}${b ? `<small>${b}</small>` : ''}</dd></div>`; }).join('');
 }
 function seenBy(m, P) {
   const id = m.s.id, a = sm(.02, .07, m.k) * (1 - sm(.86, .92, m.k)); if (a <= 0) return; const J = MOVER[id](m.t, SPOT[id]).J, q = {}, nar = NAR(); for (const k in J) if (!/^dir/.test(k)) q[k] = P(J[k]); const both = (r) => { r.forEach((l) => poly(l.map((k) => q[k]), 4.5, 'rgb(20 26 10/.5)')); r.forEach((l) => poly(l.map((k) => q[k]), 1.8, RAD)); [...new Set(r.flat())].forEach((k) => dot(q[k], nar ? 3.2 : 4, RAD)); }; x.globalAlpha = a;
@@ -126,7 +126,7 @@ GRIP.forEach(([k, name]) => { const b = document.createElement('button'); b.type
   b.addEventListener('keydown', (e) => { const v = { ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] }[e.key]; if (v) { e.preventDefault(); mv(...v); } }); });
 back.addEventListener('click', () => { mine = copy(START); live(mine); touched = false; back.hidden = true; shown = ''; dirtyP = true; }); live(mine);
 let dirtyP = true; pc.addEventListener('x', () => {}); new ResizeObserver(() => { dirtyP = true; }).observe(pc); addEventListener('scroll', () => { dirtyP = true; }, { passive: true });
-const say = (r) => r.stability > 60 ? '<b>Close to your usual</b>' : `<b>Furthest from your usual: ${CUE[r.top]}</b>Compare it with your good ones.`;
+const say = (r) => r.stability > 60 ? '<b>Close to your usual</b>' : `<b>Furthest from your usual: ${CUE[r.top]}</b>`;
 function drawPlate() {
   const r = plate.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const u = through(plate), s = PL.find((q) => u < q.b) || PL[2], k = clamp((u - s.a) / (s.b - s.a)), [g, w, h] = pg(), B = box(w, h), bone = '#DDE3C6'; g.clearRect(0, 0, w, h);
   const n = s.id === 'baseline' ? 1 + Math.floor(clamp(k * 1.18, 0, .9999) * MIN_REPS) : MIN_REPS, dim = s.id === 'baseline' ? 1 : .62; GOOD.slice(0, n).forEach((f, i) => { const fresh = s.id === 'baseline' && i === n - 1 && n < MIN_REPS; shape(g, f, B, bone, (fresh ? .20 : .085) * dim); lines(g, f, B, bone, 1.2, (fresh ? .95 : .34) * dim); bowLine(g, f, B, bone, 1.5, (fresh ? .8 : .26) * dim); });
@@ -168,5 +168,7 @@ let last = 0; const tick = (t) => { requestAnimationFrame(tick); if (document.hi
 start3d().catch(() => { S = null; stills(); });
 document.fonts && document.fonts.ready.then(() => { dirty = dirtyP = true; });
 
-/* crocodyl/#hold opens the shot at that scene */
-const jump = () => { const h = location.hash.slice(1), go = (el, l, p = .5) => { const s = l.find((q) => q.id === h); if (s) scrollTo(0, el.offsetTop + (s.a + (s.b - s.a) * p) * (el.offsetHeight - innerHeight)); return !!s; }; if (h) go(shot, SC, h === 'hit' ? .9 : .6) || go(plate, PL, h === 'three' ? .9 : .7) || go(moves, MV, .34) || go(rig, PARTS, .8); }; addEventListener('hashchange', jump); addEventListener('load', jump); jump();
+/* crocodyl/#hold opens the page at that scene. A link to a scene, and the Tab key landing inside one, go the same way. */
+const jump = (h) => { const go = (el, l, p = .5) => { const s = l.find((q) => q.id === h); if (s) scrollTo(0, el.offsetTop + (s.a + (s.b - s.a) * p) * (el.offsetHeight - innerHeight)); return !!s; }; return !!h && (go(shot, SC, h === 'hit' ? .9 : .6) || go(plate, PL, h === 'three' ? .9 : .7) || go(moves, MV, .34) || go(rig, PARTS, .8)); }, there = () => jump(location.hash.slice(1)); addEventListener('hashchange', there); addEventListener('load', there); there();
+document.addEventListener('click', (e) => { const l = e.target.closest('a[href^="#"]'); if (l && jump(l.hash.slice(1))) { e.preventDefault(); try { history.replaceState(null, '', l.hash); } catch {} } });
+document.addEventListener('focusin', (e) => { const c = e.target.closest('.hold .c'); if (c && !c.classList.contains('on')) jump(c.dataset.s); });

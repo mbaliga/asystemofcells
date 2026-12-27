@@ -15,9 +15,9 @@ main{position:relative;z-index:1}
 
 .shot,.plate,.rig{position:relative}
 .hold{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.c{position:absolute;left:clamp(20px,5vw,84px);top:max(92px,15.5svh);width:min(31vw,470px);opacity:0;visibility:hidden;transition:opacity .12s,visibility .12s}
-.c.on{opacity:1;visibility:visible;transition:opacity .28s .12s,visibility .28s .12s}
-.c h1{font-size:clamp(42px,5vw,86px)}.c h2{font-size:clamp(38px,4.3vw,72px)}
+.c{position:absolute;left:clamp(20px,5vw,84px);top:max(92px,15.5svh);width:min(31vw,470px);opacity:0;pointer-events:none;transition:opacity .12s}
+.c.on{opacity:1;pointer-events:auto;transition:opacity .28s .12s}
+.c h1{font-size:clamp(42px,5vw,86px)}.c h1 span{display:block}.c h2{font-size:clamp(38px,4.3vw,72px)}
 .c p{margin-top:18px;font-size:clamp(17px,1.32vw,20px);line-height:1.45;max-width:25em;text-wrap:pretty}
 .i>button{width:22px}
 .shot .c p,.shot .c h1,.shot .c h2{color:var(--k)}
@@ -79,7 +79,7 @@ main{position:relative;z-index:1}
 .moves .c .zone{margin-top:0;min-height:1.4em}
 .reads{position:absolute;left:clamp(20px,5vw,84px);bottom:max(7svh,34px);width:min(33vw,520px);display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
 .reads dt{font-size:16px;line-height:1.25;color:var(--k)}.reads dd{font:500 clamp(30px,2.9vw,48px)/1.05 var(--disp);font-variant-numeric:tabular-nums}.reads dd small{font:500 .42em/1.2 var(--text)}
-.reads div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px}.reads .wait dd{opacity:.45}
+.reads div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px}.reads .wait dd{opacity:.45}.reads .say dd{font-size:clamp(21px,1.8vw,30px);line-height:1.15}
 
 /* logged with a thumb */
 .sports{background:#1D2511;color:#EDF0DA;--k:#EDF0DA;--g:#1D2511;--m:#BCC3A5;--a:#C7EF9E;--on-a:#17200A;padding-block:clamp(90px,14vh,160px) 0}
@@ -108,7 +108,7 @@ main{position:relative;z-index:1}
 /* the weeks before a competition */
 .ahead{background:#E9E7D4;--g:#E9E7D4;padding-block:clamp(96px,15vh,170px)}
 .when{font:500 clamp(24px,2.6vw,40px)/1.15 var(--disp);margin-top:clamp(34px,6vh,64px)}
-.weeks{list-style:none;margin:22px 0 0;padding:0;display:flex;align-items:flex-end;gap:clamp(8px,2.2vw,38px);min-height:190px}
+.weeks{list-style:none;margin:22px 0 0;padding:0;display:flex;align-items:flex-end;gap:clamp(8px,2.2vw,38px);min-height:164px}
 .weeks li{flex:1 1 0;max-width:104px;display:grid;justify-items:center;gap:12px;color:var(--m);font-size:15px}.weeks b{font-weight:500;white-space:nowrap}.weeks .cur b{font-weight:700;color:var(--k)}
 .dots{display:flex;flex-direction:column-reverse;gap:6px}
 .dots i,.key i{display:block;width:clamp(16px,2.4vw,26px);aspect-ratio:1;border-radius:44% 56% 50% 50%/54% 46% 52% 48%;border:2.4px solid var(--a)}
@@ -145,12 +145,12 @@ main{position:relative;z-index:1}
  .bar .go{padding:0 16px}
  .score{width:auto;left:46%;right:14px;bottom:max(10px,env(safe-area-inset-bottom))}
  .score li,.score ol.one li{font-size:clamp(38px,6.4svh,88px)}.score ol{gap:14px}.score li small{font-size:14px;margin-bottom:0}
- .cue{min-height:4em;font-size:15.5px;line-height:1.32;margin-top:4px}
+ .cue{min-height:2.7em;font-size:15.5px;line-height:1.32;margin-top:4px}
  .score .back{position:absolute;right:0;top:10px;font-size:15px}
  .rig .hold::before{content:"";position:absolute;inset:0 0 auto;height:270px;background:linear-gradient(#626B42 0 178px,#626B4200)}
  .reads{width:auto;right:20px;bottom:max(14px,env(safe-area-inset-bottom));gap:10px 18px}.reads dt{font-size:14.5px}.reads dd{font-size:clamp(25px,3.7svh,54px)}
  .moves .c h2{font-size:clamp(28px,min(7.6vw,4.6svh),64px)}.blades{margin-top:2px!important}
- .jump{gap:0 20px;margin-top:6px}
+ .jump{gap:0 17px;margin-top:4px;font-size:16.5px}
  .entry{grid-template-columns:1fr}
  .sum{bottom:26px;right:20px;justify-content:space-between}
  .keep{display:block;min-height:0;padding-top:0}
@@ -161,5 +161,5 @@ main{position:relative;z-index:1}
 @media(max-width:560px){
  .keep dl{grid-template-columns:repeat(3,1fr);gap:18px 14px}.keep dt{font-size:14px;line-height:1.25}
  .finger i{height:110px}.under{gap:18px}.foc{gap:10px 18px}
- .pt b{font-size:min(40vw,24svh)}.bout{height:44svh}.weeks{gap:4px}.weeks b{font-size:12.5px}.weeks li:nth-child(even):not(.cur) b{visibility:hidden}.dots i{width:18px}.dots .c{width:28px}.tabs{gap:24px}
+ .pt b{font-size:min(40vw,24svh)}.bout{height:44svh}.weeks{gap:4px}.weeks b{font-size:12.5px}.weeks li:not(.cur):not(.end):not(:first-child) b{visibility:hidden}.dots i{width:18px}.dots .c{width:28px}.tabs{gap:24px}
 }
