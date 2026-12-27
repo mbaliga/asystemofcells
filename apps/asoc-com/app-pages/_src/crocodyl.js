@@ -41,7 +41,7 @@ const cover = (fw, fh) => { const k = Math.max(W / fw, H / fh); return { k, x: (
 const eyeOf = (cam, st) => { if (!st) return lens(cam, W, H).project; const l = lens(cam, st.fw, st.fh); return (p) => { const q = l.project(p); return [st.box.x + q[0] * st.box.k, st.box.y + q[1] * st.box.k, q[2]]; }; };
 
 /* ---------- marks over the picture ---------- */
-const F = (px, w = 500) => `${w} ${px}px Archivo, system-ui, sans-serif`, INK = '#1A2010', RAD = '#C7EF9E';
+const F = (px, w = 500) => `${w} ${Math.round(px * clamp(W / 1440, 1, 1.35))}px Archivo, system-ui, sans-serif`, INK = '#1A2010', RAD = '#C7EF9E';
 const poly = (pts, w, col) => { x.strokeStyle = col; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.stroke(); };
 const dot = (p, r, col, ring) => { x.beginPath(); x.arc(p[0], p[1], r + 1.6, 0, 7); x.fillStyle = ring || 'rgb(20 26 10/.72)'; x.fill(); x.beginPath(); x.arc(p[0], p[1], r, 0, 7); x.fillStyle = col; x.fill(); };
 const word = (s, p, px, al = 'left', col = INK, w = 600) => { x.font = F(px, w); x.textAlign = al; x.lineJoin = 'round'; x.strokeStyle = 'rgb(226 228 206/.82)'; x.lineWidth = 4; if (col === INK) x.strokeText(s, p[0], p[1]); x.fillStyle = col; x.fillText(s, p[0], p[1]); };
@@ -104,7 +104,7 @@ let blade = 'epee', zone = 0, readKey = ''; const REVIEW = { fence: footwork, fi
 const reads = $('.reads'), done = {};
 function read(m) {
   const id = m.s.id, n = Math.round(m.t / LONG[id] * 48), key = id + n; if (key === readKey) return; readKey = key; const v = done[key] || (done[key] = n > 6 ? REVIEW[id](tape(id).slice(0, Math.round(n / 48 * LONG[id] * 30) + 1)) : {});
-  reads.innerHTML = SHOW[id].map((k) => { const q = v[k], t = q === undefined ? (k === 'lunges' || /lifts/.test(k) ? '0' : '…') : put_(k, q), [, a, b] = /^([\d.]+%?°?)(.*)$/.exec(t) || [0, t, '']; return `<div class="${q === undefined ? 'wait' : /^\d/.test(t) ? '' : 'say'}"><dt>${NAMES[k]}</dt><dd>${a}${b ? `<small>${b}</small>` : ''}</dd></div>`; }).join('');
+  reads.innerHTML = SHOW[id].map((k) => { const q = v[k], t = !q ? '…' : put_(k, q), [, a, b] = /^([\d.]+%?°?)(.*)$/.exec(t) || [0, t, '']; return `<div class="${!q ? 'wait' : /^\d/.test(t) ? '' : 'say'}"><dt>${NAMES[k]}</dt><dd>${a}${b ? `<small>${b}</small>` : ''}</dd></div>`; }).join('');
 }
 function seenBy(m, P) {
   const id = m.s.id, a = sm(.02, .07, m.k) * (1 - sm(.86, .92, m.k)); if (a <= 0) return; const J = MOVER[id](m.t, SPOT[id]).J, q = {}, nar = NAR(); for (const k in J) if (!/^dir/.test(k)) q[k] = P(J[k]); const both = (r) => { r.forEach((l) => poly(l.map((k) => q[k]), 4.5, 'rgb(20 26 10/.5)')); r.forEach((l) => poly(l.map((k) => q[k]), 1.8, RAD)); [...new Set(r.flat())].forEach((k) => dot(q[k], nar ? 3.2 : 4, RAD)); }; x.globalAlpha = a;

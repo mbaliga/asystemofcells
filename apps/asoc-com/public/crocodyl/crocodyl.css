@@ -18,7 +18,7 @@ main{position:relative;z-index:1}
 .c{position:absolute;left:clamp(20px,5vw,84px);top:max(92px,15.5svh);width:min(31vw,470px);opacity:0;pointer-events:none;transition:opacity .12s}
 .c.on{opacity:1;pointer-events:auto;transition:opacity .28s .12s}
 .c h1{font-size:clamp(42px,5vw,86px)}.c h1 span{display:block}.c h2{font-size:clamp(38px,4.3vw,72px)}
-.c p{margin-top:18px;font-size:clamp(17px,1.32vw,20px);line-height:1.45;max-width:25em;text-wrap:pretty}
+.c p{margin-top:18px;font-size:clamp(17px,1.32vw,25px);line-height:1.45;max-width:25em;text-wrap:pretty}
 .i>button{width:22px}
 .shot .c p,.shot .c h1,.shot .c h2{color:var(--k)}
 
@@ -78,7 +78,7 @@ main{position:relative;z-index:1}
 .blades{display:flex;gap:22px}.blades button{min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}.blades [aria-pressed=true]{text-decoration-thickness:4px}.blades [aria-pressed=true]::after{content:none}
 .moves .c .zone{margin-top:0;min-height:1.4em}
 .reads{position:absolute;left:clamp(20px,5vw,84px);bottom:max(7svh,34px);width:min(33vw,520px);display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
-.reads dt{font-size:16px;line-height:1.25;color:var(--k)}.reads dd{font:500 clamp(30px,2.9vw,48px)/1.05 var(--disp);font-variant-numeric:tabular-nums}.reads dd small{font:500 .42em/1.2 var(--text)}
+.reads dt{font-size:clamp(16px,1.15vw,21px);line-height:1.25;color:var(--k)}.reads dd{font:500 clamp(30px,2.9vw,48px)/1.05 var(--disp);font-variant-numeric:tabular-nums}.reads dd small{font:500 .42em/1.2 var(--text)}
 .reads div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px}.reads .wait dd{opacity:.45}.reads .say dd{font-size:clamp(21px,1.8vw,30px);line-height:1.15}
 
 /* logged with a thumb */
