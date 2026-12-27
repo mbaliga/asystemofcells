@@ -2,7 +2,7 @@ import { $, $$, clamp, lerp, sm, RM, through, inView, fitCanvas, chrome } from '
 import { stage, lens, D, TY } from './crocodyl-stage.js';
 import { SC, PARTS, HIT, HOT, STOPS, BSTOPS, FRAME, moment, drawMoment, bowMoment, drawBow } from './crocodyl-cams.js';
 import { at, joints, film as reel, frame, norm, FPS, T } from './crocodyl-shot.js';
-import { L, segment, extract, wristSpeed, pose, scorePlot, points, foc, focWarning, CUE, CFG, FEATS, MIN_REPS, WEAPONS, Referee } from './crocodyl-engine.js';
+import { L, segment, extract, drawn, pose, scorePlot, points, foc, focWarning, CUE, CFG, FEATS, MIN_REPS, WEAPONS, Referee } from './crocodyl-engine.js';
 import { GOOD, THREE, live, copy, put, shape, lines, bowLine } from './crocodyl-plate.js';
 chrome();
 const NAR = () => innerWidth <= innerHeight, film = $('.film'), glc = $('.gl'), ink = $('.ink'), bar = $('.bar');
@@ -11,7 +11,7 @@ const sum = (l) => l.reduce((a, s) => a + s.w, 0); shot.style.height = `${100 + 
 const PL = [['baseline', 1.7], ['three', 1.9], ['yours', 1.3]].map(([id, w]) => ({ id, w })); { const n = sum(PL); let a = 0; PL.forEach((s) => { s.a = a / n; a += s.w; s.b = a / n; }); } plate.style.height = `${100 + sum(PL) * 90}vh`;
 
 /* ---------- the shot, read by the app's own code ---------- */
-const FR = reel(), SHOT = segment(FR, FPS)[0], SP = wristSpeed(FR, FPS), NUM = extract(FR, SHOT, FPS), sec = (f) => f / FPS;
+const FR = reel(), SHOT = segment(FR, FPS)[0], SP = drawn(FR, FPS).map((v) => (v - .5) / 1.5), NUM = extract(FR, SHOT, FPS), sec = (f) => f / FPS;
 
 /* ---------- the picture: 3D where there is 3D, stills where there is none ---------- */
 let S = null, still = null, W = 0, H = 0, dpr = 1, dirty = true; const x = ink.getContext('2d');
@@ -57,9 +57,9 @@ function marks(m, P) {
   const ta = id === 'draw' ? sm(0, .12, m.k) : id === 'hold' ? 1 : id === 'loose' ? 1 : id === 'fly' ? 1 - sm(0, .14, m.k) : 0; if (ta > 0) trace(m.t, ta, nar, vh);
   if (id === 'hit' && m.fly >= 1) { const c = P([D - .11, TY, 0]), e = P([D - .11, TY, .61]), f = P([D - .11, TY + .61, 0]); FACE = { x: c[0], y: c[1], rx: e[0] - c[0], ry: c[1] - f[1] }; hits.forEach((h, i) => { const p = [c[0] + h[1] / .61 * FACE.rx, c[1] - (h[0] - TY) / .61 * FACE.ry]; dot(p, 7, '#fff', '#111'); dot(p, 2, '#111', '#111'); }); }
 }
-/** the drawing hand's speed, second by second: what the app listens to when it looks for a shot */
+/** how far the drawing hand is from the bow, second by second: what the app follows when it looks for a shot */
 function trace(t, al, nar, vh) {
-  const l = nar ? 20 : Math.max(20, Math.min(84, innerWidth * .05)), r = nar ? W - l : l + Math.min(620, W * .385), b = vh - (nar ? 46 : 58), h = nar ? 58 : 84, t0 = T.raise - .1, X = (s) => l + (s - t0) / (T.end - t0) * (r - l), Y = (v) => b - v / 1.12 * h, n = Math.min(SP.length - 1, t * FPS), i0 = Math.round(t0 * FPS);
+  const l = nar ? 20 : Math.max(20, Math.min(84, innerWidth * .05)), r = nar ? W - l : l + Math.min(620, W * .385), b = vh - (nar ? 46 : 58), h = nar ? 58 : 84, t0 = T.raise - .1, X = (s) => l + (s - t0) / (T.end - t0) * (r - l), Y = (v) => b - clamp(v) * h, n = Math.min(SP.length - 1, t * FPS), i0 = Math.round(t0 * FPS);
   x.globalAlpha = al; x.fillStyle = 'rgb(26 32 16/.20)'; x.beginPath(); x.moveTo(X(t0), b); for (let i = i0; i <= n; i++) x.lineTo(X(i / FPS), Y(SP[i])); const v = lerp(SP[Math.floor(n)], SP[Math.min(SP.length - 1, Math.ceil(n))], n % 1); x.lineTo(X(n / FPS), Y(v)); x.lineTo(X(n / FPS), b); x.fill();
   const all = []; for (let i = i0; i < SP.length; i++) all.push([X(i / FPS), Y(SP[i])]); x.globalAlpha = al * .5; poly(all, 4.5, 'rgb(222 225 200/.55)'); x.globalAlpha = al * .45; poly(all, 1.4, INK); x.globalAlpha = al; poly([...all.slice(0, Math.max(1, Math.floor(n) - i0 + 1)), [X(n / FPS), Y(v)]], 2.6, INK); dot([X(n / FPS), Y(v)], 4.5, RAD);
   const px = nar ? 15 : 17, seg = [['draw', sec(SHOT.drawStart), sec(SHOT.holdStart)], ['hold', sec(SHOT.holdStart), sec(SHOT.releaseStart)], ['release', sec(SHOT.releaseStart), sec(SHOT.releaseEnd)]];
@@ -98,12 +98,12 @@ Object.assign(mine, live(mine)); const START = copy(GOOD[0]);
 const GRIP = [[L.REL, 'Drawing elbow'], [L.RWR, 'Drawing hand'], [L.LEL, 'Bow elbow'], [L.LWR, 'Bow hand'], ['hips', 'Hips']];
 const box = (w, h) => { const nar = w <= h, top = 211 + Math.max(0, h - 700) * .15, s = nar ? Math.min((h - top - 50) / 2.26, w / 1.72) : Math.min(h / 2.52, w / 3.1), tip = nar ? h - 2.24 * s - 50 : (h - 2.26 * s) / 2, x0 = nar ? w * .5 - .36 * s - .02 * w : w * .60; return { s, x: x0 - .625 * s, y: tip + .32 * s }; };
 GRIP.forEach(([k, name]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `${name}. Drag, or use the arrow keys.`); grips.append(b); let d = null;
-  const mv = (dx, dy) => { const [w, h] = [pc.clientWidth, pc.clientHeight], B = box(w, h), ks = k === 'hips' ? [L.LHIP, L.RHIP] : [k]; ks.forEach((q) => { mine[q][0] = clamp(mine[q][0] + dx / B.s / 1.65, START[q][0] - .17, START[q][0] + .17); mine[q][1] = clamp(mine[q][1] + dy / B.s / 2.2, START[q][1] - .13, START[q][1] + .13); }); live(mine); touched = true; back.hidden = false; shown = ''; dirtyP = true; };
+  const mv = (dx, dy) => { const [w, h] = [pc.clientWidth, pc.clientHeight], B = box(w, h), ks = k === 'hips' ? [L.LHIP, L.RHIP] : [k]; ks.forEach((q) => { mine[q][0] = clamp(mine[q][0] + dx / B.s / 2.2, START[q][0] - .13, START[q][0] + .13); mine[q][1] = clamp(mine[q][1] + dy / B.s / 2.2, START[q][1] - .13, START[q][1] + .13); }); live(mine); touched = true; back.hidden = false; shown = ''; dirtyP = true; };
   b.addEventListener('pointerdown', (e) => { d = [e.clientX, e.clientY]; try { b.setPointerCapture(e.pointerId); } catch {} }); b.addEventListener('pointermove', (e) => { if (!d) return; mv(e.clientX - d[0], e.clientY - d[1]); d = [e.clientX, e.clientY]; }); ['pointerup', 'pointercancel'].forEach((n) => b.addEventListener(n, () => { d = null; }));
   b.addEventListener('keydown', (e) => { const v = { ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] }[e.key]; if (v) { e.preventDefault(); mv(...v); } }); });
 back.addEventListener('click', () => { mine = copy(START); live(mine); touched = false; back.hidden = true; shown = ''; dirtyP = true; }); live(mine);
 let dirtyP = true; pc.addEventListener('x', () => {}); new ResizeObserver(() => { dirtyP = true; }).observe(pc); addEventListener('scroll', () => { dirtyP = true; }, { passive: true });
-const say = (r) => r.stability > 60 ? '<b>Nothing stands out</b>' : `<b>${CUE[r.top][0]}</b>${CUE[r.top][1]}`;
+const say = (r) => r.stability > 60 ? '<b>Close to your usual</b>' : `<b>Furthest from your usual: ${CUE[r.top]}</b>Compare it with your good ones.`;
 function drawPlate() {
   const r = plate.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const u = through(plate), s = PL.find((q) => u < q.b) || PL[2], k = clamp((u - s.a) / (s.b - s.a)), [g, w, h] = pg(), B = box(w, h), bone = '#DDE3C6'; g.clearRect(0, 0, w, h);
   const n = s.id === 'baseline' ? 1 + Math.floor(clamp(k * 1.18, 0, .9999) * MIN_REPS) : MIN_REPS, dim = s.id === 'baseline' ? 1 : .62; GOOD.slice(0, n).forEach((f, i) => { const fresh = s.id === 'baseline' && i === n - 1 && n < MIN_REPS; shape(g, f, B, bone, (fresh ? .20 : .085) * dim); lines(g, f, B, bone, 1.2, (fresh ? .95 : .34) * dim); bowLine(g, f, B, bone, 1.5, (fresh ? .8 : .26) * dim); });

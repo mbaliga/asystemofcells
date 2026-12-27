@@ -8,16 +8,35 @@ export const G = {
   tilt(a, b) { const dx = b[0] - a[0], dy = b[1] - a[1]; return hypot(dx, dy) < 1e-12 ? 0 : deg(atan2(abs(dy), abs(dx))); },
   lean(a, b) { const dx = b[0] - a[0], dy = b[1] - a[1]; return hypot(dx, dy) < 1e-12 ? 0 : deg(atan2(abs(dx), abs(dy))); }
 };
-export const CFG = { hold: .08, release: .45, anchor: .28, minHold: .5, maxDraw: 3, follow: .4 };
-/* right-handed archer: the left side is the bow side */
-export function wristSpeed(fr, fps) { const n = fr.length, raw = new Array(n).fill(0); for (let i = 1; i < n; i++) raw[i] = G.dist(fr[i][L.RWR], fr[i - 1][L.RWR]) * fps; return raw.map((_, i) => { let s = 0, c = 0; for (let k = i - 1; k <= i + 1; k++) if (k >= 0 && k < n) { s += raw[k]; c++; } return s / c; }); }
+/* PoseShotSegmenter, December 2026: distance moved instead of speed, lengths in torsos (shoulders to hips). Right-handed archer: the left side is the bow side. Points must share one unit both ways. */
+export const CFG = { stillMove: .10, still: .4, anchor: .75, minHold: .5, drawLength: .5, maxDraw: 4, release: .10, letDown: .15, drop: .30, decide: 1.5, follow: .4 };
+const SMOOTH = .1, SETTLED = .06, RELEASE_S = .6, MAX_DRAW = 1.6, sub = (a, b) => [a[0] - b[0], a[1] - b[1]], len = (a) => hypot(a[0], a[1]), dot = (a, b) => a[0] * b[0] + a[1] * b[1];
+const middle = (p, a, b) => { const q = p.slice(a, b + 1), m = (i) => { const v = q.map((o) => o[i]).sort((x, y) => x - y); return (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2; }; return [m(0), m(1)]; };
+const torsoOf = (fr) => { const l = fr.map((f) => len(sub(G.mid(f[L.LSH], f[L.RSH]), G.mid(f[L.LHIP], f[L.RHIP])))).sort((a, b) => a - b), m = l[l.length >> 1]; return m > .02 ? m : .25; };
+const nearer = (time, i, s) => { let a = i, b = i; while (a > 0 && time[i] - time[a - 1] <= s + 1e-6) a--; while (b < time.length - 1 && time[b + 1] - time[i] <= s + 1e-6) b++; return [a, b]; };
+export function tracks(fr, fps) { const k = torsoOf(fr), time = fr.map((_, i) => i / fps), of = (j) => { const raw = fr.map((f) => [f[j][0] / k, f[j][1] / k]); return raw.map((_, i) => middle(raw, ...nearer(time, i, SMOOTH))); }; return { time, hand: of(L.RWR), nose: of(L.NOSE), bow: of(L.LWR) }; }
+/** how far the drawing hand is from the bow hand, in torsos, frame by frame */
+export const drawn = (fr, fps) => { const q = tracks(fr, fps); return q.hand.map((h, i) => len(sub(h, q.bow[i]))); };
 export function segment(fr, fps) {
-  const n = fr.length, out = []; if (n < 6) return out;
-  const sp = wristSpeed(fr, fps), near = fr.map((f) => G.dist(f[L.RWR], f[L.NOSE]) <= CFG.anchor), minH = Math.max(1, Math.trunc(CFG.minHold * fps)), maxD = Math.max(1, Math.trunc(CFG.maxDraw * fps)), fol = Math.max(1, Math.trunc(CFG.follow * fps)); let i = 0;
+  const n = fr.length, out = []; if (n < 6) return out; const c = CFG, { time, hand, nose, bow } = tracks(fr, fps);
+  const still = hand.map((h, i) => { const [a, b] = nearer(time, i, c.still / 2); return len(sub(hand[b], hand[a])) <= c.stillMove && len(sub(h, nose[i])) <= c.anchor; });
+  let free = 0, i = 0;
   while (i < n) {
-    if (!(sp[i] < CFG.hold && near[i])) { i++; continue; } const hs = i; let j = i; while (j < n && sp[j] < CFG.hold && near[j]) j++; const he = j; if (he - hs < minH) { i = he + 1; continue; }
-    const lim = Math.min(n, he + fol * 3); let rs = he, found = false; for (let k = he; k < lim; k++) if (sp[k] >= CFG.release) { rs = k; found = true; break; } if (!found) { i = he + 1; continue; }
-    const re = Math.min(n, rs + fol), back = Math.max(0, hs - maxD); let b = hs; while (b > back && sp[b - 1] >= CFG.hold) b--; out.push({ drawStart: b, holdStart: hs, releaseStart: rs, releaseEnd: re }); i = re + 1;
+    if (!still[i]) { i++; continue; } let hs = i, last = i; while (last + 1 < n && still[last + 1]) last++;
+    const anchorAt = (e) => middle(hand, Math.max(hs, nearer(time, e, c.still)[0]), e); let an = anchorAt(last); while (hs > free && len(sub(hand[hs - 1], an)) <= SETTLED) hs--;
+    const d = sub(an, bow[last]), m = Math.max(len(d), 1e-6), back = [d[0] / m, d[1] / m], from = Math.max(free, nearer(time, hs, c.maxDraw)[0]); let pulled = false; for (let k = from; k < hs; k++) if (dot(sub(hand[k], an), back) <= -c.drawLength) { pulled = true; break; }
+    let shot = -1, k = last + 1;
+    while (k < n && time[k] - time[last] <= c.decide) {
+      const mv = sub(hand[k], an), away = dot(mv, back), ml = len(mv);
+      if (still[k] && ml < c.drop && (away < c.release || time[k] - time[last] > RELEASE_S)) { while (k + 1 < n && still[k + 1]) k++; last = k; an = anchorAt(last); k++; continue; }
+      if (away <= -c.letDown) break;
+      if ((away >= c.release && time[k] - time[last] <= RELEASE_S) || (ml >= c.drop && abs(away) < ml * .9) || away >= c.drop) { shot = k; break; } k++;
+    }
+    let end = k; if (shot >= 0) { end = shot; for (let q = shot; q >= last + 1 - (last - hs); q--) if (len(sub(hand[q], an)) <= SETTLED) { end = q + 1; break; } }
+    if (shot >= 0 && pulled && end > hs && time[Math.min(end, n - 1)] - time[hs] >= c.minHold) {
+      let ds = hs; while (ds > from && !still[ds - 1] && dot(sub(hand[ds - 1], an), back) >= -MAX_DRAW) ds--;
+      const re = nearer(time, Math.min(end, n - 1), c.follow)[1] + 1; out.push({ drawStart: ds, holdStart: hs, releaseStart: end, releaseEnd: Math.min(n, Math.max(re, end + 1)) }); free = shot;
+    } i = Math.max(k, last + 1);
   } return out;
 }
 export const FEATS = ['bowArmAngleDeg', 'drawElbowAngleDeg', 'drawArmTiltDeg', 'shoulderTiltDeg', 'headLeanDeg', 'spineLeanDeg', 'stanceWidthRatio', 'holdDurationS', 'drawDurationS'];
@@ -27,8 +46,8 @@ export const WEIGHTS = { bowArmAngleDeg: 2, drawElbowAngleDeg: 1.5, drawArmTiltD
 export const MIN_REPS = 8;
 export function baseline(reps) { const m = {}; FEATS.forEach((k) => { let n = 0, mean = 0, m2 = 0; reps.forEach((r) => { n++; const d = r[k] - mean; mean += d / n; m2 += d * (r[k] - mean); }); m[k] = { mean, std: n < 2 ? 0 : sqrt(m2 / (n - 1)) }; }); return m; }
 export function score(base, f) { const z = {}; let s = 0, w = 0, top = null; FEATS.forEach((k) => { if (f[k] === undefined) return; const b = base[k]; z[k] = b.std <= 1e-9 ? 0 : (f[k] - b.mean) / b.std; s += WEIGHTS[k] * z[k] * z[k]; w += WEIGHTS[k]; if (top === null || abs(z[k]) > abs(z[top])) top = k; }); const rms = sqrt(s / w); return { z, rms, stability: 100 * exp(-.5 * rms), top }; }
-/* the app's own words for each measurement, from its Improvement areas list */
-export const CUE = { bowArmAngleDeg: ['Bow-arm line', 'Keep shoulder, elbow and wrist long through release.'], drawElbowAngleDeg: ['Draw elbow', 'Bring the elbow into the arrow line at anchor.'], drawArmTiltDeg: ['Draw-side alignment', 'Keep the upper arm close to shoulder height.'], shoulderTiltDeg: ['Shoulder level', 'Set a quiet, level shoulder line before drawing.'], headLeanDeg: ['Head position', 'Bring the string to the face; avoid chasing it.'], spineLeanDeg: ['Posture', 'Stack ribs over pelvis and stay tall through expansion.'], stanceWidthRatio: ['Stance', 'Build a repeatable base near shoulder width.'], holdDurationS: ['Hold rhythm', 'Keep the aiming window decisive and repeatable.'], drawDurationS: ['Draw rhythm', 'Use one smooth tempo from set-up to anchor.'] };
+/* the app's own names for each measurement. It says which one moved, never what to do about it: a difference has no better or worse side. */
+export const CUE = { bowArmAngleDeg: 'bow-arm line', drawElbowAngleDeg: 'draw elbow', drawArmTiltDeg: 'draw-side alignment', shoulderTiltDeg: 'shoulder level', headLeanDeg: 'head position', spineLeanDeg: 'posture', stanceWidthRatio: 'stance', holdDurationS: 'hold rhythm', drawDurationS: 'draw rhythm' };
 /* target plot: x and y in face radii */
 export const scorePlot = (x, y) => { const r = hypot(x, y); return r > 1 ? 'M' : r <= .05 ? 'X' : 11 - Math.max(1, Math.min(10, Math.ceil(r * 10))); };
 export const points = (s) => s === 'X' ? 10 : s === 'M' ? 0 : s;

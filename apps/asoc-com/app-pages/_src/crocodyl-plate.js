@@ -1,6 +1,6 @@
 // Eight good shots on one plate, then three more, then yours. Shots are points in the phone's frame; every number comes from the app's own arithmetic.
 import { L, pose, baseline, score, MIN_REPS } from './crocodyl-engine.js'; import { at, joints, norm, T } from './crocodyl-shot.js';
-const M = 1.65, K = 2.2; // metres across and up the phone's frame
+const M = 2.2, K = 2.2; // metres across and up the phone's frame
 let seed = 20261223; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }, g = () => (rnd() + rnd() + rnd() - 1.5) * 1.35;
 export const HOLD = joints(at(5));
 const shot = (sd, mv = {}) => { const f = {}; for (const k in HOLD) { const p = norm(HOLD[k]), m = mv[k] || [0, 0]; f[k] = [p[0] + (g() * sd + m[0]) / M, p[1] + (g() * sd - m[1]) / K]; } return f; };

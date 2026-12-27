@@ -15,8 +15,8 @@ main{position:relative;z-index:1}
 
 .shot,.plate,.rig{position:relative}
 .hold{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.c{position:absolute;left:clamp(20px,5vw,84px);top:max(92px,15.5svh);width:min(31vw,470px);opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
-.c.on{opacity:1;visibility:visible;transition-delay:.1s}
+.c{position:absolute;left:clamp(20px,5vw,84px);top:max(92px,15.5svh);width:min(31vw,470px);opacity:0;visibility:hidden;transition:opacity .12s,visibility .12s}
+.c.on{opacity:1;visibility:visible;transition:opacity .28s .12s,visibility .28s .12s}
 .c h1{font-size:clamp(42px,5vw,86px)}.c h2{font-size:clamp(38px,4.3vw,72px)}
 .c p{margin-top:18px;font-size:clamp(17px,1.32vw,20px);line-height:1.45;max-width:25em;text-wrap:pretty}
 .i>button{width:22px}
