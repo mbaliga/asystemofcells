@@ -44,9 +44,13 @@ export function moment(u, nar) {
 const STAND = { W: { F: [-3.46, 0, 0], C: [-1.95, 1.18, WZ], K: [-.72, 0, 0] }, N: { F: [-3.46, 0, 0], C: [-1.80, 1.18, WZ], K: [-.72, 0, 0] } };
 export const FACE = -1.3, LOOP = { fence: 11.4, fight: 8.5, climb: 18.5 };
 const lap = (t, n) => ((t % n) + n) % n;
-export function drawMoment(S, m, w, h, hits, nar, clock = 0) {
+/* A picture that does not run, for a still or for someone who asked for less motion, still has to show smoke that has been somewhere: so the second and a half before it is played unseen. What was already shown is not made again */
+const BEFORE = 42; let shown = '';
+const settle = (S, key, feed) => { if (!S.still) return feed(0); if (key !== shown) { shown = key; S.clear(); for (let i = BEFORE; i > 0; i--) feed(i / 30, true, 1 / 30); feed(0, false, 1 / 30); } else feed(0, false, 0); };
+export function drawMoment(S, m, w, h, hits, nar, clock = 0) { settle(S, [m.s.id, m.t, m.fly, w, h].join(), (ago, dry, dt) => moment1(S, ago ? { ...m, t: Math.max(0, m.t - ago), fly: m.fly === null || m.s.id === 'hit' ? m.fly : m.fly - ago * .1 > .02 ? m.fly - ago * .1 : null } : m, w, h, hits, nar, clock + 60 - ago, dry, dt)); }
+function moment1(S, m, w, h, hits, nar, clock, dry, dt) {
   const all = m.s.id === 'all', out = all ? 1 - sm(.45, .85, m.k) : 0, p = nar ? STAND.N : STAND.W; S.view(m.cam, w, h, undefined, all ? .016 : undefined); const g = archer(m.t);
-  S.field(g, { tm: clock, fly: m.fly, hit: HIT, real: m.fly ? sm(.03, .12, m.fly) : 0, spin: m.fly ? m.fly * 46 : 0, archer: m.s.id !== 'hit' && (m.fly === null || m.fly < .5), target: /loose|fly|hit/.test(m.s.id), hits: m.fly >= 1 ? (hits || [HIT]) : [], holds: out > .01 ? [Object.assign([...p.C], { al: out, top: nar ? 3.0 : 9 })] : null,
+  S.field(g, { tm: clock, dry, dt, fly: m.fly, hit: HIT, real: m.fly ? sm(.03, .12, m.fly) : 0, spin: m.fly ? m.fly * 46 : 0, archer: m.s.id !== 'hit' && (m.fly === null || m.fly < .5), target: /loose|fly|hit/.test(m.s.id), hits: m.fly >= 1 ? (hits || [HIT]) : [], holds: out > .01 ? [Object.assign([...p.C], { al: out, top: nar ? 3.0 : 9 })] : null,
     others: out > .01 ? [{ who: 'climber', al: out, g: climber(8.6 + 2.6 * Math.sin(clock * .34), p.C) }, { who: 'fighter', al: out, g: fighter(lap(clock + 3.7, LOOP.fight), p.K, FACE) }, { who: 'fencer', al: out, g: lunger(clock + .95, p.F), x: 'sabre' }] : [] });
 }
 
@@ -60,9 +64,10 @@ export function moveMoment(u, nar) {
   if (WIDE.sx) cam = { ...cam, sx: cam.sx + WIDE.sx }; return { s, k, t, cam, i };
 }
 export const MOVER = { fence: fencer, fight: (t, at) => fighter(t, at, FACE), climb: climber };
-export function drawMoves(S, m, w, h, weapon = 'epee', zone = 0, clock = 0, al = 1) {
+export function drawMoves(S, m, w, h, weapon = 'epee', zone = 0, clock = 0, al = 1) { settle(S, [m.s.id, m.t, w, h, weapon, zone].join(), (ago, dry, dt) => moves1(S, ago ? { ...m, t: Math.max(0, m.t - ago) } : m, w, h, weapon, zone, clock + 60 - ago, al, dry, dt)); }
+function moves1(S, m, w, h, weapon, zone, clock, al, dry, dt) {
   S.view(m.cam, w, h, undefined, .012); const x = m.cam.eye[0], near = MV.filter((q) => Math.abs(SPOT[q.id][0] - x) < 8);
-  S.field(null, { tm: clock, archer: false, target: false, holds: near.some((q) => q.id === 'climb') ? [SPOT.climb] : null, others: near.map((q) => ({ who: { fence: 'fencer', fight: 'fighter', climb: 'climber' }[q.id], al: q.id === m.s.id ? al : 1, g: MOVER[q.id](q.id === m.s.id ? m.t : 0, SPOT[q.id]), x: weapon, y: zone })) });
+  S.field(null, { tm: clock, dry, dt, archer: false, target: false, holds: near.some((q) => q.id === 'climb') ? [SPOT.climb] : null, others: near.map((q) => ({ who: { fence: 'fencer', fight: 'fighter', climb: 'climber' }[q.id], al: q.id === m.s.id ? al : 1, g: MOVER[q.id](q.id === m.s.id ? m.t : 0, SPOT[q.id]), x: weapon, y: zone })) });
 }
 
 /* the bow, opened one part at a time */
