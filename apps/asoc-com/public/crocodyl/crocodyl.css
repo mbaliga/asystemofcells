@@ -7,7 +7,7 @@ h1,h2{line-height:1.03;letter-spacing:-.012em}
 .bar.lit{--bk:#EDF0DA;--a:#C7EF9E;--on-a:#17200A}
 .bar.solid .home{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 main{position:relative;z-index:1}
-.film{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:0;background:#DDDFC9;overflow:hidden}
+.film{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:0;background:#E4DCBB;overflow:hidden}
 .film.off{visibility:hidden}
 .film canvas,.first img{position:absolute;inset:0;width:100%;height:100%}
 .first img{object-fit:cover}.film .first{opacity:1;margin:0}.film.live .first{visibility:hidden}
