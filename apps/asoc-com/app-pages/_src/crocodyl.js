@@ -1,6 +1,6 @@
 import { $, $$, clamp, lerp, sm, RM, through, inView, fitCanvas, chrome } from './lib.js';
 import { stage, lens, onWall, D, TY } from './crocodyl-stage.js';
-import { SC, MV, PARTS, HIT, HOT, STOPS, MSTOPS, BSTOPS, FRAME, SPOT, LONG, LOOP, MOVER, moment, drawMoment, moveMoment, drawMoves, bowMoment, drawBow } from './crocodyl-cams.js';
+import { SC, MV, PARTS, HIT, HOT, STOPS, MSTOPS, BSTOPS, FRAME, WIDE, SPOT, LONG, LOOP, MOVER, moment, drawMoment, moveMoment, drawMoves, bowMoment, drawBow } from './crocodyl-cams.js';
 import { film as shoot, phoneEye } from './crocodyl-moves.js';
 import { footwork, shadowboxing, climb, NAMES, say as put_ } from './crocodyl-movement.js';
 import { tools, plan } from './crocodyl-tools.js';
@@ -18,7 +18,7 @@ const FR = reel(), SHOT = segment(FR, FPS)[0], SP = drawn(FR, FPS).map((v) => (v
 
 /* ---------- the picture: 3D where there is 3D, stills where there is none ---------- */
 let S = null, still = null, W = 0, H = 0, dpr = 1, dirty = true; const x = ink.getContext('2d');
-function size() { const r = film.getBoundingClientRect(); W = Math.round(r.width) || innerWidth; H = Math.round(r.height) || innerHeight; dpr = Math.min(2, devicePixelRatio || 1); ink.width = W * dpr; ink.height = H * dpr; if (S) { const g = Math.min(dpr, innerWidth < 700 ? 2 : 1.6) * [1, .8, .62][easy]; S.rays = [14, 9, 6][easy]; glc.width = W * g; glc.height = H * g; } dirty = true; }
+function size() { const r = film.getBoundingClientRect(); W = Math.round(r.width) || innerWidth; H = Math.round(r.height) || innerHeight; dpr = Math.min(2, devicePixelRatio || 1); WIDE.sx = S && W > H * 1.95 ? .12 : 0; ink.width = W * dpr; ink.height = H * dpr; if (S) { const g = Math.min(dpr, innerWidth < 700 ? 2 : 1.6) * [1, .8, .62][easy]; S.rays = [14, 9, 6][easy]; glc.width = W * g; glc.height = H * g; } dirty = true; }
 new ResizeObserver(size).observe(film); size(); addEventListener('resize', size); addEventListener('scroll', () => { dirty = true; }, { passive: true });
 const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 async function start3d() {
@@ -54,7 +54,7 @@ function marks(m, P) {
     x.globalAlpha = a; const q = {}; for (const k in j) q[k] = P(j[k]); const mid = P([(j[L.LSH][0] + j[L.RSH][0]) / 2, (j[L.LSH][1] + j[L.RSH][1]) / 2, 0]), run = [[q[L.RWR], q[L.REL], q[L.RSH], q[L.LSH], q[L.LEL], q[L.LWR]], [q[L.RSH], q[L.RHIP], q[L.RAN]], [q[L.LSH], q[L.LHIP], q[L.LAN]], [q[L.RHIP], q[L.LHIP]], [mid, q[L.NOSE]]];
     run.forEach((r) => poly(r, 4.5, 'rgb(20 26 10/.5)')); run.forEach((r) => poly(r, 1.8, RAD)); if (id === 'phone') { x.globalAlpha = a * (1 - sm(.62, .85, m.k)); EXTRA(s, j).forEach((p) => dot(P(p), 1.8, '#F1F4E0')); x.globalAlpha = a; } Object.values(q).forEach((p) => dot(p, nar ? 3.2 : 4, RAD));
     if (id === 'hold') { const n = NUM, v = sm(.18, .4, m.k), px = nar ? 16 : 19, w2 = n.bowArmAngleDeg; x.globalAlpha = v;
-      const de = `${Math.trunc(n.drawElbowAngleDeg)}°`; word(`bow arm ${Math.trunc(w2)}°`, [q[L.LEL][0] + (nar ? 4 : 10), P([.42, 1.553, 0])[1] - (nar ? 9 : 14)], px, 'center'); if (nar) { word('draw elbow', [14, q[L.REL][1] + 58], px); word(de, [14, q[L.REL][1] + 78], px); } else word(`draw elbow ${de}`, [q[L.REL][0] - 34, q[L.REL][1] + 6], px, 'right'); const h = q[L.RHIP]; if (!nar) word(`spine ${n.spineLeanDeg.toFixed(1)}°`, [(q[L.RHIP][0] + q[L.LHIP][0]) / 2, Math.min(vh - 150, mid[1] + (h[1] - mid[1]) * .36)], px, 'center', '#F1F4E0'); }
+      const de = `${Math.trunc(n.drawElbowAngleDeg)}°`; word(`bow arm ${Math.trunc(w2)}°`, [q[L.LEL][0] + (nar ? 4 : 10), P([.42, 1.553, 0])[1] - (nar ? 9 : 14)], px, 'center'); if (nar) { const lx = Math.max(14, q[L.REL][0] - 128); word('draw elbow', [lx, q[L.REL][1] + 58], px); word(de, [lx, q[L.REL][1] + 78], px); } else word(`draw elbow ${de}`, [q[L.REL][0] - 34, q[L.REL][1] + 6], px, 'right'); const h = q[L.RHIP]; if (!nar) word(`spine ${n.spineLeanDeg.toFixed(1)}°`, [(q[L.RHIP][0] + q[L.LHIP][0]) / 2, Math.min(vh - 150, mid[1] + (h[1] - mid[1]) * .36)], px, 'center', '#F1F4E0'); }
     x.globalAlpha = 1;
   }
   const ta = id === 'draw' ? sm(0, .12, m.k) : id === 'hold' ? 1 : id === 'loose' ? 1 : id === 'fly' ? 1 - sm(0, .14, m.k) : 0; if (ta > 0) trace(m.t, ta, nar, vh);

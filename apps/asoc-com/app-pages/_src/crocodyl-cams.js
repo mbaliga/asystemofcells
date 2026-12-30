@@ -14,13 +14,15 @@ const W = {
   hold: [w_([.25, 1.46, 2.65], [.21, 1.44, 0], .50, .35), w_([.22, 1.50, 2.2], [.18, 1.48, 0], .50, .37)],
   loose: [w_([.26, 1.48, 2.35], [.24, 1.45, 0], .52, .35), w_([.45, 1.42, 3.1], [.42, 1.34, 0], .56, .28)]
 }, N = {
-  all: [w_([-.50, 1.9, 9.0], [-.50, 1.9, 0], .90, 0, -.44), w_([.05, 1.9, 7.0], [.12, 1.08, 0], .82, 0, -.32)],
+  all: [w_([-.60, 1.98, 9.55], [-.60, 1.98, 0], .90, 0, -.42), w_([.05, 1.9, 7.0], [.12, 1.08, 0], .82, 0, -.32)],
   phone: [w_([-1.0, 1.3, 5.1], [.36, 1.0, 0], .82, 0, -.32), w_([.38, 1.0, 5.7], [.38, 1.0, 0], .82, 0, -.30)],
   draw: [w_([.36, 1.1, 5.2], [.36, 1.1, 0], .82, 0, -.28), w_([.26, 1.48, 3.9], [.26, 1.46, 0], .84, 0, -.27)],
   hold: [w_([.26, 1.50, 3.85], [.25, 1.48, 0], .84, 0, -.27), w_([.25, 1.52, 3.6], [.24, 1.50, 0], .84, 0, -.29)],
   loose: [w_([.25, 1.52, 3.65], [.25, 1.50, 0], .84, 0, -.29), w_([.40, 1.44, 4.0], [.40, 1.40, 0], .84, 0, -.26)]
 };
 const TIME = { all: [5, .55], phone: [.55, 2.2], draw: [2.2, 3.95], hold: [3.95, T.loose - .02], loose: [T.loose - .02, 6.62], fly: [6.62, T.end], hit: [T.end, T.end] };
+/* a phone held sideways is so wide and low that the words need more of it: this moves the athletes over */
+export const WIDE = { sx: 0 };
 /** everything at scroll u in 0..1 */
 export function moment(u, nar) {
   const i = Math.max(0, SC.findIndex((s) => u < s.b)), s = u >= 1 ? SC[SC.length - 1] : SC[i], k = cl((u - s.a) / (s.b - s.a)), K = nar ? N : W, tm = TIME[s.id];
@@ -32,6 +34,7 @@ export function moment(u, nar) {
   if (K[s.id]) cam = mix(K[s.id][0], K[s.id][1], sm(0, 1, k)); else if (s.id === 'fly') { cam = mix(K.loose[1], ride(fly), sm(0, .3, k)); if (k > .66) cam = mix(cam, hitA, sm(.66, 1, k)); } else cam = mix(hitA, hitB, sm(0, .55, k));
   // ease the joins between scenes
   const nx = SC[i + 1]; if (nx && K[s.id] && K[nx.id] && k > .8) cam = mix(cam, mix(K[s.id][1], K[nx.id][0], .5), sm(.8, 1, k)); const pv = SC[i - 1]; if (pv && K[s.id] && K[pv.id] && k < .2) cam = mix(mix(K[pv.id][1], K[s.id][0], .5), cam, sm(0, .2, k));
+  if (WIDE.sx && s.id === 'all') cam = { ...cam, sx: cam.sx + WIDE.sx * .6 * (1 - sm(.7, 1, k)) };
   return { s, k, t, cam, fly, i };
 }
 /* whose shadow stands where in the first picture, and which way they face. Nobody is ever down range of the archer. The four keep moving on their own clock */
@@ -40,7 +43,7 @@ export const FACE = -1.3, LOOP = { fence: 11.4, fight: 8.5, climb: 18.5 };
 const lap = (t, n) => ((t % n) + n) % n;
 export function drawMoment(S, m, w, h, hits, nar, clock = 0) {
   const all = m.s.id === 'all', out = all ? 1 - sm(.45, .85, m.k) : 0, p = nar ? STAND.N : STAND.W; S.view(m.cam, w, h, undefined, all ? .016 : undefined); const g = archer(m.t);
-  S.field(g, { tm: clock, fly: m.fly, hit: HIT, real: m.fly ? sm(.03, .12, m.fly) : 0, spin: m.fly ? m.fly * 46 : 0, archer: m.s.id !== 'hit' && (m.fly === null || m.fly < .5), target: /loose|fly|hit/.test(m.s.id), hits: m.fly >= 1 ? (hits || [HIT]) : [], holds: out > .01 ? [p.C] : null,
+  S.field(g, { tm: clock, fly: m.fly, hit: HIT, real: m.fly ? sm(.03, .12, m.fly) : 0, spin: m.fly ? m.fly * 46 : 0, archer: m.s.id !== 'hit' && (m.fly === null || m.fly < .5), target: /loose|fly|hit/.test(m.s.id), hits: m.fly >= 1 ? (hits || [HIT]) : [], holds: out > .01 ? [Object.assign([...p.C], { al: out, top: nar ? 3.0 : 9 })] : null,
     others: out > .01 ? [{ who: 'climber', al: out, g: climber(8.6 + 2.6 * Math.sin(clock * .34), p.C) }, { who: 'fighter', al: out, g: fighter(lap(clock + 3.7, LOOP.fight), p.K, FACE) }, { who: 'fencer', al: out, g: fencer(lap(clock + 2.62, LOOP.fence), p.F), x: 'sabre' }] : [] });
 }
 
@@ -51,7 +54,7 @@ const MC = { W: { fence: w_([30.3, 1.10, 5.0], [30.3, .98, 0], .52, .32, -.02), 
 export function moveMoment(u, nar) {
   const i = u >= 1 ? MV.length - 1 : Math.max(0, MV.findIndex((s) => u < s.b)), s = MV[i], k = cl((u - s.a) / (s.b - s.a)), K = nar ? MC.N : MC.W, t = LONG[s.id] * cl((k - .08) / .72); let cam = K[s.id]; const nx = MV[i + 1], pv = MV[i - 1];
   if (nx && k > .88) cam = mix(cam, mix(cam, K[nx.id], .5), Math.pow(sm(.88, 1.12, k) * 2, 1)); if (pv && k < .06) cam = mix(mix(K[pv.id], cam, .5), cam, sm(-.06, .06, k) * 2 - 1);
-  return { s, k, t, cam, i };
+  if (WIDE.sx) cam = { ...cam, sx: cam.sx + WIDE.sx }; return { s, k, t, cam, i };
 }
 export const MOVER = { fence: fencer, fight: (t, at) => fighter(t, at, FACE), climb: climber };
 export function drawMoves(S, m, w, h, weapon = 'epee', zone = 0, clock = 0, al = 1) {

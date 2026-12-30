@@ -79,7 +79,7 @@ main{position:relative;z-index:1}
 .moves .c .zone{margin-top:0;min-height:1.4em}
 .reads{position:absolute;left:clamp(20px,5vw,84px);bottom:max(7svh,34px);width:min(33vw,520px);display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
 .reads dt{font-size:clamp(16px,1.15vw,21px);line-height:1.25;color:var(--k)}.reads dd{font:500 clamp(30px,2.9vw,48px)/1.05 var(--disp);font-variant-numeric:tabular-nums}.reads dd small{font:500 max(14px,.42em)/1.2 var(--text)}
-.reads div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px}.reads dd i{font-style:normal;margin-left:.35em}.reads .wait dd{opacity:.45}.reads dd{white-space:nowrap}.reads .say dd{font-size:clamp(20px,1.8vw,30px);line-height:1.15}
+.reads div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px}.reads dd i{font-style:normal;margin-left:.35em}.reads .wait dd{opacity:.8}.reads dd{white-space:nowrap}.reads .say dd{font-size:clamp(20px,1.8vw,30px);line-height:1.15}
 
 /* logged with a thumb */
 .sports{background:#1D2511;color:#EDF0DA;--k:#EDF0DA;--g:#1D2511;--m:#BCC3A5;--a:#C7EF9E;--on-a:#17200A;padding-block:clamp(90px,14vh,160px) 0}

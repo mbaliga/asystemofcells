@@ -17,20 +17,20 @@ const FOG = `uniform vec3 sun,hor,zen,sunc;uniform float mode;
 vec3 sky(vec3 d){float e=max(d.y,0.);vec3 c=mix(hor,zen,smoothstep(0.,.55,e));float s=max(dot(d,sun),0.);return c+sunc*(.10*pow(s,3.)+.22*pow(s,24.));}`;
 const VO = `${HEAD}layout(location=0) in vec3 position;layout(location=1) in vec3 normal;layout(location=2) in vec2 uv;uniform mat4 vp,M;uniform float bend,shad;uniform vec3 sun,nk,ray;out vec3 P,N;out vec2 UV;
 void main(){vec3 p=position;if(bend>0.){float k=max(0.,abs(p.y)-.3)/.54;p.x-=bend*k*k;p.y-=sign(p.y)*bend*.42*k*k;}vec4 w=M*vec4(p,1.);N=mat3(M)*(normal*nk);UV=uv;float z=w.z;if(shad>.5)w.xyz+=vec3(ray.xy,-1.)*(w.z-(${WZ.toFixed(2)}));P=w.xyz;gl_Position=vp*w;if(shad>.5)gl_Position.z=(shad>1.5?-z*.3:ray.z)*gl_Position.w;}`;
-const FO = `${HEAD}in vec3 P,N;in vec2 UV;out vec4 o;uniform vec3 eye,base,glow,gnd;uniform float metal,rough,tex,fog,shad,al;uniform sampler2D map,mk;${FOG}
+const FO = `${HEAD}in vec3 P,N;in vec2 UV;out vec4 o;uniform vec3 eye,base,glow,gnd,ray;uniform float metal,rough,tex,fog,shad,al;uniform sampler2D map,mk;${FOG}
 vec3 face(vec2 p){float d=length(p),z=floor(d*5.);vec3 c=z<1.?vec3(.90,.52,.05):z<2.?vec3(.68,.075,.045):z<3.?vec3(.075,.31,.47):z<4.?vec3(.035,.035,.035):vec3(.80,.76,.60);float w=fwidth(d)*.8+.0012,l=abs(fract(d*10.+.5)-.5)/10.;c=mix(z>2.5&&z<3.5?vec3(.5):vec3(.06),c,smoothstep(0.,w,l+.0004));c=mix(vec3(.06),c,smoothstep(0.,w,abs(d-.05)));return c;}
-void main(){vec3 rd=P-eye;float d=length(rd);rd/=d;
+void main(){gl_FragDepth=shad>.5&&shad<1.5?ray.z*.5+.5:gl_FragCoord.z;vec3 rd=P-eye;float d=length(rd);rd/=d;
 if(shad>.5){o=shad>1.5?vec4(0.,glow.g,0.,1.):vec4(al,0.,al,1.);return;}
 vec3 n=normalize(N);if(dot(n,-rd)<0.)n=-n;vec3 a=base;if(tex>1.5)a=face(UV);else if(tex>.5)a*=pow(texture(map,UV).rgb,vec3(2.2));float r=max(.16,rough),nl=max(dot(n,sun),0.)*(1.-.85*texelFetch(mk,ivec2(gl_FragCoord.xy),0).r),nv=max(dot(n,-rd),0.);vec3 h=normalize(sun-rd);
 vec3 amb=mix(gnd,zen*.9+hor*.25,n.y*.5+.5);vec3 c=a*(1.-metal*.75)*(amb*.62+sunc*nl*.85);float g=pow(max(dot(n,h),0.),mix(220.,10.,r))*mix(1.6,.10,r);vec3 f0=mix(vec3(.04),a,metal);vec3 F=f0+(1.-f0)*pow(1.-nv,5.);vec3 R=reflect(rd,n);vec3 ev=mix(gnd*.7,sky(R),smoothstep(-.25,.35,R.y));c+=sunc*g*F*step(0.,nl)*3.+ev*F*mix(.95,.12,r);
 float rim=pow(1.-nv,3.)*max(dot(rd,sun)*.5+.5,0.);c+=sunc*rim*.16;c+=glow;c=mix(c,sky(vec3(rd.x,max(rd.y,.0),rd.z)),1.-exp(-fog*d));o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2))*al,al);}`;
 /* an athlete only ever casts: this says how much, and which part is a fencer's target */
-const FK = `${HEAD}in vec3 Q;out vec4 o;uniform float shad,al;${ZONE}
-void main(){o=shad>1.5?vec4(0.,target(Q),0.,1.):vec4(al,0.,al,1.);}`;
+const FK = `${HEAD}in vec3 Q;out vec4 o;uniform float shad,al;uniform vec3 ray;${ZONE}
+void main(){gl_FragDepth=shad>.5&&shad<1.5?ray.z*.5+.5:gl_FragCoord.z;/* the same depth for every surface of one ray, to the bit, so none counts twice */o=shad>1.5?vec4(0.,target(Q),0.,1.):vec4(al,0.,al,1.);}`;
 const VB = `${HEAD}layout(location=0) in vec2 p;out vec2 q;void main(){q=p;gl_Position=vec4(p,1.,1.);}`;
 const FB = `${HEAD}in vec2 q;out vec4 o;uniform vec3 eye,ax,ay,az,g1,g2;uniform vec4 lens;uniform float pen;uniform float fog,wall,tm;uniform vec3 paint[4];uniform mat4 vp;uniform sampler2D mk;${FOG}
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){return n(p)*.55+n(p*2.1+7.)*.28+n(p*4.3+3.)*.17;}
-vec3 coat(float x){if(eye.x<19.)return paint[0];float w=.012;return mix(mix(mix(paint[0],paint[1],smoothstep(23.-w,23.+w,x)),paint[2],smoothstep(37.-w,37.+w,x)),paint[3],smoothstep(51.-w,51.+w,x));}
+vec3 coat(float x){if(eye.x<19.)return paint[0];float w=.012;return mix(mix(mix(paint[0],paint[1],smoothstep(23.-w,23.+w,x)),paint[2],smoothstep(37.-w,37.+w,x)),paint[3],smoothstep(49.5-w,49.5+w,x));}
 const float WZ=${WZ.toFixed(2)};
 float ridge(float a,float k,float s,float b){return b+s*(fb(vec2(a*k,k))-.5)+s*.22*n(vec2(a*k*9.,3.));}
 void main(){vec3 d=normalize(az+ax*(q.x-lens.z)*lens.x+ay*(q.y-lens.w)*lens.y);vec3 c;
@@ -94,7 +94,7 @@ export async function stage(gl, GLB, FIG, bitmap) {
   let shad = 0;
   const draw = (q, M, o = {}) => { if (shad && o.ns) return; gl.bindVertexArray(q.vao); gl.uniformMatrix4fv(O.u('M'), false, M ? mm(M, q.M) : q.M); gl.uniform3fv(O.u('nk'), o.nk || [1, 1, 1]); gl.uniform1f(O.u('bend'), o.bend || 0); if (shad) { gl.uniform1f(O.u('al'), S.part * S.al); gl.uniform3fv(O.u('glow'), [0, o.zone ? 1 : 0, 0]); } else { gl.uniform3fv(O.u('base'), o.base || q.base); gl.uniform3fv(O.u('glow'), o.glow || [0, 0, 0]); gl.uniform1f(O.u('metal'), o.metal ?? q.metal); gl.uniform1f(O.u('rough'), o.rough ?? q.rough); gl.uniform1f(O.u('al'), (o.al ?? 1) * S.al); const t = q.tex && !o.base; gl.uniform1f(O.u('tex'), o.face || (t ? 1 : 0)); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t ? q.tex : white); } gl.drawElements(gl.TRIANGLES, q.n, q.it, q.io); };
   S.view = (cam, w, h, L = LIGHT.field, fog) => { Object.assign(S, lens(cam, w, h)); S.L = L; S.fog = fog ?? L.fog; return S.vp; };
-  S.back = (wall = 0, tm = 0) => { gl.viewport(0, 0, S.w, S.h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.DEPTH_TEST); gl.useProgram(B.p); gl.uniform3fv(B.u('eye'), S.eye); ['ax', 'ay', 'az'].forEach((k, i) => gl.uniform3fv(B.u(k), S.ax[i])); gl.uniform4fv(B.u('lens'), S.lens); gl.uniform3fv(B.u('g1'), S.L.g1); gl.uniform3fv(B.u('g2'), S.L.g2); gl.uniform1f(B.u('wall'), wall); gl.uniform1f(B.u('pen'), S.soft * .95 / Math.sqrt(S.rays)); gl.uniform1f(B.u('tm'), tm); gl.uniform3fv(B.u('paint[0]'), PAINT.flat()); gl.uniformMatrix4fv(B.u('vp'), false, S.vp); gl.uniform1i(B.u('mk'), 1); lit(B, S.L, S.fog); gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); gl.useProgram(O.p); gl.uniform3fv(O.u('eye'), S.eye); gl.uniform3fv(O.u('gnd'), S.L.gnd); lit(O, S.L, S.fog); ready(); gl.uniform1f(O.u('shad'), 0); shad = 0; };
+  S.back = (wall = 0, tm = 0) => { if (!wall && mask.w) { gl.bindFramebuffer(gl.FRAMEBUFFER, mask.fb); gl.clear(gl.COLOR_BUFFER_BIT); gl.bindFramebuffer(gl.FRAMEBUFFER, null); } gl.viewport(0, 0, S.w, S.h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.DEPTH_TEST); gl.useProgram(B.p); gl.uniform3fv(B.u('eye'), S.eye); ['ax', 'ay', 'az'].forEach((k, i) => gl.uniform3fv(B.u(k), S.ax[i])); gl.uniform4fv(B.u('lens'), S.lens); gl.uniform3fv(B.u('g1'), S.L.g1); gl.uniform3fv(B.u('g2'), S.L.g2); gl.uniform1f(B.u('wall'), wall); gl.uniform1f(B.u('pen'), S.soft * .95 / Math.sqrt(S.rays)); gl.uniform1f(B.u('tm'), tm); gl.uniform3fv(B.u('paint[0]'), PAINT.flat()); gl.uniformMatrix4fv(B.u('vp'), false, S.vp); gl.uniform1i(B.u('mk'), 1); lit(B, S.L, S.fog); gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); gl.useProgram(O.p); gl.uniform3fv(O.u('eye'), S.eye); gl.uniform3fv(O.u('gnd'), S.L.gnd); lit(O, S.L, S.fog); ready(); gl.uniform1f(O.u('shad'), 0); shad = 0; };
   const ready = () => [K, O].forEach((q) => { gl.useProgram(q.p); gl.uniformMatrix4fv(q.u('vp'), false, S.vp); gl.uniform1i(q.u('mk'), 1); if (q === O) gl.uniform1i(q.u('map'), 0); });
   /* The shadow picture: the scene thrown on the wall from a dozen points of a small round sun, each adding its share once, so edges soften with distance as they do outside.
      Red: how much sun is blocked. Green: the part of a fencer that counts as target. Blue: the climbing holds' own small shadows. */
@@ -137,7 +137,7 @@ export async function stage(gl, GLB, FIG, bitmap) {
   S.climber = (g) => { S.athlete(g, CLIMBER); blob(ball, mm(g.pel, T4([.03, .985, -.135])), [.050, .066, .045]); const t = [[0, 1.70, -.105], [0, 1.655, -.150], [.012, 1.58, -.168], [.02, 1.50, -.160]].map((p) => mul(g.head, p).slice(0, 3)); t.forEach((p, i) => i && draw(tube, line(t[i - 1], p, .021 - i * .004))); };
   const HUES = [0xD9573B, 0x5D7F96, 0xE3B34A, 0x7A6A9C], EXTRA = [[-.95, 2.6, .07, 1], [.92, 2.75, .08, 2], [-1.0, 1.2, .06, 2], [.98, 1.25, .07, 1], [-.72, 3.3, .08, 3], [.78, 3.35, .06, 3], [-.82, .5, .05, 3], [.86, .45, .06, 2], [-.75, 1.95, .055, 1], [.95, 2.0, .05, 3], [-.30, 3.35, .05, 1], [.50, 2.75, .05, 1], [-.62, 1.0, .045, 2], [.62, 1.55, .045, 3]];
   /** real holds, bolted to the wall; the climber's own share one color */
-  S.holds = (at) => { const h = (x, u, r, c) => blob(ball, T4([at[0] + x, at[1] + u, WZ + r * .30]), [r * 1.2, r * .78, r * .72], { base: lin(c), rough: .75 }); HOLDS.forEach(([x, u, r]) => h(x, u, r, HUES[0])); EXTRA.forEach(([x, u, r, c]) => h(x, u, r, HUES[c])); };
+  S.holds = (at) => { const al = at.al ?? 1, top = at.top ?? 9, h = (x, u, r, c) => u < top && blob(ball, T4([at[0] + x, at[1] + u, WZ + r * .30]), [r * 1.2, r * .78, r * .72], { base: lin(c), rough: .75 }); S.al = al; HOLDS.forEach(([x, u, r]) => h(x, u, r, HUES[0])); EXTRA.forEach(([x, u, r, c]) => h(x, u, r, HUES[c])); S.al = 1; };
   S.bowM = (s, at = [0, 0, 0]) => mm(T4(V.add(s.bow, at)), mm(RZ(s.bowA), FLIP));
   S.nockIn = (s) => [-.24 - s.pull * .48, .048, 0];
   S.flight = flight;
@@ -147,7 +147,7 @@ export async function stage(gl, GLB, FIG, bitmap) {
     const flying = () => { const f = S.flight(o.fly, o.hit); S.arrowAt(mm(T4(f.p), mm(RZ(f.pit), RX(o.spin || 0))), { al: o.real ?? 1 }); }, away = o.fly !== undefined && o.fly !== null && o.fly < 1;
     shadows(() => {
       if (o.archer !== false) { const s = a.s, M = S.bowM(s, o.at), nk = S.nockIn(s); S.archer(a); S.bowAt(M, { pull: s.pull, nock: nk }); if (s.fly < 0) S.arrowAt(mm(M, T4([nk[0] + .391, .055, .012]))); }
-      if (away) flying(); if (o.target !== false) S.targetAt(); all.forEach((q) => { S.al = q.al ?? 1; if (S.al > .02) S[q.who](q.g, q.x, q.y); S.al = 1; });
+      if (away) flying(); all.forEach((q) => { S.al = q.al ?? 1; if (S.al > .02) S[q.who](q.g, q.x, q.y); S.al = 1; });
     }, fence.length ? () => fence.forEach((q) => S.fencer(q.g, q.x, q.y)) : null, o.holds ? () => o.holds.forEach(S.holds) : null);
     S.back(1, o.tm || 0); (o.holds || []).forEach(S.holds); if (away && (o.real ?? 1) > .02) flying();
     if (o.target !== false) { S.targetAt(); (o.hits || []).forEach(([y, z]) => S.arrowAt(mm(T4([D - .30, y, z]), mm(RY(-z * .06), RZ(-.035 + (y - TY) * .05))))); }
