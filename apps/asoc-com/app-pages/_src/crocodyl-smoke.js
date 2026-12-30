@@ -1,7 +1,7 @@
 // The athletes as smoke. Each frame their outline on the wall feeds a small picture of density, laid over the stretch of wall in view, in metres.
 // The picture drifts upward, curls and thins by itself: a still body keeps being fed and only smolders, a fast limb leaves what it was behind.
 const HEAD = `#version 300 es
-precision highp float;
+precision highp float;precision highp sampler2D;
 `;
 /** shared by the drift and by the wall that shows it: soft tiling noise, four kinds in one picture */
 export const NOISE = `uniform sampler2D noi;vec4 nz(vec2 p){return texture(noi,p);}`;

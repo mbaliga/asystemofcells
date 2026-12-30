@@ -11,7 +11,7 @@ export { WZ }; export const LX = .16, LY = 0;
 /** where the shadow of a point falls */
 export const onWall = (p) => [p[0] + LX * (p[2] - WZ), p[1] + LY * (p[2] - WZ), WZ];
 const HEAD = `#version 300 es
-precision highp float;precision highp int;
+precision highp float;precision highp int;precision highp sampler2D;
 `;
 const FOG = `uniform vec3 sun,hor,zen,sunc;uniform float mode;
 vec3 sky(vec3 d){float e=max(d.y,0.);vec3 c=mix(hor,zen,smoothstep(0.,.55,e));float s=max(dot(d,sun),0.);return c+sunc*(.10*pow(s,3.)+.22*pow(s,24.));}`;
