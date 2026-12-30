@@ -21,7 +21,7 @@ export function at(t) {
 }
 /** joints by pose-point number; everything the app does not read is left at nothing, as in its own test data */
 export const joints = (s) => ({ [L.NOSE]: [.089, 1.622, 0], [L.LSH]: BSH, [L.RSH]: s.sh, [L.LEL]: s.bel, [L.REL]: s.el, [L.LWR]: s.bwr, [L.RWR]: s.wr, [L.LHIP]: [.088, .945, 0], [L.RHIP]: [-.088, .945, 0], [L.LAN]: [.194, .09, -.01], [L.RAN]: [-.194, .09, -.01] });
-/* the phone at waist height, side-on, upright: a frame 2.2 m tall and 1.65 m wide around the archer */
-export const norm = (p) => [(p[0] - .20) / 1.65 + .5, (1.98 - p[1]) / 2.2];
+/* the phone at waist height, side-on, upright: a frame 2.2 m tall and 1.65 m wide around the archer. As in the app, both ways are measured in picture heights */
+export const norm = (p) => [(p[0] - .20 + .825) / 2.2, (1.98 - p[1]) / 2.2];
 export const frame = (t) => { const j = joints(at(t)), f = {}; for (const k in j) f[k] = norm(j[k]); return f; };
 export const film = () => { const o = []; for (let i = 0; i <= T.end * FPS; i++) o.push(frame(i / FPS)); return o; };

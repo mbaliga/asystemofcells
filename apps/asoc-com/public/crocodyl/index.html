@@ -2,23 +2,25 @@
 <html lang="en" data-theme-bits="accent">
 <head>
 <meta charset="utf-8">
-<title>Crocodyl: find the shot that broke the pattern</title>
+<title>Crocodyl: film your training, see what changed</title>
 <link rel="canonical" href="https://www.asystemofcells.com/crocodyl/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Crocodyl: find the shot that broke the pattern">
-<meta property="og:description" content="An archery coach for Android. Your phone films you from the side, learns how you shoot, and tells you which arrow was different.">
+<meta property="og:title" content="Crocodyl: film your training, see what changed">
+<meta property="og:description" content="A free Android training log and camera review. Archery is out as a test build; fencing, Muay Thai and climbing come next. It measures each session on your Android phone and compares you only with yourself.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.asystemofcells.com/og-image.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="An archery coach for Android. Your phone films you from the side, learns how you shoot, and tells you which arrow was different.">
-<meta name="theme-color" content="#DDDFC9">
+<meta name="description" content="A free Android training log and camera review. Archery is out as a test build; fencing, Muay Thai and climbing come next. It measures each session on your Android phone and compares you only with yourself.">
+<meta name="theme-color" content="#E4DCBB">
 <link rel="stylesheet" href="../kit/story.css">
 <link rel="stylesheet" href="crocodyl.css">
 <link rel="preload" as="font" type="font/woff2" href="HylePrint.woff2" crossorigin>
 <script src="../kit/theme.js"></script>
+<link rel="preload" as="image" href="img/w00.webp" media="(min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="img/t00.webp" media="(max-aspect-ratio:1/1)" fetchpriority="high">
 </head>
 <body>
-<a class="skip" href="#after">Skip the shot</a>
+<a class="skip" href="#log">Skip the film</a>
 <header class="bar pad"><a class="home" href="../" aria-label="asystemofcells home"><svg class="cell" viewBox="0 0 60 56" aria-hidden="true"><path fill-rule="evenodd" d="M39.33 2.49Q53.65 6.91 57.16 21.30T49.99 45.61T28.06 54.46T8.62 43.75T3.46 21.73T15.75 3.72T39.33 2.49ZM37.97 6.52Q50.19 10.22 53.11 22.33T46.95 42.70T28.38 50.02T12.00 41.08T7.62 22.77T17.94 7.64T37.97 6.52Z"/><path d="M30.9 24.0a4.1 4.1 0 1 0 8.2 0a4.1 4.1 0 1 0 -8.2 0Z"/></svg></a><a class="home" href="#top"><img src="../logos/crocodyl.webp" alt=""><span>Crocodyl</span></a><span class="sp"></span><button class="go sm" type="button" data-get>Get Crocodyl</button></header>
 
 <div class="film" aria-hidden="true">
@@ -27,21 +29,22 @@
 </div>
 
 <main id="top">
-<div class="shot">
+<div class="shot" id="archery">
   <div class="hold">
-    <section class="c on" data-s="stance"><h1>Find the shot that broke the pattern</h1>
-      <p>Crocodyl is an archery coach for Android. It films you from the side and learns how you shoot.</p></section>
+    <section class="c on" data-s="all"><h1><span>Film your training.</span> <span>See what changed.</span></h1>
+      <p>Crocodyl is a free Android app for archers, fencers, climbers and Muay Thai fighters. It compares you only with yourself.<span class="next-up">Archery test build out now, the rest is coming</span></p>
+      <nav class="jump" aria-label="Sports"><a href="#phone">Archery</a><a href="#fence">Fencing</a><a href="#fight">Muay Thai</a><a href="#climb">Climbing</a></nav></section>
     <section class="c" data-s="phone"><h2>Stand the phone beside you</h2>
-      <p>Waist height, your whole body in the frame. It finds 33 points on you and reads your form from eleven of them.</p></section>
+      <p>Waist height, your whole body in the frame. For archery it finds 33 points on you and reads your form from eleven of them.</p></section>
     <section class="c" data-s="draw"><h2>Draw</h2>
-      <p>It follows your drawing hand. The line below is how fast that hand is moving.</p></section>
+      <p>It follows your drawing hand. The line below is how far it has come from the bow.</p></section>
     <section class="c" data-s="hold"><h2>Hold</h2>
-      <p>The hand goes quiet beside your face. Half a second of that and it knows you are at anchor.<span class="i"><button type="button" aria-expanded="false" aria-label="About these numbers">i</button><span>The archer here is modelled. The points, the angles and the timing are worked out on this page by the app’s own code.</span></span></p></section>
+      <p>The hand goes quiet beside your face. Half a second of that and it knows you are at anchor.<span class="i"><button type="button" aria-expanded="false" aria-label="About these numbers">i</button><span>These are modeled athletes shown as smoke, not people. The points, the angles and the timing are worked out on this page with the next build’s own code. From one real camera, angles are estimates.</span></span></p></section>
     <section class="c" data-s="loose"><h2>Release</h2>
       <p>The hand jumps, and that ends the shot. You never press anything between arrows.</p></section>
     <section class="c" data-s="fly"><h2>And then it is out of your hands</h2></section>
     <section class="c" data-s="hit"><h2>Tap where it landed</h2>
-      <p>The app adds up the end, and each score stays with the shot it came from.</p></section>
+      <p>The app adds up the end and keeps the round with the session.<span class="next-up">Not out yet</span></p></section>
     <p class="sum" aria-live="polite"><b></b><button type="button" class="txt clear">Clear</button></p>
     <button class="face" type="button" aria-label="Target face. Tap to place an arrow, or press Enter to add one near the middle."></button>
   </div>
@@ -51,26 +54,55 @@
   <div class="hold">
     <canvas class="pc" role="img" aria-label="Eight shots laid over each other as see-through figures. One later shot stands out, its drawing elbow too high."></canvas>
     <section class="c on" data-s="baseline"><h2>Eight good shots make your normal</h2>
-      <p>Pick the ones that felt right. Crocodyl compares you with those, never with a textbook archer.</p></section>
+      <p>You mark the ones that felt right. Film from the same spot and every later arrow is compared with those.</p></section>
     <section class="c" data-s="three"><h2>Then it notices</h2>
-      <p>Each new arrow gets a stability score. 100 is exactly your normal.</p></section>
+      <p>Every new arrow gets a number for how like your normal it was. 100 is exactly the same.</p></section>
     <section class="c" data-s="yours"><h2>Now spoil one yourself</h2>
       <p>Take hold of an elbow, a hand or the hips and move it.</p></section>
-    <div class="score"><ol></ol><p class="cue"></p><button type="button" class="txt back" hidden>Put it back</button></div>
+    <div class="score"><ol></ol><p class="cue" aria-live="polite"></p><button type="button" class="txt back" hidden>Put it back</button></div>
     <div class="grips"></div>
   </div>
 </div>
 
-<div class="rig">
+<div class="moves" id="moves">
   <div class="hold">
-    <section class="c on" data-s="whole"><h2>It knows your bow too</h2><p>Write the setup down once, and every session remembers which one you shot.</p></section>
-    <section class="c" data-s="limbs"><h2>Limbs</h2><p>Give it the weight printed on them, your draw length and the riser. It works out what your fingers are holding.</p></section>
-    <section class="c" data-s="string"><h2>String</h2><p>Strands, material, brace height, and where the arrow sits on it.</p></section>
-    <section class="c" data-s="hardware"><h2>Limb bolts</h2><p>Tiller, top and bottom. It speaks up when the two drift more than ten millimeters apart.</p></section>
-    <section class="c" data-s="rest"><h2>Button and clicker</h2><p>Plunger tension in steps, clicker position in millimeters.</p></section>
-    <section class="c" data-s="stabilisers"><h2>Stabilizers</h2><p>Rods in inches and weights in ounces, the way shops sell them.</p></section>
-    <section class="c" data-s="sight"><h2>Sight</h2><p>Your sight mark is kept with each round you score.</p></section>
-    <section class="c" data-s="open"><h2>Change one thing at a time</h2><p>Then you know what the change did.</p></section>
+    <section class="c on" data-s="fence"><h2>Fencing: how you lunge</h2>
+      <p>Hip height, side-on. It counts lunges and times your way back to guard. It cannot see the blade or a touch, so it never referees.<span class="i"><button type="button" aria-expanded="false" aria-label="About these readings">i</button><span>The athletes are modeled, and “last time” is a made-up earlier film. The readings are worked out on this page with the next build’s own code.</span></span><span class="next-up">Not out yet</span></p>
+      <p class="blades" role="group" aria-label="Show the target of each weapon"><button type="button" data-b="epee" data-z="1" data-say="The whole body. Both can score at once." aria-pressed="false">Épée</button><button type="button" data-b="foil" data-z="2" data-say="The torso. Right of way." aria-pressed="false">Foil</button><button type="button" data-b="sabre" data-z="3" data-say="Above the hips, not the hands. Right of way." aria-pressed="false">Sabre</button></p><p class="zone" aria-live="polite"></p></section>
+    <section class="c" data-s="fight"><h2>Muay Thai: where your hands rest</h2>
+      <p>Film a round of shadowboxing. Punches are too fast for a phone to count, so it watches your guard and how high your legs go.<span class="i"><button type="button" aria-expanded="false" aria-label="About these readings">i</button><span>The athletes are modeled, and “last time” is a made-up earlier film. The readings are worked out on this page with the next build’s own code.</span></span><span class="next-up">Not out yet</span></p></section>
+    <section class="c" data-s="climb"><h2>Climbing: the way your hips went</h2>
+      <p>Film from behind. It marks where you stopped and how direct your path was, on a boulder or a rope.<span class="i"><button type="button" aria-expanded="false" aria-label="About these readings">i</button><span>The athletes are modeled, and “last time” is a made-up earlier film. The readings are worked out on this page with the next build’s own code.</span></span><span class="next-up">Not out yet</span></p></section>
+    <dl class="reads" aria-label="What the app has measured so far"></dl>
+  </div>
+</div>
+
+<section class="sports" id="log">
+  <div class="pad head"><h2>The rest you log with a thumb</h2>
+    <p class="lead">Between bouts, rounds and tries, the phone keeps the count. These work here the way they do in the app.<span class="next-up">Not out yet</span></p>
+    <p class="tabs" role="group" aria-label="Sport"><button type="button" data-k="fence" aria-pressed="true">Bout</button><button type="button" data-k="muay" aria-pressed="false">Rounds</button><button type="button" data-k="climb" aria-pressed="false">Climbs</button></p></div>
+  <div class="pane"></div>
+</section>
+
+<section class="ahead" id="plan">
+  <div class="pad">
+    <h2>Work back from the competition</h2>
+    <p class="lead">Put the day in, choose when you train, and see the weeks between. It counts what you planned and what you did.<span class="i"><button type="button" aria-expanded="false" aria-label="About these weeks">i</button><span>The weeks behind you are made up for the example. In the app they come from your own sessions.</span></span><span class="next-up">Not out yet</span></p>
+    <p class="when" aria-live="polite"></p>
+    <ol class="weeks"></ol>
+    <p class="key"><span><i class="d"></i>trained</span><span><i class="a"></i>planned</span><span><i class="m"></i>missed</span></p>
+    <div class="ctl"><label>Weeks away<input type="range" min="1" max="11" value="5"></label><p class="days" role="group" aria-label="Days you train"></p></div>
+    <div class="entry"><div><h3>The entry form, already answered</h3><p>Save what forms keep asking once. Next time it is there to copy or send, with the competition filled in.<span class="i"><button type="button" aria-expanded="false" aria-label="About these answers">i</button><span>A made-up fencer. In the app every answer is optional, and stays on your phone until you copy or send it.</span></span></p></div><dl class="form"></dl></div>
+  </div>
+</section>
+
+<div class="rig" id="bow">
+  <div class="hold">
+    <section class="c on" data-s="whole"><h2>For archers, the bow too</h2><p>Write the setup down once, and every session remembers which one you shot.</p></section>
+    <section class="c" data-s="limbs"><h2>Limbs</h2><p>Give it the weight printed on them, your draw length and the riser. It estimates what your fingers are holding.</p></section>
+    <section class="c" data-s="hardware"><h2>Tiller</h2><p>Top and bottom. It speaks up when the two drift more than ten millimeters apart.</p></section>
+    <section class="c" data-s="sight"><h2>Sight</h2><p>Your sight mark is kept with each round you score.<span class="next-up">Not out yet</span></p></section>
+    <section class="c" data-s="open"><h2>Change one thing at a time</h2><p>String, plunger, clicker and stabilizers have their place as well. Then you know which change to look at.</p></section>
   </div>
 </div>
 
@@ -81,33 +113,27 @@
   <div class="pad under"><p class="foc" aria-live="polite"><b></b><span></span></p><p class="pts" role="group" aria-label="Point weight"></p></div>
 </section>
 
-<section class="sports" id="sports">
-  <div class="pad"><h2>Not only archery</h2>
-    <p class="lead">The camera work is for archery. For three other sports it keeps the score or the diary, and leaves the judging to you.</p>
-    <p class="tabs" role="group" aria-label="Sport"><button type="button" data-k="fence" aria-pressed="true">Fencing</button><button type="button" data-k="climb" aria-pressed="false">Bouldering</button><button type="button" data-k="muay" aria-pressed="false">Muay Thai</button></p></div>
-  <div class="bout"></div>
-  <div class="diary pad" hidden></div>
-</section>
-
 <section class="keep" id="keep">
   <figure><img src="img/keep.webp" width="900" height="900" loading="lazy" alt="The archer at full draw, seen by the phone."><canvas aria-hidden="true"></canvas></figure>
   <div class="pad"><h2>The picture goes, nine numbers stay</h2>
-    <p>Every frame is read on the phone and then dropped. This is all that is left of the shot you just watched.<span class="i"><button type="button" aria-expanded="false" aria-label="About video">i</button><span>You can switch on raw video if you want to watch yourself. It is saved without sound, in the app’s private storage, and is never sent anywhere.</span></span></p>
+    <p>Every frame is read on the phone and then dropped. This is all that is left of the shot you just watched.<span class="i"><button type="button" aria-expanded="false" aria-label="About video">i</button><span>In the next build you can switch on raw video if you want to watch yourself, and play two films side by side. It is saved without sound, in the app’s private storage, and is never sent anywhere.</span></span></p>
     <dl></dl></div>
 </section>
 
 <section class="have pad" id="have">
   <div>
-    <h2>Still finding its range</h2>
-    <p>Crocodyl is free and early. The shot finding has not been checked properly at a real range yet, so treat its numbers as a second opinion.</p>
+    <h2>What you can have today</h2>
+    <p>Crocodyl is free and early. It has run on emulators only, and nobody has checked its numbers at a real range or gym yet.</p>
+    <dl class="now"><div><dt>In the test build on GitHub, from August</dt><dd>Filming archery, your normal and what broke it, bow and arrow notes, the soreness and injury diary, and the coach.</dd></div><div><dt>In the next build, not out yet</dt><dd>Fencing, Muay Thai and climbing, scoring, the competition calendar, entry forms, water and exercise, and films side by side.</dd></div></dl>
     <button class="go" type="button" data-get>Get Crocodyl</button>
   </div>
   <div class="qa">
-    <details><summary>Do I need a sensor or a watch?</summary><p>No. You need a phone, and something to stand it on. Nothing goes on the bow.</p></details>
-    <details><summary>Does it use the internet?</summary><p>Only if you add a key of your own for the cloud coach. Then a short summary of your numbers goes to the company you chose. Video, photos and camera frames are never sent. The built-in coach works offline.</p></details>
-    <details><summary>Can it find arrow holes from a photo?</summary><p>It can suggest them. End Scan looks at a photo of the target and proposes where the arrows are. You confirm or correct each one.</p></details>
-    <details><summary>Is it a coach, or a doctor?</summary><p>Neither. It compares you with yourself. The soreness and injury pages are a diary, and no clinician has reviewed them.</p></details>
-    <details><summary>Which phones does it run on?</summary><p>Android 8.0 and later.</p></details>
+    <details><summary>Do I need a sensor or a watch?</summary><p>No. You need a phone and something to stand it on.</p></details>
+    <details><summary>Does it use the internet?</summary><p>The next build does only if you add a key of your own for the online coach. Then a short summary of your numbers goes to the company you chose, and that company bills you. Video, photos and camera frames are never sent. The built-in coach works offline. The August build works the same way, except that a Google library inside it can send Google usage statistics, without video or photos.</p></details>
+    <details><summary>Will it tell me I am doing it wrong?</summary><p>No. It says what differed from your usual, or what it counted. Whether that was better is for you and your coach.</p></details>
+    <details><summary>Other people are in my films</summary><p>It measures one body and recognizes nobody. Ask them first, and for anyone under 18 ask a parent too.</p></details>
+    <details><summary>Is it a medical app?</summary><p>No. It does not diagnose or treat anything. The soreness and injury pages are a diary, and no clinician has reviewed them.</p></details>
+    <details><summary>Which phones does it run on?</summary><p>Android 8.0 and later. There is no iPhone version.</p></details>
     <details><summary>Can I read the code?</summary><p>Yes, it is public to read. No license has been granted yet, so using it in something else needs permission.</p></details>
   </div>
 </section>
@@ -124,9 +150,9 @@
 <footer class="foot pad"><a href="../">asystemofcells</a><nav aria-label="Studio"><a href="https://www.asystemofcells.com/crocodyl/privacy/">privacy</a><span>/</span><a href="https://www.asystemofcells.com/crocodyl/terms/">terms</a><span>/</span><a href="https://www.asystemofcells.com/contact/">contact</a></nav></footer>
 
 <dialog class="get" aria-labelledby="gt"><div class="in">
-  <h2 id="gt">Get Crocodyl</h2><p>For Android 8.0 and later. An early test build, for people who like trying things.</p>
+  <h2 id="gt">Get Crocodyl</h2><p>For Android 8.0 and later. The build on GitHub is from August and is for archers. Fencing, Muay Thai, climbing and scoring come with the next one, which installs as a separate app. Export your data first if you want to keep it.</p>
   <ul>
-    <li><a href="https://github.com/mbaliga/Form-analyser/releases">GitHub <small>APK, test build</small></a></li>
+    <li><a href="https://github.com/mbaliga/Form-analyser/releases">GitHub <small>APK, 120 MB, August test build</small></a></li>
     <li><span>Google Play <span>not out yet</span></span></li>
     <li><span>F-Droid <span>not listed yet</span></span></li>
   </ul>
