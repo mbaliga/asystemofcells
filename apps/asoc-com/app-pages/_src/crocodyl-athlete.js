@@ -1,5 +1,6 @@
 // One athlete for all four sports: a skeleton that reaches where it is told, and the clothes it wears. The mesh is the left half of a body (sculpted by figure/body.py) drawn twice.
 import { V, mm, T4, S4 } from './live/gl3.js';
+export const WZ = -.70;
 const { sub, add, mul, dot, cross, norm, mix } = V, cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, r2 = Math.SQRT1_2;
 /* rest skeleton, own left at +x, facing +z */
 export const SH = [.150, 1.425, -.010], HIP = [.088, .945, 0], U = .275, F = .262, TH = .435, SN = .430, AD = [r2, -r2, 0];
@@ -30,18 +31,27 @@ export function rig(o) {
   }
   return { side, J, head: m4, chest: m2, pel: m0 };
 }
-/** eases between poses given as [second, pose]; numbers and lists of numbers are mixed, the rest is taken from the first */
-export function play(keys, t) {
-  let i = 0; while (i < keys.length - 2 && t >= keys[i + 1][0]) i++; const [a, A, how] = keys[i], [b, B] = keys[Math.min(i + 1, keys.length - 1)], u = b > a ? cl((t - a) / (b - a)) : 0, k = how === 'snap' ? 1 - Math.pow(1 - u, 3) : u * u * (3 - 2 * u);
-  const go = (p, q) => p === undefined ? q : q === undefined ? p : Array.isArray(p) ? p.map((v, n) => v + (q[n] - v) * k) : typeof p === 'object' ? Object.fromEntries([...new Set([...Object.keys(p), ...Object.keys(q)])].map((n) => [n, go(p[n], q[n])])) : p + (q - p) * k; return go(A, B);
+/** the same athlete turned on the spot by a, about where they stand */
+export function spin(g, a, at = [0, 0, 0]) {
+  const c = Math.cos(a), s = Math.sin(a), M = new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, at[0] - c * at[0] - s * at[2], 0, at[2] + s * at[0] - c * at[2], 1]), q = (m) => mm(M, m), J = {}; for (const k in g.J) { const p = g.J[k]; J[k] = /^dir/.test(k) ? [c * p[0] + s * p[2], p[1], c * p[2] - s * p[0]] : on(M, p); }
+  return { side: { L: g.side.L.map(q), R: g.side.R.map(q) }, J, head: q(g.head), chest: q(g.chest), pel: q(g.pel) };
+}
+/**
+ * Runs through poses given as [second, pose] without ever stopping dead at one. Every number in a pose becomes a curve through its values whose slope carries over from
+ * one stretch to the next (monotone cubics), so a hand only rests where it is meant to: at the end of a reach, or where two poses hold the same place.
+ */
+export function track(keys) {
+  const T = keys.map((k) => k[0]), leaf = []; const walk = (p, path) => { const v = keys.map(([, q]) => path.reduce((o, k) => o === undefined ? undefined : o[k], q)), e = v.find((x) => x !== undefined); if (typeof e === 'number') { let l = e; leaf.push([path, v.map((x) => x === undefined ? l : (l = x))]); } else (Array.isArray(e) ? e.map((_, i) => i) : [...new Set(v.flatMap((x) => x ? Object.keys(x) : []))]).forEach((k) => walk(p, [...path, k])); }; walk(null, []);
+  const n = T.length, curves = leaf.map(([path, v]) => { const h = [], s = [], m = new Array(n).fill(0); for (let i = 0; i < n - 1; i++) { h[i] = T[i + 1] - T[i] || 1e-6; s[i] = (v[i + 1] - v[i]) / h[i]; } for (let i = 1; i < n - 1; i++) if (s[i - 1] * s[i] > 0) { const a = 2 * h[i] + h[i - 1], b = h[i] + 2 * h[i - 1]; m[i] = (a + b) / (a / s[i - 1] + b / s[i]); } return [path, v, m, h]; });
+  return (t) => { let i = 0; while (i < n - 2 && t >= T[i + 1]) i++; const o = {}; for (const [path, v, m, h] of curves) { const u = cl((t - T[i]) / h[i]), q = u * u, c = q * u, x = (2 * c - 3 * q + 1) * v[i] + (c - 2 * q + u) * h[i] * m[i] + (3 * q - 2 * c) * v[i + 1] + (c - q) * h[i] * m[i + 1]; let p = o; for (let k = 0; k < path.length - 1; k++) p = p[path[k]] = p[path[k]] || (typeof path[k + 1] === 'number' ? [] : {}); p[path[path.length - 1]] = x; } return o; };
 }
 
-/* ---------- clothes, painted on by where a point sits on the body at rest ---------- */
+/* ---------- clothes: how far they stand off the body, by where a point sits at rest. Only their outline is ever seen ---------- */
 export const ARCHER = 0, FENCER = 1, FIGHTER = 2, CLIMBER = 3;
 const REST = `const vec3 S=vec3(.150,1.425,-.010),A=vec3(.70711,-.70711,0.);
 float arm(vec3 r,out float u){u=dot(r-S,A);return step(.158,r.x)*step(length(r-S-A*u),.088)*step(-.03,u);}
 float hairline(vec3 r){return r.y-(1.612+max(0.,r.z+.022)*1.05+smoothstep(.02,.085,r.z)*.028);}`;
-export const VK = `layout(location=0) in vec3 position;layout(location=1) in vec3 normal;layout(location=2) in vec2 bone;layout(location=3) in float weight;uniform mat4 vp,B[11];uniform float side,shad;uniform int fit;uniform vec3 sun;out vec3 P,N,Q;
+export const VK = `layout(location=0) in vec3 position;layout(location=1) in vec3 normal;layout(location=2) in vec2 bone;layout(location=3) in float weight;uniform mat4 vp,B[11];uniform float side,shad;uniform int fit;uniform vec3 ray;out vec3 Q;
 ${REST}
 void main(){vec3 r=position*2.;r.y+=0.;vec3 n=normal;float u,a=arm(r,u),puff=0.;
 if(r.y>1.56&&a<.5&&fit!=1)puff+=(fit==0?.007*smoothstep(-.004,.006,r.y-1.716+.10*r.z):.013*smoothstep(-.006,.012,hairline(r)));
@@ -49,15 +59,7 @@ if(fit==0){if(a>.5)puff+=(.010+.008*smoothstep(.05,.165,u))*smoothstep(.190,.172
 if(fit==1){if(a>.5)puff+=u<.50?.010:.006;else if(r.y>.90&&r.y<1.52)puff+=.012;else if(r.y<=.90&&r.y>.44)puff+=.012+.008*smoothstep(.45,.52,r.y)*smoothstep(.90,.80,r.y)-.008*smoothstep(.47,.44,r.y);else if(r.y<.085)puff+=.007;}
 if(fit==2){if(a>.5)puff+=.030*smoothstep(.485,.53,u)+.012*smoothstep(.420,.445,u);else if(r.y<1.06&&r.y>.57)puff+=(.010*smoothstep(1.055,1.035,r.y)+.036*smoothstep(.92,.62,r.y)*(1.+.22*sin(atan(n.z,n.x)*5.)))*smoothstep(.572,.590,r.y);else if(r.y<.21)puff+=.005*smoothstep(.215,.195,r.y)*smoothstep(.07,.085,r.y);}
 if(fit==3){if(a<.5&&r.y>1.0&&r.y<1.5)puff+=.006;else if(r.y<=1.02&&a<.5)puff+=(.011+.007*smoothstep(.5,.2,r.y))*smoothstep(.145,.165,r.y)+.006*smoothstep(.10,.08,r.y);}
-vec3 p=r+n*puff;p.x*=side;n.x*=side;int i=int(bone.x+.5),j=int(bone.y+.5);mat4 M=B[i]*(1.-weight)+B[j]*weight;vec4 w=M*vec4(p,1.);N=mat3(M)*n;Q=r;if(shad>.5){w.xyz-=sun*(w.y/sun.y);w.y=0.;}P=w.xyz;gl_Position=vp*w;}`;
-/** cloth color, roughness in .a */
-export const CLOTH = `uniform int fit;uniform float zone,arms;uniform vec3 mark;${REST}
-vec3 h3(float r,float g,float b){return pow(vec3(r,g,b)/255.,vec3(2.2));}
-vec4 cloth(vec3 r){float u,a=arm(r,u);vec3 skin=fit==2?h3(150.,98.,66.):fit==3?h3(196.,142.,104.):fit==1?h3(178.,124.,88.):h3(168.,113.,78.);vec4 c=vec4(skin,.62);float e;
-if(a<.5&&r.y>1.55){if(fit==0){if(r.y>1.716-.10*r.z)c=vec4(h3(236.,232.,214.),.9);else if(hairline(r)>0.)c=vec4(h3(44.,32.,26.),.7);}else if(hairline(r)>0.)c=vec4(fit==3?h3(74.,44.,28.):fit==1?h3(58.,38.,26.):h3(30.,24.,22.),.7);return c;}
-if(fit==0){if(a>.5){if(u<.165)c=vec4(h3(47.,92.,74.),.95);if(u<.165&&u>.150)c.rgb*=1.5;}else if(r.y>.965&&r.y<1.488-.25*max(0.,r.z)){c=vec4(h3(47.,92.,74.),.95);if(r.z>0.&&r.x<.006&&r.y>1.36)c.rgb*=.55;}else if(r.y<=.965&&r.y>.075){c=vec4(h3(58.,58.,54.),.95);if(r.y>.935)c=vec4(h3(30.,26.,22.),.5);}else if(r.y<=.075)c=vec4(r.y<.026?h3(60.,56.,50.):h3(222.,218.,204.),.85);}
-if(fit==1){if(a>.5)c=vec4(u<.500?h3(238.,236.,226.):arms>.5&&u<.8?h3(196.,190.,172.):skin,.9);else if(r.y>.90&&r.y<1.535){c=vec4(h3(238.,236.,226.),.9);if(r.x<.004&&r.z>0.&&r.y<1.46)c.rgb*=.72;}else if(r.y<=.90&&r.y>.45)c=vec4(h3(228.,226.,214.),.9);else if(r.y<=.45&&r.y>.075)c=vec4(h3(240.,239.,232.),.95);else if(r.y<=.075)c=vec4(r.y<.02?h3(60.,60.,58.):h3(224.,222.,214.),.8);
-float z=zone<.5?0.:zone<1.5?1.:zone<2.5?(a<.5||u<.045?smoothstep(.868+.42*r.x,.874+.42*r.x,r.y)*step(r.y,1.50):0.):(a>.5?step(u,.500):step(.965,r.y));if(z>.5)c.rgb=mix(c.rgb,mark,.78);}
-if(fit==2){if(a>.5){if(u>.440)c=vec4(h3(172.,40.,30.),.42);if(u>.440&&u<.485)c=vec4(h3(235.,230.,216.),.8);}else if(r.y<1.036&&r.y>.57){c=vec4(h3(184.,46.,30.),.55);if(r.y>.982)c=vec4(h3(238.,232.,214.),.8);if(r.y<.640)c=vec4(h3(238.,190.,80.),.6);if(r.y<.606)c=vec4(h3(58.,14.,10.),.9);if(r.y<.985&&r.x>.150&&abs(r.z)<.022)c=vec4(h3(238.,190.,80.),.6);}else if(r.y<.205&&r.y>.075)c=vec4(h3(235.,230.,216.),.9);}
-if(fit==3){if(a<.5||u<.0){if(r.y>1.01&&r.y<1.462&&r.y<1.30+1.9*max(0.,.148-r.x))c=vec4(h3(222.,160.,52.),.95);else if(r.y<=1.01&&r.y>.165)c=vec4(h3(62.,78.,92.),.95);else if(r.y<=.085)c=vec4(r.y<.02?h3(30.,30.,30.):h3(206.,74.,44.),.5);if(r.y<=1.01&&r.y>.985)c.rgb*=.6;}}
-return c;}`;
+vec3 p=r+n*puff;p.x*=side;n.x*=side;int i=int(bone.x+.5),j=int(bone.y+.5);mat4 M=B[i]*(1.-weight)+B[j]*weight;vec4 w=M*vec4(p,1.);Q=r;float z=w.z;w.xyz+=vec3(ray.xy,-1.)*(w.z-(${WZ.toFixed(2)}));gl_Position=vp*w;gl_Position.z=(shad>1.5?-z*.3:ray.z)*gl_Position.w;}`;
+/** 1 where a touch counts: epee the whole body, foil the torso, sabre everything above the hips but the hands */
+export const ZONE = `uniform float zone,arms;${REST}
+float target(vec3 r){float u,a=arm(r,u);return zone<.5?0.:zone<1.5?1.:zone<2.5?(a<.5||u<.045?smoothstep(.868+.42*r.x,.874+.42*r.x,r.y)*step(r.y,1.50):0.):(a>.5?step(u,.500):step(.965,r.y));}`;

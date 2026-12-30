@@ -1,6 +1,6 @@
 import { $, $$, clamp, lerp, sm, RM, through, inView, fitCanvas, chrome } from './lib.js';
-import { stage, lens, D, TY } from './crocodyl-stage.js';
-import { SC, MV, PARTS, HIT, HOT, STOPS, MSTOPS, BSTOPS, FRAME, SPOT, LONG, MOVER, moment, drawMoment, moveMoment, drawMoves, bowMoment, drawBow } from './crocodyl-cams.js';
+import { stage, lens, onWall, D, TY } from './crocodyl-stage.js';
+import { SC, MV, PARTS, HIT, HOT, STOPS, MSTOPS, BSTOPS, FRAME, SPOT, LONG, LOOP, MOVER, moment, drawMoment, moveMoment, drawMoves, bowMoment, drawBow } from './crocodyl-cams.js';
 import { film as shoot, phoneEye } from './crocodyl-moves.js';
 import { footwork, shadowboxing, climb, NAMES, say as put_ } from './crocodyl-movement.js';
 import { tools, plan } from './crocodyl-tools.js';
@@ -10,7 +10,7 @@ import { GOOD, THREE, live, copy, put, shape, lines, bowLine } from './crocodyl-
 chrome();
 const NAR = () => innerWidth <= innerHeight, film = $('.film'), glc = $('.gl'), ink = $('.ink'), bar = $('.bar');
 const shot = $('.shot'), plate = $('.plate'), moves = $('.moves'), rig = $('.rig'), tc = document.querySelector('meta[name=theme-color]');
-const sum = (l) => l.reduce((a, s) => a + s.w, 0); shot.style.height = `${100 + sum(SC) * 62}vh`; moves.style.height = `${100 + sum(MV) * 60}vh`; rig.style.height = `${100 + sum(PARTS) * 40}vh`;
+const sum = (l) => l.reduce((a, s) => a + s.w, 0); shot.style.height = `${100 + sum(SC) * 62}vh`; moves.style.height = `${100 + sum(MV) * 72}vh`; rig.style.height = `${100 + sum(PARTS) * 40}vh`;
 const PL = [['baseline', 1.5], ['three', 1.7], ['yours', 1.2]].map(([id, w]) => ({ id, w })); { const n = sum(PL); let a = 0; PL.forEach((s) => { s.a = a / n; a += s.w; s.b = a / n; }); } plate.style.height = `${100 + sum(PL) * 62}vh`;
 
 /* ---------- the shot, read by the app's own code ---------- */
@@ -18,7 +18,7 @@ const FR = reel(), SHOT = segment(FR, FPS)[0], SP = drawn(FR, FPS).map((v) => (v
 
 /* ---------- the picture: 3D where there is 3D, stills where there is none ---------- */
 let S = null, still = null, W = 0, H = 0, dpr = 1, dirty = true; const x = ink.getContext('2d');
-function size() { const r = film.getBoundingClientRect(); W = Math.round(r.width) || innerWidth; H = Math.round(r.height) || innerHeight; dpr = Math.min(2, devicePixelRatio || 1); ink.width = W * dpr; ink.height = H * dpr; if (S) { const g = Math.min(dpr, innerWidth < 700 ? 2 : 1.6); glc.width = W * g; glc.height = H * g; } dirty = true; }
+function size() { const r = film.getBoundingClientRect(); W = Math.round(r.width) || innerWidth; H = Math.round(r.height) || innerHeight; dpr = Math.min(2, devicePixelRatio || 1); ink.width = W * dpr; ink.height = H * dpr; if (S) { const g = Math.min(dpr, innerWidth < 700 ? 2 : 1.6) * [1, .8, .62][easy]; S.rays = [14, 9, 6][easy]; glc.width = W * g; glc.height = H * g; } dirty = true; }
 new ResizeObserver(size).observe(film); size(); addEventListener('resize', size); addEventListener('scroll', () => { dirty = true; }, { passive: true });
 const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 async function start3d() {
@@ -83,19 +83,28 @@ const shut = () => $$('.i>button[aria-expanded=true]').forEach((b) => b.setAttri
 
 /* with reduced motion the picture steps from one still moment to the next and the camera never travels */
 const calm = (list, u) => RM.matches ? list.reduce((a, v) => Math.abs(v - u) < Math.abs(a - u) ? v : a) : u;
-let kindNow = '';
+/* The picture runs on its own clock. Scrolling says where the camera goes and it glides there, so a notch of a mouse wheel is never a jump; the athletes move at the speed people move. */
+let kindNow = '', clock = 0, uS = 0, tS = 5, scene = '', played = 0, easy = 0, slow = 0; const go = () => S && !RM.matches;
+function run(dt) {
+  if (!go() || !kindNow || kindNow === 'off') return false; if (kindNow === 'b') { const u = through(rig), d = u - uS; if (Math.abs(d) < 2e-5) return false; uS += d * (1 - Math.exp(-dt * 11)); return true; }
+  clock += dt; const el = kindNow === 'm' ? moves : shot, d = through(el) - uS; uS += Math.abs(d) < 2e-5 ? d : d * (1 - Math.exp(-dt * 11));
+  if (kindNow === 'm') { const id = moveMoment(uS, NAR()).s.id; if (id !== scene) { scene = id; played = { fence: 1.5, fight: .4, climb: .5 }[id]; } played += dt; } else { const m = moment(uS, NAR()), e = m.t - tS, cap = dt * Math.max(1.5, Math.abs(e) > 2 ? Math.abs(e) * 3 : 0); tS += clamp(e, -cap, cap); if (/fly|hit/.test(m.s.id)) tS = Math.max(tS, T.loose + .4); }
+  slow = slow * .97 + dt * .03; if (slow > .026 && clock > 2 && easy < 2) { easy++; slow = .016; size(); } return true;
+}
+/** the archery shot as it stands on the clock: the scroll says where it is headed */
+function timed(u, nar) { const m = moment(u, nar); if (!go()) return m; m.t = tS; if (m.s.id === 'all' || m.s.id === 'hold') m.t += .22 * Math.sin(clock * .8) * (m.t > T.full + .3 && m.t < T.loose - .3 ? 1 : 0); if (m.s.id === 'loose') m.fly = tS > T.loose ? sm(0, 1, (tS - T.loose) / .62) * .06 : null; return m; }
 function draw() {
-  const vh = innerHeight, seen = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < vh; }, kind = seen(rig) ? 'b' : seen(moves) ? 'm' : seen(shot) ? 's' : ''; film.classList.toggle('off', !kind); if (!kind) return;
-  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H); if (kind !== kindNow) { kindNow = kind; film.style.background = kind === 'b' ? '#4C5531' : '#DDDFC9'; } const nar = NAR();
+  const vh = innerHeight, seen = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < vh; }, kind = seen(rig) ? 'b' : seen(moves) ? 'm' : seen(shot) ? 's' : ''; film.classList.toggle('off', !kind); if (!kind) { kindNow = 'off'; return; }
+  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H); if (kind !== kindNow) { kindNow = kind; uS = through(kind === 'b' ? rig : kind === 'm' ? moves : shot); scene = ''; film.style.background = kind === 'b' ? '#4C5531' : '#DDDFC9'; } const nar = NAR();
   if (kind === 's') {
-    const u = calm(STOPS, through(shot)), mw = moment(u, nar); let m = mw, st = null; if (S) drawMoment(S, m, glc.width, glc.height, hits, nar); else if (still) { st = showStill('s', u); m = moment(st.u, nar); } else { m = moment(0, nar); }
-    if (S || (still && film.classList.contains('live'))) { const P = eyeOf(m.cam, st); marks(m, P); if (m.s.id === 'hit' && FACE) { const d = FACE; face.style.width = d.rx * 2 + 'px'; face.style.height = d.ry * 2 + 'px'; face.style.transform = `translate(${d.x - d.rx}px,${d.y - d.ry}px)`; } }
+    const u = calm(STOPS, through(shot)), mw = moment(u, nar); let m = mw, st = null; if (S) { m = timed(go() ? uS : u, nar); drawMoment(S, m, glc.width, glc.height, hits, nar, clock); } else if (still) { st = showStill('s', u); m = moment(st.u, nar); } else { m = moment(0, nar); }
+    if (S || (still && film.classList.contains('live'))) { const E = eyeOf(m.cam, st), P = m.s.id === 'hit' ? E : (p) => E(onWall(p)); marks(m, P); if (m.s.id === 'hit' && FACE) { const d = FACE; face.style.width = d.rx * 2 + 'px'; face.style.height = d.ry * 2 + 'px'; face.style.transform = `translate(${d.x - d.rx}px,${d.y - d.ry}px)`; } }
     const h = mw.s.id === 'hit' && mw.k > .22; face.classList.toggle('on', h); sumEl.classList.toggle('on', h); if (was !== mw.s.id) { was = mw.s.id; on(CS, was); shut(); }
   } else if (kind === 'm') {
-    const mu = calm(MSTOPS, through(moves)), mw = moveMoment(mu, nar); let m = mw, st = null; if (S) drawMoves(S, m, glc.width, glc.height, blade, zone); else if (still) { st = showStill('m', mu); m = moveMoment(st.u, nar); } if (S || st) seenBy(m, eyeOf(m.cam, st)); read(mw);
+    const mu = calm(MSTOPS, through(moves)), mw = moveMoment(mu, nar); let m = mw, st = null; if (S) { let al = 1; if (go()) { m = moveMoment(uS, nar); const n = LOOP[m.s.id]; m.t = played % n; m.read = Math.min(played, LONG[m.s.id]); if (m.s.id === 'climb') al = sm(0, .7, m.t) * (1 - sm(n - .7, n, m.t)); } drawMoves(S, m, glc.width, glc.height, blade, zone, clock, al); } else if (still) { st = showStill('m', mu); m = moveMoment(st.u, nar); } if (S || st) seenBy(m, eyeOf(m.cam, st)); read(m.s.id === mw.s.id ? m : mw);
     if (was !== 'm' + mw.s.id) { was = 'm' + mw.s.id; on(CM, mw.s.id); shut(); }
   } else {
-    const v = calm(BSTOPS, through(rig)), mw = bowMoment(v, nar); let m = mw, st = null; if (S) drawBow(S, m, glc.width, glc.height); else if (still) { st = showStill('b', v); m = bowMoment(st.u, nar); }
+    const v = go() ? uS : calm(BSTOPS, through(rig)), mw = bowMoment(v, nar); let m = mw, st = null; if (S) drawBow(S, m, glc.width, glc.height); else if (still) { st = showStill('b', v); m = bowMoment(st.u, nar); }
     if (HOT[m.s.id] && (S || st)) { const P = eyeOf(m.cam, st), h = HOT[m.s.id], o = m.out[m.s.id], p = P([h[0] + o[0], h[1] + o[1], h[2] + o[2]]), k = sm(.55, .75, m.k); if (k > 0 || st) { x.globalAlpha = st ? 1 : k; x.strokeStyle = '#F6F4DC'; x.lineWidth = 2.4; x.beginPath(); x.arc(p[0], p[1], 15, 0, 7); x.stroke(); x.globalAlpha = 1; } }
     if (was !== 'b' + mw.s.id) { was = 'b' + mw.s.id; on(CR, mw.s.id); shut(); }
   }
@@ -105,12 +114,12 @@ function draw() {
 let blade = 'epee', zone = 0, readKey = ''; const REVIEW = { fence: footwork, fight: shadowboxing, climb }, SHOW = { fence: ['lunges', 'lunge_width', 'recovery_s', 'lunge_front_knee_deg'], fight: ['left_hand_up_pct', 'right_hand_up_pct', 'right_leg_lifts', 'highest_lift'], climb: ['still_pct', 'longest_still_s', 'path_ratio'] }, TAPE = {}, tape = (id) => TAPE[id] || (TAPE[id] = shoot(MOVER[id], phoneEye[id], LONG[id]));
 const reads = $('.reads'), done = {}, LAST = { lunge_width: '1.3', recovery_s: '1.2', lunge_front_knee_deg: '121°', left_hand_up_pct: '96%', right_hand_up_pct: '71%', still_pct: '51%', longest_still_s: '4.0', path_ratio: '1.4' }, UNIT = { recovery_s: 's', longest_still_s: 's', path_ratio: '×' }, CALL = { ...NAMES, left_hand_up_pct: 'Left hand up', right_hand_up_pct: 'Right hand up', path_ratio: 'Hip path, against a straight line' };
 function read(m) {
-  const id = m.s.id, n = Math.round(m.t / LONG[id] * 48), key = id + n; if (key === readKey) return; readKey = key; const v = done[key] || (done[key] = n > 6 ? REVIEW[id](tape(id).slice(0, Math.round(n / 48 * LONG[id] * 30) + 1)) : {});
-  reads.innerHTML = SHOW[id].map((k) => { const q = v[k], t = !q ? '…' : put_(k, q), [, a, b] = /^([\d.]+%?°?)(.*)$/.exec(t) || [0, t, '']; return `<div class="${!q ? 'wait' : /^\d/.test(t) ? '' : 'say'}"><dt>${CALL[k]}</dt><dd>${a}${LAST[k] ? `<small>${UNIT[k] || ''} <i>last time ${LAST[k]}</i></small>` : b ? `<small>${b}</small>` : ''}</dd></div>`; }).join('');
+  const id = m.s.id, n = Math.round((m.read ?? m.t) / LONG[id] * 48), key = id + n; if (key === readKey) return; readKey = key; const v = done[key] || (done[key] = n > 6 ? REVIEW[id](tape(id).slice(0, Math.round(n / 48 * LONG[id] * 30) + 1)) : {});
+  reads.innerHTML = SHOW[id].map((k) => { const q = v[k], t = !q ? '…' : put_(k, q), [, a, b] = /^([\d.]+%?°?)(.*)$/.exec(t) || [0, t, '']; return `<div class="${!q ? 'wait' : /^\d/.test(t) ? '' : 'say'}"><dt>${CALL[k]}</dt><dd>${a}${LAST[k] ? `<small>${q ? UNIT[k] || '' : ''} <i>last time ${LAST[k]}</i></small>` : b ? `<small>${b}</small>` : ''}</dd></div>`; }).join('');
 }
-function seenBy(m, P) {
+function seenBy(m, E) { const P = (p) => E(onWall(p));
   const id = m.s.id, a = sm(.02, .07, m.k) * (1 - sm(.86, .92, m.k)); if (a <= 0) return; const J = MOVER[id](m.t, SPOT[id]).J, q = {}, nar = NAR(); for (const k in J) if (!/^dir/.test(k)) q[k] = P(J[k]); const both = (r) => { r.forEach((l) => poly(l.map((k) => q[k]), 4.5, 'rgb(20 26 10/.5)')); r.forEach((l) => poly(l.map((k) => q[k]), 1.8, RAD)); [...new Set(r.flat())].forEach((k) => dot(q[k], nar ? 3.2 : 4, RAD)); }; x.globalAlpha = a;
-  if (id === 'fence') { both([['hipL', 'knL', 'anL'], ['hipR', 'knR', 'anR'], ['hipL', 'hipR']]); const z = SPOT.fence, g = (p) => P([p[0], 0, z[2] + .34]), l = g(J.anR), r = g(J.anL), w = tape('fence')[Math.min(tape('fence').length - 1, Math.round(m.t * 30))], leg = Math.max(...['L', 'R'].map((s) => Math.hypot(w['hip' + s][0] - w['kn' + s][0], w['hip' + s][1] - w['kn' + s][1]) + Math.hypot(w['kn' + s][0] - w['an' + s][0], w['kn' + s][1] - w['an' + s][1]))); [[l, 1], [r, -1]].forEach(([p]) => poly([[p[0], p[1] - 7], [p[0], p[1] + 7]], 2.4, INK)); poly([l, r], 2.4, INK); word(`${(Math.abs(w.anL[0] - w.anR[0]) / leg).toFixed(1)} leg lengths`, [(l[0] + r[0]) / 2, l[1] + (nar ? 20 : 26)], nar ? 15 : 18, 'center'); }
+  if (id === 'fence') { both([['hipL', 'knL', 'anL'], ['hipR', 'knR', 'anR'], ['hipL', 'hipR']]); const g = (p) => { const q = onWall(p); return E([q[0], 0, q[2] + .30]); }, l = g(J.anR), r = g(J.anL), w = tape('fence')[Math.min(tape('fence').length - 1, Math.round(m.t * 30))], leg = Math.max(...['L', 'R'].map((s) => Math.hypot(w['hip' + s][0] - w['kn' + s][0], w['hip' + s][1] - w['kn' + s][1]) + Math.hypot(w['kn' + s][0] - w['an' + s][0], w['kn' + s][1] - w['an' + s][1]))); [[l, 1], [r, -1]].forEach(([p]) => poly([[p[0], p[1] - 7], [p[0], p[1] + 7]], 2.4, INK)); poly([l, r], 2.4, INK); word(`${(Math.abs(w.anL[0] - w.anR[0]) / leg).toFixed(1)} leg lengths`, [(l[0] + r[0]) / 2, l[1] + (nar ? 20 : 26)], nar ? 15 : 18, 'center'); }
   if (id === 'fight') { both([['shL', 'shR'], ['hipL', 'hipR'], ['shL', 'hipL'], ['shR', 'hipR']]); ['L', 'R'].forEach((s) => { const up = J['wr' + s][1] >= J['sh' + s][1] - .024; poly([q['sh' + s], q['el' + s], q['wr' + s]], 4.5, 'rgb(20 26 10/.5)'); poly([q['sh' + s], q['el' + s], q['wr' + s]], 1.8, RAD); dot(q['wr' + s], up ? 7 : 5, up ? RAD : '#F2A53C'); }); ['anL', 'anR', 'nose'].forEach((k) => dot(q[k], nar ? 3.2 : 4, RAD)); }
   if (id === 'climb') { const f = tape('climb'), n = Math.round(m.t * 30), pts = [], R = done.climbAll || (done.climbAll = climb(f)), mid = (t) => { const j = MOVER.climb(t, SPOT.climb).J; return P([(j.hipL[0] + j.hipR[0]) / 2, (j.hipL[1] + j.hipR[1]) / 2, (j.hipL[2] + j.hipR[2]) / 2]); }; for (let i = Math.round(R.from * 30); i <= n; i += 6) pts.push(mid(i / 30)); if (pts.length > 1) { poly(pts, 6, 'rgb(20 26 10/.5)'); poly(pts, 3, RAD); } R.rests.filter(([p]) => p <= m.t && p >= R.from).forEach(([p]) => dot(mid(p), nar ? 5 : 6.5, '#F2A53C')); both([['shL', 'shR'], ['hipL', 'hipR'], ['shL', 'hipL'], ['shR', 'hipR']]); }
   x.globalAlpha = 1;
@@ -157,16 +166,16 @@ function drawBeam(dt) { if (!inView(beam, 200)) return; const w = beam.clientWid
 const log = tools($('.sports')); plan($('.ahead'));
 
 /* ---------- the picture goes, the numbers stay ---------- */
-const keep = $('.keep'), kf = $('.keep figure'), ki = $('.keep img'), kg = fitCanvas($('.keep canvas'), 2), KC = { eye: [.22, 1.03, 4.9], to: [.22, 1.03, 0], fov: .44, sx: -.02, sy: 0 };
+const keep = $('.keep'), kf = $('.keep figure'), ki = $('.keep img'), kg = fitCanvas($('.keep canvas'), 2), KC = { eye: [.33, 1.03, 4.2], to: [.33, 1.03, -.7], fov: .44, sx: -.02, sy: 0 };
 const NAME = { bowArmAngleDeg: 'bow arm', drawElbowAngleDeg: 'draw elbow', drawArmTiltDeg: 'draw arm tilt', shoulderTiltDeg: 'shoulders', headLeanDeg: 'head lean', spineLeanDeg: 'spine lean', stanceWidthRatio: 'stance', holdDurationS: 'hold', drawDurationS: 'draw' };
 $('.keep dl').innerHTML = FEATS.map((k) => { const v = NUM[k]; return `<div><dt>${NAME[k]}</dt><dd>${/Deg$/.test(k) ? (v >= 100 ? Math.trunc(v) : v.toFixed(1)) + '°' : /S$/.test(k) ? v.toFixed(1) + ' s' : v.toFixed(2)}</dd></div>`; }).join('');
-function drawKeep() { if (!inView(keep)) return; const r = kf.getBoundingClientRect(), k = RM.matches ? 1 : sm(.78, .18, (r.top + r.height * .3) / innerHeight), [g, w, h] = kg(); ki.style.opacity = 1 - k * .94; g.clearRect(0, 0, w, h); const P = lens(KC, w, h).project, s = at(5), j = joints(s), q = (i) => P(j[i]), B = [[L.RWR, L.REL, L.RSH, L.LSH, L.LEL, L.LWR], [L.RSH, L.RHIP, L.RAN], [L.LSH, L.LHIP, L.LAN], [L.RHIP, L.LHIP]]; g.globalAlpha = k; g.strokeStyle = '#C7EF9E'; g.lineWidth = 1.6; g.lineJoin = 'round'; B.forEach((l) => { g.beginPath(); l.forEach((i, n) => { const p = q(i); n ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.stroke(); }); g.fillStyle = '#C7EF9E'; Object.keys(j).forEach((i) => { const p = q(i); g.beginPath(); g.arc(p[0], p[1], Math.max(4, w * .0075), 0, 7); g.fill(); }); g.globalAlpha = 1; }
+function drawKeep() { if (!inView(keep)) return; const r = kf.getBoundingClientRect(), k = RM.matches ? 1 : sm(.78, .18, (r.top + r.height * .3) / innerHeight), [g, w, h] = kg(); ki.style.opacity = 1 - k * .94; g.clearRect(0, 0, w, h); const P = lens(KC, w, h).project, s = at(5), j = joints(s), q = (i) => P(onWall(j[i])), B = [[L.RWR, L.REL, L.RSH, L.LSH, L.LEL, L.LWR], [L.RSH, L.RHIP, L.RAN], [L.LSH, L.LHIP, L.LAN], [L.RHIP, L.LHIP]]; g.globalAlpha = k; g.strokeStyle = '#C7EF9E'; g.lineWidth = 1.6; g.lineJoin = 'round'; B.forEach((l) => { g.beginPath(); l.forEach((i, n) => { const p = q(i); n ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.stroke(); }); g.fillStyle = '#C7EF9E'; Object.keys(j).forEach((i) => { const p = q(i); g.beginPath(); g.arc(p[0], p[1], Math.max(4, w * .0075), 0, 7); g.fill(); }); g.globalAlpha = 1; }
 
 /* ---------- the bar takes its color from what is under it ---------- */
 const GROUND = [[shot, 0, '#DDDFC9'], [plate, 1, '#11150B'], [moves, 0, '#DDDFC9'], [$('.sports'), 1, '#1D2511', 1], [$('.ahead'), 0, '#E9E7D4', 1], [rig, 1, '#4C5531'], [$('.arrow'), 0, '#E9E7D4', 1], [keep, 1, '#0C0F07', 1], [$('.have'), 0, '#DDDFC9', 1]]; let under = null;
 function barColor() { let g = GROUND[0]; GROUND.forEach((q) => { if (q[0].getBoundingClientRect().top <= 34) g = q; }); if (g === under) return; under = g; bar.classList.toggle('lit', !!g[1]); bar.classList.toggle('solid', !!g[3]); bar.style.setProperty('--bg', g[2]); if (tc) tc.content = g[2]; }
 
-let last = 0; const tick = (t) => { requestAnimationFrame(tick); if (document.hidden) return; const dt = Math.min(.033, (t - last) / 1000); last = t; if (dirty) { dirty = false; draw(); drawKeep(); barColor(); } if (dirtyP) { dirtyP = false; drawPlate(); } drawBeam(dt); }; requestAnimationFrame(tick);
+let last = 0; const tick = (t) => { requestAnimationFrame(tick); if (document.hidden) return; const dt = Math.min(.033, (t - last) / 1000); last = t; const move = run(dt); if (dirty) { dirty = false; draw(); drawKeep(); barColor(); } else if (move) draw(); if (dirtyP) { dirtyP = false; drawPlate(); } drawBeam(dt); }; requestAnimationFrame(tick);
 const begin = () => { if (navigator.connection && navigator.connection.saveData) stills(); else start3d().catch(() => { S = null; stills(); }); }; if (document.readyState === 'complete') begin(); else addEventListener('load', begin);
 document.fonts && document.fonts.ready.then(() => { dirty = dirtyP = true; });
 
