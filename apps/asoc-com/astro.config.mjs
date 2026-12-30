@@ -9,7 +9,8 @@ export default defineConfig({
   site: 'https://www.asystemofcells.com',
   trailingSlash: 'always',
   output: 'static',
-  integrations: [sitemap()],
+  // /hyle/ is one built file in public/, so Astro does not know about it.
+  integrations: [sitemap({ customPages: ['https://www.asystemofcells.com/hyle/'] })],
   vite: {
     resolve: {
       preserveSymlinks: true,
