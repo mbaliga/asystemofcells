@@ -37,6 +37,12 @@ test('the bar: Apps, Work, Tools, with the current one marked', () => {
   assert.equal(home('house', { from: 'tools' }), 'https://www.asystemofcells.com/')
 })
 
+test('Fylz and Fotoz online live only on asoc.tools', () => {
+  assert.equal(link('tools.fylz', {}, { from: 'tools' }), '/fylz/')
+  assert.equal(link('tools.fotoz', {}, { from: 'house' }), 'https://asoc.tools/fotoz/')
+  assert.ok(!redirects().some((l) => /\/(fylz|fotoz)\//.test(l)), 'the app pages on the house stay where they are')
+})
+
 test('siteOf', () => {
   assert.equal(siteOf('https://asoc.tools/sun/'), 'tools')
   assert.equal(siteOf('https://asystemofcells.com/x'), 'house')
