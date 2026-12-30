@@ -18,7 +18,7 @@ const FR = reel(), SHOT = segment(FR, FPS)[0], SP = drawn(FR, FPS).map((v) => (v
 
 /* ---------- the picture: 3D where there is 3D, stills where there is none ---------- */
 let S = null, still = null, W = 0, H = 0, dpr = 1, dirty = true; const x = ink.getContext('2d');
-function size() { const r = film.getBoundingClientRect(); W = Math.round(r.width) || innerWidth; H = Math.round(r.height) || innerHeight; dpr = Math.min(2, devicePixelRatio || 1); WIDE.sx = S && W > H * 1.95 ? .12 : 0; ink.width = W * dpr; ink.height = H * dpr; if (S) { const g = Math.min(dpr, innerWidth < 700 ? 2 : 1.6) * [1, .8, .62][easy]; S.rays = [14, 9, 6][easy]; glc.width = W * g; glc.height = H * g; } dirty = true; }
+function size() { const r = film.getBoundingClientRect(); W = Math.round(r.width) || innerWidth; H = Math.round(r.height) || innerHeight; dpr = Math.min(2, devicePixelRatio || 1); WIDE.sx = S && W > H * 1.95 ? .12 : 0; WIDE.as = S ? W / H : FRAME.t[0] / FRAME.t[1]; ink.width = W * dpr; ink.height = H * dpr; if (S) { const g = Math.min(dpr, innerWidth < 700 ? 2 : 1.6) * [1, .8, .62][easy]; S.rays = [14, 9, 6][easy]; glc.width = W * g; glc.height = H * g; } dirty = true; }
 new ResizeObserver(size).observe(film); size(); addEventListener('resize', size); addEventListener('scroll', () => { dirty = true; }, { passive: true });
 const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 async function start3d() {

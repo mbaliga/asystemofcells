@@ -14,7 +14,10 @@ const stepF = (x) => { const g = guard(x, .012); g.L.foot = [x + .37, .13, .02];
 const attack = (t, x, r) => [[t, guard(x)], [t + .28, reach(x), 'snap'], [t + .56, lunge(x, r)], [t + 1.05, lunge(x, r)], [t + 1.62, guard(x)]];
 export const FENCE = [[0, guard(-.50)], [.55, guard(-.50, .012)], [.85, stepF(-.36)], [1.1, guard(-.30, .004)], [1.5, guard(-.30, .014)], ...attack(1.9, -.30, 0), [3.9, guard(-.30, .012)], [4.15, stepB(-.36)], [4.4, guard(-.42)], ...attack(4.9, -.42, .035), [6.9, stepF(-.32)], [7.15, guard(-.26)], ...attack(7.6, -.26, -.03), [9.8, guard(-.26, .01)], [10.05, stepB(-.36)], [10.35, guard(-.40)], [10.6, stepB(-.46)], [10.9, guard(-.50)], [11.4, guard(-.50)]];
 const fenceAt = track(FENCE), late = (f) => { let q; return (t) => (q = q || track(f()))(t); }, fightAt = late(FIGHT_), climbAt = late(CLIMB_), breathe = (o, t, f, a) => { const d = a * Math.sin(t * f); o.pel[1] += d; ['L', 'R'].forEach((k, i) => { o[k].hand[1] += d * .8 + a * .4 * Math.sin(t * f * .5 + i * 2); }); return o; };
-export const fencer = (t, at) => { const o = fenceAt(t); return rig({ ...breathe(o, t, 8.6, .006 * cl((o.pel[1] - .7) / .08)), at }); };
+export const fencer = (t, at, beat = t) => { const o = fenceAt(t); return rig({ ...breathe(o, beat, 8.6, .006 * cl((o.pel[1] - .7) / .08)), at }); };
+
+/** one attack on the spot, a pause in guard, and again: for where there is no room to travel */
+export const lunger = (t, at) => fencer(4.4 + cl(t % 4.8, 0, 2.12), at, t);
 
 /* ---------- fighter: orthodox, turned a little from the phone ---------- */
 const stance = (dx = 0, dy = 0, dz = 0) => ({ pel: [dx, .835 + dy, dz], hip: [-.42, .02, 0], chest: [-.34, .10, 0], head: [-.12, .08, 0], L: { hand: [.150 + dx, 1.470 + dy, .430 + dz], elbow: [.35, -1, .1], dir: [-.10, .95, .12], twist: 0, foot: [.150, .092, .310], toe: [-.10, 0, 0], knee: [.12, 0, 1] }, R: { hand: [-.155 + dx, 1.485 + dy, .265 + dz], elbow: [-.5, -1, .0], dir: [.15, .95, .15], twist: 0, foot: [-.190, .112, -.330], toe: [-.65, .16, 0], point: 0, knee: [-.45, 0, 1] } });

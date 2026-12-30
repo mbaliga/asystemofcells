@@ -1,5 +1,5 @@
 // Where the camera stands for every moment of the scroll, and what the shot is doing. Shared by the page and by the script that makes its stills.
-import { T } from './crocodyl-shot.js'; import { archer, fencer, fighter, climber } from './crocodyl-moves.js'; import { D, TY, flight, LIGHT, sm, cl, WZ, LX, onWall } from './crocodyl-stage.js'; import { V, mm, RX, RY, RZ, T4 } from './live/gl3.js';
+import { T } from './crocodyl-shot.js'; import { archer, fencer, lunger, fighter, climber } from './crocodyl-moves.js'; import { D, TY, flight, LIGHT, sm, cl, WZ, LX, onWall } from './crocodyl-stage.js'; import { V, mm, RX, RY, RZ, T4 } from './live/gl3.js';
 const mix = (a, b, t) => ({ eye: V.mix(a.eye, b.eye, t), to: V.mix(a.to, b.to, t), fov: a.fov + (b.fov - a.fov) * t, sx: a.sx + (b.sx - a.sx) * t, sy: a.sy + (b.sy - a.sy) * t });
 const c = (eye, to, fov, sx = 0, sy = 0) => ({ eye, to, fov, sx, sy }), DX = -LX * WZ;
 /* framed for a body at z 0; its shadow hangs on the wall behind, a little to the side */
@@ -22,10 +22,12 @@ const W = {
 };
 const TIME = { all: [5, .55], phone: [.55, 2.2], draw: [2.2, 3.95], hold: [3.95, T.loose - .02], loose: [T.loose - .02, 6.62], fly: [6.62, T.end], hit: [T.end, T.end] };
 /* a phone held sideways is so wide and low that the words need more of it: this moves the athletes over */
-export const WIDE = { sx: 0 };
+export const WIDE = { sx: 0, as: 500 / 900 };
+/* upright, the first picture steps back until all four fit across, whatever the shape of the screen */
+const group = () => { const z = 6.45 / (2 * Math.tan(.45) * Math.min(.8, WIDE.as)), y = z * .2073; return w_([-1.36, y, z], [-1.36, y, 0], .90, 0, -.29); };
 /** everything at scroll u in 0..1 */
 export function moment(u, nar) {
-  const i = Math.max(0, SC.findIndex((s) => u < s.b)), s = u >= 1 ? SC[SC.length - 1] : SC[i], k = cl((u - s.a) / (s.b - s.a)), K = nar ? N : W, tm = TIME[s.id];
+  const i = Math.max(0, SC.findIndex((s) => u < s.b)), s = u >= 1 ? SC[SC.length - 1] : SC[i], k = cl((u - s.a) / (s.b - s.a)), K = nar ? { ...N, all: [group(), N.all[1]] } : W, tm = TIME[s.id];
   const t = tm[0] + (tm[1] - tm[0]) * (s.id === 'loose' ? Math.pow(k, 1.6) : s.id === 'all' ? sm(.45, 1, k) : k), ride = (f) => { const p = flight(f, HIT).p, q = sm(.02, .5, f); return nar ? c([p[0] - .55 + q * .1, p[1] + .24, 1.95 - q * .15], [p[0] - .01, p[1] + .0, 0], .86, 0, -.10) : c([p[0] - .62 + q * .2, p[1] + .20, 1.62 - q * .25], [p[0] + .0, p[1] - .0, 0], .62, .36, -.06); };
   const hitA = nar ? c([D - 3.0, 1.62, 1.3], [D, TY, 0], .84, 0, -.22) : c([D - 2.6, 1.55, 1.25], [D, TY, 0], .60, .32), hitB = nar ? c([D - 3.35, TY + .1, .02], [D, TY, 0], .84, 0, -.22) : c([D - 2.75, TY + .08, .02], [D, TY, 0], .60, .34);
   let cam, fly = null;
@@ -38,13 +40,14 @@ export function moment(u, nar) {
   return { s, k, t, cam, fly, i };
 }
 /* whose shadow stands where in the first picture, and which way they face. Nobody is ever down range of the archer. The four keep moving on their own clock */
-const STAND = { W: { F: [-3.35, 0, 0], C: [-1.80, .92, WZ], K: [-.92, 0, 0] }, N: { F: [-2.30, 0, 0], C: [-1.45, 1.15, WZ], K: [-.72, 0, 0] } };
+/* Shadows have no depth to keep them apart, so each has its own stretch of wall, measured over the whole of its movement: fencer -4.28 to -1.68, fighter -1.51 to -.31, archer from -.18, climber above them all */
+const STAND = { W: { F: [-3.46, 0, 0], C: [-1.95, 1.18, WZ], K: [-.72, 0, 0] }, N: { F: [-3.46, 0, 0], C: [-1.80, 1.18, WZ], K: [-.72, 0, 0] } };
 export const FACE = -1.3, LOOP = { fence: 11.4, fight: 8.5, climb: 18.5 };
 const lap = (t, n) => ((t % n) + n) % n;
 export function drawMoment(S, m, w, h, hits, nar, clock = 0) {
   const all = m.s.id === 'all', out = all ? 1 - sm(.45, .85, m.k) : 0, p = nar ? STAND.N : STAND.W; S.view(m.cam, w, h, undefined, all ? .016 : undefined); const g = archer(m.t);
   S.field(g, { tm: clock, fly: m.fly, hit: HIT, real: m.fly ? sm(.03, .12, m.fly) : 0, spin: m.fly ? m.fly * 46 : 0, archer: m.s.id !== 'hit' && (m.fly === null || m.fly < .5), target: /loose|fly|hit/.test(m.s.id), hits: m.fly >= 1 ? (hits || [HIT]) : [], holds: out > .01 ? [Object.assign([...p.C], { al: out, top: nar ? 3.0 : 9 })] : null,
-    others: out > .01 ? [{ who: 'climber', al: out, g: climber(8.6 + 2.6 * Math.sin(clock * .34), p.C) }, { who: 'fighter', al: out, g: fighter(lap(clock + 3.7, LOOP.fight), p.K, FACE) }, { who: 'fencer', al: out, g: fencer(lap(clock + 2.62, LOOP.fence), p.F), x: 'sabre' }] : [] });
+    others: out > .01 ? [{ who: 'climber', al: out, g: climber(8.6 + 2.6 * Math.sin(clock * .34), p.C) }, { who: 'fighter', al: out, g: fighter(lap(clock + 3.7, LOOP.fight), p.K, FACE) }, { who: 'fencer', al: out, g: lunger(clock + .95, p.F), x: 'sabre' }] : [] });
 }
 
 /* the same field further along: a fencer, a fighter and a climber, each with the phone where the app asks for it */
