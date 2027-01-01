@@ -55,6 +55,10 @@
       "a": "Strength treats a drop as one steady push. Shock follows the blow in time, so it catches a case that rings."
     },
     {
+      "q": "Does it say whether the case itself holds?",
+      "a": "Only when the movements it finds cover most of the case. In a small stiff case they do not. Then it says so, and sends you to Strength."
+    },
+    {
       "q": "How do you know how hard my floor is?",
       "a": "We don’t. The figures for concrete, wood and carpet are placeholders, and the result says so. If you have measured a drop, type its length."
     },

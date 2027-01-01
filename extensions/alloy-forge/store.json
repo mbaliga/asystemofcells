@@ -88,8 +88,8 @@
         }
       ],
       "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.airflow-0.3.1.alloyext",
-      "size": 59452,
-      "sha256": "a50b63ca298d54c00497d7a86f09b521911598a1ebf8a2dc2fa517c79577c92d"
+      "size": 59726,
+      "sha256": "024d1abcb9c5079a2b7d7fddd8621f6307027c734536c5fe7fdbc60e37af8840"
     },
     {
       "id": "xyz.mdhv.battery-bay",
@@ -140,8 +140,8 @@
         }
       ],
       "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.battery-bay-0.1.0.alloyext",
-      "size": 8647,
-      "sha256": "4854454c1ddf86c4518df42fe256819c34ec4e06725e11e3e79154c055e12bcf"
+      "size": 8573,
+      "sha256": "4ff308bd1b47c988d75d146c4e31e1cc84dd6a613c2b96fc9fdc785b40175127"
     },
     {
       "id": "xyz.mdhv.component-library",
@@ -247,14 +247,14 @@
         }
       ],
       "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.desk-stand-0.1.1.alloyext",
-      "size": 6223,
-      "sha256": "8ba0227e18e87a304a7a48f31ce56511f1ab0a5eeea6d9445757a19616eb316a"
+      "size": 6150,
+      "sha256": "f3f188a591021088c1f7490cb81aa8a14e1d866155da4f729aae4578a10928d3"
     },
     {
       "id": "xyz.mdhv.din-rail",
       "slug": "din-rail",
       "name": "DIN rail mount",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "Madhav Baliga",
       "summary": "A clip for a 35 mm rail",
       "category": "mounts",
@@ -290,9 +290,16 @@
       "readme": "",
       "changelog": [
         {
-          "version": "0.1.1",
+          "version": "0.1.2",
           "notes": [
             "New name and logo, and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.1",
+          "notes": [
+            "The check counts how far the lip really reaches behind the rail, after the clearance.",
+            "The checks use the numbers the case was built with."
           ]
         },
         {
@@ -302,15 +309,15 @@
           ]
         }
       ],
-      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.din-rail-0.1.1.alloyext",
-      "size": 7185,
-      "sha256": "d315015eb7f661e3b919114809b9241947b3cf6c57fe2d8764ea131d089b4e0a"
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.din-rail-0.1.2.alloyext",
+      "size": 7182,
+      "sha256": "98e48a45202c844fccca98880dc76ad5e2afc4cd1a5a74d11201c4c18aa453cb"
     },
     {
       "id": "xyz.mdhv.fatigue",
       "slug": "fatigue",
       "name": "Fatigue",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "Madhav Baliga",
       "summary": "How long a print lasts under repeated knocks",
       "category": "analysis",
@@ -340,9 +347,15 @@
       "readme": "",
       "changelog": [
         {
-          "version": "0.1.1",
+          "version": "0.1.2",
           "notes": [
             "Shorter name, a new logo and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.1",
+          "notes": [
+            "It can now suggest a thicker wall when the wall is a named size."
           ]
         },
         {
@@ -352,9 +365,9 @@
           ]
         }
       ],
-      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.fatigue-0.1.1.alloyext",
-      "size": 32082,
-      "sha256": "d8ac550cbabd7eb23c88c91a6e5ec6cc7dc4d7e7a9669dd4aee5ad97c459af6a"
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.fatigue-0.1.2.alloyext",
+      "size": 32744,
+      "sha256": "014bcb03d1da6890b3b145897a2b274a1d83f7eec2ed77f0c8c6089acd1f8bfd"
     },
     {
       "id": "xyz.mdhv.joint-creep",
@@ -410,7 +423,7 @@
       "id": "xyz.mdhv.modal",
       "slug": "modal",
       "name": "Modes and vibration",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "Madhav Baliga",
       "summary": "The frequencies a part rings at",
       "category": "analysis",
@@ -464,9 +477,15 @@
       "readme": "",
       "changelog": [
         {
-          "version": "0.1.1",
+          "version": "0.1.2",
           "notes": [
             "New logo, and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.1",
+          "notes": [
+            "It can now suggest a thicker wall when the wall is a named size."
           ]
         },
         {
@@ -476,9 +495,9 @@
           ]
         }
       ],
-      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.modal-0.1.1.alloyext",
-      "size": 57273,
-      "sha256": "ff74d26c1a93c55948e33d8d08151917b15fd02770da276eb6c0659c6c297d4d"
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.modal-0.1.2.alloyext",
+      "size": 58877,
+      "sha256": "e4eb73e0bf63e220df3a87117eff0be81c47896f9741229665123f65200e5d0b"
     },
     {
       "id": "xyz.mdhv.print-cost",
@@ -536,8 +555,8 @@
         }
       ],
       "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.print-cost-0.1.0.alloyext",
-      "size": 12566,
-      "sha256": "0b19f1813fe507317608e1a26bd86684bef34e6923755e93d578cbd5aa503f24"
+      "size": 13929,
+      "sha256": "b7e262be2895cba69c490914f3a1ae4bdce018771bf3910b8f2929d8dfa121e0"
     },
     {
       "id": "xyz.mdhv.runner",
@@ -610,14 +629,14 @@
         }
       ],
       "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.runner-0.1.1.alloyext",
-      "size": 15733,
-      "sha256": "116f74ad9dd328339e547ed07faba09302e24b83f20c1dd42ba38f98c4d48fef"
+      "size": 15770,
+      "sha256": "8404cca0a4536ae0e19849207074c59576dbabacba86c77fdc4ec49b04926b6f"
     },
     {
       "id": "xyz.mdhv.shock",
       "slug": "shock",
       "name": "Shock",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "Madhav Baliga",
       "summary": "What a drop does to the case and the parts in it",
       "category": "analysis",
@@ -671,9 +690,15 @@
       "readme": "",
       "changelog": [
         {
-          "version": "0.1.1",
+          "version": "0.1.2",
           "notes": [
             "New logo, and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.1",
+          "notes": [
+            "Parts with long names keep a line each in the result."
           ]
         },
         {
@@ -683,9 +708,9 @@
           ]
         }
       ],
-      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.shock-0.1.1.alloyext",
-      "size": 64953,
-      "sha256": "d051589ae49bf4615ca8b1ab30595ccda0d6630b1ee6974ecc5db59d1d3b16fd"
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.shock-0.1.2.alloyext",
+      "size": 66592,
+      "sha256": "d4aca6d8a03463fd0bbde97a57900cccb36a27789cca85a1cbe6288d7b30eb22"
     },
     {
       "id": "xyz.mdhv.strain-relief",
@@ -735,8 +760,8 @@
         }
       ],
       "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.strain-relief-0.1.0.alloyext",
-      "size": 7442,
-      "sha256": "354853b979038d7bcea8842726a3adc294de528fbf093eacdcc1cdbc98ac65a3"
+      "size": 7367,
+      "sha256": "6c7d0b85e865917b0d158324065abc46d28e8f1e8e4ca4d1a2ec955a0853496f"
     },
     {
       "id": "xyz.mdhv.structural",
@@ -798,7 +823,9 @@
         {
           "version": "0.1.1",
           "notes": [
-            "Now called Strength, with a new logo and a plainer description."
+            "Now called Strength, with a new logo and a plainer description.",
+            "Each part is weaker across its own printed layers, the way it stands on the print bed.",
+            "A load or a mount that touches nothing is named in the result."
           ]
         },
         {
@@ -809,8 +836,8 @@
         }
       ],
       "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.structural-0.1.1.alloyext",
-      "size": 43407,
-      "sha256": "e1e0865b6d3b2b0a8a8afbbd7f43b78758a83cc9f310c340b6ca2f9f1d6c62f8"
+      "size": 44644,
+      "sha256": "ee4da5697b6b8eceea0e29d2d4b36c4231733bc4250e2c82c6e834fca010dd80"
     },
     {
       "id": "xyz.mdhv.style-kiln",
@@ -990,7 +1017,8 @@
         {
           "version": "0.1.2",
           "notes": [
-            "New logo, and a plainer description."
+            "New logo, and a plainer description.",
+            "A contact, a heat source or a fixed temperature that touches nothing is named in the result."
           ]
         },
         {
@@ -1001,8 +1029,8 @@
         }
       ],
       "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.thermal-3d-0.1.2.alloyext",
-      "size": 48926,
-      "sha256": "e564ba1f0f8afe5c460be42c58147361857b9192b9b90dd9f26d86c56f0471d2"
+      "size": 50618,
+      "sha256": "b991c09102a8febd6d53fa3ce4b83629eadc24e03b9ad60871f0ff8e81ef9629"
     },
     {
       "id": "xyz.mdhv.thermal-estimate",
@@ -1058,7 +1086,9 @@
         {
           "version": "0.1.1",
           "notes": [
-            "Now called Heat, with a new logo and a plainer description."
+            "Now called Heat, with a new logo and a plainer description.",
+            "Feet, ears, clips and a stand beside the case no longer count as cooling.",
+            "A hole that a cable or a wire fills is no longer counted as a vent."
           ]
         },
         {
@@ -1069,14 +1099,14 @@
         }
       ],
       "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.thermal-estimate-0.1.1.alloyext",
-      "size": 22543,
-      "sha256": "4a96d818fffce6a408d8a917d4f8aee462b4ecf4a62f4124aa9bd7afcf1e652f"
+      "size": 23354,
+      "sha256": "01d1120dc022b509e6f41f40fa0a3003b2b80591e10a145993927a28f509c0ea"
     },
     {
       "id": "xyz.mdhv.wall-mount",
       "slug": "wall-mount",
       "name": "Wall mount",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "Madhav Baliga",
       "summary": "Ears for screws, or keyholes to hang it by",
       "category": "mounts",
@@ -1112,9 +1142,16 @@
       "readme": "",
       "changelog": [
         {
-          "version": "0.1.1",
+          "version": "0.1.2",
           "notes": [
             "New logo, and a plainer description."
+          ]
+        },
+        {
+          "version": "0.1.1",
+          "notes": [
+            "A keyhole now holds the screw head behind the ear, so the case cannot be pulled off the wall.",
+            "The checks use the numbers the case was built with."
           ]
         },
         {
@@ -1124,9 +1161,9 @@
           ]
         }
       ],
-      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.wall-mount-0.1.1.alloyext",
-      "size": 5533,
-      "sha256": "e4c3f5a30000f7dfdfd64169a9b8df1e7ab90e37ed97d86c5f10d30b53dc3443"
+      "package": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge/dist/xyz.mdhv.wall-mount-0.1.2.alloyext",
+      "size": 5710,
+      "sha256": "6066202c0febdae0ef5e94918af495d294101134032ea2177ff08209e399d1d6"
     }
   ]
 }

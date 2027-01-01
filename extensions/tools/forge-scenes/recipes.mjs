@@ -164,9 +164,9 @@ export const RECIPES = {
         key: 'dir',
         label: 'Lands on',
         choices: [
-          ['-y', 'Its face'],
-          ['-z', 'A long edge'],
-          ['-x', 'An end'],
+          ['-y', 'Its bottom'],
+          ['-z', 'Its left side'],
+          ['-x', 'Its front'],
         ].map(([v, label]) => ({
           v,
           label,
@@ -319,7 +319,7 @@ export const RECIPES = {
         },
       },
     ],
-    s: { quality: 'draft', modes: 4 },
+    s: { quality: 'draft', modes: 12 },
   },
   'component-library': {
     board: 2,

@@ -186,24 +186,27 @@ export const SAY = {
     },
   },
   shock: {
-    range: [0, 0.6],
-    scale: () => ({ lo: '0', hi: '0.6 MPa', label: 'Stress' }),
+    range: [0, 0.9],
+    scale: () => ({ lo: '0', hi: '0.9 MPa', label: 'Stress, at the least' }),
     say: (v) => {
       const g = num(v, 'shock_drop_peak_g'),
         chip = num(v, 'part_accel_drop.SOC'),
         r = (x) => (Math.round(x / 10) * 10).toLocaleString('en'),
-        ok = chip <= 1000;
+        ok = chip <= 1000,
+        whole = num(v, 'shock_drop_mass_capture') >= 0.8; // below this the app will not say whether the case holds: the real stress is higher than the one it found
       return {
-        say: ok ? 'The chip should survive this drop.' : 'The knock is harder than the chip is rated for.',
+        say: ok ? `The chip stays under the shock it is rated for.${whole ? '' : ' Ask Strength whether the case holds.'}` : 'The knock is harder than the chip is rated for.',
         rows: [
           ['The case takes', `${r(g)} g`],
           ['The chip takes', `${r(chip)} g, rated for 1,000 g`, ok],
-          ['Case safety factor', n1(num(v, 'shock_drop_safety_factor'), 0), num(v, 'shock_drop_safety_factor') >= 2],
+          whole
+            ? ['Case safety factor', n1(num(v, 'shock_drop_safety_factor'), 0), num(v, 'shock_drop_safety_factor') >= 2]
+            : ['Stress in the case', `At least ${n1(num(v, 'shock_drop_stress_peak'), 2)} MPa`],
         ],
       };
     },
   },
   'style-lichen': { say: (v) => ({ say: v.k.startsWith('on') ? 'Small shallow cells, softer corners, pale green.' : 'The same case without a style pack.' }) },
   'style-kiln': { say: (v) => ({ say: v.k.startsWith('on') ? 'Plain walls, full round corners, deep terracotta.' : 'The same case without a style pack.' }) },
-  'style-workshop': { say: (v) => ({ say: v.k.startsWith('on') ? 'Coarse cells, tighter corners, safety orange.' : 'The same case without a style pack.' }) },
+  'style-workshop': { say: (v) => ({ say: v.k.startsWith('on') ? 'Deep cells, tighter corners, safety orange.' : 'The same case without a style pack.' }) },
 };

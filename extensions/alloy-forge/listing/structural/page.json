@@ -1,5 +1,5 @@
 {
-  "headline": "Drop it on the screen, not on the floor",
+  "headline": "Find the weak spot before the floor does",
   "lead": "Strength shows how a case bends and where it is stressed when it is dropped, pushed or knocked, with the weak spots in color.",
   "social": "An Alloy Forge extension that shows stress, bending and the safety factor of a printed case, for a drop or your own loads.",
   "colors": {
@@ -31,7 +31,7 @@
     },
     {
       "title": "One sentence first",
-      "text": "It tells you whether the case survives with a wide margin, a small one, or is at risk."
+      "text": "It tells you how many times that stress the plastic can take, or where it is at risk. A large number for a drop is no proof that the case survives a real one."
     }
   ],
   "why": {
@@ -44,13 +44,13 @@
   "shots": [
     {
       "file": "phone.webp",
-      "alt": "Alloy Forge on a phone: a case colored by stress after a drop on its flat side.",
-      "caption": "A 1 m drop onto its flat side"
+      "alt": "Alloy Forge on a phone: a case colored by stress after a drop onto its bottom.",
+      "caption": "A 1 m drop onto its bottom"
     },
     {
       "file": "desktop.webp",
-      "alt": "Alloy Forge on a computer: the case colored by stress after a drop on its long edge, with the verdict and the safety factor.",
-      "caption": "A 2 m drop onto a long edge"
+      "alt": "Alloy Forge on a computer: the case colored by stress after a drop onto its left side, with the verdict and the safety factor.",
+      "caption": "A 2 m drop onto its left side"
     }
   ],
   "questions": [
