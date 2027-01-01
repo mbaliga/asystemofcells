@@ -97,6 +97,6 @@ for (const r of Object.values(ROUTES)) {
   lines.push(`${r.legacy} ${r.path} 301`)
   if (r.legacy.endsWith('/')) lines.push(`${r.legacy.slice(0, -1)} ${r.path} 301`)
 }
-lines.push('/nooz/read/* /nooz/:splat 301', '/texture-background.html /texture/ 301', '/cells-logo.html /cells/ 301', '/architecture/tools/* /:splat 301')
+lines.push('/typewright/ /candlepunch/ 301', '/typewright /candlepunch/ 301', '/nooz/read/* /nooz/:splat 301', '/texture-background.html /texture/ 301', '/cells-logo.html /cells/ 301', '/architecture/tools/* /:splat 301')
 writeFileSync(join(pub, '_redirects'), lines.join('\n') + '\n')
 console.log('asoc-tools: static tools synced into public/')

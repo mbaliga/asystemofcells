@@ -37,7 +37,7 @@ const R = {
   'tools.viewer': ['tools', '/viewer/', '/tools/viewer/'],
   'tools.fylz': ['tools', '/fylz/', null], // the whole app, built from its own repo (online-apps.ref)
   'tools.fotoz': ['tools', '/fotoz/', null], // the same
-  'tools.typewright': ['tools', '/typewright/', '/tools/typewright/'],
+  'tools.candlepunch': ['tools', '/candlepunch/', '/tools/typewright/'],
   'tools.texture': ['tools', '/texture/', '/tools/texture-background.html'],
   'tools.cells': ['tools', '/cells/', '/tools/cells-logo.html'],
   'tools.nooz': ['tools', '/nooz/', '/nooz/read/'],

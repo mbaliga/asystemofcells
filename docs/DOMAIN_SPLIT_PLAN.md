@@ -49,7 +49,7 @@ Routes are those in `apps/asoc-com` today.
 | `/`, `/{slug}`, `/about`, `/faq`, `/contact`, `/privacy`, `/terms` | stay |
 | `/hyle-fonts`, `/extensions`, `/bocal`, `/nooz/read`, `/nooz/privacy` | stay |
 | `/clackpad/layout-designer`, `/clackpad/extension-studio` | stay (they belong to an app) |
-| `/tools`, `/tools/viewer`, `/tools/typewright` | `asoc.tools/`, `asoc.tools/viewer`, `asoc.tools/typewright` |
+| `/tools`, `/tools/viewer`, `/tools/typewright` | `asoc.tools/`, `asoc.tools/viewer`, `asoc.tools/candlepunch` |
 | `/tools/cells-logo.html`, `/tools/texture-background.html` | `asoc.tools/cells-logo`, `asoc.tools/texture-background` |
 | `/architecture/tools/{sun,wind,vaastu,tropical}` | `asoc.tools/{sun,wind,vaastu,tropical}` |
 | `/alloy`, `/alloy/{slicer,forge,draft}` | `asoc.tools/alloy`; Forge and Draft at `forge.asoc.tools`, `draft.asoc.tools` |

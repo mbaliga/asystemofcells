@@ -1,12 +1,12 @@
 ---
-import ToolsLayout from '../layouts/ToolsLayout.astro'
-import { L } from '../lib/site.js'
-const related = [{label:'Typewright, the app', href:L('house.app',{slug:'typewright'})},{label:'Hyle fonts', href:L('house.fonts')}]
+import ToolsLayout from '../../layouts/ToolsLayout.astro'
+import { L } from '../../lib/site.js'
+const related = [{label:'Candlepunch', href:L('tools.candlepunch')},{label:'Hyle fonts', href:L('house.fonts')}]
 ---
 <!-- No analytics anywhere on asoc.tools. -->
-<ToolsLayout title="Make a font: Typewright" description="Draw each letter with one constant stroke, space them, and download an installable TrueType font. Desktop only. Nothing is uploaded." crumb={[{label:'Typewright'}]} related={related}>
-  <h1>Make a font.</h1>
-  <p>Draw every letter with one constant stroke, space them, and download a font you can install. It runs on your computer, inside this page. Nothing is uploaded.</p>
+<ToolsLayout title="The one-stroke font maker" description="Draw each letter with one constant stroke, space them, and download an installable TrueType font. Desktop only. Nothing is uploaded." crumb={[{label:'Candlepunch', href:L('tools.candlepunch')},{label:'One stroke'}]} related={related}>
+  <h1>One stroke, one font.</h1>
+  <p>The first maker this site had: every letter in one constant stroke. What you drew in it is still here, in this browser. <a href={L('tools.candlepunch')}>Candlepunch</a> does far more, on any screen.</p>
 
   <p id="tw-nope" class="tw-nope" hidden>This tool needs a desktop screen and a mouse or pen. It is not built for phones or tablets. Open this page on a computer.</p>
 
@@ -80,7 +80,7 @@ const related = [{label:'Typewright, the app', href:L('house.app',{slug:'typewri
   </ul>
 </ToolsLayout>
 
-<script>import '../../../asoc-com/src/scripts/typewright/maker.js'</script>
+<script>import '../../../../asoc-com/src/scripts/typewright/maker.js'</script>
 
 <style is:global>
   .tw-nope { background: #282828; color: #f0ede6; padding: 18px 22px; border-radius: 12px; }
