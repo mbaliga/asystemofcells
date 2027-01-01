@@ -1,0 +1,20 @@
+{
+  "format": "clackpad-theme/1",
+  "id": "pond-dark",
+  "name": "Pond dark",
+  "author": "Your Name",
+  "palette": {
+    "background": "#0A1210",
+    "surface": "#111C18",
+    "ink": "#E6F2EB",
+    "accent": "#8FD9B0",
+    "accent-ink": "#0B0B10"
+  },
+  "keys": {
+    "style": "soft",
+    "colorway": "black",
+    "roles": {
+      "alt": "#8FC1D6"
+    }
+  }
+}

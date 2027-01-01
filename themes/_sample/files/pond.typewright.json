@@ -1,0 +1,29 @@
+{
+  "format": "typewright-theme",
+  "version": 1,
+  "id": "pond-dark",
+  "name": "Pond",
+  "dark": true,
+  "grain": 0.1,
+  "gridOpacity": 0.09,
+  "colors": {
+    "canvas": "#0A1210",
+    "ink": "#E6F2EB",
+    "muted": "#8E9893",
+    "accent": "#8FD9B0",
+    "cornerNode": "#E6F2EB",
+    "smoothNode": "#E6F2EB",
+    "offCurve": "#8E9893",
+    "handleLine": "#8E9893",
+    "selectedNode": "#8FD9B0",
+    "snapTarget": "#E3C36B",
+    "metricLines": "#8E9893",
+    "guides": "#8E9893",
+    "constructionLines": "#8E9893",
+    "gridLines": "#8E9893",
+    "comparison1": "#FFB300",
+    "comparison2": "#FF5FD2",
+    "comparison3": "#E6F2EB",
+    "comparison4": "#8E9893"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "asoc-extension-permissions/1",
+  "note": "Plain-language meaning and risk of every permission an Alloy Forge package can ask for. The app's own list (packages/core/src/ext/api-spec.js in the Alloy repository) is the authority on what is allowed. The last five make a package an extension rather than a plugin, and Forge's install screen says so.",
+  "permissions": [
+    { "match": "doc.read",       "label": "Read your design",              "risk": "low",    "summary": "Can read the parameters, features, bodies and board data of the open design." },
+    { "match": "doc.ops",        "label": "Edit your design",              "risk": "medium", "summary": "Can change the design through checked steps. Every one can be undone, and locked parts stay locked." },
+    { "match": "geometry.read",  "label": "Read the built shapes",         "risk": "low",    "summary": "Can read the finished geometry of the open design." },
+    { "match": "checks",         "label": "Add checks",                    "risk": "low",    "summary": "Can add rows to the scorecard and to the design loop." },
+    { "match": "agent.tools",    "label": "Give the AI assistant tools",   "risk": "medium", "summary": "Can add tools that the AI assistant may call while it works on your design." },
+    { "match": "loop",           "label": "Add steps to the design loop",  "risk": "medium", "summary": "Can add steps that run when you start a design loop." },
+    { "match": "storage",        "label": "Keep its own settings",         "risk": "low",    "summary": "Can save its own settings in the project and in this browser." },
+    { "match": "ui.pane",        "label": "Show its own panel",            "risk": "low",    "summary": "Can show a panel of its own, fenced off and with no network." },
+    { "match": "scene.overlay",  "label": "Draw over the 3D view",         "risk": "low",    "summary": "Can draw points, lines and colors over the model." },
+    { "match": "compute.gpu",    "label": "Use your graphics card",        "risk": "medium", "summary": "Can run its sums on your graphics card, which uses power while it works." },
+    { "match": "compute.remote", "label": "Talk to your Alloy Runner",     "risk": "high",   "summary": "Can send the design to the Alloy Runner address you typed in Settings, and nowhere else." },
+    { "match": "network:*",      "label": "Talk to one website",           "risk": "high",   "summary": "Can send data to the named website, and to no other." }
+  ]
+}

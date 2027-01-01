@@ -23,6 +23,9 @@ importers:
       '@asoc/roster':
         specifier: workspace:*
         version: link:../../packages/roster
+      '@asoc/theme-drawings':
+        specifier: workspace:*
+        version: link:../../packages/theme-drawings
       '@astrojs/sitemap':
         specifier: 3.2.1
         version: 3.2.1
@@ -96,6 +99,8 @@ importers:
   packages/loops: {}
 
   packages/roster: {}
+
+  packages/theme-drawings: {}
 
 packages:
 

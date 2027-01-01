@@ -30,6 +30,17 @@
   ],
   "app": {
     "slug": "clackpad",
-    "name": "Clackpad"
-  }
+    "name": "Clackpad",
+    "page": "/clackpad/",
+    "logo": "clackpad",
+    "line": "A keyboard for Android you can shape to your hands",
+    "system": "Android",
+    "file": ".cpx",
+    "install": [
+      "In Clackpad, open Extensions, then Browse, and choose {name}.",
+      "Read what it is allowed to do, then tap Install.",
+      "Open it and switch it on. Installing never does that for you."
+    ]
+  },
+  "source": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/clackpad"
 }

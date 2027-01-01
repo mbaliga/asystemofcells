@@ -1,0 +1,80 @@
+---
+// The page of one theme: /themes/<name>/. The page wears the theme itself, light or dark, and draws it in each app from the file that app gets.
+import StoreLayout from '../../layouts/StoreLayout.astro'
+import { THEMES, kb } from '../../store/data.js'
+import { DRAWINGS, NAMES, paint, css, on } from '@asoc/theme-drawings'
+
+export function getStaticPaths() {
+  return THEMES.filter((t) => t.listing).map((t) => ({ params: { name: t.slug }, props: { t } }))
+}
+const { t } = Astro.props
+const p = t.listing, first = p.opens === 'light' ? 'light' : 'dark'
+const APP = { clackpad: 'Clackpad', liftoff: 'Liftoff', fotoz: 'Fotoz', runout: 'Runout', fonebrew: 'Fonebrew', fylz: 'Fylz', brwzr: 'Brwzr', mail: 'You’ve got Mail', typewright: 'Typewright' }
+const LOGO = { mail: 'youve-got-mail' }
+const HOW = {
+  clackpad: 'Settings, Appearance, Theme, Import theme', liftoff: 'Ground Control, Look, Themes, Import theme',
+  fotoz: 'Settings, then the row of theme colors', runout: 'Settings, Appearance, Custom theme, Import JSON',
+}
+const ground = (m) => { const c = t.colors[m]; return { ground: c.background, ink: c.onBackground, accent: c.primary, onAccent: on(c.primary) } }
+const drawn = Object.keys(DRAWINGS).filter((a) => t.files.some((f) => f.app === a))
+const looks = { light: paint(t.colors, 'light', t.parsed.light), dark: paint(t.colors, 'dark', t.parsed.dark) }
+const apps = Object.keys(APP).map((a) => ({ a, files: t.files.filter((f) => f.app === a) })).filter((x) => x.files.length)
+const now = apps.filter((x) => x.files[0].state === 'released')
+const PAINT = { primary: 'Accent', secondary: 'Second', tertiary: 'Third', background: 'Ground', surface: 'Surface', surfaceVariant: 'Raised', onBackground: 'Text', onSurface: 'Text on surface' }
+const data = { name: t.name, colors: t.colors, looks, grounds: { light: ground('light'), dark: ground('dark') } }
+---
+<StoreLayout title={`${t.name}, a theme for every app`} description={p.social} colors={ground(first)} image={p.card} noindex={!t.ready}
+  name={t.name} logo={t.logo} get="Get it" themeBits="none">
+  <section class="wearing pad">
+    <div class="say">
+      <h1>{p.headline}</h1>
+      <div>
+        <p class="lead">{p.lead}</p>
+        <div class="do"><button class="go" type="button" data-wear>Color this site with it</button><span class="mode" role="group" aria-label="Show it in">{['light', 'dark'].map((m) => <button type="button" data-mode={m} aria-pressed={String(m === first)}>{m === 'light' ? 'Light' : 'Dark'}</button>)}</span></div>
+      </div>
+    </div>
+    <div class="sketches" style={`--n:${drawn.length}`}>
+      {drawn.map((a) => <figure><Fragment set:html={DRAWINGS[a]().replace('<svg ', `<svg style="${css(looks[first][a])}" `)} /><figcaption>{APP[a]}{t.files.find((f) => f.app === a).state === 'waiting' && <small>From its next release</small>}</figcaption></figure>)}
+    </div>
+  </section>
+
+  <section class="pad" id="more">
+    <h2>The colors</h2>
+    <div class="paints">{Object.entries(PAINT).map(([k, label]) => <div data-paint={k} style={`background:${t.colors[first][k]};color:${on(t.colors[first][k])}`}><span>{label}</span><code>{t.colors[first][k]}</code></div>)}</div>
+    <p style="margin-top:20px;color:var(--m);max-width:60ch">The pictures above are drawings, painted from the same files you download. {p.note}</p>
+  </section>
+
+  {p.shots.length > 0 && <section class="pics pad" aria-label={`${t.name} in the apps`}>
+    <div class="shots" tabindex="0">{p.shots.map((s) => <figure><img src={s.src} alt={s.alt} loading="lazy" />{s.caption && <figcaption>{s.caption}</figcaption>}</figure>)}</div>
+  </section>}
+
+  <section class="pad">
+    <h2>Put it in your apps</h2>
+    <table class="files"><tbody>{apps.map(({ a, files }) => <tr><td><b>{APP[a]}</b><small>{files[0].state === 'waiting' ? 'Reads themes from its next release' : HOW[a]}</small></td><td>{files.map((f, i) => <>{i > 0 && ' '}<a class="txt" href={f.url} download>{f.mode ? `${f.mode === 'light' ? 'Light' : 'Dark'} file` : 'Download'}</a></>)}</td></tr>)}</tbody></table>
+  </section>
+
+  {p.questions?.length > 0 && <section class="pad"><h2>Good to know</h2><div class="qa">{p.questions.map((q) => <details><summary>{q.q}</summary><p>{q.a}</p></details>)}</div></section>}
+
+  {t.changelog.length > 0 && <section class="pad"><h2>What changed</h2><div class="log">{t.changelog.map((c) => <article><h3>{c.version}</h3><ul>{c.notes.map((n) => <li>{n}</li>)}</ul></article>)}</div></section>}
+
+  <dialog class="get" aria-labelledby="gt" slot="dialog"><div class="in">
+    <h2 id="gt">Get {t.name}</h2><p>Free. One file for each app.</p>
+    <ul>{now.map(({ a, files }) => files.map((f) => <li><a href={f.url} download>{APP[a]}{f.mode && `, ${f.mode}`} <small>{kb(f.size)}</small></a></li>))}</ul>
+    <button class="txt" type="button" data-close>Close</button>
+  </div></dialog>
+  <script type="application/json" id="theme" is:inline set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
+</StoreLayout>
+
+<script>
+  const t = JSON.parse(document.querySelector('#theme').textContent), root = document.documentElement
+  document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => {
+    const m = b.dataset.mode, g = t.grounds[m]
+    document.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+    ;[['--g', g.ground], ['--k', g.ink], ['--a', g.accent], ['--on-a', g.onAccent]].forEach(([k, v]) => root.style.setProperty(k, v))
+    document.querySelector('meta[name=theme-color]').content = g.ground
+    document.querySelectorAll('.sk').forEach((s) => Object.entries(t.looks[m][s.dataset.app]).forEach(([k, v]) => s.style.setProperty('--' + k, v)))
+    document.querySelectorAll('[data-paint]').forEach((d) => { const c = t.colors[m][d.dataset.paint]; d.style.background = c; d.querySelector('code').textContent = c; d.style.color = contrastOn(c) })
+  }))
+  const contrastOn = (c) => { const [r, g, b] = [1, 3, 5].map((i) => { const s = parseInt(c.slice(i, i + 2), 16) / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4 }); return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05) >= 4.5 ? '#FFFFFF' : '#0B0B10' }
+  document.querySelector('[data-wear]').addEventListener('click', () => window.siteTheme?.pick({ name: t.name, colors: t.colors }))
+</script>

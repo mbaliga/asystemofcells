@@ -1,0 +1,15 @@
+{
+  "name": "Pond",
+  "version": "1.0.0",
+  "author": "A System of Cells",
+  "license": "MIT",
+  "summary": "Still green water, with reeds at the edge.",
+  "files": [
+    { "app": "clackpad", "file": "pond.clackpad.json", "mode": "dark", "state": "released" },
+    { "app": "liftoff", "file": "pond.liftofftheme", "state": "released" },
+    { "app": "fotoz", "file": "pond.json", "state": "released" },
+    { "app": "runout", "file": "pond.json", "state": "released" },
+    { "app": "fonebrew", "file": "pond.fonebrew.json", "mode": "dark", "state": "waiting" },
+    { "app": "typewright", "file": "pond.typewright.json", "mode": "dark", "state": "waiting" }
+  ]
+}

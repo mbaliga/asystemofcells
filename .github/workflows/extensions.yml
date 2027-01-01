@@ -1,13 +1,13 @@
 # Every pull request that touches extensions/ must leave dist/, index.json and
 # store.json exactly as the build would write them, so a stale index or a .cpx
-# that does not match its source cannot be merged.
+# that does not match its source cannot be merged. The same goes for themes/.
 name: extensions
 on:
   pull_request:
-    paths: ['extensions/**']
+    paths: ['extensions/**', 'themes/**']
   push:
     branches: [main]
-    paths: ['extensions/**']
+    paths: ['extensions/**', 'themes/**']
 permissions:
   contents: read
 jobs:
@@ -18,5 +18,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate, rebuild and compare (clackpad)
-        run: node extensions/tools/build.mjs clackpad --check
+      # what is live, so a published version can't change its contents under the same number
+      - run: git fetch --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+      - name: Validate, rebuild and compare every app's extensions
+        run: node extensions/tools/build.mjs --check
+      - name: Check the themes
+        run: node extensions/tools/themes.mjs --check
+      - run: node --test extensions/tools/test/*.test.mjs
+      - name: What each page still needs (never fails)
+        run: node extensions/tools/ready.mjs

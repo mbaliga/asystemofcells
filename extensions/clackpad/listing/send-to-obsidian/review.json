@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "look": {
+    "E1": { "ok": false, "how": "needs a phone with Clackpad build 50 or newer" },
+    "E8": { "ok": false, "how": "seen at 360, 768 and 1440 and in one site theme on 2026-12-25. Keyboard alone is still to do" }
+  },
+  "rounds": [
+    { "date": "2026-12-25", "found": ["The demonstration saved a blank note when the field was empty. The app refuses", "The panel's buttons changed color with the site theme", "The steps in the Get box were spaced apart"], "fixed": ["All three"] }
+  ]
+}

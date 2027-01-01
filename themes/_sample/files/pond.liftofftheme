@@ -1,0 +1,17 @@
+{
+  "format": "liftoff-theme",
+  "formatVersion": 1,
+  "name": "Pond",
+  "author": "Your Name",
+  "version": "1.0",
+  "settings": {
+    "themeMode": "dark",
+    "accent": "#8FD9B0",
+    "wallpaper": {
+      "kind": "gradient",
+      "from": "#0A1210",
+      "to": "#1C2A25",
+      "angle": 90
+    }
+  }
+}
