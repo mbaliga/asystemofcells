@@ -23,6 +23,7 @@ The worked example is `clackpad/listing/send-to-obsidian/`. For a theme it is `t
 The first screen has a working one. It loads after the page and shows the logo until then.
 
 - **Clackpad:** `"demo": { "kit": "clackpad-panel", "text": "…", "options": ["mode"], "run": "sendTyped", "said": "…" }` builds the extension's own tab from its `extension.json` and runs its actions by the app's rules. `run` is the action whose result shows at the start. The kit does not run an extension's HTML pages.
+- **Alloy Forge:** `"demo": { "kit": "forge-scene", "view": [40, 24], "start": ["5"], "said": "…" }` plays `scene.bin`, shapes and numbers recorded from the real app. `view` is how far the model is turned and tilted, `start` the choices shown first. [tools/forge-scenes](tools/forge-scenes/README.md) records it.
 - **Anything else:** write `listing/<name>/demo.js` with `export default function (element, item) { … }`. It may import its own CSS. `item` holds `name`, `app`, `version`, `manifest` and your `demo` object. Colors that must not change with the site theme go in variables whose names start with `--keep-`.
 
 It has to work by touch, by mouse and by keyboard, send nothing anywhere, and say in `said` where it differs from the app.

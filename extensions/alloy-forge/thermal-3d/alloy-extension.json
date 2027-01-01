@@ -1,0 +1,42 @@
+{
+  "id": "xyz.mdhv.thermal-3d",
+  "name": "Heat 3D",
+  "version": "0.1.2",
+  "forgeApi": "^1.0",
+  "author": "Madhav Baliga",
+  "licence": "Alloy Paid Commercial Licence",
+  "description": "Follows heat through the walls and parts in 3D, at rest or over time, and shows the hot spots on the model. Slower than Heat. An estimate; there is no 3D reference for it yet.",
+  "main": "main.js",
+  "permissions": ["doc.read", "geometry.read", "storage", "agent.tools", "compute.gpu"],
+  "contributes": {
+    "analyses": [
+      {
+        "id": "thermal-3d", "label": "Thermal 3D", "validity": "estimate",
+        "description": "Temperature field through the solid parts and enclosed air. Set heat sources, ambient and mounts under Conditions.",
+        "fields": ["temperature", "surface_temperature"],
+        "settings": [
+          { "key": "quality", "label": "Resolution", "kind": "enum", "opts": ["auto", "draft", "normal", "fine"], "def": "auto", "tip": "Auto picks draft without WebGPU, otherwise normal. Finer is slower and truer to thin walls; the voxel size is in the result." },
+          { "key": "mode", "label": "Run", "kind": "enum", "opts": ["steady", "transient"], "def": "steady", "tip": "Steady finds the settled temperatures. Transient steps in time and reports when the hottest point reaches the limit." },
+          { "key": "t_end_s", "when": { "mode": "transient" }, "label": "Duration", "kind": "num", "unit": "s", "def": 600, "min": 1, "max": 100000, "tip": "Transient only: how long to simulate." },
+          { "key": "dt_s", "when": { "mode": "transient" }, "label": "Time step", "kind": "num", "unit": "s", "def": 0, "min": 0, "max": 100000, "tip": "Transient only. 0 means duration / 150; halve the step if the answer matters." },
+          { "key": "limit_C", "when": { "mode": "transient" }, "label": "Time-to-limit at", "kind": "num", "unit": "°C", "def": 85, "min": -50, "max": 1500, "tip": "Transient only: the temperature the hottest point is timed against." },
+          { "key": "backend", "label": "Compute", "kind": "enum", "opts": ["auto", "gpu", "cpu"], "def": "auto", "tip": "Auto uses WebGPU when available; the CPU solver is the fallback." }
+        ],
+        "checks": [
+          { "id": "max-temp", "label": "Hottest point ≤ limit", "metric": "max_temp", "op": "<=", "limit": 85, "unit": "°C" },
+          { "id": "max-outer-temp", "label": "Outer surface ≤ limit (touch)", "metric": "max_outer_surface_temp", "op": "<=", "limit": 48, "unit": "°C" }
+        ]
+      }
+    ],
+    "agentTools": [
+      {
+        "id": "set-thermal-3d", "label": "Thermal 3D settings",
+        "description": "Set the Thermal 3D analysis settings stored in the project: quality (draft, normal, fine), mode (steady, transient), t_end_s, dt_s, limit_C, backend (auto, gpu, cpu), initial_C, and fixed: a list of fixed-temperature faces { face: '+x'|'-x'|'+y'|'-y'|'+z'|'-z', body?, T_C, box? [x0,x1,y0,y1,z0,z1] mm }. Only the keys given change. It does not run the analysis.",
+        "schema": { "type": "object", "properties": {
+          "quality": { "type": "string", "enum": ["auto", "draft", "normal", "fine"] }, "mode": { "type": "string", "enum": ["steady", "transient"] },
+          "t_end_s": { "type": "number" }, "dt_s": { "type": "number" }, "limit_C": { "type": "number" }, "initial_C": { "type": "number" }, "backend": { "type": "string", "enum": ["auto", "gpu", "cpu"] },
+          "fixed": { "type": "array", "items": { "type": "object", "properties": { "face": { "type": "string" }, "body": { "type": "string" }, "T_C": { "type": "number" }, "box": { "type": "array", "items": { "type": "number" } } }, "required": ["face", "T_C"] } } } }
+      }
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "name": "Alloy Forge extensions",
+  "updated": "2026-12-25",
+  "base": "https://raw.githubusercontent.com/mbaliga/asystemofcells/main/extensions/alloy-forge",
+  "source": "https://github.com/mbaliga/asystemofcells/tree/main/extensions/alloy-forge",
+  "app": {
+    "slug": "alloy-forge",
+    "name": "Alloy Forge",
+    "page": "/alloy/",
+    "logo": "alloy",
+    "line": "Design an enclosure in the browser",
+    "file": ".alloyext",
+    "install": [
+      "In Forge, open Settings, then Extensions. {name} is in the list.",
+      "Press install. If your copy of Forge does not list it, download the file here and choose it there.",
+      "Read what it is allowed to do, then agree. You can take it off again in the same place."
+    ]
+  },
+  "extensions": [
+    {
+      "dir": "print-cost",
+      "status": "house",
+      "category": "analysis",
+      "tags": [
+        "cost",
+        "filament",
+        "time"
+      ],
+      "summary": "Filament, time and money, before you slice",
+      "free": false
+    },
+    {
+      "dir": "strain-relief",
+      "status": "house",
+      "category": "mounts",
+      "tags": [
+        "cable",
+        "cable-tie"
+      ],
+      "summary": "Holds a cable with an ordinary cable tie",
+      "free": false
+    },
+    {
+      "dir": "battery-bay",
+      "status": "house",
+      "category": "mounts",
+      "tags": [
+        "battery",
+        "18650",
+        "aa"
+      ],
+      "summary": "Round cells in a holder under the case",
+      "free": false
+    },
+    {
+      "dir": "desk-stand",
+      "status": "house",
+      "category": "mounts",
+      "tags": [
+        "feet",
+        "tilt"
+      ],
+      "summary": "Four feet, level or tilted toward you",
+      "free": false
+    },
+    {
+      "dir": "wall-mount",
+      "status": "house",
+      "category": "mounts",
+      "tags": [
+        "screws",
+        "keyhole"
+      ],
+      "summary": "Ears for screws, or keyholes to hang it by",
+      "free": false
+    },
+    {
+      "dir": "din-rail",
+      "status": "house",
+      "category": "mounts",
+      "tags": [
+        "din-rail",
+        "cabinet"
+      ],
+      "summary": "A clip for a 35 mm rail",
+      "free": false
+    },
+    {
+      "dir": "thermal-estimate",
+      "status": "house",
+      "category": "analysis",
+      "tags": [
+        "heat",
+        "vents"
+      ],
+      "summary": "How hot the board and the case get, in seconds",
+      "free": false
+    },
+    {
+      "dir": "thermal-3d",
+      "status": "house",
+      "category": "analysis",
+      "tags": [
+        "heat",
+        "3d"
+      ],
+      "summary": "Heat through the walls and parts, in 3D",
+      "free": false
+    },
+    {
+      "dir": "airflow",
+      "status": "house",
+      "category": "analysis",
+      "tags": [
+        "air",
+        "vents",
+        "fan"
+      ],
+      "summary": "Air through the vents, and the corners it misses",
+      "free": false
+    },
+    {
+      "dir": "structural",
+      "status": "house",
+      "category": "analysis",
+      "tags": [
+        "stress",
+        "drop"
+      ],
+      "summary": "Stress and bending from a drop or a load",
+      "free": false
+    },
+    {
+      "dir": "fatigue",
+      "status": "house",
+      "category": "analysis",
+      "tags": [
+        "life",
+        "wear"
+      ],
+      "summary": "How long a print lasts under repeated knocks",
+      "free": false
+    },
+    {
+      "dir": "joint-creep",
+      "status": "house",
+      "category": "analysis",
+      "tags": [
+        "screws",
+        "bolts"
+      ],
+      "summary": "Screws in plastic: slip, crushing and loosening",
+      "free": false
+    },
+    {
+      "dir": "modal",
+      "status": "house",
+      "category": "analysis",
+      "tags": [
+        "vibration",
+        "resonance"
+      ],
+      "summary": "The frequencies a part rings at",
+      "free": false
+    },
+    {
+      "dir": "shock",
+      "status": "house",
+      "category": "analysis",
+      "tags": [
+        "drop",
+        "impact"
+      ],
+      "summary": "What a drop does to the case and the parts in it",
+      "free": false
+    },
+    {
+      "dir": "runner",
+      "status": "house",
+      "category": "analysis",
+      "tags": [
+        "solver",
+        "server"
+      ],
+      "summary": "Full 3D results from a solver you host",
+      "free": false
+    },
+    {
+      "dir": "component-library",
+      "status": "house",
+      "category": "parts",
+      "tags": [
+        "connectors",
+        "buttons"
+      ],
+      "summary": "Tells Forge what a part on the board is",
+      "free": false
+    },
+    {
+      "dir": "style-lichen",
+      "status": "house",
+      "category": "appearance",
+      "tags": [
+        "style",
+        "green"
+      ],
+      "summary": "Small shallow cells, soft corners, pale green",
+      "free": false
+    },
+    {
+      "dir": "style-kiln",
+      "status": "house",
+      "category": "appearance",
+      "tags": [
+        "style",
+        "terracotta"
+      ],
+      "summary": "Plain walls, round corners, terracotta",
+      "free": false
+    },
+    {
+      "dir": "style-workshop",
+      "status": "house",
+      "category": "appearance",
+      "tags": [
+        "style",
+        "orange"
+      ],
+      "summary": "Deep cells, tight corners, safety orange",
+      "free": false
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "headline": "Give the case feet to stand on",
+  "lead": "Desk stand puts four round feet under the case, so air can pass below it. Taller rear feet tilt it toward you.",
+  "social": "An Alloy Forge extension that adds four printed feet to an enclosure, level or tilted, placed clear of the vents.",
+  "colors": {
+    "ground": "#F3E9DD",
+    "ink": "#2A1B10",
+    "accent": "#9A4A12",
+    "onAccent": "#FFFFFF"
+  },
+  "demo": {
+    "kit": "forge-scene",
+    "view": [
+      34,
+      -12
+    ],
+    "start": [
+      "tilt"
+    ],
+    "said": "These shapes and numbers were recorded from Alloy Forge. In the app they follow your own design."
+  },
+  "does": [
+    {
+      "title": "Level or tilted",
+      "text": "Pick a height for the front feet. For a tilt, type the angle and the rear feet grow to match."
+    },
+    {
+      "title": "Clear of the vents",
+      "text": "Each foot finds a place that covers no opening. Where room is short it shrinks from 8 mm to as little as 4 mm, and the check says why."
+    },
+    {
+      "title": "It should not tip",
+      "text": "Forge works out whether the middle of the case stands well inside the feet, and marks the design when it does not."
+    }
+  ],
+  "why": {
+    "doc.ops": "It adds its shapes to the design as one step. Undo takes that step back.",
+    "checks": "Its results join the other checks, so a design that would not work is marked."
+  },
+  "shots": [
+    {
+      "file": "phone.webp",
+      "alt": "Alloy Forge on a phone: a case on four short, level feet.",
+      "caption": "Level feet"
+    },
+    {
+      "file": "desktop.webp",
+      "alt": "Alloy Forge on a computer: a case with four round feet, two of them long, and the stand settings on the right.",
+      "caption": "Tilted, with its settings and its checks"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Are the feet separate parts?",
+      "a": "No. They are printed as one piece with the case. Stick on rubber dots if the desk is slippery."
+    },
+    {
+      "q": "How does it know the case will not tip?",
+      "a": "It uses the outer size of the case, not its weight. If something heavy sits at one end, try it on the desk."
+    },
+    {
+      "q": "What happens to my design if I take it off?",
+      "a": "Nothing is lost. The part it added stays in the file, marked as needing the extension, and comes back when you install it again."
+    },
+    {
+      "q": "Does my design leave the browser?",
+      "a": "No. Everything is worked out on your own device, and this extension has no permission to use the network."
+    },
+    {
+      "q": "Is it free?",
+      "a": "No. It belongs to Alloy Forge and comes under the same paid license. You may sell what you design with it."
+    }
+  ]
+}
